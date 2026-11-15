@@ -1,5 +1,6 @@
 """A small release shared by the API tests."""
 
+import shutil
 from pathlib import Path
 
 import pytest
@@ -24,3 +25,14 @@ def releases(tmp_path_factory: pytest.TempPathFactory, gamedata: GameData, built
     slugs = {w.slug for w in weapons}
     release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", stored, slugs)
     return folder
+
+
+@pytest.fixture
+def soma_primer(tmp_path: Path, releases: Path) -> Path:
+    """A copy of `releases` where Soma Prime is the only good primer (G49)."""
+    copy = tmp_path / "primer-releases"
+    shutil.copytree(releases, copy)
+    folder = gamedata_release.current(copy)
+    assert folder is not None
+    (folder / "primers.json").write_text('{"good": ["soma-prime"]}')
+    return copy

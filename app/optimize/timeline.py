@@ -26,6 +26,7 @@ from app.domain.status import (
     dot_ticks,
     heat_ticks,
     no_proc_chance,
+    proc_shares,
 )
 from app.domain.status_rules import StatusRules
 from app.optimize.conditions import Resolved
@@ -76,7 +77,7 @@ class Timeline:
         self.procs = self._procs_per_shot()
         self.missed = self._missed_per_shot()
         self.duration = 1 + self.shot.hits[0].status_duration if self.shot.hits else 1.0
-        self.heat_starts = self._heat_starts()
+        self.heat_sparse, self.heat_starts = self._heat_starts()
         stacking = self.rules.stacking
         self.debuff_rules = tuple(
             stacking(t) for t in (DamageType.CORROSIVE, DamageType.VIRAL, DamageType.MAGNETIC)
@@ -163,8 +164,12 @@ class Timeline:
         """Chance a shot applies no proc of each type: every projectile of every part misses."""
         out: dict[DamageType, float] = {}
         for hit, own in zip(self.shot.hits, self.own, strict=True):
+            shares = proc_shares(hit.damage)
             for dt, p in own.total.items():
-                out[dt] = out.get(dt, 1.0) * no_proc_chance(p, hit.multishot)
+                miss = no_proc_chance(
+                    p, hit.multishot, status_chance=hit.status_chance, share=shares.get(dt, 0.0)
+                )
+                out[dt] = out.get(dt, 1.0) * miss
         return out
 
     def _combo(self, hits: float) -> float:
@@ -258,16 +263,18 @@ class Timeline:
             1 + magnetic.value(m),
         )
 
-    def _heat_starts(self) -> list[float]:
-        """When a burn starts: the shot where expected Heat procs reach one; when they come
-        further apart than the burn lasts, also each later shot that reaches the next one."""
+    def _heat_starts(self) -> tuple[bool, list[float]]:
+        """Whether Heat is sparse (procs further apart than a burn lasts), and when a burn
+        starts: the shot where expected Heat procs reach one; when sparse, also each later
+        shot that reaches the next one."""
         p = self.procs.get(HEAT, 0.0)
         if not p or not self.times:
-            return []
+            return False, []
         life = self.window[HEAT] * self.duration
         gap = (self.times[1] - self.times[0]) / p if len(self.times) > 1 else life
         landed = [i for i in range(len(self.times)) if _whole((i + 1) * p) > _whole(i * p)]
-        return [self.times[i] for i in (landed if gap > life else landed[:1])]
+        sparse = gap > life
+        return sparse, [self.times[i] for i in (landed if sparse else landed[:1])]
 
     def _heat_strip(self, t: float) -> float:
         """Heat's armor strip at `t`: ramps up from the burn's start, holds while it burns,
@@ -279,7 +286,7 @@ class Timeline:
     def _burn_strip(self, i: int, t: float) -> float:
         burning, strips, duration = self.heat_starts[i], self.rules.heat_strip, self.duration
         life = self.window[HEAT] * duration
-        end = (self.times[-1] if len(self.heat_starts) == 1 else burning) + life
+        end = (burning if self.heat_sparse else self.times[-1]) + life
         if t <= end:
             return strips.strip(t - burning, duration - 1)
         return strips.after_burn(strips.strip(end - burning, duration - 1), t - end)

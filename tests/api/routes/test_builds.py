@@ -157,26 +157,32 @@ def test_stored_and_calc_layouts_agree(client: TestClient) -> None:
     )
 
 
-def test_every_variant_carries_its_primer_build(client: TestClient, releases: Path) -> None:
-    """G49: the Primer build with its numbers and how they were counted."""
-    for slug in ("soma-prime", "kuva-hind"):
-        body = client.get(f"/api/weapons/{slug}/builds").json()
-        for variant in body["variants"]:
-            primer = variant["primer"]
-            assert primer["boost"] >= 1 and primer["enemies"] >= 1
-            assert primer["build"]["status"] in ("optimal", "best_found")
-            assert primer["assumptions"]
+def test_only_good_primers_carry_their_primer_build(
+    tmp_path: Path, gamedata: GameData, releases: Path, soma_primer: Path
+) -> None:
+    """G49: a good primer's variants carry the Primer build with its numbers and how they
+    were counted; other guns get none, so their page has no Primer tab."""
     folder = current(releases)
     assert folder is not None and (folder / "primers.json").is_file()
-    good = set(json.loads((folder / "primers.json").read_text())["good"])
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=soma_primer)
+    client = TestClient(app)
     body = client.get("/api/weapons/soma-prime/builds").json()
-    assert body["good_primer"] == ("soma-prime" in good)
+    assert body["good_primer"]
+    for variant in body["variants"]:
+        primer = variant["primer"]
+        assert primer["boost"] >= 1 and primer["enemies"] >= 1
+        assert primer["build"]["status"] in ("optimal", "best_found")
+        assert primer["assumptions"]
+        assert primer["build"]["auras"] == []  # G91: no aura on the Primer build
+    other = client.get("/api/weapons/kuva-hind/builds").json()
+    assert not other["good_primer"]
+    assert all(v["primer"] is None for v in other["variants"])
     items = {w["slug"]: w for w in client.get("/api/weapons").json()["weapons"]}
-    assert all(items[s]["good_primer"] == (s in good) for s in ("soma-prime", "kuva-hind"))
+    assert items["soma-prime"]["good_primer"] and not items["kuva-hind"]["good_primer"]
 
 
 def test_builds_carry_shard_and_aura_advice(client: TestClient) -> None:
-    """G91: shard steps and fitting auras with their names; the Primer build gets no aura."""
+    """G91: shard steps and fitting auras with their names."""
     variant = client.get("/api/weapons/soma-prime/builds").json()["variants"][0]
     recommended = variant["recommended"]
     steps = recommended["shards"]["normal"]
@@ -186,7 +192,6 @@ def test_builds_carry_shard_and_aura_advice(client: TestClient) -> None:
     names = [a["name"] for a in auras]
     assert "Corrosive Projection" in names and "Rifle Amp" in names
     assert [a["score"] for a in auras] == sorted((a["score"] for a in auras), reverse=True)
-    assert variant["primer"]["build"]["auras"] == []
 
 
 def test_a_slow_fill_is_kept_for_the_retry(

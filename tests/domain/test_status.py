@@ -168,7 +168,15 @@ def _dot(rules: StatusRules, t: D) -> Dot:
 
 def test_no_proc_chance_is_every_projectile_missing() -> None:
     """Three projectiles, 1.2 expected procs in all: each misses with 0.6."""
-    assert no_proc_chance(1.2, 3) == pytest.approx(0.6**3)
-    assert no_proc_chance(0.4, 1) == pytest.approx(0.6)
-    assert no_proc_chance(2.0, 1) == 0.0  # a guaranteed proc
-    assert no_proc_chance(0.0, 3) == 1.0
+    assert no_proc_chance(1.2, 3, status_chance=0.8, share=0.5) == pytest.approx(0.6**3)
+    assert no_proc_chance(0.4, 1, status_chance=0.4, share=1.0) == pytest.approx(0.6)
+    assert no_proc_chance(2.0, 1, status_chance=0.0, share=0.0) == 0.0  # a forced proc
+    assert no_proc_chance(0.0, 3, status_chance=0.5, share=0.0) == 1.0
+
+
+def test_no_proc_chance_above_100_percent_status_draws_twice() -> None:
+    """150% status, half the damage of the type: 0.75 expected procs, but the projectile
+    draws once for sure and once at 50%, so it misses with 0.5 x 0.75 (not 0.25)."""
+    miss = no_proc_chance(0.75, 1, status_chance=1.5, share=0.5)
+    assert miss == pytest.approx(1 - chance_of_at_least_one(1.5, 0.5))
+    assert miss == pytest.approx(0.5 * 0.75)

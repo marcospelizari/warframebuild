@@ -73,6 +73,24 @@ def test_base_damage_bonus_scales_the_base_not_the_multiplier() -> None:
     assert hit.projectile_damage == pytest.approx(22, abs=22 / 32)
 
 
+def test_progenitor_bonus_counts_as_base_damage_for_dot_seeds() -> None:
+    """Kuva_Weapons:96: the bonus applies as base damage, so DoT and Blast seeds (modded
+    base) include it; the arsenal multiplier does not."""
+    gun = AttackStats(
+        damage={D.IMPACT: 10.0, D.SLASH: 10.0},
+        critical_chance=0.1,
+        critical_multiplier=2.0,
+        status_chance=0.2,
+        multishot=1.0,
+    )
+    plain = modded_hit(gun, [b(Stat.DAMAGE, 1.0)])
+    kuva = modded_hit(gun, [b(Stat.DAMAGE, 1.0)], (D.TOXIN, 0.6))
+    assert plain.modded_base == pytest.approx(20 * 2)
+    assert kuva.base_total == pytest.approx(20 * 1.6)
+    assert kuva.modded_base == pytest.approx(20 * 1.6 * 2)
+    assert kuva.damage_multiplier == plain.damage_multiplier
+
+
 def test_weak_point_crit_chance_adds_to_crit_bonuses() -> None:
     """Saved Enemy_Body_Parts: weak-point crit chance is additive with Point Strike."""
     acuity = [

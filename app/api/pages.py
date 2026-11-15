@@ -98,7 +98,8 @@ def weapon_meta(
     variant = stored.variants[0] if stored and stored.variants else None
     image = f"/img/weapons/{gun.slug}.png"
     if faction == PRIMER:
-        return _primer_meta(data, gun, variant, image)
+        good = release is not None and gun.slug in release.good_primers
+        return _primer_meta(data, gun, variant, image, good)
     if faction is None:
         line = (
             f"Recommended {gun.name} build: {_summary(data, variant.recommended)} "
@@ -124,10 +125,13 @@ def weapon_meta(
     )
 
 
-def _primer_meta(data: GameData, gun: Weapon, variant: Variant | None, image: str) -> Meta | None:
+def _primer_meta(
+    data: GameData, gun: Weapon, variant: Variant | None, image: str, good: bool
+) -> Meta | None:
+    """None (a 404): only good primers have a Primer page."""
     if variant is None:
         return Meta(f"{gun.name} primer build | {SITE}", PRIMED, f"/w/{gun.slug}/{PRIMER}", image)
-    if variant.primer is None or variant.primer_numbers is None:
+    if not good or variant.primer is None or variant.primer_numbers is None:
         return None
     n = variant.primer_numbers
     reach = f"about {n.enemies:.0f} enemies" if n.enemies >= 1.5 else "one enemy"

@@ -113,6 +113,28 @@ test("the Primer tab shows the primer build, its numbers and no kill times", asy
   expect(document.title).toBe("Soma Prime primer build: status mods | warframeBuild");
 });
 
+test("a gun that is not a good primer has no Primer tab", async () => {
+  const plain = {
+    ...builds,
+    good_primer: false,
+    variants: builds.variants.map((v) => ({ ...v, primer: null })),
+  };
+  const answer = (url: string) =>
+    url.endsWith("/builds") ? new Response(JSON.stringify(plain)) : ok(url);
+  renderAt("/w/soma-prime", answer);
+  expect(await screen.findByRole("link", { name: "Recommended" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Primer" })).toBeNull();
+  expect(screen.queryByText("Good primer")).toBeNull();
+});
+
+test("the Primer page of a gun that is not a good primer says so", async () => {
+  const plain = { ...builds, good_primer: false, variants: [{ ...builds.variants[0], primer: null }] };
+  renderAt("/w/soma-prime/primer", (url) =>
+    url.endsWith("/builds") ? new Response(JSON.stringify(plain)) : ok(url),
+  );
+  expect(await screen.findByRole("alert")).toHaveTextContent("not one of the good primers");
+});
+
 test("a good primer carries the badge", async () => {
   renderAt("/w/soma-prime");
   expect(await screen.findByText("Good primer")).toBeInTheDocument();

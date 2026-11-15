@@ -67,7 +67,11 @@ export function WeaponPage({ slug, faction, code }: Props) {
   }
   if (!variant) return <NotShown text={`No builds for ${builds.data.weapon.name} yet.`} />;
   if (isPrimer && !variant.primer) {
-    return <NotShown text={`No primer build for ${builds.data.weapon.name} yet.`} />;
+    return (
+      <NotShown
+        text={`${builds.data.weapon.name} is not one of the good primers, so it has no Primer build.`}
+      />
+    );
   }
   if (faction !== null && !isPrimer && !name) {
     return <NotShown text="There is no such faction build for this gun." />;

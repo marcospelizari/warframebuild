@@ -53,6 +53,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
             build=build_response(data, choices),
         )
 
+    good = slug in release.good_primers
     out = BuildsResponse(
         release=release.id,
         dataset_hash=release.dataset_hash,
@@ -66,12 +67,12 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
                 factions={f: scored(b, v.element) for f, b in v.factions.items()},
                 denominators=v.denominators,
                 primer=_primer(scored(v.primer, v.element), v.primer_numbers)
-                if v.primer and v.primer_numbers
-                else None,
+                if good and v.primer and v.primer_numbers
+                else None,  # the Primer tab is shown for good primers only
             )
             for v in stored.variants
         ],
-        good_primer=slug in release.good_primers,
+        good_primer=good,
         not_modelled=[
             NotModelled(
                 kind=u.kind,

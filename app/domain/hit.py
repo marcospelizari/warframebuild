@@ -41,7 +41,7 @@ class ModdedHit:
     crit_upgrade_chance: float  # Vigilante set (crit_tier_upgrade)
     unscaled: dict[DamageType, float]  # quantized composition before damage multipliers
     arsenal_damage: dict[DamageType, float]  # not quantized: what the arsenal shows
-    base_total: float  # the attack's unmodded base damage total
+    base_total: float  # the attack's unmodded base damage total, progenitor bonus included
     modded_base: float  # base damage total x damage bonuses: the DoT seed before crit
     damage_multiplier: float  # Serration group x separate damage factors
     element_bonus: dict[DamageType, float]  # summed bonus of the mods of each element (DoT)
@@ -167,6 +167,10 @@ def modded_hit(
         1.0, Stat.DAMAGE, [(e, v) for e, v in bonuses if e.operation != Operation.BASE]
     )
     factions = {e.faction for e, _ in bonuses if e.stat == Stat.FACTION_DAMAGE and e.faction}
+    base_total = math.fsum(damage.values())
+    # The progenitor bonus is base damage (Kuva_Weapons:96, Tenet_Weapons:116, Coda_Weapons:145).
+    if bonus_element is not None:
+        base_total *= 1 + bonus_element[1]
     return ModdedHit(
         damage=scaled(quantized, damage_multiplier),
         critical_chance=modded(base.critical_chance, Stat.CRITICAL_CHANCE, bonuses),
@@ -198,8 +202,8 @@ def modded_hit(
             composition(damage, elements, physical, bonus_element, quantized=False),
             damage_multiplier,
         ),
-        base_total=math.fsum(damage.values()),
-        modded_base=math.fsum(damage.values()) * damage_multiplier,
+        base_total=base_total,
+        modded_base=base_total * damage_multiplier,
         damage_multiplier=damage_multiplier,
         element_bonus=element_bonuses(elements),
         status_damage=modded(
