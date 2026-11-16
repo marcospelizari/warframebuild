@@ -9,6 +9,7 @@ from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.meta import Exclusion, Join
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, Weapon
+from app.gamedata.rivens import Rivens
 from app.pipeline.build import (
     arcanes,
     archon_shards,
@@ -18,6 +19,7 @@ from app.pipeline.build import (
     headshot,
     incarnon,
     mods,
+    rivens,
     status_rules,
     weapon_classes,
     weapon_tags,
@@ -60,6 +62,7 @@ class Dataset:
     status_rules: StatusRules
     archon_shards: ArchonShards
     auras: Auras
+    rivens: Rivens
     overrides_off: list[SwitchedOff]  # entry text changed since written (U2)
     excluded_arcanes: list[Exclusion]  # new arcanes with incomplete data (U8)
     blast_missing: list[str]  # guns with an AoE attack no wiki module links (G49)
@@ -155,6 +158,9 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         {w.weapon_type for w in gun_list},
         titles,
     )
+    riven_types = rivens.build(
+        reference(reference_dir / rivens.FILE), records(upgrades, "ExportUpgrades"), plus, titles
+    )
     overrides.check_all_used(gun_gaps.ids | arcane_gaps.ids)
     _check_arcane_classes(arcane_list, gun_list)
     if not gun_list or not mod_list or not arcane_list:
@@ -178,6 +184,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         rules,
         shards,
         aura_list,
+        riven_types,
         overrides.switched_off,
         arcane_gaps.excluded,
         blast_missing,

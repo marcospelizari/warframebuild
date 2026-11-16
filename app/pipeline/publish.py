@@ -100,6 +100,7 @@ def write(
         "status_rules.json": dump(dataset.status_rules),
         "archon_shards.json": dump(dataset.archon_shards),
         "auras.json": dump(dataset.auras),
+        "rivens.json": dump(dataset.rivens),
     }
     digest = dataset_hash(payloads)
     fetched = max((s.retrieved for s in sources if not s.path.startswith("wiki/")), default="")

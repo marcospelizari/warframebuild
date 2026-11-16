@@ -43,7 +43,9 @@ MOD_NAMES = (
     "Galvanized Aptitude",
     "Hunter Munitions",
     "Vigilante Armaments",  # set member
-    "Rifle Riven Mod",  # no levelStats
+    "Rifle Riven Mod",  # no levelStats; the unveiled entry has the riven traits
+    "Pistol Riven Mod",
+    "Shotgun Riven Mod",
     "Comet Rounds",  # Conclave only
     "Double Tap",  # Conclave mod allowed: works outside Conclave
     "Semi-Rifle Cannonade",  # rules in DE description
@@ -97,7 +99,7 @@ def _write(raw_dir: Path, out_dir: Path) -> None:
 
     upgrades = load_json(raw_dir / "de/ExportUpgrades_en.json")
     assert isinstance(upgrades, dict)
-    mods = _pick(upgrades["ExportUpgrades"], MOD_NAMES)
+    mods = [_lean(m) for m in _pick(upgrades["ExportUpgrades"], MOD_NAMES)]
     sets = {m["modSet"] for m in mods if m.get("modSet")}
     _save(
         out_dir / "de/ExportUpgrades_en.json",
@@ -137,7 +139,12 @@ def _write(raw_dir: Path, out_dir: Path) -> None:
         assert isinstance(data, dict)
         if name == export_plus.WEAPONS:
             keep = _with_parents(keep, data)
-        _save(out_dir / export_plus.DIR / name, {u: e for u, e in data.items() if u in keep})
+        _save(out_dir / export_plus.DIR / name, {u: _lean(e) for u, e in data.items() if u in keep})
+
+
+def _lean(entry: dict[str, Any]) -> dict[str, Any]:
+    """Without riven unlock challenges: large and read by nothing."""
+    return {k: v for k, v in entry.items() if k != "availableChallenges"}
 
 
 def _with_parents(ids: set[str], weapons: dict[str, Any]) -> set[str]:

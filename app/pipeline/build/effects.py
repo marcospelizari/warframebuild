@@ -88,7 +88,12 @@ class Overrides:
 
 def set_bonuses(stats: list[str]) -> list[Effects]:
     """One Effects per equipped piece count (sets are not overridden)."""
-    return [_stored(parse([text])) for text in stats]
+    return [parsed([text]) for text in stats]
+
+
+def parsed(stats: list[str]) -> Effects:
+    """Effects of text no override applies to (set bonuses, riven traits)."""
+    return _stored(parse(stats))
 
 
 def _stored(parsed: Parsed) -> Effects:

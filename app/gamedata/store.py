@@ -19,6 +19,7 @@ from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.images import PictureKind, picture_name
 from app.gamedata.meta import Join, Meta
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, ModsFile, Weapon
+from app.gamedata.rivens import Rivens
 
 DATA_FILES = (
     "weapons.json",
@@ -32,6 +33,7 @@ DATA_FILES = (
     "status_rules.json",
     "archon_shards.json",
     "auras.json",
+    "rivens.json",
 )
 
 
@@ -49,6 +51,7 @@ class GameData:
     status_rules: StatusRules
     archon_shards: ArchonShards
     auras: Auras
+    rivens: Rivens
 
     @cached_property
     def weapon_by_slug(self) -> dict[str, Weapon]:
@@ -119,4 +122,5 @@ def load(gamedata_dir: Path) -> GameData:
         status_rules=StatusRules.model_validate_json(payloads["status_rules.json"]),
         archon_shards=ArchonShards.model_validate_json(payloads["archon_shards.json"]),
         auras=Auras.model_validate_json(payloads["auras.json"]),
+        rivens=Rivens.model_validate_json(payloads["rivens.json"]),
     )

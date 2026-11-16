@@ -187,1276 +187,428 @@
   "tradable": true,
   "type": "PRIMARY"
  },
- "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare": {
-  "availableChallenges": [
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Sliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/Sliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.5,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_AimGliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/AimGliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDisrupt",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDisrupt",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAllyDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAllyDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearHealthRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearShieldRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearShieldRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearAmmoRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearAmmoRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 5,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     50,
-     70
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedKill_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedKill",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedKill_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Sliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/Sliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_AimGliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/AimGliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 3,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 4,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     15,
-     20
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshot_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedHeadshot",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshot_Single_Description"
-   },
-   {
-    "complicationChance": 0.4,
-    "complications": [
-     {
-      "countMultiplier": 0.5,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Sliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/Sliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.25,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnMissionFailure",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnMissionFailure",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAllyDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAllyDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearHealthRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     4,
-     6
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedKillSentients_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedKillSentients",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedKillSentients_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 4,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnMissionFailure",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnMissionFailure",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearHealthRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 3,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     15,
-     25
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedFinisherKill_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedFinisherKill",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedFinisherKill_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 0.5,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 3,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnMissionFailure",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnMissionFailure",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 2,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAllyDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAllyDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 4,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     10,
-     16
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedStyleKill_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedStyleKill",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedStyleKill_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_HighExterminationUndetected_Description",
-    "fullName": "/Lotus/Types/Challenges/HighExterminationUndetected",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_HighExterminationUndetected_Single_Description"
-   },
-   {
-    "complicationChance": 0.7,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_HighPerfectDefense_Description",
-    "fullName": "/Lotus/Types/Challenges/HighPerfectDefense",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_HighPerfectDefense_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_HighSurvivalPacifist_ResetOnGearEnergyRestores",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearHealthRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_HighSurvivalPacifist_ResetOnGearHealthRestores",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_HighSurvivalPacifist_ResetOnDowned",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_HighSurvivalPacifist_Description",
-    "fullName": "/Lotus/Types/Challenges/HighSurvivalPacifist",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_HighSurvivalPacifist_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_HighSoloInterceptionHobbled_Description",
-    "fullName": "/Lotus/Types/Challenges/HighSoloInterceptionHobbled",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_HighSoloInterceptionHobbled_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     8,
-     12
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedFindRareMedallions_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedFindRareMedallions",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedFindRareMedallions_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_PetPresent",
-      "fullName": "/Lotus/Types/Challenges/Complications/PetPresent",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SentinelPresent",
-      "fullName": "/Lotus/Types/Challenges/Complications/SentinelPresent",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.5,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDisrupt",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDisrupt",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnMissionFailure",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnMissionFailure",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAllyDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAllyDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearCipher",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearCipher",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearAirSupport",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearAirSupport",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearHealthRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearShieldRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearShieldRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearAmmoRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearAmmoRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnGearEnergyRestores",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores",
-      "weight": 0.15
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     2,
-     4
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedFindCaches_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedFindCaches",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedFindCaches_Single_Description"
-   },
-   {
-    "complicationChance": 0.2,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     }
-    ],
-    "countRange": [
-     3,
-     3
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshotGlide_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedHeadshotGlide",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshotGlide_Single_Description"
-   },
-   {
-    "complicationChance": 0.25,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedWallClingKillstreak_ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedWallClingKillstreak_ResetOnDamageTaken",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     }
-    ],
-    "countRange": [
-     10,
-     20
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedWallClingKillstreak_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedWallClingKillstreak",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedWallClingKillstreak_Single_Description"
-   },
-   {
-    "complicationChance": 1,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SentinelPresent",
-      "fullName": "/Lotus/Types/Challenges/Complications/SentinelPresent",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_PetPresent",
-      "fullName": "/Lotus/Types/Challenges/Complications/PetPresent",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_SustainMeleeComboThree_Description",
-    "fullName": "/Lotus/Types/Challenges/SustainMeleeComboThree",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_SustainMeleeComboThree_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_LimitedSynthesis_ResetOnDamageTaken",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_LimitedSynthesis_Description",
-    "fullName": "/Lotus/Types/Challenges/LimitedSynthesis",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_LimitedSynthesis_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 0.7,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_AimGliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/AimGliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.8,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Sliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/Sliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     3,
-     6
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedKillFallingPilots_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedKillFallingPilots",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedKillFallingPilots_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.8,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnAlarmRaised",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.8,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     4,
-     8
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshotUnawareBallistas_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedHeadshotUnawareBallistas",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedHeadshotUnawareBallistas_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 0.8,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_AimGliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/AimGliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.6,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.6,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     5,
-     8
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedSkiffArcher_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedSkiffArcher",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedSkiffArcher_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.9,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     8,
-     12
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedLongRangeSniper_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedLongRangeSniper",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedLongRangeSniper_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDisrupt",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDisrupt",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     6,
-     9
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedFlyingHeadshotSeries_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedFlyingHeadshotSeries"
-   },
-   {
-    "complicationChance": 0.7,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnProc",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnProc",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedAntiAntiAir_ResetOnProc",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     3,
-     5
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedAntiAntiAir_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedAntiAntiAir"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDowned",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDowned",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedFisherman_ResetOnDowned",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedFisherman_SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 0.8,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnDamageTaken",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken",
-      "overrideTag": "/Lotus/Language/Challenges/Challenge_RandomizedFisherman_ResetOnDamageTaken",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     4,
-     6
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedFisherman_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedFisherman",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_RandomizedFisherman_Single_Description"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_AimGliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/AimGliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Invisible",
-      "fullName": "/Lotus/Types/Challenges/Complications/Invisible",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Sliding",
-      "fullName": "/Lotus/Types/Challenges/Complications/Sliding",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_ResetOnNewDay",
-      "fullName": "/Lotus/Types/Challenges/Complications/ResetOnNewDay",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     12,
-     20
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_RandomizedKillPassengers_Description",
-    "fullName": "/Lotus/Types/Challenges/RandomizedKillPassengers"
-   },
-   {
-    "complicationChance": 0.5,
-    "complications": [
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedDamageDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedHealthDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedShieldDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_EquippedSpeedDebuffKey",
-      "fullName": "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey",
-      "weight": 0.25
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_SoloPlayer",
-      "fullName": "/Lotus/Types/Challenges/Complications/SoloPlayer",
-      "weight": 1
-     },
-     {
-      "countMultiplier": 1,
-      "description": "/Lotus/Language/Challenges/Challenge_Complication_Undetected",
-      "fullName": "/Lotus/Types/Challenges/Complications/Undetected",
-      "weight": 1
-     }
-    ],
-    "countRange": [
-     1,
-     1
-    ],
-    "description": "/Lotus/Language/Challenges/Challenge_PlainsTimedVariety_Description",
-    "fullName": "/Lotus/Types/Challenges/PlainsTimedVariety",
-    "singleDescription": "/Lotus/Language/Challenges/Challenge_PlainsTimedVariety_Single_Description"
-   }
+ "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare": {
+  "baseDrain": 10,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
+  "compatibleItems": [
+   "/Lotus/Weapons/ClanTech/Bio/AcidDartPistol",
+   "/Lotus/Weapons/ClanTech/Energy/CrpLaserPistol",
+   "/Lotus/Weapons/Corpus/Pistols/CorpusHandShotgun/CorpusHandCannon",
+   "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun",
+   "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun",
+   "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
+   "/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
+   "/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
+   "/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag",
+   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+   "/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
+   "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
+   "/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol",
+   "/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
+   "/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun",
+   "/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
+   "/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol",
+   "/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
+   "/Lotus/Weapons/Grineer/GrineerPistol/GrnScopedPistolPlayer",
+   "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba",
+   "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
+   "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun",
+   "/Lotus/Weapons/Grineer/Pistols/GrineerHandShotgun/GrineerHandCannon",
+   "/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks",
+   "/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrnOrokinPistol/GrnOrokinPistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
+   "/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol",
+   "/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon",
+   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
+   "/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
+   "/Lotus/Weapons/Infested/InfestedLich/Pistols/1999InfSporePistol/1999InfSporePistolWeapon",
+   "/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
+   "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+   "/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon",
+   "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep",
+   "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+   "/Lotus/Weapons/Infested/Pistols/InfestedPistol",
+   "/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon",
+   "/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon",
+   "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray",
+   "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
+   "/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
+   "/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
+   "/Lotus/Weapons/Tenno/Akimbo/AkimboPistol",
+   "/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun",
+   "/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols",
+   "/Lotus/Weapons/Tenno/Akimbo/DualMagnus",
+   "/Lotus/Weapons/Tenno/Akimbo/DualVastos",
+   "/Lotus/Weapons/Tenno/Grimoire/TnGrimoire",
+   "/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+   "/Lotus/Weapons/Tenno/Pistol/BurstPistol",
+   "/Lotus/Weapons/Tenno/Pistol/CrossBow",
+   "/Lotus/Weapons/Tenno/Pistol/HandShotGun",
+   "/Lotus/Weapons/Tenno/Pistol/HeavyPistol",
+   "/Lotus/Weapons/Tenno/Pistol/Pistol",
+   "/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
+   "/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon",
+   "/Lotus/Weapons/Tenno/Pistols/AllNew1hSG/AllNew1hSG",
+   "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
+   "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
+   "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
+   "/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
+   "/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
+   "/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol",
+   "/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun",
+   "/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols",
+   "/Lotus/Weapons/Tenno/Pistols/SundialGun/SundialPistol",
+   "/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi",
+   "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
+   "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+   "/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun",
+   "/Lotus/Weapons/Tenno/Pistols/TnJetTurbine/TnJetTurbinePistolWeapon",
+   "/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
+   "/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon",
+   "/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
+   "/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/TnOraxiaFlechette/TnOraxiaFlechette",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai",
+   "/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
+   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol",
+   "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon",
+   "/Lotus/Weapons/Thanotech/ThanoPistol/ThanotechPistol",
+   "/Lotus/Types/Sentinels/SentinelWeapons/BurstLaserPistol"
   ],
+  "fusionLimit": 8,
+  "icon": "/Lotus/Interface/Cards/Images/OmegaMod.png",
+  "introducedAt": 1482415989,
+  "name": "/Lotus/Language/Omega/OmegaPistolMod",
+  "polarity": "AP_UNIVERSAL",
+  "rarity": "COMMON",
+  "tradable": true,
+  "upgradeEntries": [
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/PuncturePrefix",
+    "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
+    "tag": "WeaponArmorPiercingDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPunctureDamage",
+      "value": 0.01333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CritChancePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
+    "tag": "WeaponCritChanceMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponCritChance",
+      "value": 0.016666
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CritDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
+    "tag": "WeaponCritDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponCritDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/ElectricityPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
+    "tag": "WeaponElectricityDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponElectricityDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/FirePrefix",
+    "suffixTag": "/Lotus/Language/Omega/FireSuffix",
+    "tag": "WeaponFireDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFireDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/FireRatePrefix",
+    "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
+    "tag": "WeaponFireRateMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/FireRateModDesc",
+      "value": 0.0083
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/FrostPrefix",
+    "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
+    "tag": "WeaponFreezeDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFreezeDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ImpactPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
+    "tag": "WeaponImpactDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponImpactDamage",
+      "value": 0.013333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ProcTimePrefix",
+    "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
+    "tag": "WeaponProcTimeMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponProcTimeModDesc",
+      "value": 0.01111
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/SlashPrefix",
+    "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
+    "tag": "WeaponSlashDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponSlashDamage",
+      "value": 0.013333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/StatusChancePrefix",
+    "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
+    "tag": "WeaponStunChanceMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/StatusChance",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/ToxinPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
+    "tag": "WeaponToxinDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPoisonDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/MaxAmmoPrefix",
+    "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
+    "tag": "WeaponAmmoMaxMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponMaxAmmoModDesc",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ClipSizePrefix",
+    "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
+    "tag": "WeaponClipMaxMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponClipMaxModDesc",
+      "value": 0.005555
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/DamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
+    "tag": "WeaponDamageAmountMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponDamageModDesc",
+      "value": 0.0244
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/MultishotPrefix",
+    "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
+    "tag": "WeaponFireIterationsMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponMultishotModDesc",
+      "value": 0.0133
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ProjectileSpeedPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
+    "tag": "WeaponProjectileSpeedMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponProjectileSpeedModDesc",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/PunchThroughPrefix",
+    "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
+    "tag": "WeaponPunctureDepthMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPunctureDepthModDesc",
+      "value": 0.03
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/RecoilPrefix",
+    "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
+    "tag": "WeaponRecoilReductionMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponRecoilModDesc",
+      "value": -0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ReloadSpeedPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
+    "tag": "WeaponReloadSpeedMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponReloadSpeedModDesc",
+      "value": 0.005555
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CorpusDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
+    "tag": "WeaponFactionDamageCorpus",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorpusDesc",
+      "value": 0.005
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/GrineerDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
+    "tag": "WeaponFactionDamageGrineer",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageGrineerDesc",
+      "value": 0.005
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/InfestedDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
+    "tag": "WeaponFactionDamageInfested",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageInfestedDesc",
+      "value": 0.005
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ZoomPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
+    "tag": "WeaponZoomFovMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc",
+      "value": 0.0089
+     }
+    ]
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare": {
   "baseDrain": 10,
   "codexSecret": true,
   "compat": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -1891,6 +1043,361 @@
    }
   ]
  },
+ "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare": {
+  "baseDrain": 10,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
+  "compatibleItems": [
+   "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
+   "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+   "/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser",
+   "/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon",
+   "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+   "/Lotus/Weapons/Infested/InfestedLich/LongGuns/1999InfShotgun/1999InfShotgunWeapon",
+   "/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon",
+   "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
+   "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
+   "/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
+   "/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
+   "/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun",
+   "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
+   "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
+   "/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
+   "/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun",
+   "/Lotus/Weapons/Tenno/Shotgun/QuadShotgunBase",
+   "/Lotus/Weapons/Tenno/Shotgun/Shotgun",
+   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
+   "/Lotus/Types/Sentinels/SentinelWeapons/SentShotgun"
+  ],
+  "fusionLimit": 8,
+  "icon": "/Lotus/Interface/Cards/Images/OmegaMod.png",
+  "introducedAt": 1482415989,
+  "name": "/Lotus/Language/Omega/OmegaShotgunMod",
+  "polarity": "AP_UNIVERSAL",
+  "rarity": "COMMON",
+  "tradable": true,
+  "upgradeEntries": [
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/PuncturePrefix",
+    "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
+    "tag": "WeaponArmorPiercingDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPunctureDamage",
+      "value": 0.01333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CritChancePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
+    "tag": "WeaponCritChanceMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponCritChance",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CritDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
+    "tag": "WeaponCritDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponCritDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/ElectricityPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
+    "tag": "WeaponElectricityDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponElectricityDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/FirePrefix",
+    "suffixTag": "/Lotus/Language/Omega/FireSuffix",
+    "tag": "WeaponFireDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFireDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/FireRatePrefix",
+    "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
+    "tag": "WeaponFireRateMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFireRate",
+      "value": 0.01
+     },
+     {
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/FrostPrefix",
+    "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
+    "tag": "WeaponFreezeDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFreezeDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ImpactPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
+    "tag": "WeaponImpactDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponImpactDamage",
+      "value": 0.013333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ProcTimePrefix",
+    "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
+    "tag": "WeaponProcTimeMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponProcTimeModDesc",
+      "value": 0.01111
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/SlashPrefix",
+    "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
+    "tag": "WeaponSlashDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponSlashDamage",
+      "value": 0.013333
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/StatusChancePrefix",
+    "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
+    "tag": "WeaponStunChanceMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/StatusChance",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/ToxinPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
+    "tag": "WeaponToxinDamageMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPoisonDamage",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/MaxAmmoPrefix",
+    "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
+    "tag": "WeaponAmmoMaxMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponMaxAmmoModDesc",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ClipSizePrefix",
+    "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
+    "tag": "WeaponClipMaxMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponClipMaxModDesc",
+      "value": 0.005555
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/DamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
+    "tag": "WeaponDamageAmountMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponDamageModDesc",
+      "value": 0.0183
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/MultishotPrefix",
+    "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
+    "tag": "WeaponFireIterationsMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponMultishotModDesc",
+      "value": 0.0133
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ProjectileSpeedPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
+    "tag": "WeaponProjectileSpeedMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponProjectileSpeedModDesc",
+      "value": 0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": false,
+    "prefixTag": "/Lotus/Language/Omega/PunchThroughPrefix",
+    "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
+    "tag": "WeaponPunctureDepthMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponPunctureDepthModDesc",
+      "value": 0.03
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/RecoilPrefix",
+    "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
+    "tag": "WeaponRecoilReductionMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponRecoilModDesc",
+      "value": -0.01
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/ReloadSpeedPrefix",
+    "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
+    "tag": "WeaponReloadSpeedMod",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponReloadSpeedModDesc",
+      "value": 0.005555
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/CorpusDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
+    "tag": "WeaponFactionDamageCorpus",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorpusDesc",
+      "value": 0.005
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/GrineerDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
+    "tag": "WeaponFactionDamageGrineer",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageGrineerDesc",
+      "value": 0.005
+     }
+    ]
+   },
+   {
+    "canBeBuff": true,
+    "canBeCurse": true,
+    "prefixTag": "/Lotus/Language/Omega/InfestedDamagePrefix",
+    "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
+    "tag": "WeaponFactionDamageInfested",
+    "upgradeValues": [
+     {
+      "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageInfestedDesc",
+      "value": 0.005
+     }
+    ]
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod": {
+  "baseDrain": 0,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
+  "compatName": "Pistol",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/OmegaModIndistinctUnveiled.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON"
+  ],
+  "name": "/Lotus/Language/Omega/OmegaPistolMod",
+  "polarity": "AP_UNIVERSAL",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "SECONDARY"
+ },
  "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod": {
   "baseDrain": 0,
   "codexSecret": false,
@@ -1902,6 +1409,22 @@
    "SENTINEL_WEAPON"
   ],
   "name": "/Lotus/Language/Omega/OmegaRifleMod",
+  "polarity": "AP_UNIVERSAL",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "PRIMARY"
+ },
+ "/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod": {
+  "baseDrain": 0,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
+  "compatName": "Shotgun",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/OmegaModIndistinctUnveiled.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON"
+  ],
+  "name": "/Lotus/Language/Omega/OmegaShotgunMod",
   "polarity": "AP_UNIVERSAL",
   "rarity": "RARE",
   "tradable": true,

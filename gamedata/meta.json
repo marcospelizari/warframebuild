@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-13",
+ "changed_on": "2026-11-16",
  "counts": {
   "arcanes": 34,
   "arcanes_full": 13,
@@ -23,7 +23,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "5c29b60abbc2ab27",
+ "dataset_hash": "a50cae50888f6a78",
  "denied_mods": {
   "beginner": 60,
   "conclave": 70,
@@ -47,7 +47,7 @@
  ],
  "fetched": "2026-11-12",
  "game_update": "Update 44.0",
- "schema_version": 26,
+ "schema_version": 27,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -132,6 +132,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "3e588d19deb320e8",
    "url": "https://wiki.warframe.com/w/Arcane_Enhancement"
+  },
+  {
+   "path": "wiki/Archgun.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "3412be745e4d1a3d",
+   "url": "https://wiki.warframe.com/w/Archgun"
   },
   {
    "path": "wiki/Archon_Shard.wikitext",
@@ -326,6 +332,12 @@
    "url": "https://wiki.warframe.com/w/Damage_Falloff"
   },
   {
+   "path": "wiki/Damage_Reduction.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "cd9f65679df61a21",
+   "url": "https://wiki.warframe.com/w/Damage_Reduction"
+  },
+  {
    "path": "wiki/Damage_Type_Modifier.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "bfc2a1369088437c",
@@ -416,6 +428,12 @@
    "url": "https://wiki.warframe.com/w/Galvanized_Aptitude"
   },
   {
+   "path": "wiki/Galvanized_Mods.wikitext",
+   "retrieved": "2026-11-15",
+   "sha256_16": "8665698ff94b7bd0",
+   "url": "https://wiki.warframe.com/w/Galvanized_Mods"
+  },
+  {
    "path": "wiki/Galvanized_Savvy.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "c828efe0d9485d22",
@@ -450,6 +468,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "0980a5fba65a7c3c",
    "url": "https://wiki.warframe.com/w/Heavy_Gunner"
+  },
+  {
+   "path": "wiki/Hit_Points.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "403bbf1f1d3d33a1",
+   "url": "https://wiki.warframe.com/w/Hit_Points"
   },
   {
    "path": "wiki/Hunter_Munitions.wikitext",
@@ -672,6 +696,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "e246d55086b2d7b0",
    "url": "https://wiki.warframe.com/w/Onos"
+  },
+  {
+   "path": "wiki/Overguard.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "b33cd3bd869c2bd9",
+   "url": "https://wiki.warframe.com/w/Overguard"
   },
   {
    "path": "wiki/Overview_Table.wikitext",
