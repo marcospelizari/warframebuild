@@ -210,7 +210,13 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
           tiers={items.perks}
         />
       </div>
-      {!editing && <BesideBuild stored={base} metric={primer ? "priming" : "kill speed"} />}
+      {!editing && (
+        <BesideBuild
+          stored={base}
+          metric={primer ? "priming" : "kill speed"}
+          riven={primer || versus ? null : variant.riven}
+        />
+      )}
       {choices && target && target.kind === "arcane" && (
         <Picker
           title="Choose an arcane"

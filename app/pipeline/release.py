@@ -39,10 +39,12 @@ class Key:
     reference: str
     calculator: str
     budget: int
+    rivens: bool = False  # riven advice searched (G95, build-all --rivens)
 
     @property
     def id(self) -> str:
         text = f"{self.dataset}\0{self.reference}\0{self.calculator}\0{self.budget}"
+        text += "\0rivens" if self.rivens else ""  # without it, ids stay as before
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -106,6 +108,7 @@ def publish(
         "reference_hash": key.reference,
         "calculator_version": key.calculator,
         "budget": key.budget,
+        "rivens": key.rivens,
         "weapons": len(expected),
         "builds": dict(sorted(statuses.items())),
         "no_forma_layout": unplaced,

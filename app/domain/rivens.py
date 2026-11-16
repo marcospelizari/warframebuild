@@ -27,3 +27,18 @@ def at_value(unit: Effect, value: float) -> Effect:
             "class_values": {k: v * value for k, v in unit.class_values.items()},
         }
     )
+
+
+def shown(text: str, value: float) -> str:
+    """The trait as the game shows it: percentages as 100 x value, faction damage as
+    x(1 + value), anything else (Punch Through) as the value (Riven_Mods:1019)."""
+    if "|val|%" in text:
+        return text.replace("|val|", f"{100 * value:+.1f}".removesuffix(".0"), 1)
+    if "Damage to" in text:
+        return text.replace("|val|", f"x{1 + value:.2f}", 1)
+    return text.replace("|val|", f"{value:+.1f}", 1)
+
+
+def trait_name(text: str) -> str:
+    """The trait without its value: `|val|% Critical Chance` -> `Critical Chance`."""
+    return text.replace("|val|%", "").replace("|val|", "").strip()

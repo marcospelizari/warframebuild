@@ -1,7 +1,7 @@
 import pytest
 
 from app.domain.effects import Effect, Faction, Stat
-from app.domain.rivens import at_value, trait_value
+from app.domain.rivens import at_value, shown, trait_name, trait_value
 
 
 def test_value_follows_the_wiki_formula() -> None:
@@ -25,3 +25,22 @@ def test_effects_scale_from_one_unit() -> None:
     corpus = Effect(stat=Stat.FACTION_DAMAGE, value=2.0, faction=Faction.CORPUS)
     assert at_value(corpus, 0.3).value == pytest.approx(1.3)  # x(1 + v), Riven_Mods:1019
     assert at_value(corpus, -0.2).value == pytest.approx(0.8)  # a curse
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "out"),
+    [
+        ("|val|% Critical Damage", 1.012, "+101.2% Critical Damage"),
+        ("|val|% Multishot", 1.1, "+110% Multishot"),
+        ("|val|% Ammo Maximum", -0.81, "-81% Ammo Maximum"),
+        ("|val| Damage to Corpus", 0.27, "x1.27 Damage to Corpus"),  # Riven_Mods:1019
+        ("|val| Punch Through", 3.24, "+3.2 Punch Through"),
+    ],
+)
+def test_traits_read_as_the_game_shows_them(text: str, value: float, out: str) -> None:
+    assert shown(text, value) == out
+
+
+def test_trait_names_drop_the_value() -> None:
+    assert trait_name("|val|% Critical Chance") == "Critical Chance"
+    assert trait_name("|val| Damage to Corpus") == "Damage to Corpus"

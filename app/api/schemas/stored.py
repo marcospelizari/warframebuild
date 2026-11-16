@@ -42,6 +42,26 @@ class Primer(ApiModel):
     assumptions: list[str]
 
 
+class RivenTrait(ApiModel):
+    tag: str  # DE trait tag
+    name: str  # "Critical Chance"
+    text: str  # at the average roll, as the game shows it ("+178.2% Critical Damage")
+    value: float  # signed; percentages as shares, faction damage x(1 + value)
+    score: float  # the Recommended build with this trait's riven in the free slot
+
+
+class RivenAdvice(ApiModel):
+    """Riven traits to look for beside the Recommended build (G95): each scored as a riven
+    at the average roll, rank 8, in the build's weakest slot (empty, or freed by removing the
+    mod that costs least), capacity not checked; only in releases built with --rivens."""
+
+    riven_type: str  # Rifle, Shotgun, Pistol
+    replaces: str | None  # name of the mod whose slot the riven takes; None: an empty slot
+    slot_free: float  # the Recommended build's score with that slot empty
+    positives: list[RivenTrait]  # best first
+    negatives: list[RivenTrait]  # least harmful first, beside the best positive
+
+
 class VariantBuilds(ApiModel):
     element: DamageType | None  # progenitor bonus; None: the gun has none
     max: StoredBuild
@@ -49,6 +69,7 @@ class VariantBuilds(ApiModel):
     factions: dict[str, StoredBuild]
     denominators: dict[str, float]  # per enemy uniqueName: its faction build's cost (G35)
     primer: Primer | None = None  # None in releases made before it
+    riven: RivenAdvice | None = None  # None: release built without --rivens (G95)
 
 
 class ElementChoice(ApiModel):

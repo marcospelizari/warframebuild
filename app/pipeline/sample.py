@@ -40,8 +40,9 @@ def run(
     workers: int | None = None,
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
+    rivens: bool = False,
 ) -> list[str]:
     """Copy `gamedata` with only GUNS into `sample.gamedata`, then build-all on it; guns whose
     inputs did not change are copied from the previous sample release."""
     frozen_data.write(gamedata, sample.gamedata, GUNS)
-    return build_all.run(sample, workers, budget, progress)
+    return build_all.run(sample, workers, budget, progress, rivens)

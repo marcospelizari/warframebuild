@@ -1,55 +1,50 @@
 """Riven advice for the Recommended build (PLAN G15, G95): which traits to look for.
 
-A riven is scored as one more mod: its traits at the average roll, rank 8, no polarity
-(full drain). Single traits are ranked with the riven in the Recommended build's weakest
-slot (the slot whose swap scores best, or an empty one), at the strongest per-trait factor;
-negatives by how little they cost next to the best single trait. Every riven shape is then
-tried over the best positives and the most harmless negatives, at most one element trait per
-riven (its place in the element order is the riven's slot); the best few are re-searched
-with the riven kept in the build.
+The riven takes the Recommended build's weakest slot: an empty one, or the slot of the mod
+whose removal costs least. A trait is scored as a riven holding it there, at the average
+roll and rank 8 of a riven with two positives and one negative, so every trait gets a place
+in the order. Capacity is not checked: the advice ranks traits, it does not build around a
+riven. Positives rank by the score they reach; negatives by how little they cost next to the
+best positive (utility traits such as Zoom cost nothing).
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from itertools import combinations
 
 from app.domain import compatibility
-from app.domain.effects import DamageType, Stat, Support
+from app.domain.effects import DamageType, Support
 from app.domain.rivens import at_value, trait_value
+from app.gamedata.builds import RivenAdvice, RivenRoll, RivenScore
 from app.gamedata.models import Effects, Mod, Weapon
-from app.gamedata.rivens import RivenShape, RivenTrait, RivenType
+from app.gamedata.rivens import RivenTrait, RivenType
 from app.gamedata.store import GameData
 from app.optimize.layout import orders
-from app.optimize.scoring import Ranked, choices, combat_mods, combat_ranked, scored
-from app.optimize.search import MAX_EVALUATIONS, REGULAR_SLOTS, Option, Result, rounded, search
+from app.optimize.scoring import Ranked, build_loadout, combat_ranked
+from app.optimize.search import REGULAR_SLOTS, Result, rounded
 
-TOP_POSITIVES = 6
-TOP_NEGATIVES = 4
-SHOWN_SINGLES = 5
-RESEARCHED = 3
 PREFIX = "riven:"  # uniqueName of a riven scored as a mod
 
 
 @dataclass(frozen=True)
 class Roll:
     trait: RivenTrait
-    value: float  # signed: a curse is negative
+    value: float  # signed: a negative trait is below 0
 
 
 @dataclass(frozen=True)
-class Placed:
-    rolls: tuple[Roll, ...]
-    mods: list[Mod]  # the Recommended build with the riven in its weakest slot, slot order
-    score: tuple[float, float]  # objective, tie-break
+class Scored:
+    roll: Roll  # the trait ranked
+    score: float  # the Recommended build with the riven in its weakest slot
+    tie: float  # its tie-break (G32): kill times move in whole shots
 
 
 @dataclass(frozen=True)
 class Advice:
     riven_type: str
-    without: float  # the Recommended build's score
-    singles: list[Placed]  # best single traits first
-    rolls: tuple[Roll, ...]  # the advised riven
-    build: Result  # re-searched with that riven (its mod among `build.mods`)
+    replaces: Mod | None  # the mod whose slot the riven takes; None: an empty slot
+    slot_free: float  # the Recommended build with that slot empty
+    positives: list[Scored]  # traits that add to the score, best first
+    negatives: list[Scored]  # beside the best positive, least harmful first
 
 
 def riven_type(data: GameData, weapon: Weapon) -> RivenType | None:
@@ -71,82 +66,51 @@ def riven_type(data: GameData, weapon: Weapon) -> RivenType | None:
 
 
 def advise(
-    data: GameData,
-    weapon: Weapon,
-    recommended: Result,
-    bonus: DamageType | None = None,
-    budget: int = MAX_EVALUATIONS // 4,
+    data: GameData, weapon: Weapon, recommended: Result, bonus: DamageType | None = None
 ) -> Advice | None:
-    """None: the gun takes no riven type we know, or no trait changes its score."""
+    """None: the gun takes no riven type we know, or no trait raises its score."""
     kind = riven_type(data, weapon)
     if kind is None:
         return None
     ctx = _Context(data, weapon, kind, recommended, bonus)
+    shape = max((s for s in data.rivens.shapes if s.curse), key=lambda s: s.bonus_factor)
     usable = [t for t in kind.traits if t.effects.support == Support.FULL]
-    top = max(s.bonus_factor for s in data.rivens.shapes)
-    singles = sorted(
-        (ctx.place((ctx.roll(t, top),)) for t in usable if t.effects.effects),
-        key=_order,
-    )
-    if not singles or rounded(singles[0].score[0]) <= rounded(ctx.without[0]):
+    free = rounded(ctx.free[0])
+    placed = [ctx.place([ctx.roll(t, shape.bonus_factor)]) for t in usable if t.effects.effects]
+    positives = sorted((p for p in placed if rounded(p.score) > free), key=_order)
+    if not positives:
         return None
-    best = singles[0].rolls[0].trait
-    positives = [p.rolls[0].trait for p in singles[:TOP_POSITIVES]]
-    curse_shape = max((s for s in data.rivens.shapes if s.curse), key=lambda s: s.bonus_factor)
-    negatives = [
-        p.rolls[1].trait
-        for p in sorted(
-            (
-                ctx.place(
-                    (
-                        ctx.roll(best, curse_shape.bonus_factor),
-                        ctx.roll(t, curse_shape.curse_factor),
-                    )
-                )
-                for t in usable
-                if t.tag != best.tag
-            ),
-            key=_order,
-        )[:TOP_NEGATIVES]
-    ]
-    tried = sorted(
-        (
-            ctx.place(rolls)
-            for shape in data.rivens.shapes
-            for rolls in _rivens(ctx, shape, positives, negatives)
-        ),
-        key=_order,
+    best = positives[0].roll
+    curses = [ctx.roll(t, shape.curse_factor) for t in usable if t.tag != best.trait.tag]
+    negatives = sorted((ctx.place([best, c]) for c in curses), key=_order)
+    return Advice(kind.name, ctx.replaces, ctx.free[0], positives, negatives)
+
+
+def _key(v: tuple[float, float]) -> tuple[float, float]:
+    return rounded(v[0]), rounded(v[1])
+
+
+def _order(p: Scored) -> tuple[float, float, str]:
+    return -rounded(p.score), -rounded(p.tie), p.roll.trait.tag
+
+
+def stored(advice: Advice) -> RivenAdvice:
+    """The advice as a release stores it (gamedata.builds)."""
+    return RivenAdvice(
+        riven_type=advice.riven_type,
+        replaces=advice.replaces.unique_name if advice.replaces else None,
+        slot_free=rounded(advice.slot_free),
+        positives=[_stored(p) for p in advice.positives],
+        negatives=[_stored(p) for p in advice.negatives],
     )
-    builds = [(ctx.research(p, budget), p) for p in tried[:RESEARCHED]]
-    build, placed = max(builds, key=lambda bp: rounded(bp[0].score))
-    return Advice(kind.name, ctx.without[0], singles[:SHOWN_SINGLES], placed.rolls, build)
 
 
-def _rivens(
-    ctx: "_Context",
-    shape: RivenShape,
-    positives: Sequence[RivenTrait],
-    negatives: Sequence[RivenTrait],
-) -> list[tuple[Roll, ...]]:
-    out = []
-    for chosen in combinations(positives, shape.bonus):
-        if sum(_element(t) for t in chosen) > 1:
-            continue
-        bonus = tuple(ctx.roll(t, shape.bonus_factor) for t in chosen)
-        if not shape.curse:
-            out.append(bonus)
-            continue
-        tags = {t.tag for t in chosen}
-        out += [(*bonus, ctx.roll(n, shape.curse_factor)) for n in negatives if n.tag not in tags]
-    return out
-
-
-def _element(t: RivenTrait) -> bool:
-    return any(e.stat == Stat.ELEMENT for e in t.effects.effects)
-
-
-def _order(p: Placed) -> tuple[float, float, tuple[str, ...]]:
-    return -rounded(p.score[0]), -rounded(p.score[1]), tuple(r.trait.tag for r in p.rolls)
+def _stored(p: Scored) -> RivenScore:
+    r = p.roll
+    return RivenScore(
+        roll=RivenRoll(tag=r.trait.tag, text=r.trait.text, value=r.value),
+        score=rounded(p.score),
+    )
 
 
 class _Context:
@@ -162,9 +126,16 @@ class _Context:
         bonus: DamageType | None,
     ) -> None:
         self.data, self.weapon, self.kind, self.bonus = data, weapon, kind, bonus
-        self.base, self.exilus, self.picks = recommended.mods, recommended.exilus, recommended.picks
+        self.exilus, self.picks = recommended.exilus, recommended.picks
         self.objective: Ranked = combat_ranked(data)
-        self.without = self.score(self.base, self.picks)
+        mods = recommended.mods
+        self.replaces: Mod | None = None
+        if len(mods) >= REGULAR_SLOTS:  # no empty slot: free the one that costs least
+            self.replaces = max(
+                mods, key=lambda m: _key(self.score([x for x in mods if x is not m]))
+            )
+        self.base = [m for m in mods if m is not self.replaces]
+        self.free = self.score(self.base)
 
     def roll(self, trait: RivenTrait, factor: float) -> Roll:
         r = self.data.rivens
@@ -180,7 +151,7 @@ class _Context:
             name=f"{self.kind.name} Riven",
             category=self.weapon.category,
             compat_name=self.kind.name,
-            polarity=None,  # G95: counted without a polarity
+            polarity=None,  # capacity is not checked (module docstring)
             rarity="RIVEN",
             base_drain=self.kind.base_drain,
             fusion_limit=self.data.rivens.max_rank,
@@ -197,46 +168,20 @@ class _Context:
             texture_location=None,
         )
 
-    def score(self, mods: list[Mod], picks: Sequence[Option]) -> tuple[float, float]:
-        """At the mods' best element order, like the search (`layout.orders`)."""
+    def score(self, mods: list[Mod]) -> tuple[float, float]:
+        """At the mods' best element order, like the search (`layout.orders`); no capacity
+        check."""
         return max(
             (
-                scored(self.data, self.weapon, self.objective, o, self.exilus, picks, self.bonus)
+                self.objective(
+                    build_loadout(self.data, self.weapon, o, self.exilus, self.picks, self.bonus)
+                )
                 for o in orders(mods)
             ),
-            key=lambda v: (rounded(v[0]), rounded(v[1])),
+            key=_key,
         )
 
-    def place(self, rolls: tuple[Roll, ...]) -> Placed:
-        riven = self.riven(rolls)
-        options = [[*self.base[:i], riven, *self.base[i + 1 :]] for i in range(len(self.base))]
-        if len(self.base) < REGULAR_SLOTS:
-            options.append([*self.base, riven])
-        best = max(
-            ((self.score(m, self.picks), m) for m in options),
-            key=lambda sm: (rounded(sm[0][0]), rounded(sm[0][1])),
-        )
-        return Placed(rolls, best[1], best[0])
-
-    def research(self, placed: Placed, budget: int) -> Result:
-        """The Recommended search again with this riven kept: a mod set without it scores 0."""
-        riven = next(m for m in placed.mods if m.unique_name.startswith(PREFIX))
-        pool = [*combat_mods(self.data, self.weapon, None), riven]
-
-        def score(
-            regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
-        ) -> tuple[float, float]:
-            if riven not in regular:
-                return 0.0, 0.0
-            return scored(
-                self.data, self.weapon, self.objective, regular, exilus, picks, self.bonus
-            )
-
-        found = search(pool, score, budget, choices(self.data, self.weapon), [placed.mods])
-        if rounded(found.score) >= rounded(placed.score[0]):
-            return found
-        # The budget ran out before the climb passed the start (it starts with no arcane
-        # or perks): the riven in the Recommended build stands.
-        return Result(
-            placed.mods, self.exilus, self.picks, placed.score[0], "best_found", found.evaluations
-        )
+    def place(self, rolls: Sequence[Roll]) -> Scored:
+        """The riven of `rolls` in the free slot; ranked as its last roll."""
+        score, tie = self.score([*self.base, self.riven(rolls)])
+        return Scored(rolls[-1], score, tie)

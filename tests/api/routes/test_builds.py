@@ -10,10 +10,14 @@ from fastapi.testclient import TestClient
 from app.api import jobs
 from app.api.app import SERVED_CODE, create_app
 from app.api.rate_limit import RateLimit
-from app.gamedata.release import Release, current
+from app.gamedata.release import APP, Release, calculator_version, current
 from app.gamedata.store import GameData
+from app.optimize.builds import weapon_builds
 from app.optimize.search import rounded
+from app.pipeline import release
 from tests.test_layers import ALLOWED
+
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture
@@ -218,3 +222,24 @@ def test_a_slow_fill_is_kept_for_the_retry(
         time.sleep(1.0)
         assert client.get("/api/weapons/soma-prime/builds").status_code == 200
     assert calls == ["soma-prime"]
+
+
+def test_riven_advice_is_served_only_from_a_riven_release(
+    tmp_path: Path, gamedata: GameData, client: TestClient
+) -> None:
+    """G95: a release built without --rivens has none; one built with it serves the
+    traits to look for, as names and as game text at the average roll."""
+    assert client.get("/api/weapons/soma-prime/builds").json()["variants"][0]["riven"] is None
+    weapon = gamedata.weapon_by_slug["lex-prime"]
+    stored = weapon_builds(gamedata, weapon, 20, rivens=True)
+    folder = tmp_path / "riven-releases"
+    key = release.Key(gamedata.meta.dataset_hash, "ref", calculator_version(APP), 20, True)
+    release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug})
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
+    app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
+    riven = TestClient(app).get("/api/weapons/lex-prime/builds").json()["variants"][0]["riven"]
+    assert riven["riven_type"] == "Pistol"
+    best = riven["positives"][0]
+    assert best["score"] > riven["slot_free"]
+    assert "|val|" not in best["name"] and best["name"] in best["text"]
+    assert all(n["value"] < 0 for n in riven["negatives"])

@@ -27,9 +27,11 @@ def search[T](
     budget: int,
     consume: Callable[[Iterator[WeaponBuilds]], T],
     busy: dict[str, float] | None = None,
+    rivens: bool = False,
 ) -> T:
     """Search `slugs` (started in this order); `consume` gets each gun's builds when its
-    last task ends. `busy`, if given, gets each gun's summed task time in seconds."""
+    last task ends. `busy`, if given, gets each gun's summed task time in seconds.
+    `rivens`: each plan adds the riven advice (G95)."""
     if not slugs:
         return consume(iter(()))
     seed = os.environ.get("PYTHONHASHSEED")
@@ -43,7 +45,9 @@ def search[T](
         ) as pool:
             try:
                 return consume(
-                    _scheduled(pool, data, slugs, workers, budget, {} if busy is None else busy)
+                    _scheduled(
+                        pool, data, slugs, workers, budget, {} if busy is None else busy, rivens
+                    )
                 )
             except BaseException:
                 _stop(pool)
@@ -62,6 +66,7 @@ def _scheduled(
     workers: int,
     budget: int,
     busy: dict[str, float],
+    rivens: bool,
 ) -> Iterator[WeaponBuilds]:
     new = deque(slugs)
     ready: deque[tuple[str, int, Task]] = deque()  # started guns' tasks first
@@ -78,7 +83,7 @@ def _scheduled(
         while len(running) < workers and (ready or new):
             if not ready:
                 slug = new.popleft()
-                plans[slug] = plan(data, data.weapon_by_slug[slug])
+                plans[slug] = plan(data, data.weapon_by_slug[slug], rivens)
                 queue(slug, next(plans[slug]))
                 continue
             slug, i, task = ready.popleft()

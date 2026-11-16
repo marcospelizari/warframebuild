@@ -9,12 +9,16 @@ from app.api.schemas.stored import (
     ElementChoice,
     NotModelled,
     Primer,
+    RivenAdvice,
+    RivenTrait,
     StoredBuild,
     VariantBuilds,
 )
 from app.domain.effects import DamageType
+from app.domain.rivens import shown, trait_name
 from app.gamedata.builds import Build as Stored
-from app.gamedata.builds import PrimerNumbers
+from app.gamedata.builds import PrimerNumbers, RivenScore
+from app.gamedata.builds import RivenAdvice as StoredRiven
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.candidates import unmodelled
@@ -69,6 +73,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
                 primer=_primer(scored(v.primer, v.element), v.primer_numbers)
                 if good and v.primer and v.primer_numbers
                 else None,  # the Primer tab is shown for good primers only
+                riven=_riven(data, v.riven) if v.riven else None,
             )
             for v in stored.variants
         ],
@@ -88,3 +93,25 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
 
 def _primer(build: StoredBuild, n: PrimerNumbers) -> Primer:
     return Primer(build=build, **n.model_dump(), assumptions=assumptions())
+
+
+def _riven(data: GameData, r: StoredRiven) -> RivenAdvice:
+    names = {m.unique_name: m.name for m in data.mods.mods}
+    return RivenAdvice(
+        riven_type=r.riven_type,
+        replaces=names.get(r.replaces, r.replaces) if r.replaces else None,
+        slot_free=r.slot_free,
+        positives=[_trait(x) for x in r.positives],
+        negatives=[_trait(x) for x in r.negatives],
+    )
+
+
+def _trait(x: RivenScore) -> RivenTrait:
+    r = x.roll
+    return RivenTrait(
+        tag=r.tag,
+        name=trait_name(r.text),
+        text=shown(r.text, r.value),
+        value=r.value,
+        score=x.score,
+    )

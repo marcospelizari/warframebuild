@@ -1,5 +1,6 @@
 import dataclasses
 import filecmp
+import hashlib
 import json
 import multiprocessing
 import os
@@ -14,8 +15,8 @@ from app.gamedata.release import current
 from app.gamedata.store import GameData, load
 from app.optimize.builds import Search
 from app.optimize.candidates import fits
-from app.pipeline import build_all, refresh, release, search_pool
-from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ
+from app.pipeline import build_all, frozen_data, refresh, release, search_pool
+from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths as RefreshPaths
 
@@ -147,3 +148,38 @@ def test_slowest_guns_start_first(gamedata: GameData) -> None:
     """A bonus-element gun searches every element: started last, it ran alone at the end."""
     order = build_all.slowest_first(gamedata, ["braton-prime", "soma-prime", "kuva-hind", "lenz"])
     assert order == ["kuva-hind", "braton-prime", "soma-prime", "lenz"]
+
+
+def test_riven_data_is_hashed_only_with_the_flag(gamedata: GameData) -> None:
+    """G95: without --rivens a riven data change rebuilds no gun; with it, every gun."""
+    t = gamedata.rivens.types[0]
+    changed = dataclasses.replace(
+        gamedata,
+        rivens=gamedata.rivens.model_copy(
+            update={"types": [t.model_copy(update={"base_drain": 11}), *gamedata.rivens.types[1:]]}
+        ),
+    )
+    off = gun_keys(gamedata, "v", 1)
+    assert gun_keys(changed, "v", 1) == off
+    on = gun_keys(gamedata, "v", 1, rivens=True)
+    assert on != off and gun_keys(changed, "v", 1, rivens=True) != on
+
+
+def test_a_riven_release_has_its_own_id() -> None:
+    plain = release.Key("d", "r", "c", 1)
+    text = "\0".join(["d", "r", "c", "1"])
+    assert plain.id == hashlib.sha256(text.encode()).hexdigest()[:16]  # ids made before G95
+    assert release.Key("d", "r", "c", 1, rivens=True).id != plain.id
+
+
+def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime", "Hek"))
+    paths = _paths(tmp_path, "releases", gamedata)
+    build_all.run(paths, workers=2, budget=4, rivens=True)
+    folder = current(paths.releases)
+    assert folder is not None
+    assert json.loads((folder / "manifest.json").read_text())["rivens"] is True
+    for slug in ("lex-prime", "hek"):
+        stored = json.loads((folder / "builds" / f"{slug}.json").read_text())
+        assert stored["variants"][0]["riven"] is not None

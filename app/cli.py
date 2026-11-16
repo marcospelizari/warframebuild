@@ -77,11 +77,21 @@ def main(argv: list[str] | None = None) -> int:
     every.add_argument(
         "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
     )
+    every.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
     smp = sub.add_parser(
         "sample",
         help="build-all of 10 guns into cache/sample/ for `serve --sample` (minutes, not hours)",
     )
     smp.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
+    smp.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
     upd = sub.add_parser(
         "update", help="after a game update: refresh, build-all (changed guns only), what needs you"
     )
@@ -89,6 +99,11 @@ def main(argv: list[str] | None = None) -> int:
     upd.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
     upd.add_argument(
         "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
+    )
+    upd.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
     )
     args = parser.parse_args(argv)
 
@@ -128,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
                 sample.paths(ROOT),
                 args.workers,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
+                rivens=args.rivens,
             ),
             "sample failed",
         )
@@ -138,6 +154,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.workers,
                 args.budget,
                 lambda line: print(line, file=sys.stderr, flush=True),
+                args.rivens,
             ),
             "build-all failed, current release unchanged",
         )
@@ -150,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 budget=args.budget,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
+                rivens=args.rivens,
             ),
             "update failed",
         )

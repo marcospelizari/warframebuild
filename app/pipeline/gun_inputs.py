@@ -2,9 +2,9 @@
 
 A gun's key hashes everything its search reads: the gun, every mod and arcane that fits it
 (with the sets of those mods), its Incarnon perks, the enemies, faction modifiers, the
-reference head, the status rules, the Archon Shards, the auras and the riven traits, plus
-the calculator version and the budget. A gun whose key matches the current release's copies
-its builds from there; any other gun is searched again.
+reference head, the status rules, the Archon Shards, the auras, with `--rivens` the riven
+traits, plus the calculator version and the budget. A gun whose key matches the current
+release's copies its builds from there; any other gun is searched again.
 """
 
 import hashlib
@@ -26,17 +26,19 @@ SHARED = (
     "status_rules",
     "archon_shards",
     "auras",
-    "rivens",
 )
 PER_GUN = frozenset({"weapons", "mods", "arcanes", "incarnon"})
-HASHED = PER_GUN | set(SHARED)
+WITH_RIVENS = "rivens"  # hashed only when build-all runs the riven advice (G95)
+HASHED = PER_GUN | set(SHARED) | {WITH_RIVENS}
 NOT_READ = frozenset({"meta", "joins"})  # provenance and name joins
 # Pictures are not search inputs: a new picture must not rebuild a gun.
 _SKIP = {"texture_location"}
 
 
-def gun_keys(data: GameData, calculator: str, budget: int) -> dict[str, str]:
-    shared = _digest([calculator, budget, *(_dump(getattr(data, f)) for f in SHARED)])
+def gun_keys(data: GameData, calculator: str, budget: int, rivens: bool = False) -> dict[str, str]:
+    """`rivens` False: the riven data is not read, so it is not hashed either."""
+    extra = [WITH_RIVENS, _dump(data.rivens)] if rivens else []
+    shared = _digest([calculator, budget, *(_dump(getattr(data, f)) for f in SHARED), *extra])
     sets = {s.unique_name: s for s in data.mods.sets}
     keys = {}
     for gun in data.weapons:

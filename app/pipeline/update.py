@@ -22,6 +22,7 @@ def run(
     workers: int | None = None,
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
+    rivens: bool = False,
 ) -> list[str]:
     try:
         report = refresh.run(refresh_paths, offline=offline, fetch_images=not offline)
@@ -32,7 +33,7 @@ def run(
     m = report.meta
     progress(f"refresh done: dataset {m.dataset_hash} ({m.game_update}); now build-all")
     try:
-        built = build_all.run(build_paths, workers, budget, progress)
+        built = build_all.run(build_paths, workers, budget, progress, rivens)
     except Exception as error:
         raise UpdateError(
             "build-all failed, current release unchanged (gamedata/ is already refreshed: "

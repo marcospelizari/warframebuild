@@ -627,6 +627,37 @@ export interface components {
             status_types: number;
         };
         /**
+         * RivenAdvice
+         * @description Riven traits to look for beside the Recommended build (G95): each scored as a riven
+         *     at the average roll, rank 8, in the build's weakest slot (empty, or freed by removing the
+         *     mod that costs least), capacity not checked; only in releases built with --rivens.
+         */
+        RivenAdvice: {
+            /** Negatives */
+            negatives: components["schemas"]["RivenTrait"][];
+            /** Positives */
+            positives: components["schemas"]["RivenTrait"][];
+            /** Replaces */
+            replaces: string | null;
+            /** Riven Type */
+            riven_type: string;
+            /** Slot Free */
+            slot_free: number;
+        };
+        /** RivenTrait */
+        RivenTrait: {
+            /** Name */
+            name: string;
+            /** Score */
+            score: number;
+            /** Tag */
+            tag: string;
+            /** Text */
+            text: string;
+            /** Value */
+            value: number;
+        };
+        /**
          * Shard
          * @enum {string}
          */
@@ -793,6 +824,7 @@ export interface components {
             max: components["schemas"]["StoredBuild"];
             primer?: components["schemas"]["Primer"] | null;
             recommended: components["schemas"]["StoredBuild"];
+            riven?: components["schemas"]["RivenAdvice"] | null;
         };
         /** WeaponItem */
         WeaponItem: {

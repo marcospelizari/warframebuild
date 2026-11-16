@@ -40,7 +40,9 @@ def run(
     workers: int | None = None,
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
+    rivens: bool = False,
 ) -> list[str]:
+    """`rivens`: also the riven advice beside each Recommended build (G95; slower)."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -49,16 +51,18 @@ def run(
             gamedata_release.tree_hash(paths.reference, "*.json"),
             gamedata_release.calculator_version(paths.app),
             budget,
+            rivens,
         )
         slugs = sorted(w.slug for w in data.weapons)
-        keys = gun_keys(data, key.calculator, budget)
+        keys = gun_keys(data, key.calculator, budget, rivens)
         previous = current(paths.releases)
         copied = _unchanged(previous, keys)
         todo = slowest_first(data, [s for s in slugs if s not in copied])
         workers = workers or os.cpu_count() or 1
         progress(
             f"build-all: {len(slugs)} guns, {len(todo)} to search, {len(copied)} unchanged "
-            f"(copied from the current release); {workers} workers, budget {budget}; "
+            f"(copied from the current release); {workers} workers, budget {budget}"
+            f"{', riven advice' if rivens else ''}; "
             "one line per searched gun (the first may take minutes); Ctrl+C stops"
         )
         assert previous is not None or not copied
@@ -120,7 +124,9 @@ def _publish(
             paths.releases, key, paths.gamedata, paths.reference, builds, set(keys), inputs=keys
         )
 
-    return search_pool.search(data, paths.gamedata, todo, workers, budget, publish)
+    return search_pool.search(
+        data, paths.gamedata, todo, workers, budget, publish, rivens=key.rivens
+    )
 
 
 def _reported(
