@@ -22,6 +22,7 @@ class MeleeRow:
     polarities: list[Polarity] | None  # None: the row has no Polarities (unknown, not none)
     stance_polarity: Polarity | None
     native_incarnon: bool
+    family: str | None = None  # module `Family`: variants of one weapon (slam-oriented, G96)
 
 
 def load(wiki_dir: Path) -> dict[str, MeleeRow]:
@@ -45,6 +46,7 @@ def load(wiki_dir: Path) -> dict[str, MeleeRow]:
             else None,
             stance_polarity=_polarity(stance, name) if stance else None,
             native_incarnon=INCARNON_TRAIT in row.get("Traits", []),
+            family=str(row["Family"]) if row.get("Family") else None,
         )
     return out
 

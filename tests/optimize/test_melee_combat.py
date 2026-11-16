@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from app.domain.combat import INDEX
@@ -7,8 +9,10 @@ from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 from app.optimize.combat import timeline
-from app.optimize.melee_combat import melee_combat
+from app.optimize.melee_combat import melee_combat, swing_crowd
 from app.optimize.melee_loadout import melee_loadout
+
+TOP = 12.0  # combo multiplier of normal-attack builds (G96 Q3, Melee_Combo:88)
 
 
 def _weapon(data: GameData, name: str) -> MeleeWeapon:
@@ -26,7 +30,7 @@ def _mods(data: GameData, *names: str) -> list[Mod]:
 
 def test_hits_land_one_attack_interval_apart(gamedata: GameData) -> None:
     w = _weapon(gamedata, "Glaive Prime")
-    lo = melee_loadout(w, _mods(gamedata, "Fury"))
+    lo = melee_loadout(w, _mods(gamedata, "Fury"), combo=TOP)
     events = timeline(lo, _enemy(gamedata, "Charger"), gamedata.status_rules)
     hits = [e.time for e in events if sum(e.armored) > 0]
     interval = 1 / (w.attack_speed * 1.3)
@@ -38,23 +42,67 @@ def test_hits_land_one_attack_interval_apart(gamedata: GameData) -> None:
 def test_more_damage_kills_faster(gamedata: GameData) -> None:
     w = _weapon(gamedata, "Skana Prime")
     data = gamedata
-    plain = melee_combat(melee_loadout(w, []), data.enemies, data.factions, data.status_rules)
+    plain = melee_combat(
+        melee_loadout(w, [], combo=TOP), data.enemies, data.factions, data.status_rules
+    )
     strong = melee_combat(
-        melee_loadout(w, _mods(data, "Pressure Point")),
+        melee_loadout(w, _mods(data, "Pressure Point"), combo=TOP),
         data.enemies,
         data.factions,
         data.status_rules,
     )
     assert strong.score < plain.score
-    assert set(strong.factions) == {e.faction for e in data.enemies}
-    for a, b in zip(strong.enemies, plain.enemies, strict=True):
+    assert set(strong.single.factions) == {e.faction for e in data.enemies}
+    for a, b in zip(strong.single.enemies, plain.single.enemies, strict=True):
         assert a.outcome.cost <= b.outcome.cost
 
 
 def test_slash_procs_bleed_one_second_after_the_hit(gamedata: GameData) -> None:
     """Like guns: a Slash proc ticks without armor from 1 s after the hit."""
-    lo = melee_loadout(_weapon(gamedata, "Skana Prime"), _mods(gamedata, "Jagged Edge"))
+    lo = melee_loadout(_weapon(gamedata, "Skana Prime"), _mods(gamedata, "Jagged Edge"), combo=TOP)
     events = timeline(lo, _enemy(gamedata, "Lancer"), gamedata.status_rules)
     first_hit = events[0].time
     tick = next(e for e in events if e.unarmored[INDEX[DamageType.SLASH]] > 0)
     assert tick.time == pytest.approx(first_hit + 1.0)
+
+
+def test_crowd_and_follow_through_divide_the_score(gamedata: GameData) -> None:
+    """Skana Prime, 2.5 m: N = 1/8 x pi 2.5² / 2 = 1.23 enemies, total (1 - 0.6^N) / 0.4
+    (Melee:832); score = single-target score / that total."""
+    data = gamedata
+    w = _weapon(data, "Skana Prime")
+    scored = melee_combat(
+        melee_loadout(w, [], combo=TOP), data.enemies, data.factions, data.status_rules
+    )
+    n = math.pi * 2.5**2 / 2 / 8
+    assert scored.reach == pytest.approx(2.5)
+    assert scored.enemies == pytest.approx(n)
+    assert scored.share == pytest.approx((1 - 0.6**n) / 0.4)
+    assert scored.score == pytest.approx(scored.single.score / scored.share)
+
+
+def test_primed_reach_raises_enemies_hit(gamedata: GameData) -> None:
+    """+3 Range (flat metres): 5.5 m -> 1/8 x pi 5.5² / 2 = 5.94 enemies."""
+    w = _weapon(gamedata, "Skana Prime")
+    r, n, share = swing_crowd(melee_loadout(w, _mods(gamedata, "Primed Reach"), combo=TOP))
+    assert r == pytest.approx(5.5)
+    assert n == pytest.approx(math.pi * 5.5**2 / 16)
+    assert share == pytest.approx((1 - 0.6**n) / 0.4)
+    _, plain, _ = swing_crowd(melee_loadout(w, [], combo=TOP))
+    assert n > plain
+
+
+def test_condition_overload_raises_damage_with_statuses_on_target(gamedata: GameData) -> None:
+    """+80% per status type on the target, adding to base damage mods like Galvanized
+    (Condition_Overload_(Mechanic):12-23): no status, no bonus; with Heat on, more damage."""
+    w = _weapon(gamedata, "Skana Prime")
+    enemy = _enemy(gamedata, "Lancer")
+    rules = gamedata.status_rules
+
+    def damage(*names: str) -> list[float]:
+        events = timeline(melee_loadout(w, _mods(gamedata, *names), combo=TOP), enemy, rules)
+        return [sum(e.armored) for e in events if sum(e.armored) > 0]
+
+    plain, co = damage("Molten Impact"), damage("Molten Impact", "Condition Overload")
+    assert co[0] == pytest.approx(plain[0])  # first hit: nothing on the target yet
+    assert co[-1] > plain[-1] * 1.5  # later hits: Heat (and others) on the target

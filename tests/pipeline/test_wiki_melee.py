@@ -21,12 +21,13 @@ def test_missing_polarities_are_unknown_and_empty_ones_are_none(tmp_path: Path) 
         tmp_path,
         ROW.format(name="A", extra='Polarities = { "Madurai", "Zenurik" }'),
         ROW.format(name="B", extra="Polarities = { }"),
-        ROW.format(name="C", extra='Traits = { "Incarnon" }'),
+        ROW.format(name="C", extra='Traits = { "Incarnon" }, Family = "Cee"'),
     )
     rows = wiki_melee.load(folder)
     assert rows["/A"].polarities == [Polarity.MADURAI, Polarity.ZENURIK]
     assert rows["/B"].polarities == []
     assert rows["/C"].polarities is None and rows["/C"].native_incarnon
+    assert (rows["/A"].family, rows["/C"].family) == (None, "Cee")
 
 
 def test_an_unknown_polarity_stops_the_refresh(tmp_path: Path) -> None:

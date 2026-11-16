@@ -2058,6 +2058,23 @@
      {
       "chance": 1.0,
       "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "heavy_attack_efficiency",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.4,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
       "damage_type": "electricity",
       "duration_s": null,
       "faction": null,
@@ -2075,10 +2092,8 @@
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "+40% Heavy Attack Efficiency"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -2375,14 +2390,29 @@
       "trigger_damage_type": null,
       "value": 0.6,
       "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "heavy_attack_efficiency",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.4,
+      "while_aiming": false
      }
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "+40% Heavy Attack Efficiency"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -4330,13 +4360,29 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": true,
+      "stat": "direct_damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.8,
+      "while_aiming": false
+     }
+    ],
     "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "+80% Melee Damage per Status Type affecting the target"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -5460,13 +5506,29 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "heavy_attack_efficiency",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.6,
+      "while_aiming": false
+     }
+    ],
     "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "+60% Heavy Attack Efficiency"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -20259,12 +20321,29 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": true,
+      "stat": "direct_damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.6,
+      "while_aiming": false
+     }
+    ],
     "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
+    "support": "partial",
     "unparsed": [
-     "+60% Melee Damage per Status Type affecting the target",
      "Non-Critical hits deal +240% damage"
     ]
    },

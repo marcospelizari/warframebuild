@@ -25,6 +25,14 @@ class MeleeWeapon(Model):
     range: Positive  # m (DE range): the swing's reach (G96 crowd)
     follow_through: Fraction  # share kept per next enemy in a strike (Melee:825)
     combo_duration: Positive  # s
+    # DE heavy slam: damage on the hit enemy, damage over the radius (3x weapon damage,
+    # Melee:686), radius in m before the drop-height bonus (Melee:688).
+    heavy_slam_attack: Positive
+    heavy_slam_radial_damage: Positive
+    heavy_slam_radius: Positive
+    # Slam-oriented (G96): DE description, a weapon of its wiki `Family`, or one of its Incarnon
+    # evolutions mentions slam. Only these get a slam build.
+    slam: bool
     # Built-in regular slots; None: the wiki module does not say (60 rows, 2026-11-16): the
     # forma plan then assumes none and says so. [] = the module lists none.
     polarities: list[Polarity] | None

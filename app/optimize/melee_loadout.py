@@ -1,8 +1,9 @@
 """A checked melee build, ready to swing (PLAN G96): normal attacks, no stance, one hit per
 attack at the modded attack speed. Same build rules, bonuses and hit model as guns.
 
-Not counted yet: effects per combo multiplier (Blood Rush, Weeping Wounds) wait for the
-combo model, so `per_combo` effects are left out and their entries listed in `combo_only`.
+Effects per combo multiplier (Blood Rush, Weeping Wounds) count value x (multiplier - 1) in
+the pool of the other crit / status mods (Blood_Rush:45-49, Weeping_Wounds:33-36), at the
+multiplier the caller gives: the max for normal attacks (G96 Q3), the slam's own for slams.
 """
 
 from collections.abc import Mapping, Sequence
@@ -25,10 +26,10 @@ MELEE_KILLS = KILL | {Trigger.ON_MELEE_KILL}  # its kills are melee kills (Berse
 @dataclass(frozen=True)
 class MeleeLoadout:
     weapon: MeleeWeapon
-    named: list[tuple[str, Effects]]  # mods + arcane + set bonuses, per-combo effects left out
+    named: list[tuple[str, Effects]]  # mods + arcane + set bonuses, per-combo at `combo`
     parts: list[tuple[AttackStats, Attack | None]]  # the normal hit
     bonus_element: tuple[DamageType, float] | None
-    combo_only: list[str]  # entries with effects per combo multiplier, not counted
+    combo: float  # combo multiplier the per-combo effects count at
 
     @property
     def mark(self) -> Headshot | None:
@@ -83,16 +84,12 @@ def melee_loadout(
     arcane: Arcane | None = None,
     sets: Mapping[str, ModSet] | None = None,
     exilus: Mod | None = None,
+    *,
+    combo: float,
 ) -> MeleeLoadout:
-    """`sets`: every mod set of `mods` by uniqueName; `exilus`: the mod in the exilus slot."""
-    check(weapon, mods, bonus, arcane, exilus)
-    mods = [*mods, *([exilus] if exilus else [])]
-    entries = (
-        [(m.name, m.effects) for m in mods]
-        + ([(arcane.name, arcane.effects)] if arcane else [])
-        + set_entries(mods, sets or {})
-    )
-    share = weapon.bonus_element.max_share if bonus and weapon.bonus_element else None
+    """`sets`: every mod set of `mods` by uniqueName; `exilus`: the mod in the exilus slot;
+    `combo`: the combo multiplier (the max for normal attacks, `MeleeRules.combo`)."""
+    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus)
     stats = AttackStats(
         damage=weapon.damage,
         critical_chance=weapon.critical_chance,
@@ -102,14 +99,48 @@ def melee_loadout(
     )
     return MeleeLoadout(
         weapon=weapon,
-        named=[(n, _without_combo(e)) for n, e in entries],
+        named=at_combo(entries, combo),
         parts=[(stats, None)],
-        bonus_element=(bonus, share) if bonus is not None and share is not None else None,
-        combo_only=[n for n, e in entries if any(x.per_combo for x in e.effects)],
+        bonus_element=bonus_element(weapon, bonus),
+        combo=combo,
     )
 
 
-def _without_combo(entry: Effects) -> Effects:
+def melee_entries(
+    weapon: MeleeWeapon,
+    mods: Sequence[Mod],
+    bonus: DamageType | None,
+    arcane: Arcane | None,
+    sets: Mapping[str, ModSet] | None,
+    exilus: Mod | None,
+) -> list[tuple[str, Effects]]:
+    """Checked entries in slot order: mods, exilus, arcane, set bonuses (gun build rules)."""
+    check(weapon, mods, bonus, arcane, exilus)
+    mods = [*mods, *([exilus] if exilus else [])]
+    return (
+        [(m.name, m.effects) for m in mods]
+        + ([(arcane.name, arcane.effects)] if arcane else [])
+        + set_entries(mods, sets or {})
+    )
+
+
+def bonus_element(weapon: MeleeWeapon, bonus: DamageType | None) -> tuple[DamageType, float] | None:
+    share = weapon.bonus_element.max_share if bonus and weapon.bonus_element else None
+    return (bonus, share) if bonus is not None and share is not None else None
+
+
+def at_combo(entries: list[tuple[str, Effects]], combo: float) -> list[tuple[str, Effects]]:
+    """Per-combo effects as plain ones worth value x (combo - 1) (Blood_Rush:47)."""
+    return [(n, _at_combo(e, combo)) for n, e in entries]
+
+
+def _at_combo(entry: Effects, combo: float) -> Effects:
     if not any(e.per_combo for e in entry.effects):
         return entry
-    return entry.model_copy(update={"effects": [e for e in entry.effects if not e.per_combo]})
+    effects = [
+        e.model_copy(update={"value": e.value * (combo - 1), "per_combo": False})
+        if e.per_combo
+        else e
+        for e in entry.effects
+    ]
+    return entry.model_copy(update={"effects": effects})

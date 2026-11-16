@@ -1528,10 +1528,8 @@
     "rarity: RARE"
    ],
    "name": "Focus Energy",
-   "support": "partial",
-   "unparsed": [
-    "+40% Heavy Attack Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/DualStat/IceEventMeleeMod": {
    "kind": "mod",
@@ -1622,10 +1620,8 @@
     "rarity: RARE"
    ],
    "name": "Focus Radon",
-   "support": "partial",
-   "unparsed": [
-    "+40% Heavy Attack Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod": {
    "kind": "mod",
@@ -2307,10 +2303,8 @@
     "rarity: RARE"
    ],
    "name": "Condition Overload",
-   "support": "unsupported",
-   "unparsed": [
-    "+80% Melee Damage per Status Type affecting the target"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponElectricityDamageMod": {
    "kind": "mod",
@@ -2776,10 +2770,8 @@
     "rarity: UNCOMMON"
    ],
    "name": "Reflex Coil",
-   "support": "unsupported",
-   "unparsed": [
-    "+60% Heavy Attack Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponMeleeComboChanceFromDot": {
    "kind": "mod",
@@ -7910,9 +7902,8 @@
     "rarity: UNCOMMON"
    ],
    "name": "Cull the Weak",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "+60% Melee Damage per Status Type affecting the target",
     "Non-Critical hits deal +240% damage"
    ]
   },

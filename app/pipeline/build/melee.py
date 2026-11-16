@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from app.domain import compatibility
 from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_rules import HeavySlamRules
 from app.gamedata.meta import Exclusion
 from app.gamedata.models import BonusElement, Mod, ModCategory
 from app.pipeline.build.weapons import slugs
@@ -19,6 +20,8 @@ DE_CATEGORY = "Melee"
 NO_ROW = "not in the saved wiki melee module (class and polarities unknown)"
 NO_TAGS = "not in the saved export-plus (mod classes and tags unknown): re-save it"
 MIN_JOINED = 0.9  # fewer DE melee with a module row: the module is broken, not the weapons
+SLAM = "slam"  # a weapon whose texts say this is slam-oriented (G96)
+SLAM_TOLERANCE = 0.01  # DE heavy slam damage vs the rule's multiple of weapon damage
 
 
 def build(
@@ -29,13 +32,15 @@ def build(
     parents: dict[str, str],
     textures: dict[str, str | None],
     progenitors: dict[str, Progenitor],
-    incarnon: set[str],
+    evolutions: dict[str, list[str]],
     taken: set[str],
+    slam: HeavySlamRules,
 ) -> tuple[list[MeleeWeapon], list[Exclusion]]:
     """`classes`: reference/weapon_classes.json (its melee category row; root rows where a
-    class has its own mods; a root without a row adds nothing). `incarnon`: casefolded names
-    with Genesis evolutions (wiki_incarnon: "Mk1-Bo" is DE's "MK1-Bo"). `taken`: gun slugs,
-    which melee slugs must not repeat (one page per URL)."""
+    class has its own mods; a root without a row adds nothing). `evolutions`: casefolded names
+    with Genesis evolutions -> their perk lines (wiki_incarnon: "Mk1-Bo" is DE's "MK1-Bo").
+    `taken`: gun slugs, which melee slugs must not repeat (one page per URL). `slam`: heavy
+    slam damage must be its multiple of weapon damage (Melee:686)."""
     melee = [d for d in records if d.get("productCategory") == DE_CATEGORY]
     joined = [d for d in melee if d["uniqueName"] in rows]
     if melee and len(joined) < MIN_JOINED * len(melee):
@@ -58,9 +63,11 @@ def build(
     clash = sorted(set(named.values()) & taken)
     if clash:
         raise RefreshError(f"melee slugs repeat gun slugs: {clash}")
+    slammers = _slam_oriented(joined, rows, evolutions)
     out = []
     for d in joined:
         row = rows[d["uniqueName"]]
+        _check_slam(d, slam)
         out.append(
             _weapon(
                 d,
@@ -70,7 +77,8 @@ def build(
                 _mod_classes(_chain(d["uniqueName"], parents), classes),
                 textures.get(d["uniqueName"]),
                 _bonus(progenitors.get(d["name"])),
-                row.native_incarnon or d["name"].casefold() in incarnon,
+                row.native_incarnon or d["name"].casefold() in evolutions,
+                d["uniqueName"] in slammers,
             )
         )
     return sorted(out, key=lambda w: w.unique_name), excluded
@@ -85,6 +93,7 @@ def _weapon(
     texture: str | None,
     bonus: BonusElement | None,
     incarnon: bool,
+    slam: bool,
 ) -> MeleeWeapon:
     per_hit = d["damagePerShot"]
     if len(per_hit) != DAMAGE_SLOT_COUNT or any(per_hit[len(DAMAGE_SLOTS) :]):
@@ -104,6 +113,10 @@ def _weapon(
             range=d["range"],
             follow_through=d["followThrough"],
             combo_duration=d["comboDuration"],
+            heavy_slam_attack=d["heavySlamAttack"],
+            heavy_slam_radial_damage=d["heavySlamRadialDamage"],
+            heavy_slam_radius=d["heavySlamRadius"],
+            slam=slam,
             polarities=row.polarities,
             stance_polarity=row.stance_polarity,
             mastery_req=d["masteryReq"],
@@ -116,6 +129,31 @@ def _weapon(
         )
     except (ValidationError, KeyError) as error:
         raise RefreshError(f"{d['name']}: invalid melee values: {error}") from error
+
+
+def _slam_oriented(
+    joined: list[dict[str, Any]], rows: dict[str, MeleeRow], evolutions: dict[str, list[str]]
+) -> set[str]:
+    """uniqueNames of slam-oriented weapons (G96): the DE description or an Incarnon evolution
+    mentions slam, or a weapon of the same module `Family` does (data rule only, no hand list)."""
+    own = {
+        d["uniqueName"]
+        for d in joined
+        if SLAM in d.get("description", "").casefold()
+        or any(SLAM in line.casefold() for line in evolutions.get(d["name"].casefold(), []))
+    }
+    families = {rows[u].family for u in own if rows[u].family}
+    return own | {d["uniqueName"] for d in joined if rows[d["uniqueName"]].family in families}
+
+
+def _check_slam(d: dict[str, Any], slam: HeavySlamRules) -> None:
+    expected = slam.damage_multiplier * sum(d["damagePerShot"])
+    found = d.get("heavySlamRadialDamage")
+    if not isinstance(found, int | float) or abs(found - expected) > SLAM_TOLERANCE * expected:
+        raise RefreshError(
+            f"{d['name']}: heavy slam damage {found} is not {slam.damage_multiplier}x weapon "
+            "damage (Melee:686): check reference/melee_rules.json"
+        )
 
 
 def _chain(unique_name: str, parents: dict[str, str]) -> list[str]:

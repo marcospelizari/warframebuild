@@ -16,9 +16,9 @@
   "melee_weapons": 221,
   "mod_sets": 18,
   "mods": 470,
-  "mods_full": 314,
-  "mods_partial": 40,
-  "mods_unsupported": 116,
+  "mods_full": 318,
+  "mods_partial": 39,
+  "mods_unsupported": 113,
   "perks_full": 316,
   "perks_partial": 106,
   "perks_unsupported": 146,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "607864d0b22fe453",
+ "dataset_hash": "06a6f037302777ba",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-12",
  "game_update": "Update 44.0",
- "schema_version": 28,
+ "schema_version": 29,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -216,6 +216,12 @@
    "retrieved": "2026-11-09",
    "sha256_16": "845574f25c4dc4a5",
    "url": "https://wiki.warframe.com/w/Blast_Damage"
+  },
+  {
+   "path": "wiki/Blood_Rush.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "b81fb34c3551ef0c",
+   "url": "https://wiki.warframe.com/w/Blood_Rush"
   },
   {
    "path": "wiki/Bow.wikitext",
@@ -606,6 +612,12 @@
    "retrieved": "2026-11-16",
    "sha256_16": "b6feaca9b764d178",
    "url": "https://wiki.warframe.com/w/Melee"
+  },
+  {
+   "path": "wiki/Melee_Combo.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "0bff358fea22d748",
+   "url": "https://wiki.warframe.com/w/Melee_Combo"
   },
   {
    "path": "wiki/Melee_Mods.wikitext",
@@ -1002,6 +1014,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "c00ee339305fdfba",
    "url": "https://wiki.warframe.com/w/Weapons"
+  },
+  {
+   "path": "wiki/Weeping_Wounds.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "8d3fdcebe1a6cf08",
+   "url": "https://wiki.warframe.com/w/Weeping_Wounds"
   },
   {
    "path": "wiki/Worthy_Comradery.wikitext",

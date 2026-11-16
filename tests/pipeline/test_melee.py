@@ -1,13 +1,16 @@
 import json
+from dataclasses import replace
 from typing import Any
 
 import pytest
 
 from app.domain import compatibility
+from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
 from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_rules import HeavySlamRules
 from app.gamedata.models import Mod, ModCategory
-from app.gamedata.store import load
+from app.gamedata.store import GameData, load
 from app.optimize.candidates import fits
 from app.pipeline.build import melee
 from app.pipeline.errors import RefreshError
@@ -75,12 +78,14 @@ def _de(uid: str, name: str) -> dict[str, Any]:
         '{"damagePerShot": [1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],'
         '"criticalChance": 0.2, "criticalMultiplier": 2, "procChance": 0.2, "fireRate": 1,'
         '"range": 2.5, "followThrough": 0.6, "comboDuration": 5, "masteryReq": 0,'
-        '"omegaAttenuation": 1.2, "productCategory": "Melee"}'
+        '"omegaAttenuation": 1.2, "productCategory": "Melee", "description": "",'
+        '"heavySlamAttack": 8, "heavySlamRadialDamage": 18, "heavySlamRadius": 7}'
     )
     out: dict[str, Any] = raw | {"uniqueName": uid, "name": name}
     return out
 
 
+SLAM = HeavySlamRules(damage_multiplier=3, damage_type=DamageType.BLAST, edge_damage=0.7, cycle_s=1)
 CLASSES = {"category": {"melee": {"classes": ["/Base"]}}, "roots": {}, "all": {"classes": []}}
 
 
@@ -88,7 +93,7 @@ def test_a_weapon_without_a_module_row_or_export_plus_entry_is_left_out() -> Non
     records = [_de(f"/W{i}", f"W{i}") for i in range(20)]
     rows = {f"/W{i}": _row(f"W{i}") for i in range(19)}  # /W19: no module row
     tags: dict[str, list[str]] = {f"/W{i}": [] for i in range(18)}  # /W18: not in export-plus
-    found, out = melee.build(records, rows, CLASSES, tags, {}, {}, {}, set(), set())
+    found, out = melee.build(records, rows, CLASSES, tags, {}, {}, {}, {}, set(), SLAM)
     assert len(found) == 18
     assert {e.name: e.reason for e in out} == {"W19": melee.NO_ROW, "W18": melee.NO_TAGS}
     assert found[0].mod_classes == sorted({found[0].unique_name, "/Base"})
@@ -98,10 +103,10 @@ def test_a_broken_module_or_a_slug_clash_stops_the_refresh() -> None:
     records = [_de(f"/W{i}", f"W{i}") for i in range(10)]
     tags: dict[str, list[str]] = {f"/W{i}": [] for i in range(10)}
     with pytest.raises(RefreshError, match="re-save Module:Weapons/data/melee"):
-        melee.build(records, {"/W0": _row("W0")}, CLASSES, tags, {}, {}, {}, set(), set())
+        melee.build(records, {"/W0": _row("W0")}, CLASSES, tags, {}, {}, {}, {}, set(), SLAM)
     rows = {f"/W{i}": _row(f"W{i}") for i in range(10)}
     with pytest.raises(RefreshError, match="repeat gun slugs"):
-        melee.build(records, rows, CLASSES, tags, {}, {}, {}, set(), {"w3"})
+        melee.build(records, rows, CLASSES, tags, {}, {}, {}, {}, {"w3"}, SLAM)
 
 
 def test_a_player_melee_mod_that_fits_nothing_stops_the_refresh(refreshed: Paths) -> None:
@@ -110,3 +115,39 @@ def test_a_player_melee_mod_that_fits_nothing_stops_the_refresh(refreshed: Paths
     lost = blood_rush.model_copy(update={"compat_class": "/Lotus/Weapons/Tenno/Melee/NewClass"})
     with pytest.raises(RefreshError, match="fit no melee weapon"):
         melee.check_mods_fit([lost], data.melee)
+
+
+def test_slam_oriented_from_description_family_or_evolutions() -> None:
+    """G96: the DE description, an Incarnon evolution, or a weapon of the same module
+    `Family` mentions slam."""
+    records = [_de(f"/W{i}", f"W{i}") for i in range(10)]
+    records[0]["description"] = "Heavy SLAM sends shockwaves."
+    rows = {f"/W{i}": _row(f"W{i}") for i in range(10)}
+    rows["/W0"] = replace(rows["/W0"], family="Pair")
+    rows["/W1"] = replace(rows["/W1"], family="Pair")  # same family as W0
+    rows["/W3"] = replace(rows["/W3"], family="Other")
+    tags: dict[str, list[str]] = {f"/W{i}": [] for i in range(10)}
+    evolutions = {"w2": ["On Slam Kill: +20% Damage"]}
+    found, _ = melee.build(records, rows, CLASSES, tags, {}, {}, {}, evolutions, set(), SLAM)
+    assert sorted(w.name for w in found if w.slam) == ["W0", "W1", "W2"]
+    assert next(w for w in found if w.name == "W2").incarnon
+
+
+def test_slam_flag_on_the_committed_data(gamedata: GameData) -> None:
+    assert sorted(w.name for w in gamedata.melee if w.slam) == sorted(
+        [
+            "Sampotes", "Tenet Exec", "Volnus", "Volnus Prime", "Arca Titron", "Sarofang",
+            "Sarofang Prime", "Vitrica", "Keratinos", "Ruvox", "Mire", "Coda Mire", "Magistar",
+            "Sancti Magistar", "Praedos",
+        ]
+    )  # fmt: skip
+
+
+def test_heavy_slam_damage_off_its_rule_stops_the_refresh() -> None:
+    """DE heavy slam damage must be 3x weapon damage (Melee:686)."""
+    records = [_de(f"/W{i}", f"W{i}") for i in range(10)]
+    records[4]["heavySlamRadialDamage"] = 24
+    rows = {f"/W{i}": _row(f"W{i}") for i in range(10)}
+    tags: dict[str, list[str]] = {f"/W{i}": [] for i in range(10)}
+    with pytest.raises(RefreshError, match="W4: heavy slam damage 24"):
+        melee.build(records, rows, CLASSES, tags, {}, {}, {}, {}, set(), SLAM)

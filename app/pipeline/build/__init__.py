@@ -8,6 +8,7 @@ from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_rules import MeleeRules
 from app.gamedata.meta import Exclusion, Join
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, Weapon
 from app.gamedata.rivens import Rivens
@@ -20,6 +21,7 @@ from app.pipeline.build import (
     headshot,
     incarnon,
     melee,
+    melee_rules,
     mods,
     rivens,
     status_rules,
@@ -68,6 +70,7 @@ class Dataset:
     rivens: Rivens
     melee: list[MeleeWeapon]  # PLAN G96
     excluded_melee: list[Exclusion]  # no row in the wiki melee module
+    melee_rules: MeleeRules  # combo and heavy slam numbers (G96)
     overrides_off: list[SwitchedOff]  # entry text changed since written (U2)
     excluded_arcanes: list[Exclusion]  # new arcanes with incomplete data (U8)
     blast_missing: list[str]  # guns with an AoE attack no wiki module links (G49)
@@ -164,6 +167,10 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         {w.weapon_type for w in gun_list},
         titles,
     )
+    evolutions: dict[str, list[str]] = {}
+    for p in raw_perks:
+        evolutions.setdefault(p.weapon.casefold(), []).extend(p.lines)
+    melee_numbers = melee_rules.build(reference(reference_dir / melee_rules.FILE), titles)
     melee_list, melee_out = melee.build(
         records(load_json(de / "ExportWeapons_en.json"), "ExportWeapons"),
         wiki_melee.load(raw_dir / "wiki"),
@@ -172,8 +179,9 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         weapon_parents,
         textures,
         wiki_progenitor.load(raw_dir / "wiki"),
-        {p.weapon.casefold() for p in raw_perks},
+        evolutions,
         {w.slug for w in gun_list},
+        melee_numbers.heavy_slam,
     )
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
@@ -205,6 +213,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         riven_types,
         melee_list,
         melee_out,
+        melee_numbers,
         overrides.switched_off,
         arcane_gaps.excluded,
         blast_missing,

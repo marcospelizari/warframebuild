@@ -14,6 +14,9 @@
    "slash": 114.8
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 656.0,
+  "heavy_slam_radial_damage": 492.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -31,6 +34,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "glaive-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -53,6 +57,9 @@
    "slash": 147.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 840.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
   "mod_classes": [
@@ -69,6 +76,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "skana-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
@@ -102,6 +110,9 @@
    "slash": 87.399994
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 950.0,
+  "heavy_slam_radial_damage": 570.0,
+  "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 16,
   "mod_classes": [
@@ -114,6 +125,7 @@
   "polarities": [],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "tenet-exec",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -136,6 +148,9 @@
    "slash": 136.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 700.0,
+  "heavy_slam_radial_damage": 525.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -151,6 +166,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "skiajati",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,

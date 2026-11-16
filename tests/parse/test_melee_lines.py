@@ -46,3 +46,21 @@ def test_melee_only_lines_stay_unparsed_on_guns() -> None:
 def test_melee_utility_lines_change_no_damage() -> None:
     parsed = parse(["+40% Heavy Attack Wind Up Speed", "+60% Combo Count Chance"], melee=True)
     assert parsed.effects == [] and parsed.unparsed == []
+
+
+def test_heavy_attack_efficiency_adds_up() -> None:
+    (effect,) = parse(["+60% Heavy Attack Efficiency"], melee=True).effects
+    assert (effect.stat, effect.value, effect.operation) == (
+        Stat.HEAVY_ATTACK_EFFICIENCY,
+        0.6,
+        Operation.ADD,
+    )
+
+
+def test_condition_overload_is_direct_damage_per_status_type() -> None:
+    """A Condition-Overload-type bonus like Galvanized's (Condition_Overload_(Mechanic):23)."""
+    (effect,) = parse(
+        ["+80% Melee Damage per Status Type affecting the target"], melee=True
+    ).effects
+    assert (effect.stat, effect.value, effect.per_status_type) == (Stat.DIRECT_DAMAGE, 0.8, True)
+    assert parse(["+80% Melee Damage per Status Type affecting the target"]).effects == []

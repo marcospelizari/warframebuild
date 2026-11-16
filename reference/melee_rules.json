@@ -1,0 +1,24 @@
+{
+  "about": "Melee rules (PLAN G96), built into gamedata/melee_rules.json; `source` = saved wiki page:line. `combo`: the multiplier is 2x after `hits_per_tier` consecutive hits, +1x per further tier, capped at `max_multiplier` (12x at 220 hits, Melee_Combo:59-92); it does not multiply normal attacks (`heavy_only`, Melee_Combo:13); after a heavy attack spends it, Initial Combo regenerates at `regen_per_s` points per second (Melee_Combo:135); Heavy Attack Efficiency keeps that share of the combo, at most `efficiency_cap` (Melee_Combo:190-197). `heavy_slam`: damage = `damage_multiplier` x weapon damage (Melee:686), single-element `damage_type` base composition (Melee:65), falling linearly from 100% at the centre to `edge_damage` at the radius (Melee:65, :688). `slam_cycle`: seconds per small jump-slam, a placeholder until timed in the Simulacrum (`decision`, no wiki source). Crowd density and the 12-enemy cap are the Primer's (app/optimize/primer.py DENSITY, MAX_PRIMED), not repeated here.",
+  "combo": {
+    "hits_per_tier": 20,
+    "max_multiplier": 12,
+    "heavy_only": true,
+    "regen_per_s": 40,
+    "efficiency_cap": 0.9,
+    "source": ["Melee_Combo:59-92", "Melee_Combo:13", "Melee_Combo:135", "Melee_Combo:190-197"],
+    "verified": "2026-11-16"
+  },
+  "heavy_slam": {
+    "damage_multiplier": 3,
+    "damage_type": "blast",
+    "edge_damage": 0.7,
+    "source": ["Melee:65", "Melee:686", "Melee:688"],
+    "verified": "2026-11-16"
+  },
+  "slam_cycle": {
+    "cycle_s": 1.0,
+    "decision": "owner decision 2026-11-16 (PLAN G96): 1 s per small jump-slam as a placeholder until about 10 small jump-slams are timed in the Simulacrum",
+    "verified": "2026-11-16"
+  }
+}

@@ -51,6 +51,13 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
+    "Blood_Rush": {
+      "title": "Blood_Rush",
+      "impact": "low",
+      "feeds": [
+        "critical chance per combo multiplier (melee M-c3, G96)"
+      ]
+    },
     "Bow": {
       "title": "Bow",
       "impact": "high",
@@ -448,6 +455,13 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
+    "Melee_Combo": {
+      "title": "Melee_Combo",
+      "impact": "medium",
+      "feeds": [
+        "combo multiplier per hit count, Initial Combo regeneration, Heavy Attack Efficiency (melee_rules.json, G96)"
+      ]
+    },
     "Mod": {
       "title": "Mod",
       "impact": "high",
@@ -555,7 +569,8 @@
       "title": "Melee",
       "impact": "medium",
       "feeds": [
-        "melee follow-through and combo counter rules (G96)"
+        "melee follow-through and combo counter rules (G96)",
+        "heavy slam damage, element and falloff (melee_rules.json, G96)"
       ]
     },
     "Melee_Mods": {
@@ -894,6 +909,13 @@
       "impact": "high",
       "feeds": [
         "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+      ]
+    },
+    "Weeping_Wounds": {
+      "title": "Weeping_Wounds",
+      "impact": "low",
+      "feeds": [
+        "status chance per combo multiplier (melee M-c3, G96)"
       ]
     },
     "Worthy_Comradery": {

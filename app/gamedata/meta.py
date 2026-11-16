@@ -22,7 +22,7 @@ class SourceRecord(Model):
 
 
 class Meta(Model):
-    schema_version: Literal[28] = 28
+    schema_version: Literal[29] = 29
     dataset_hash: str
     # Newest content update named in the data (WFCD `introduced`); a label only:
     # DE publishes no update name, and hotfixes without new items do not change it.

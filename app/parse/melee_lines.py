@@ -1,6 +1,6 @@
 """Melee stat lines (PLAN G96): counts (Range, Initial Combo), heavy-attack doubling, values
-per combo multiplier (Blood Rush, Weeping Wounds) and Slam damage. Anchored patterns, one
-short line each (S5)."""
+per combo multiplier (Blood Rush, Weeping Wounds), Slam damage, Heavy Attack Efficiency and
+Condition Overload. Anchored patterns, one short line each (S5)."""
 
 import re
 
@@ -20,6 +20,14 @@ _PER_COMBO = re.compile(
 )
 # A separate multiplier on slams, with other melee damage bonuses (Melee:179).
 _SLAM = re.compile(rf"{_NUM}% Slam Attack Damage", re.IGNORECASE)
+# Share of the combo a heavy attack keeps (Melee_Combo:192), summed over the build's mods.
+_EFFICIENCY = re.compile(rf"{_NUM}% Heavy Attack Efficiency", re.IGNORECASE)
+# Condition Overload: a Condition-Overload-type bonus, the category of Galvanized's direct
+# damage per status type, additive with the others (Condition_Overload_(Mechanic):12-23,
+# :41); plain swings take the default `adding` (the catalog from :511 lists special attacks).
+_PER_STATUS_TYPE = re.compile(
+    rf"{_NUM}% Melee Damage per Status Type affecting the target", re.IGNORECASE
+)
 _CHANCES = {"critical chance": Stat.CRITICAL_CHANCE, "status chance": Stat.STATUS_CHANCE}
 
 
@@ -45,6 +53,24 @@ def melee_effects(line: str, trigger: Trigger) -> list[Effect] | None:
         return [Effect(stat=stat, value=_pct(m["value"]), per_combo=True, trigger=trigger)]
     if m := _SLAM.fullmatch(line):
         return [Effect(stat=Stat.SLAM_DAMAGE, value=_pct(m["value"]), trigger=trigger)]
+    if m := _EFFICIENCY.fullmatch(line):
+        return [
+            Effect(
+                stat=Stat.HEAVY_ATTACK_EFFICIENCY,
+                value=_pct(m["value"]),
+                operation=Operation.ADD,
+                trigger=trigger,
+            )
+        ]
+    if m := _PER_STATUS_TYPE.fullmatch(line):
+        return [
+            Effect(
+                stat=Stat.DIRECT_DAMAGE,
+                value=_pct(m["value"]),
+                per_status_type=True,
+                trigger=trigger,
+            )
+        ]
     return None
 
 

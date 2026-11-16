@@ -102,6 +102,7 @@ def write(
         "auras.json": dump(dataset.auras),
         "rivens.json": dump(dataset.rivens),
         "melee.json": dump(dataset.melee),
+        "melee_rules.json": dump(dataset.melee_rules),
     }
     digest = dataset_hash(payloads)
     fetched = max((s.retrieved for s in sources if not s.path.startswith("wiki/")), default="")

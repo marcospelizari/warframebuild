@@ -14,6 +14,9 @@
    "slash": 106.4
   },
   "follow_through": 0.55000001,
+  "heavy_slam_attack": 760.0,
+  "heavy_slam_radial_damage": 570.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -28,6 +31,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sun-moon",
   "stance_polarity": "naramon",
   "status_chance": 0.22000003,
@@ -51,6 +55,9 @@
    "slash": 85.0
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 1044.0,
+  "heavy_slam_radial_damage": 783.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -65,6 +72,7 @@
   ],
   "range": 1.9,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nepheri",
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
@@ -87,6 +95,9 @@
    "slash": 103.99999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1300.0,
+  "heavy_slam_radial_damage": 780.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -101,6 +112,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "korumm",
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
@@ -123,6 +135,9 @@
    "slash": 106.5
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 746.0,
+  "heavy_slam_radial_damage": 639.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -135,6 +150,7 @@
   "polarities": [],
   "range": 2.9963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "verdilac",
   "stance_polarity": "vazarin",
   "status_chance": 0.20999998,
@@ -157,6 +173,9 @@
    "slash": 13.999987
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1400.0,
+  "heavy_slam_radial_damage": 840.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -169,6 +188,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "heliocor",
   "stance_polarity": "madurai",
   "status_chance": 0.12,
@@ -190,6 +210,9 @@
    "impact": 52.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 512.0,
+  "heavy_slam_radial_damage": 384.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -202,6 +225,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prova",
   "stance_polarity": "zenurik",
   "status_chance": 0.15999997,
@@ -223,6 +247,9 @@
    "impact": 80.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 792.0,
+  "heavy_slam_radial_damage": 594.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -236,6 +263,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prova-vandal",
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
@@ -270,6 +298,9 @@
    "slash": 178.2
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 792.0,
+  "heavy_slam_radial_damage": 594.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -282,6 +313,7 @@
   "polarities": [],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tenet-livia",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -316,6 +348,9 @@
    "slash": 136.8
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1140.0,
+  "heavy_slam_radial_damage": 684.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -330,6 +365,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tenet-grigori",
   "stance_polarity": "zenurik",
   "status_chance": 0.38,
@@ -352,6 +388,9 @@
    "slash": 44.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -368,6 +407,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prisma-ohma",
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
@@ -390,6 +430,9 @@
    "slash": 38.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 896.0,
+  "heavy_slam_radial_damage": 672.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -402,6 +445,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ohma",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -425,6 +469,9 @@
    "slash": 45.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 760.0,
+  "heavy_slam_radial_damage": 570.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -439,6 +486,7 @@
   ],
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kreska",
   "stance_polarity": "zenurik",
   "status_chance": 0.22000003,
@@ -461,6 +509,9 @@
    "slash": 55.199997
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -474,6 +525,7 @@
   "polarities": [],
   "range": 1.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "xoris",
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
@@ -497,6 +549,9 @@
    "slash": 92.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 920.0,
+  "heavy_slam_radial_damage": 690.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -510,6 +565,7 @@
   "polarities": null,
   "range": 1.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "falcor",
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
@@ -532,6 +588,9 @@
    "slash": 83.599998
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 880.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -544,6 +603,7 @@
   "polarities": [],
   "range": 2.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "stropha",
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
@@ -565,6 +625,9 @@
    "slash": 126.00001
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1800.0,
+  "heavy_slam_radial_damage": 1080.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -580,6 +643,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "arca-titron",
   "stance_polarity": "madurai",
   "status_chance": 0.38,
@@ -602,6 +666,9 @@
    "slash": 17.999996
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 4,
   "mod_classes": [
@@ -614,6 +681,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "obex",
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
@@ -636,6 +704,9 @@
    "slash": 22.499996
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 600.0,
+  "heavy_slam_radial_damage": 450.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 10,
   "mod_classes": [
@@ -649,6 +720,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prisma-obex",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -670,6 +742,9 @@
    "slash": 96.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1170.0,
+  "heavy_slam_radial_damage": 702.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -684,6 +759,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "serro",
   "stance_polarity": "naramon",
   "status_chance": 0.25999999,
@@ -717,6 +793,9 @@
    "impact": 120.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1040.0,
+  "heavy_slam_radial_damage": 780.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -729,6 +808,7 @@
   "polarities": [],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tenet-agendus",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -751,6 +831,9 @@
    "slash": 25.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 354.0,
+  "heavy_slam_radial_damage": 303.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -763,6 +846,7 @@
   "polarities": null,
   "range": 2.4963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "lecta",
   "stance_polarity": "vazarin",
   "status_chance": 0.25,
@@ -786,6 +870,9 @@
    "slash": 64.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 735.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -798,6 +885,7 @@
   "polarities": null,
   "range": 2.6963859,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "galvacord",
   "stance_polarity": "vazarin",
   "status_chance": 0.30000001,
@@ -820,6 +908,9 @@
    "slash": 147.05
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 692.0,
+  "heavy_slam_radial_damage": 519.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -834,6 +925,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ripkas",
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
@@ -856,6 +948,9 @@
    "slash": 243.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 1080.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -870,6 +965,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sheev",
   "stance_polarity": "madurai",
   "status_chance": 0.25,
@@ -892,6 +988,9 @@
    "slash": 120.5
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1205.0,
+  "heavy_slam_radial_damage": 723.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -906,6 +1005,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kesheg",
   "stance_polarity": "zenurik",
   "status_chance": 0.23000002,
@@ -928,6 +1028,9 @@
    "slash": 9.9999905
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -943,6 +1046,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "jat-kittag",
   "stance_polarity": "madurai",
   "status_chance": 0.25,
@@ -965,6 +1069,9 @@
    "slash": 109.9
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 628.0,
+  "heavy_slam_radial_damage": 471.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -979,6 +1086,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-cleavers",
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
@@ -1001,6 +1109,9 @@
    "slash": 84.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
   "mod_classes": [
@@ -1013,6 +1124,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "machete",
   "stance_polarity": "zenurik",
   "status_chance": 0.14999998,
@@ -1035,6 +1147,9 @@
    "slash": 106.4
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 532.0,
+  "heavy_slam_radial_damage": 399.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -1050,6 +1165,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prisma-dual-cleavers",
   "stance_polarity": "naramon",
   "status_chance": 0.25,
@@ -1072,6 +1188,9 @@
    "slash": 135.09999
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 772.0,
+  "heavy_slam_radial_damage": 579.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -1085,6 +1204,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prisma-machete",
   "stance_polarity": "zenurik",
   "status_chance": 0.31,
@@ -1107,6 +1227,9 @@
    "slash": 147.7
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 844.0,
+  "heavy_slam_radial_damage": 633.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -1123,6 +1246,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "machete-wraith",
   "stance_polarity": "zenurik",
   "status_chance": 0.33000004,
@@ -1145,6 +1269,9 @@
    "slash": 119.2
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 596.0,
+  "heavy_slam_radial_damage": 447.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 3,
   "mod_classes": [
@@ -1157,6 +1284,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ack-brunt",
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
@@ -1179,6 +1307,9 @@
    "slash": 116.1
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 451.0,
+  "heavy_slam_radial_damage": 387.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -1191,6 +1322,7 @@
   "polarities": null,
   "range": 2.4963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "atterax",
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
@@ -1213,6 +1345,9 @@
    "slash": 14.899995
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 596.0,
+  "heavy_slam_radial_damage": 447.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -1229,6 +1364,7 @@
   ],
   "range": 1.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "halikar",
   "stance_polarity": "naramon",
   "status_chance": 0.28999996,
@@ -1251,6 +1387,9 @@
    "slash": 22.499992
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 900.0,
+  "heavy_slam_radial_damage": 675.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -1269,6 +1408,7 @@
   ],
   "range": 1.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "halikar-wraith",
   "stance_polarity": "naramon",
   "status_chance": 0.35000002,
@@ -1292,6 +1432,9 @@
    "slash": 55.000004
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 840.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -1306,6 +1449,7 @@
   ],
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "twin-basolk",
   "stance_polarity": "zenurik",
   "status_chance": 0.39999998,
@@ -1328,6 +1472,9 @@
    "slash": 175.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -1340,6 +1487,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "twin-krohkur",
   "stance_polarity": "naramon",
   "status_chance": 0.33000004,
@@ -1362,6 +1510,9 @@
    "slash": 151.89999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 868.0,
+  "heavy_slam_radial_damage": 651.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -1374,6 +1525,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "krohkur",
   "stance_polarity": "madurai",
   "status_chance": 0.19,
@@ -1396,6 +1548,9 @@
    "slash": 114.25999
   },
   "follow_through": 1.0,
+  "heavy_slam_attack": 197.0,
+  "heavy_slam_radial_damage": 591.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -1408,6 +1563,7 @@
   "polarities": null,
   "range": 2.1530571,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ghoulsaw",
   "stance_polarity": "naramon",
   "status_chance": 0.26999998,
@@ -1431,6 +1587,9 @@
    "slash": 45.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 872.0,
+  "heavy_slam_radial_damage": 654.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -1446,6 +1605,7 @@
   ],
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "jat-kusar",
   "stance_polarity": "madurai",
   "status_chance": 0.19,
@@ -1480,6 +1640,9 @@
    "slash": 28.699997
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1025.0,
+  "heavy_slam_radial_damage": 615.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -1494,6 +1657,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kuva-shildeg",
   "stance_polarity": "madurai",
   "status_chance": 0.26999998,
@@ -1516,6 +1680,9 @@
    "slash": 35.799999
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 716.0,
+  "heavy_slam_radial_damage": 537.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -1530,6 +1697,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "broken-scepter",
   "stance_polarity": "unairu",
   "status_chance": 0.30000001,
@@ -1552,6 +1720,9 @@
    "slash": 166.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1332.0,
+  "heavy_slam_radial_damage": 999.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -1567,6 +1738,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "slaytra",
   "stance_polarity": "zenurik",
   "status_chance": 0.35000002,
@@ -1589,6 +1761,9 @@
    "slash": 77.200005
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 772.0,
+  "heavy_slam_radial_damage": 579.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -1603,6 +1778,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "korrudo",
   "stance_polarity": "naramon",
   "status_chance": 0.090000033,
@@ -1624,6 +1800,9 @@
    "puncture": 213.75
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1125.0,
+  "heavy_slam_radial_damage": 675.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -1636,6 +1815,7 @@
   "polarities": null,
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sydon",
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
@@ -1658,6 +1838,9 @@
    "slash": 234.36002
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 279.0,
+  "heavy_slam_radial_damage": 837.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -1670,6 +1853,7 @@
   "polarities": null,
   "range": 1.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "vastilok",
   "stance_polarity": "madurai",
   "status_chance": 0.31,
@@ -1692,6 +1876,9 @@
    "slash": 13.215286
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1170.0,
+  "heavy_slam_radial_damage": 702.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -1707,6 +1894,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "galariak-prime",
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
@@ -1728,6 +1916,9 @@
    "slash": 132.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 660.0,
+  "heavy_slam_radial_damage": 495.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -1742,6 +1933,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tonkkatt",
   "stance_polarity": "naramon",
   "status_chance": 0.20999998,
@@ -1777,6 +1969,9 @@
    "slash": 70.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1425.0,
+  "heavy_slam_radial_damage": 855.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 17,
   "mod_classes": [
@@ -1792,6 +1987,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "coda-caustacyst",
   "stance_polarity": "zenurik",
   "status_chance": 0.40999997,
@@ -1826,6 +2022,9 @@
    "slash": 8.7499914
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 700.0,
+  "heavy_slam_radial_damage": 525.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 17,
   "mod_classes": [
@@ -1841,6 +2040,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "coda-hirudo",
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
@@ -1876,6 +2076,9 @@
    "toxin": 79.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 940.0,
+  "heavy_slam_radial_damage": 705.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 17,
   "mod_classes": [
@@ -1891,6 +2094,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "coda-mire",
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
@@ -1926,6 +2130,9 @@
    "viral": 92.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1080.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 17,
   "mod_classes": [
@@ -1943,6 +2150,7 @@
   ],
   "range": 1.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "coda-pathocyst",
   "stance_polarity": "naramon",
   "status_chance": 0.35000002,
@@ -1977,6 +2185,9 @@
    "slash": 83.350006
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1250.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 17,
   "mod_classes": [
@@ -1991,6 +2202,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "coda-motovore",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -2014,6 +2226,9 @@
    "toxin": 76.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 732.0,
+  "heavy_slam_radial_damage": 549.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -2030,6 +2245,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cerata",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -2053,6 +2269,9 @@
    "viral": 89.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1048.0,
+  "heavy_slam_radial_damage": 786.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -2069,6 +2288,7 @@
   ],
   "range": 1.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pathocyst",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -2092,6 +2312,9 @@
    "slash": 69.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1300.0,
+  "heavy_slam_radial_damage": 780.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -2106,6 +2329,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "caustacyst",
   "stance_polarity": "zenurik",
   "status_chance": 0.37,
@@ -2129,6 +2353,9 @@
    "viral": 33.0
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 976.0,
+  "heavy_slam_radial_damage": 732.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -2141,6 +2368,7 @@
   "polarities": [],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "keratinos",
   "stance_polarity": "madurai",
   "status_chance": 0.28999996,
@@ -2163,6 +2391,9 @@
    "slash": 6.4999938
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 520.0,
+  "heavy_slam_radial_damage": 390.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -2177,6 +2408,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "hirudo",
   "stance_polarity": "naramon",
   "status_chance": 0.11000001,
@@ -2199,6 +2431,9 @@
    "slash": 201.96001
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 297.0,
+  "heavy_slam_radial_damage": 891.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -2214,6 +2449,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "arum-spinosa",
   "stance_polarity": "naramon",
   "status_chance": 0.37,
@@ -2235,6 +2471,9 @@
    "viral": 97.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 1160.0,
+  "heavy_slam_radial_damage": 870.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -2250,6 +2489,7 @@
   ],
   "range": 2.507992,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pulmonars",
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
@@ -2271,6 +2511,9 @@
    "viral": 145.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1420.0,
+  "heavy_slam_radial_damage": 852.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -2285,6 +2528,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pupacyst",
   "stance_polarity": "zenurik",
   "status_chance": 0.26999998,
@@ -2307,6 +2551,9 @@
    "slash": 79.650002
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 708.0,
+  "heavy_slam_radial_damage": 531.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -2321,6 +2568,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "mios",
   "stance_polarity": "madurai",
   "status_chance": 0.25,
@@ -2344,6 +2592,9 @@
    "toxin": 65.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 632.0,
+  "heavy_slam_radial_damage": 474.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -2356,6 +2607,7 @@
   "polarities": null,
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "mire",
   "stance_polarity": "madurai",
   "status_chance": 0.31,
@@ -2378,6 +2630,9 @@
    "slash": 177.75
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1185.0,
+  "heavy_slam_radial_damage": 711.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -2392,6 +2647,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "lesion",
   "stance_polarity": "zenurik",
   "status_chance": 0.37,
@@ -2414,6 +2670,9 @@
    "slash": 105.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 525.0,
+  "heavy_slam_radial_damage": 450.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -2428,6 +2687,7 @@
   ],
   "range": 2.4963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "scoliac",
   "stance_polarity": "zenurik",
   "status_chance": 0.28999996,
@@ -2450,6 +2710,9 @@
    "slash": 51.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 1020.0,
+  "heavy_slam_radial_damage": 765.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -2462,6 +2725,7 @@
   "polarities": null,
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-viciss",
   "stance_polarity": "naramon",
   "status_chance": 0.28999996,
@@ -2483,6 +2747,9 @@
    "puncture": 9.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 360.0,
+  "heavy_slam_radial_damage": 270.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 0,
   "mod_classes": [
@@ -2498,6 +2765,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "mk1-bo",
   "stance_polarity": "unairu",
   "status_chance": 0.10000002,
@@ -2520,6 +2788,9 @@
    "slash": 13.499998
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 360.0,
+  "heavy_slam_radial_damage": 270.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 0,
   "mod_classes": [
@@ -2533,6 +2804,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "mk1-furax",
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
@@ -2554,6 +2826,9 @@
    "impact": 120.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 1200.0,
+  "heavy_slam_radial_damage": 900.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -2566,6 +2841,7 @@
   "polarities": null,
   "range": 1.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "rumblejack",
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
@@ -2588,6 +2864,9 @@
    "slash": 155.39999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 222.0,
+  "heavy_slam_radial_damage": 666.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -2600,6 +2879,7 @@
   "polarities": null,
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "paracesis",
   "stance_polarity": "vazarin",
   "status_chance": 0.22000003,
@@ -2622,6 +2902,9 @@
    "slash": 77.000008
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 880.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -2634,6 +2917,7 @@
   "polarities": [],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "venato",
   "stance_polarity": "zenurik",
   "status_chance": 0.24000001,
@@ -2656,6 +2940,9 @@
    "slash": 10.49999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 840.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -2671,6 +2958,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "telos-boltace",
   "stance_polarity": "madurai",
   "status_chance": 0.35000002,
@@ -2693,6 +2981,9 @@
    "slash": 13.999987
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1400.0,
+  "heavy_slam_radial_damage": 840.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -2706,6 +2997,7 @@
   "polarities": null,
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "synoid-heliocor",
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
@@ -2728,6 +3020,9 @@
    "slash": 11.999989
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1200.0,
+  "heavy_slam_radial_damage": 720.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 8,
   "mod_classes": [
@@ -2743,6 +3038,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "sancti-magistar",
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
@@ -2765,6 +3061,9 @@
    "slash": 66.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 616.0,
+  "heavy_slam_radial_damage": 528.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -2780,6 +3079,7 @@
   ],
   "range": 2.4963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "secura-lecta",
   "stance_polarity": "vazarin",
   "status_chance": 0.30000001,
@@ -2802,6 +3102,9 @@
    "slash": 62.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 984.0,
+  "heavy_slam_radial_damage": 738.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -2816,6 +3119,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "rakta-dark-dagger",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -2837,6 +3141,9 @@
    "puncture": 202.34999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1065.0,
+  "heavy_slam_radial_damage": 639.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -2852,6 +3159,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "vaykor-sydon",
   "stance_polarity": "zenurik",
   "status_chance": 0.33000004,
@@ -2874,6 +3182,9 @@
    "slash": 36.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -2888,6 +3199,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "corufell",
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
@@ -2910,6 +3222,9 @@
    "slash": 160.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -2922,6 +3237,7 @@
   "polarities": null,
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "scindo",
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
@@ -2944,6 +3260,9 @@
    "slash": 63.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 280.0,
+  "heavy_slam_radial_damage": 210.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -2958,6 +3277,7 @@
   ],
   "range": 2.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-zoren",
   "stance_polarity": "zenurik",
   "status_chance": 0.050000012,
@@ -2981,6 +3301,9 @@
    "toxin": 47.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 488.0,
+  "heavy_slam_radial_damage": 366.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 6,
   "mod_classes": [
@@ -2995,6 +3318,7 @@
   ],
   "range": 2.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-ichor",
   "stance_polarity": "zenurik",
   "status_chance": 0.14999998,
@@ -3017,6 +3341,9 @@
    "slash": 200.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1250.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -3032,6 +3359,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "scindo-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
@@ -3054,6 +3382,9 @@
    "slash": 145.2
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1100.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 16,
   "mod_classes": [
@@ -3069,6 +3400,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "sarofang-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -3091,6 +3423,9 @@
    "slash": 126.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 560.0,
+  "heavy_slam_radial_damage": 420.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -3108,6 +3443,7 @@
   ],
   "range": 2.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-zoren-prime",
   "stance_polarity": "zenurik",
   "status_chance": 0.22000003,
@@ -3130,6 +3466,9 @@
    "slash": 112.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -3144,6 +3483,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "sarofang",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -3166,6 +3506,9 @@
    "slash": 17.999996
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 120.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -3178,6 +3521,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kogake",
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
@@ -3200,6 +3544,9 @@
    "slash": 98.0
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 560.0,
+  "heavy_slam_radial_damage": 420.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -3212,6 +3559,7 @@
   "polarities": null,
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "venka",
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
@@ -3234,6 +3582,9 @@
    "slash": 58.299995
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 424.0,
+  "heavy_slam_radial_damage": 318.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -3248,6 +3599,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cronus",
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
@@ -3270,6 +3622,9 @@
    "slash": 136.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 680.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -3285,6 +3640,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dakra-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
@@ -3306,6 +3662,9 @@
    "puncture": 126.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 560.0,
+  "heavy_slam_radial_damage": 420.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": true,
   "mastery_req": 3,
   "mod_classes": [
@@ -3320,6 +3679,7 @@
   ],
   "range": 1.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ceramic-dagger",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -3343,6 +3703,9 @@
    "slash": 56.000004
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 832.0,
+  "heavy_slam_radial_damage": 624.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -3357,6 +3720,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "heat-dagger",
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
@@ -3379,6 +3743,9 @@
    "slash": 36.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 616.0,
+  "heavy_slam_radial_damage": 462.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -3391,6 +3758,7 @@
   "polarities": null,
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dark-dagger",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -3413,6 +3781,9 @@
    "slash": 16.199997
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 432.0,
+  "heavy_slam_radial_damage": 324.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -3427,6 +3798,7 @@
   ],
   "range": 1.65,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "fang",
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
@@ -3449,6 +3821,9 @@
    "slash": 156.8
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 896.0,
+  "heavy_slam_radial_damage": 672.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -3463,6 +3838,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ether-daggers",
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
@@ -3485,6 +3861,9 @@
    "slash": 26.699995
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 712.0,
+  "heavy_slam_radial_damage": 534.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -3500,6 +3879,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "fang-prime",
   "stance_polarity": "unairu",
   "status_chance": 0.25999999,
@@ -3522,6 +3902,9 @@
    "slash": 81.600006
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 384.0,
+  "heavy_slam_radial_damage": 288.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
   "mod_classes": [
@@ -3534,6 +3917,7 @@
   "polarities": null,
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-kamas",
   "stance_polarity": "naramon",
   "status_chance": 0.14999998,
@@ -3556,6 +3940,9 @@
    "slash": 63.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 360.0,
+  "heavy_slam_radial_damage": 270.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
   "mod_classes": [
@@ -3571,6 +3958,7 @@
   ],
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kama",
   "stance_polarity": "zenurik",
   "status_chance": 0.10000002,
@@ -3593,6 +3981,9 @@
    "slash": 126.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 720.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -3605,6 +3996,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-ether",
   "stance_polarity": "zenurik",
   "status_chance": 0.27999997,
@@ -3627,6 +4019,9 @@
    "slash": 102.9
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 588.0,
+  "heavy_slam_radial_damage": 441.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -3641,6 +4036,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-heat-swords",
   "stance_polarity": "any",
   "status_chance": 0.19999999,
@@ -3663,6 +4059,9 @@
    "slash": 84.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -3675,6 +4074,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-skana",
   "stance_polarity": "naramon",
   "status_chance": 0.15999997,
@@ -3697,6 +4097,9 @@
    "slash": 20.249996
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 540.0,
+  "heavy_slam_radial_damage": 405.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 5,
   "mod_classes": [
@@ -3709,6 +4112,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "furax",
   "stance_polarity": "vazarin",
   "status_chance": 0.11000001,
@@ -3731,6 +4135,9 @@
    "slash": 20.849997
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 556.0,
+  "heavy_slam_radial_damage": 417.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 9,
   "mod_classes": [
@@ -3744,6 +4151,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "furax-wraith",
   "stance_polarity": "vazarin",
   "status_chance": 0.14999998,
@@ -3766,6 +4174,9 @@
    "slash": 112.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 640.0,
+  "heavy_slam_radial_damage": 480.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -3780,6 +4191,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tekko",
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
@@ -3802,6 +4214,9 @@
    "slash": 13.499998
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 360.0,
+  "heavy_slam_radial_damage": 270.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -3814,6 +4229,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ankyros",
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
@@ -3836,6 +4252,9 @@
    "slash": 19.199997
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 512.0,
+  "heavy_slam_radial_damage": 384.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -3852,6 +4271,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ankyros-prime",
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
@@ -3874,6 +4294,9 @@
    "slash": 12.599998
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 336.0,
+  "heavy_slam_radial_damage": 252.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -3890,6 +4313,7 @@
   ],
   "range": 1.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kestrel",
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
@@ -3912,6 +4336,9 @@
    "slash": 73.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 420.0,
+  "heavy_slam_radial_damage": 315.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 1,
   "mod_classes": [
@@ -3928,6 +4355,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "glaive",
   "stance_polarity": "naramon",
   "status_chance": 0.12,
@@ -3950,6 +4378,9 @@
    "slash": 114.8
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 656.0,
+  "heavy_slam_radial_damage": 492.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -3967,6 +4398,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "glaive-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
@@ -3989,6 +4421,9 @@
    "slash": 31.499994
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 840.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -4006,6 +4441,7 @@
   ],
   "range": 1.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kestrel-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.39999998,
@@ -4028,6 +4464,9 @@
    "slash": 146.25
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 780.0,
+  "heavy_slam_radial_damage": 585.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -4044,6 +4483,7 @@
   ],
   "range": 1.3,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "orvius",
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
@@ -4066,6 +4506,9 @@
    "slash": 112.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 800.0,
+  "heavy_slam_radial_damage": 480.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -4078,6 +4521,7 @@
   "polarities": null,
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "gram",
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
@@ -4100,6 +4544,9 @@
    "slash": 112.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 480.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -4114,6 +4561,7 @@
   ],
   "range": 2.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sarpa",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -4136,6 +4584,9 @@
    "slash": 148.39999
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 636.0,
+  "heavy_slam_radial_damage": 636.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -4152,6 +4603,7 @@
   ],
   "range": 2.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "redeemer-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -4174,6 +4626,9 @@
    "slash": 126.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 540.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -4186,6 +4641,7 @@
   "polarities": null,
   "range": 2.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "redeemer",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -4208,6 +4664,9 @@
    "slash": 37.199993
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1240.0,
+  "heavy_slam_radial_damage": 744.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -4224,6 +4683,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "sampotes",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -4246,6 +4706,9 @@
    "slash": 101.20001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1100.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -4260,6 +4723,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "volnus",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -4282,6 +4746,9 @@
    "slash": 29.999996
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -4294,6 +4761,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "fragor",
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
@@ -4317,6 +4785,9 @@
    "slash": 50.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1350.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 6,
   "mod_classes": [
@@ -4331,6 +4802,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sibear",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -4353,6 +4825,9 @@
    "slash": 119.14001
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1295.0,
+  "heavy_slam_radial_damage": 777.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -4365,6 +4840,7 @@
   "polarities": null,
   "range": 3.0999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "wolf-sledge",
   "stance_polarity": "madurai",
   "status_chance": 0.33000004,
@@ -4387,6 +4863,9 @@
    "slash": 134.40001
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1400.0,
+  "heavy_slam_radial_damage": 840.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -4401,6 +4880,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "hespar",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -4422,6 +4902,9 @@
    "slash": 176.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1100.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -4436,6 +4919,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "wrath",
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
@@ -4457,6 +4941,9 @@
    "slash": 125.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1250.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -4471,6 +4958,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pride",
   "stance_polarity": "madurai",
   "status_chance": 0.35000002,
@@ -4493,6 +4981,9 @@
    "slash": 134.39999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 768.0,
+  "heavy_slam_radial_damage": 576.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -4505,6 +4996,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ether-sword",
   "stance_polarity": "unairu",
   "status_chance": 0.34000003,
@@ -4527,6 +5019,9 @@
    "slash": 84.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 0,
   "mod_classes": [
@@ -4539,6 +5034,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "skana",
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
@@ -4561,6 +5057,9 @@
    "slash": 147.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 840.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
   "mod_classes": [
@@ -4577,6 +5076,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "skana-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
@@ -4599,6 +5099,9 @@
    "slash": 10.49999
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1050.0,
+  "heavy_slam_radial_damage": 630.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 1,
   "mod_classes": [
@@ -4611,6 +5114,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "magistar",
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
@@ -4632,6 +5136,9 @@
    "impact": 90.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 760.0,
+  "heavy_slam_radial_damage": 570.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -4644,6 +5151,7 @@
   "polarities": null,
   "range": 2.307992,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ninkondi",
   "stance_polarity": "vazarin",
   "status_chance": 0.35000002,
@@ -4664,6 +5172,9 @@
    "impact": 180.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 720.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -4676,6 +5187,7 @@
   "polarities": null,
   "range": 2.2079918,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "shaku",
   "stance_polarity": "vazarin",
   "status_chance": 0.34000003,
@@ -4698,6 +5210,9 @@
    "slash": 133.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 712.0,
+  "heavy_slam_radial_damage": 534.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -4712,6 +5227,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "gazal-machete",
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
@@ -4734,6 +5250,9 @@
    "slash": 110.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1100.0,
+  "heavy_slam_radial_damage": 660.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -4750,6 +5269,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "edun",
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
@@ -4772,6 +5292,9 @@
    "slash": 138.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 920.0,
+  "heavy_slam_radial_damage": 552.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -4786,6 +5309,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tonbo",
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
@@ -4807,6 +5331,9 @@
    "slash": 88.199997
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 630.0,
+  "heavy_slam_radial_damage": 378.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -4821,6 +5348,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "amanata",
   "stance_polarity": "naramon",
   "status_chance": 0.24000001,
@@ -4843,6 +5371,9 @@
    "slash": 129.5
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 925.0,
+  "heavy_slam_radial_damage": 555.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -4855,6 +5386,7 @@
   "polarities": null,
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "orthos",
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
@@ -4877,6 +5409,9 @@
    "slash": 168.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1200.0,
+  "heavy_slam_radial_damage": 720.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -4894,6 +5429,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "guandao-prime",
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
@@ -4916,6 +5452,9 @@
    "slash": 163.8
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1170.0,
+  "heavy_slam_radial_damage": 702.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -4929,6 +5468,7 @@
   "polarities": null,
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "orthos-prime",
   "stance_polarity": "zenurik",
   "status_chance": 0.36000001,
@@ -4951,6 +5491,9 @@
    "slash": 141.39999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1010.0,
+  "heavy_slam_radial_damage": 606.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -4966,6 +5509,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "guandao",
   "stance_polarity": "zenurik",
   "status_chance": 0.040000021,
@@ -4988,6 +5532,9 @@
    "slash": 82.720001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 940.0,
+  "heavy_slam_radial_damage": 564.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -5003,6 +5550,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cassowar",
   "stance_polarity": "zenurik",
   "status_chance": 0.27999997,
@@ -5025,6 +5573,9 @@
    "slash": 120.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 640.0,
+  "heavy_slam_radial_damage": 480.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -5040,6 +5591,7 @@
   ],
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-kamas-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.25,
@@ -5062,6 +5614,9 @@
    "slash": 40.499992
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1350.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -5077,6 +5632,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "fragor-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
@@ -5099,6 +5655,9 @@
    "slash": 36.299995
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 968.0,
+  "heavy_slam_radial_damage": 726.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -5116,6 +5675,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kogake-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.38,
@@ -5139,6 +5699,9 @@
    "slash": 50.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 936.0,
+  "heavy_slam_radial_damage": 702.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -5155,6 +5718,7 @@
   ],
   "range": 2.307992,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ninkondi-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.36000001,
@@ -5175,6 +5739,9 @@
    "heat": 318.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1272.0,
+  "heavy_slam_radial_damage": 954.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -5192,6 +5759,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "silva-aegis-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -5214,6 +5782,9 @@
    "slash": 115.2
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 720.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -5230,6 +5801,7 @@
   ],
   "range": 1.35,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tekko-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
@@ -5252,6 +5824,9 @@
    "slash": 141.0
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 752.0,
+  "heavy_slam_radial_damage": 564.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -5268,6 +5843,7 @@
   ],
   "range": 1.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "venka-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
@@ -5290,6 +5866,9 @@
    "slash": 115.00001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1250.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -5306,6 +5885,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "volnus-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
@@ -5328,6 +5908,9 @@
    "slash": 126.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 900.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -5342,6 +5925,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ether-reaper",
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
@@ -5364,6 +5948,9 @@
    "slash": 8.4999924
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 850.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 3,
   "mod_classes": [
@@ -5378,6 +5965,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "anku",
   "stance_polarity": "zenurik",
   "status_chance": 0.10000002,
@@ -5400,6 +5988,9 @@
    "slash": 85.750008
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1225.0,
+  "heavy_slam_radial_damage": 735.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -5415,6 +6006,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "venato-prime",
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
@@ -5437,6 +6029,9 @@
    "slash": 140.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 800.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -5449,6 +6044,7 @@
   "polarities": null,
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "reaper-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.25,
@@ -5471,6 +6067,9 @@
    "slash": 161.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1150.0,
+  "heavy_slam_radial_damage": 690.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 8,
   "mod_classes": [
@@ -5483,6 +6082,7 @@
   "polarities": null,
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "hate",
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
@@ -5504,6 +6104,9 @@
    "slash": 72.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1200.0,
+  "heavy_slam_radial_damage": 720.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -5519,6 +6122,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "harmony",
   "stance_polarity": "naramon",
   "status_chance": 0.36000001,
@@ -5541,6 +6145,9 @@
    "slash": 66.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 440.0,
+  "heavy_slam_radial_damage": 330.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -5553,6 +6160,7 @@
   "polarities": null,
   "range": 2.4000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-raza",
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
@@ -5575,6 +6183,9 @@
    "slash": 19.499996
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 520.0,
+  "heavy_slam_radial_damage": 390.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 5,
   "mod_classes": [
@@ -5589,6 +6200,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "amphis",
   "stance_polarity": "madurai",
   "status_chance": 0.20999998,
@@ -5611,6 +6223,9 @@
    "slash": 99.200005
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 496.0,
+  "heavy_slam_radial_damage": 372.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -5625,6 +6240,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tipedo",
   "stance_polarity": "unairu",
   "status_chance": 0.19999999,
@@ -5646,6 +6262,9 @@
    "puncture": 17.6
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 704.0,
+  "heavy_slam_radial_damage": 528.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 5,
   "mod_classes": [
@@ -5662,6 +6281,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "bo-prime",
   "stance_polarity": "unairu",
   "status_chance": 0.31999999,
@@ -5683,6 +6303,9 @@
    "impact": 70.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 520.0,
+  "heavy_slam_radial_damage": 390.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -5697,6 +6320,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cadus",
   "stance_polarity": "unairu",
   "status_chance": 0.25,
@@ -5718,6 +6342,9 @@
    "puncture": 14.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 560.0,
+  "heavy_slam_radial_damage": 420.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 0,
   "mod_classes": [
@@ -5732,6 +6359,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "bo",
   "stance_polarity": "unairu",
   "status_chance": 0.19999999,
@@ -5754,6 +6382,9 @@
    "slash": 136.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 680.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -5770,6 +6401,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tipedo-prime",
   "stance_polarity": "unairu",
   "status_chance": 0.24000001,
@@ -5792,6 +6424,9 @@
    "slash": 68.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1490.0,
+  "heavy_slam_radial_damage": 894.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -5806,6 +6441,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "zenistar",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -5839,6 +6475,9 @@
    "slash": 87.399994
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 950.0,
+  "heavy_slam_radial_damage": 570.0,
+  "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 16,
   "mod_classes": [
@@ -5851,6 +6490,7 @@
   "polarities": [],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "tenet-exec",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -5873,6 +6513,9 @@
    "slash": 87.5
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 500.0,
+  "heavy_slam_radial_damage": 375.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
   "mod_classes": [
@@ -5885,6 +6528,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nami-skyla",
   "stance_polarity": "naramon",
   "status_chance": 0.14999998,
@@ -5907,6 +6551,9 @@
    "slash": 120.4
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 688.0,
+  "heavy_slam_radial_damage": 516.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 6,
   "mod_classes": [
@@ -5921,6 +6568,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nami-solo",
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
@@ -5943,6 +6591,9 @@
    "slash": 60.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1040.0,
+  "heavy_slam_radial_damage": 780.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -5955,6 +6606,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dark-sword",
   "stance_polarity": "unairu",
   "status_chance": 0.39999998,
@@ -5977,6 +6629,9 @@
    "slash": 107.99999
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1080.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -5993,6 +6648,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "syam",
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
@@ -6015,6 +6671,9 @@
    "slash": 85.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 850.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -6030,6 +6689,7 @@
   ],
   "range": 3.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "azothane",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -6052,6 +6712,9 @@
    "slash": 113.6
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 568.0,
+  "heavy_slam_radial_damage": 426.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -6066,6 +6729,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dex-dakra",
   "stance_polarity": "zenurik",
   "status_chance": 0.24000001,
@@ -6088,6 +6752,9 @@
    "slash": 172.89999
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 910.0,
+  "heavy_slam_radial_damage": 546.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -6102,6 +6769,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "galatine",
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
@@ -6124,6 +6792,9 @@
    "slash": 117.6
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 588.0,
+  "heavy_slam_radial_damage": 441.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -6138,6 +6809,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "heat-sword",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -6160,6 +6832,9 @@
    "slash": 90.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 480.0,
+  "heavy_slam_radial_damage": 360.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -6174,6 +6849,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "jaw-sword",
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
@@ -6196,6 +6872,9 @@
    "slash": 126.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 672.0,
+  "heavy_slam_radial_damage": 504.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -6212,6 +6891,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dex-nikana",
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
@@ -6234,6 +6914,9 @@
    "slash": 120.7
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 568.0,
+  "heavy_slam_radial_damage": 426.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -6249,6 +6932,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nikana",
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
@@ -6271,6 +6955,9 @@
    "slash": 159.8
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 752.0,
+  "heavy_slam_radial_damage": 564.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -6286,6 +6973,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dragon-nikana",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -6309,6 +6997,9 @@
    "toxin": 87.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 1092.0,
+  "heavy_slam_radial_damage": 819.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
   "mod_classes": [
@@ -6323,6 +7014,7 @@
   ],
   "range": 1.75,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "karyst",
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
@@ -6345,6 +7037,9 @@
    "slash": 133.2
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1665.0,
+  "heavy_slam_radial_damage": 999.0,
+  "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -6360,6 +7055,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "vitrica",
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
@@ -6382,6 +7078,9 @@
    "slash": 30.6
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 595.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 10,
   "mod_classes": [
@@ -6398,6 +7097,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "destreza-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
@@ -6420,6 +7120,9 @@
    "slash": 120.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 600.0,
+  "heavy_slam_radial_damage": 450.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -6434,6 +7137,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pangolin-sword",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -6457,6 +7161,9 @@
    "slash": 88.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 800.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -6469,6 +7176,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "plasma-sword",
   "stance_polarity": "unairu",
   "status_chance": 0.18000001,
@@ -6491,6 +7199,9 @@
    "slash": 104.39999
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 720.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -6507,6 +7218,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-keres-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.24000001,
@@ -6529,6 +7241,9 @@
    "slash": 266.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1400.0,
+  "heavy_slam_radial_damage": 840.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -6545,6 +7260,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "galatine-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
@@ -6567,6 +7283,9 @@
    "slash": 225.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 300.0,
+  "heavy_slam_radial_damage": 900.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -6583,6 +7302,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "gram-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.31999999,
@@ -6606,6 +7326,9 @@
    "toxin": 96.000008
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 1376.0,
+  "heavy_slam_radial_damage": 1032.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -6622,6 +7345,7 @@
   ],
   "range": 2.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "karyst-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -6644,6 +7368,9 @@
    "slash": 178.2
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 792.0,
+  "heavy_slam_radial_damage": 594.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -6660,6 +7387,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nikana-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -6681,6 +7409,9 @@
    "slash": 114.4
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1300.0,
+  "heavy_slam_radial_damage": 780.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -6697,6 +7428,7 @@
   ],
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "masseter-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.36000001,
@@ -6719,6 +7451,9 @@
    "slash": 126.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 720.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -6736,6 +7471,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "nami-skyla-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
@@ -6758,6 +7494,9 @@
    "slash": 110.4
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 736.0,
+  "heavy_slam_radial_damage": 552.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
   "mod_classes": [
@@ -6774,6 +7513,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "okina-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.24000001,
@@ -6796,6 +7536,9 @@
    "slash": 198.40001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 992.0,
+  "heavy_slam_radial_damage": 744.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -6812,6 +7555,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pangolin-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -6835,6 +7579,9 @@
    "slash": 76.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1150.0,
+  "heavy_slam_radial_damage": 690.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -6851,6 +7598,7 @@
   ],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tatsu-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -6873,6 +7621,9 @@
    "slash": 43.199989
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1350.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 15,
   "mod_classes": [
@@ -6888,6 +7639,7 @@
   ],
   "range": 3.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "war-prime",
   "stance_polarity": "vazarin",
   "status_chance": 0.31999999,
@@ -6910,6 +7662,9 @@
    "slash": 66.699997
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 460.0,
+  "heavy_slam_radial_damage": 345.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -6922,6 +7677,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dual-keres",
   "stance_polarity": "naramon",
   "status_chance": 0.13999999,
@@ -6945,6 +7701,9 @@
    "slash": 66.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 1080.0,
+  "heavy_slam_radial_damage": 648.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -6960,6 +7719,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ceti-lacera",
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
@@ -6983,6 +7743,9 @@
    "slash": 66.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 864.0,
+  "heavy_slam_radial_damage": 648.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -6997,6 +7760,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "lacera",
   "stance_polarity": "madurai",
   "status_chance": 0.44999999,
@@ -7019,6 +7783,9 @@
    "slash": 70.000008
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1250.0,
+  "heavy_slam_radial_damage": 750.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -7033,6 +7800,7 @@
   ],
   "range": 3.2,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "war",
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
@@ -7055,6 +7823,9 @@
    "slash": 149.60001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 748.0,
+  "heavy_slam_radial_damage": 561.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -7070,6 +7841,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "broken-war",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -7092,6 +7864,9 @@
    "slash": 70.0
   },
   "follow_through": 0.80000001,
+  "heavy_slam_attack": 560.0,
+  "heavy_slam_radial_damage": 420.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 5,
   "mod_classes": [
@@ -7106,6 +7881,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "okina",
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
@@ -7128,6 +7904,9 @@
    "slash": 50.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 700.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -7142,6 +7921,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "endura",
   "stance_polarity": "naramon",
   "status_chance": 0.36000001,
@@ -7163,6 +7943,9 @@
    "slash": 106.04
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1205.0,
+  "heavy_slam_radial_damage": 723.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -7175,6 +7958,7 @@
   "polarities": null,
   "range": 2.9000001,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "masseter",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -7195,6 +7979,9 @@
    "slash": 222.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 888.0,
+  "heavy_slam_radial_damage": 666.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -7209,6 +7996,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "dorrclave",
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
@@ -7231,6 +8019,9 @@
    "slash": 39.999996
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1000.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -7243,6 +8034,7 @@
   "polarities": [],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "pennant",
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
@@ -7266,6 +8058,9 @@
    "slash": 68.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 1070.0,
+  "heavy_slam_radial_damage": 642.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
   "mod_classes": [
@@ -7278,6 +8073,7 @@
   "polarities": [],
   "range": 3.0,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tatsu",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -7300,6 +8096,9 @@
    "slash": 19.75
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 553.0,
+  "heavy_slam_radial_damage": 474.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 7,
   "mod_classes": [
@@ -7314,6 +8113,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "destreza",
   "stance_polarity": "naramon",
   "status_chance": 0.13999999,
@@ -7336,6 +8136,9 @@
    "slash": 136.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 700.0,
+  "heavy_slam_radial_damage": 525.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 11,
   "mod_classes": [
@@ -7351,6 +8154,7 @@
   ],
   "range": 2.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "skiajati",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -7372,6 +8176,9 @@
    "slash": 240.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 900.0,
+  "heavy_slam_radial_damage": 900.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -7389,6 +8196,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "argo-vel",
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
@@ -7409,6 +8217,9 @@
    "heat": 98.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 392.0,
+  "heavy_slam_radial_damage": 294.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
   "mod_classes": [
@@ -7421,6 +8232,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "silva-aegis",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -7442,6 +8254,9 @@
    "slash": 157.60001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 788.0,
+  "heavy_slam_radial_damage": 591.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
   "mod_classes": [
@@ -7456,6 +8271,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "tak-lug",
   "stance_polarity": "madurai",
   "status_chance": 0.31,
@@ -7477,6 +8293,9 @@
    "puncture": 88.800003
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1184.0,
+  "heavy_slam_radial_damage": 888.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -7489,6 +8308,7 @@
   "polarities": null,
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cobra-crane",
   "stance_polarity": "madurai",
   "status_chance": 0.36000001,
@@ -7510,6 +8330,9 @@
    "puncture": 90.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 1200.0,
+  "heavy_slam_radial_damage": 900.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
   "mod_classes": [
@@ -7526,6 +8349,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "cobra-crane-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.38,
@@ -7548,6 +8372,9 @@
    "slash": 107.88
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 696.0,
+  "heavy_slam_radial_damage": 522.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -7560,6 +8387,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "sigma-octantis",
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
@@ -7582,6 +8410,9 @@
    "slash": 17.599995
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 704.0,
+  "heavy_slam_radial_damage": 528.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 4,
   "mod_classes": [
@@ -7594,6 +8425,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "boltace",
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
@@ -7616,6 +8448,9 @@
    "slash": 104.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 520.0,
+  "heavy_slam_radial_damage": 390.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
   "mod_classes": [
@@ -7628,6 +8463,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kronen",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -7650,6 +8486,9 @@
    "slash": 169.60001
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 848.0,
+  "heavy_slam_radial_damage": 636.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
   "mod_classes": [
@@ -7666,6 +8505,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "kronen-prime",
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
@@ -7688,6 +8528,9 @@
    "slash": 202.5
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 225.0,
+  "heavy_slam_radial_damage": 675.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -7704,6 +8547,7 @@
   ],
   "range": 1.9,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "gunsen-prime",
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
@@ -7726,6 +8570,9 @@
    "slash": 156.40001
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 230.0,
+  "heavy_slam_radial_damage": 690.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -7738,6 +8585,7 @@
   "polarities": [],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "quassus",
   "stance_polarity": "naramon",
   "status_chance": 0.12,
@@ -7760,6 +8608,9 @@
    "slash": 129.60001
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 180.0,
+  "heavy_slam_radial_damage": 540.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -7775,6 +8626,7 @@
   ],
   "range": 1.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "vericres",
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
@@ -7797,6 +8649,9 @@
    "slash": 128.0
   },
   "follow_through": 0.69999999,
+  "heavy_slam_attack": 160.0,
+  "heavy_slam_radial_damage": 480.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
   "mod_classes": [
@@ -7811,6 +8666,7 @@
   ],
   "range": 1.7,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "gunsen",
   "stance_polarity": "naramon",
   "status_chance": 0.27999997,
@@ -7831,6 +8687,9 @@
    "toxin": 168.0
   },
   "follow_through": 0.5,
+  "heavy_slam_attack": 588.0,
+  "heavy_slam_radial_damage": 504.0,
+  "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 12,
   "mod_classes": [
@@ -7845,6 +8704,7 @@
   ],
   "range": 2.9963856,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "spinnerex",
   "stance_polarity": "zenurik",
   "status_chance": 0.39999998,
@@ -7867,6 +8727,9 @@
    "slash": 180.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 1440.0,
+  "heavy_slam_radial_damage": 1080.0,
+  "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 14,
   "mod_classes": [
@@ -7882,6 +8745,7 @@
   ],
   "range": 1.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "innodem",
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
@@ -7903,6 +8767,9 @@
    "slash": 210.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1500.0,
+  "heavy_slam_radial_damage": 900.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 12,
   "mod_classes": [
@@ -7915,6 +8782,7 @@
   "polarities": [],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "thalys",
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
@@ -7937,6 +8805,9 @@
    "slash": 160.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 800.0,
+  "heavy_slam_radial_damage": 600.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 14,
   "mod_classes": [
@@ -7952,6 +8823,7 @@
   ],
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "praedos",
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
@@ -7972,6 +8844,9 @@
    "impact": 170.0
   },
   "follow_through": 0.89999998,
+  "heavy_slam_attack": 680.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 14,
   "mod_classes": [
@@ -7986,6 +8861,7 @@
   ],
   "range": 1.25,
   "riven_disposition": 1.2,
+  "slam": true,
   "slug": "ruvox",
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
@@ -8006,6 +8882,9 @@
    "impact": 340.0
   },
   "follow_through": 0.40000001,
+  "heavy_slam_attack": 1700.0,
+  "heavy_slam_radial_damage": 1020.0,
+  "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 10,
   "mod_classes": [
@@ -8020,6 +8899,7 @@
   ],
   "range": 2.8,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "ekhein",
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
@@ -8042,6 +8922,9 @@
    "slash": 119.0
   },
   "follow_through": 0.60000002,
+  "heavy_slam_attack": 680.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 8,
   "mod_classes": [
@@ -8055,6 +8938,7 @@
   "polarities": null,
   "range": 2.5,
   "riven_disposition": 1.2,
+  "slam": false,
   "slug": "prisma-skana",
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,

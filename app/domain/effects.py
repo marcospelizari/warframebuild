@@ -58,6 +58,7 @@ class Stat(StrEnum):
     RANGE = "range"  # melee reach, m added (G96)
     INITIAL_COMBO = "initial_combo"  # combo points kept after a reset (Melee:696)
     SLAM_DAMAGE = "slam_damage"  # separate multiplier on slams (Melee:179)
+    HEAVY_ATTACK_EFFICIENCY = "heavy_attack_efficiency"  # combo share kept (Melee_Combo:192)
 
 
 HEAVY_ATTACK = "Heavy Attack"  # `Effect.class_values` key for melee heavy attacks and slams
