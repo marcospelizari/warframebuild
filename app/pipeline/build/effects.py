@@ -34,9 +34,11 @@ class Overrides:
         self._missing_text: dict[str, list[str]] = {}
         self.switched_off: list[SwitchedOff] = []
 
-    def effects(self, unique_name: str, stats: list[str], description: str = "") -> Effects:
+    def effects(
+        self, unique_name: str, stats: list[str], description: str = "", melee: bool = False
+    ) -> Effects:
         text = ([description] if description else []) + list(stats)
-        return self.apply(unique_name, parse(stats, description), text)
+        return self.apply(unique_name, parse(stats, description, melee), text)
 
     def apply(self, unique_name: str, parsed: Parsed, text: list[str]) -> Effects:
         """Parsed effects, replaced or adjusted by the entry for `unique_name` if any."""

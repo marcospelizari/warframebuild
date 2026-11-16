@@ -16,9 +16,9 @@
   "melee_weapons": 221,
   "mod_sets": 18,
   "mods": 470,
-  "mods_full": 290,
-  "mods_partial": 35,
-  "mods_unsupported": 145,
+  "mods_full": 314,
+  "mods_partial": 40,
+  "mods_unsupported": 116,
   "perks_full": 316,
   "perks_partial": 106,
   "perks_unsupported": 146,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "621d465a17c87c22",
+ "dataset_hash": "2cd7b2ed8af7497a",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,

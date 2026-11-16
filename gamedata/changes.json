@@ -1,7 +1,52 @@
 {
- "entries": [],
- "from_hash": "539f53bfee60543f",
+ "entries": [
+  {
+   "after": [
+    "+8 Range",
+    "form: both",
+    "tier: 3"
+   ],
+   "before": [
+    "+8 Range",
+    "form: both",
+    "tier: 3"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray#Moonrise Velocity",
+   "kind": "perk",
+   "name": "Gammacor: Moonrise Velocity",
+   "support_after": "unsupported",
+   "support_before": "full",
+   "unparsed": [
+    "+8 Range"
+   ],
+   "unparsed_before": []
+  },
+  {
+   "after": [
+    "+8 Range",
+    "form: both",
+    "tier: 3"
+   ],
+   "before": [
+    "+8 Range",
+    "form: both",
+    "tier: 3"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor#Moonrise Velocity",
+   "kind": "perk",
+   "name": "Synoid Gammacor: Moonrise Velocity",
+   "support_after": "unsupported",
+   "support_before": "full",
+   "unparsed": [
+    "+8 Range"
+   ],
+   "unparsed_before": []
+  }
+ ],
+ "from_hash": "ae4a32cdbad02137",
  "sources_changed": false,
- "to_hash": "621d465a17c87c22",
+ "to_hash": "2cd7b2ed8af7497a",
  "unavailable": null
 }

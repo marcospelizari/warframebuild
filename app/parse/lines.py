@@ -15,12 +15,15 @@ from app.domain.effects import (
     Trigger,
 )
 from app.domain.status_rules import CAPPED
+from app.parse.melee_lines import melee_effects
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
 
 # Stat name in DE text -> (stat, damage_type). Longest names first in the regex.
 _STATS: dict[str, tuple[Stat, DamageType | None]] = {
     "damage": (Stat.DAMAGE, None),
+    "melee damage": (Stat.DAMAGE, None),  # Pressure Point: base damage, melee wording
+    "attack speed": (Stat.FIRE_RATE, None),  # melee attack speed is DE fireRate (G96)
     "multishot": (Stat.MULTISHOT, None),
     "fire rate": (Stat.FIRE_RATE, None),
     "critical chance": (Stat.CRITICAL_CHANCE, None),
@@ -102,9 +105,12 @@ class Context:
     lines: list[str] = field(default_factory=list)
 
 
-def line_effects(line: str, ctx: Context) -> list[Effect] | None:
-    """Effects of one line, [] for nothing, None when not understood."""
+def line_effects(line: str, ctx: Context, melee: bool = False) -> list[Effect] | None:
+    """Effects of one line, [] for nothing, None when not understood. `melee`: melee-only
+    lines count (a gun's "+8 Range" is its beam's reach, not modelled)."""
     assert ctx.trigger is not None
+    if melee and (found := melee_effects(line, ctx.trigger)) is not None:
+        return found
     if m := _FACTION.fullmatch(line):
         if m["faction"].lower() not in Faction.__members__.values():
             return None  # new faction: unparsed, never full

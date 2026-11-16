@@ -11,6 +11,8 @@ _UTILITY_STATS = (
     r"|Heal Rate|Revive Speed|Combo Duration|Shield Recharge Delay|from Health Orbs"
     r"|Magazine Reloaded/s when Holstered|Aim Glide/Wall Latch Duration|Arcane Revive"
     r"|Energy Regen/s|Energy"
+    # Melee (G96): heavy slams have no wind-up (Melee:709); combo is held fixed
+    r"|Heavy Attack Wind Up Speed|Parry Angle|Gore Chance|(?:Additional )?Combo Count Chance"
 )
 _UTILITY = re.compile(
     r"(?:and )?[+-]?\d{1,4}(?:\.\d{1,3})?(?:%|m|s)? (?:to )?(?:" + _UTILITY_STATS + r")"

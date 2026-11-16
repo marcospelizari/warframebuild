@@ -55,7 +55,12 @@ class Stat(StrEnum):
     CRIT_TIER_UPGRADE = "crit_tier_upgrade"  # Vigilante set: chance to enhance a crit
     STATUS_STACK_CAP = "status_stack_cap"  # +N max stacks of `damage_type`'s status
     BLAST_RADIUS = "blast_radius"  # AoE radius (Firestorm "Blast Range"); primer only (G49)
+    RANGE = "range"  # melee reach, m added (G96)
+    INITIAL_COMBO = "initial_combo"  # combo points kept after a reset (Melee:696)
+    SLAM_DAMAGE = "slam_damage"  # separate multiplier on slams (Melee:179)
 
+
+HEAVY_ATTACK = "Heavy Attack"  # `Effect.class_values` key for melee heavy attacks and slams
 
 PHYSICAL_TYPES = frozenset({DamageType.IMPACT, DamageType.PUNCTURE, DamageType.SLASH})
 
@@ -134,12 +139,15 @@ class Effect(BaseModel):
     duration_s: Annotated[float, Field(gt=0)] | None = None
     max_stacks: Annotated[int, Field(ge=1)] = 1
     chance: Annotated[float, Field(gt=0, le=1)] = 1.0  # chance the trigger grants it
-    # Value per WFCD weapon_type where it differs ("x2 for Bows" -> {"Bow": 2 * value}).
+    # Value per WFCD weapon_type where it differs ("x2 for Bows" -> {"Bow": 2 * value}); for
+    # melee, per attack kind ("x2 for Heavy Attacks" -> {HEAVY_ATTACK: 2 * value}).
     class_values: dict[str, float] = Field(default_factory=dict)
     fire_rate_boost: FireRateBoost | None = None
     # Value counts once per status type on the target (Galvanized: "+40% Direct Damage per
     # Status Type affecting the target").
     per_status_type: bool = False
+    # Value counts once per combo multiplier (Blood Rush, Weeping Wounds; Melee:551).
+    per_combo: bool = False
 
     @model_validator(mode="after")
     def _shape(self) -> "Effect":

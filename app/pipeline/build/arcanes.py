@@ -4,7 +4,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.gamedata.models import Arcane
+from app.gamedata.models import Arcane, ModCategory
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.errors import DataGap, RefreshError
@@ -69,6 +69,6 @@ def _arcane(a: dict[str, Any], kind: str, overrides: Overrides, texture: str | N
         weapon_type=weapon_type,
         rarity=a.get("rarity"),
         level_stats=levels,
-        effects=overrides.effects(a["uniqueName"], levels[-1]),
+        effects=overrides.effects(a["uniqueName"], levels[-1], melee=category == ModCategory.MELEE),
         texture_location=texture,
     )

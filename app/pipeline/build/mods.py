@@ -130,7 +130,9 @@ def _mod(
         family=family,
         description=description,
         level_stats=levels,
-        effects=overrides.effects(m["uniqueName"], levels[-1], description),
+        effects=overrides.effects(
+            m["uniqueName"], levels[-1], description, m["_category"] == ModCategory.MELEE
+        ),
         compatibility_tags=known(tags.compatibility, m["name"]) if tags else None,
         incompatibility_tags=known(tags.incompatibility, m["name"]) if tags else None,
         compat_class=plus.mod_compat.get(m["uniqueName"]),
