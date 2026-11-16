@@ -33,6 +33,7 @@ def test_each_type_gets_the_normal_trait_pool(paths: Paths) -> None:
         assert spliced.isdisjoint(x.tag for x in t.traits)
         assert all(x.effects.support == "full" for x in t.traits)
     assert types["Shotgun"].compat_class == "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun"
+    assert {t.base_drain for t in types.values()} == {10}  # export-plus unveiled riven
 
 
 @pytest.mark.parametrize(
@@ -74,6 +75,7 @@ def test_traits_are_parsed_at_one_unit(paths: Paths) -> None:
         (lambda t: t["spliced"].append("WeaponNope"), "spliced tags not in DE"),
         (lambda t: t["types"]["Rifle"].update(unveiled="/Nope"), "not in DE"),
         (lambda t: t["shapes"][0].update(curse_factor=0.5), "rivens.json"),
+        (lambda t: t.update(max_rank=9), "does not match max_rank"),
     ],
 )
 def test_bad_rows_stop_the_refresh(paths: Paths, change: Any, error: str) -> None:

@@ -29,6 +29,7 @@
  ],
  "types": [
   {
+   "base_drain": 10,
    "compat_class": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
    "compatibility_tags": [],
    "incompatibility_tags": [
@@ -652,6 +653,7 @@
    ]
   },
   {
+   "base_drain": 10,
    "compat_class": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
    "compatibility_tags": [],
    "incompatibility_tags": [
@@ -1275,6 +1277,7 @@
    ]
   },
   {
+   "base_drain": 10,
    "compat_class": "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
    "compatibility_tags": [],
    "incompatibility_tags": [

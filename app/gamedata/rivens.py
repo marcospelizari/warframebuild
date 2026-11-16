@@ -20,6 +20,7 @@ class RivenType(Model):
     """One riven type (Rifle, Shotgun, Pistol): the guns it fits use these traits."""
 
     name: str
+    base_drain: int  # the unveiled riven's, before rank (export-plus)
     compat_class: str | None  # export-plus class of the veiled riven (mod compatibility)
     compatibility_tags: list[str] | None
     incompatibility_tags: list[str] | None

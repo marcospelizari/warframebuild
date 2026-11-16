@@ -95,3 +95,15 @@ def test_solver_equals_brute_force(seed: int) -> None:
     layout: Layout | None = solve(mods, None, built_in, None, cap)
     expected = _brute(mods, built_in, cap)
     assert (None if layout is None else (layout.forma, layout.used)) == expected
+
+
+def test_a_piece_without_polarity_never_halves_and_gets_no_forma() -> None:
+    """A riven advised without a polarity (G95): full drain unpolarized, a quarter more in a
+    polarized slot (an Aura-style ANY slot too), and no forma is ever spent on it."""
+    assert drain(18, None, None) == 18
+    assert drain(18, Polarity.MADURAI, None) == 18 + 5
+    assert drain(18, Polarity.ANY, None) == 18 + 5
+    layout = solve([Piece(None, 18)], None, [], None, capacity(40))
+    assert layout is not None
+    assert (layout.forma, layout.regular[0].polarity, layout.regular[0].drain) == (0, None, 18)
+    assert solve([Piece(None, 18)], None, [], None, 17) is None  # never halved by a forma

@@ -155,7 +155,7 @@ class Mod(Model):
     name: str
     category: Category
     compat_name: str
-    polarity: Polarity
+    polarity: Polarity | None  # None: a riven advised without a polarity (G95)
     rarity: str
     base_drain: int  # negative for some mods that add capacity
     fusion_limit: Annotated[int, Field(ge=0)]

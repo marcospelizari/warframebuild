@@ -79,6 +79,7 @@ class ExportPlus:
     mod_tags: dict[str, ModTags]
     mod_compat: dict[str, str]  # uniqueName -> compat: the weapon class or gun it fits
     starter_mods: frozenset[str]  # isStarter: low-rank starter copies
+    mod_drain: dict[str, tuple[int, int]]  # uniqueName -> (baseDrain, fusionLimit)
 
 
 def scan(raw_dir: Path) -> list[SourceFile]:
@@ -105,6 +106,11 @@ def load(raw_dir: Path) -> ExportPlus:
         },
         mod_compat=_paths(upgrades, "compat"),
         starter_mods=frozenset(u for u, m in upgrades.items() if m.get("isStarter") is True),
+        mod_drain={
+            u: (m["baseDrain"], m["fusionLimit"])
+            for u, m in upgrades.items()
+            if isinstance(m.get("baseDrain"), int) and isinstance(m.get("fusionLimit"), int)
+        },
     )
 
 

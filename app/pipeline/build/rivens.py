@@ -38,9 +38,16 @@ def build(
         if unknown:
             raise RefreshError(f"reference/{FILE} {name}: spliced tags not in DE: {unknown}")
         tags = plus.mod_tags.get(veiled["uniqueName"])
+        drain = plus.mod_drain.get(unveiled["uniqueName"])
+        if drain is None or drain[1] != table["max_rank"]:
+            raise RefreshError(
+                f"reference/{FILE} {name}: export-plus drain/rank {drain} does not match "
+                f"max_rank {table['max_rank']}"
+            )
         types.append(
             RivenType(
                 name=name,
+                base_drain=drain[0],
                 compat_class=plus.mod_compat.get(veiled["uniqueName"]),
                 compatibility_tags=known(tags.compatibility, name) if tags else None,
                 incompatibility_tags=known(tags.incompatibility, name) if tags else None,

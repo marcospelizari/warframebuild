@@ -26,9 +26,12 @@ def forma_layout(weapon: Weapon, mods: Sequence[Mod], exilus: Mod | None) -> Lay
 
 def fits(weapon: Weapon, mods: Sequence[Mod], exilus: Mod | None) -> bool:
     """Some forma layout fits: forma can match every slot (no gun mod is Umbra), so the
-    least drain is each mod at half, rounded up (G84)."""
+    least drain is each mod at half, rounded up (G84); a mod without polarity at full."""
     equipped = [*mods, *([exilus] if exilus else [])]
-    return sum(math.ceil(piece(m).drain / 2) for m in equipped) <= capacity(weapon.max_rank)
+    least = (piece(m) for m in equipped)
+    return sum(math.ceil(p.drain / 2) if p.polarity else p.drain for p in least) <= capacity(
+        weapon.max_rank
+    )
 
 
 def stored_forma(layout: Layout | None) -> Forma | None:

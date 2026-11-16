@@ -53,7 +53,7 @@ def _mod_list(data: GameData, gun: Weapon, img_dir: Path) -> ModList:
             ModItem(
                 unique_name=m.unique_name,
                 name=m.name,
-                polarity=m.polarity,
+                polarity=m.polarity or "",  # data mods always have one; rivens are advice
                 rarity=m.rarity,
                 rank=m.fusion_limit,
                 drain=m.base_drain + m.fusion_limit,

@@ -95,7 +95,7 @@ def pool(weapon: Weapon, mods: Iterable[Mod], sets: Iterable[ModSet], primer: bo
                 m.effects.model_dump_json(),
                 ",".join(m.compatibility_tags or []),
                 ",".join(m.incompatibility_tags or []),
-                m.polarity,
+                m.polarity or "",
                 str(m.exilus),
             )
         )

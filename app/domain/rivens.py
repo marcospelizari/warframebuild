@@ -1,4 +1,6 @@
-"""Riven trait values (saved Riven_Mods:997-1016, PLAN G95)."""
+"""Riven trait values (saved Riven_Mods:997-1019, PLAN G95)."""
+
+from app.domain.effects import Effect, Stat
 
 
 def trait_value(
@@ -12,3 +14,16 @@ def trait_value(
     """`v = b x scale x (rank + 1) x disposition x factor x roll`; `roll` 0.9-1.1 (1: the
     average roll). A curse has a negative `factor`, so its value is negative."""
     return coefficient * scale * (rank + 1) * disposition * factor * roll
+
+
+def at_value(unit: Effect, value: float) -> Effect:
+    """An effect parsed at one unit of value (+100%, faction x2) at `value`: percentages
+    scale with it, faction damage is x(1 + value) (Riven_Mods:1019)."""
+    if unit.stat == Stat.FACTION_DAMAGE:
+        return unit.model_copy(update={"value": 1 + value * (unit.value - 1)})
+    return unit.model_copy(
+        update={
+            "value": unit.value * value,
+            "class_values": {k: v * value for k, v in unit.class_values.items()},
+        }
+    )

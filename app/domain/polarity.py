@@ -23,11 +23,12 @@ class Polarity(StrEnum):
     ANY = "any"  # matches every polarity but Umbra (Polarity:17-18)
 
 
-def matches(slot: Polarity, mod: Polarity) -> bool:
-    return slot == mod or slot == Polarity.ANY
+def matches(slot: Polarity, mod: Polarity | None) -> bool:
+    """`mod` None: a mod counted without a polarity (a riven, G95) matches no slot."""
+    return mod is not None and (slot == mod or slot == Polarity.ANY)
 
 
-def drain(base: int, slot: Polarity | None, mod: Polarity) -> int:
+def drain(base: int, slot: Polarity | None, mod: Polarity | None) -> int:
     """Drain of a mod with drain `base` (at its rank) in a slot of polarity `slot`."""
     if slot is None:
         return base
@@ -43,7 +44,7 @@ def capacity(max_rank: int) -> int:
 
 @dataclass(frozen=True)
 class Piece:
-    polarity: Polarity
+    polarity: Polarity | None  # None: matches no slot, never given a forma (G95)
     drain: int  # at max rank, before polarity
 
 
@@ -92,7 +93,7 @@ def _exilus_options(piece: Piece | None, built_in: Polarity | None) -> list[Slot
     if piece is None:
         return [None]
     keep = Slot(built_in, False, drain(piece.drain, built_in, piece.polarity))
-    if built_in is not None and matches(built_in, piece.polarity):
+    if piece.polarity is None or (built_in is not None and matches(built_in, piece.polarity)):
         return [keep]
     return [keep, Slot(piece.polarity, True, drain(piece.drain, piece.polarity, piece.polarity))]
 
@@ -109,13 +110,15 @@ def _regular_options(mods: list[Piece], built_in: list[Polarity]) -> list[list[S
             left.remove(own)
             slots[i] = Slot(own, False, drain(mods[i].drain, own, mods[i].polarity))
     open_ = [i for i in range(len(mods)) if slots[i] is None]
+    formable = [i for i in open_ if mods[i].polarity is not None]
     spare = REGULAR_SLOTS - len(mods)
     out = []
-    for n in range(len(open_) + 1):
-        for formed in combinations(open_, n):
+    for n in range(len(formable) + 1):
+        for formed in combinations(formable, n):
             row = list(slots)
             for i in formed:
                 p = mods[i].polarity
+                assert p is not None
                 row[i] = Slot(p, True, drain(mods[i].drain, p, p))
             excess = left[spare:]  # built-ins not parked in empty slots
             excess = excess[len(formed) :]  # replaced by the forma'd mods

@@ -210,11 +210,24 @@ def _search(
     def score(
         regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
     ) -> tuple[float, float]:
-        if not forma.fits(weapon, regular, exilus):
-            return 0.0, 0.0  # over capacity with any forma (Q6): never chosen
-        return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))
+        return scored(data, weapon, objective, regular, exilus, picks, bonus)
 
     return search(mods, score, budget, choices(data, weapon), starts)
+
+
+def scored(
+    data: GameData,
+    weapon: Weapon,
+    objective: Ranked,
+    regular: list[Mod],
+    exilus: Mod | None,
+    picks: Sequence[Option],
+    bonus: DamageType | None,
+) -> tuple[float, float]:
+    """One build in slot order; over capacity with any forma (Q6) scores 0, never chosen."""
+    if not forma.fits(weapon, regular, exilus):
+        return 0.0, 0.0
+    return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))
 
 
 def _bane(m: Mod) -> bool:
