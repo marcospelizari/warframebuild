@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from app.domain.conditions import (
     HEAD_HIT,
     HEAD_KILL,
-    KILL,
     NEVER,
     first_shot_share,
     reload_uptime,
@@ -27,7 +26,7 @@ from app.domain.hit import Bonus
 from app.domain.stats import value_for
 from app.gamedata.models import Effects
 from app.optimize.head import head_args
-from app.optimize.loadout import Loadout
+from app.optimize.shooter import Shooter
 from app.optimize.shot import Shot, own_procs
 
 
@@ -66,7 +65,7 @@ class Resolved:
     inactive: tuple[str, ...]  # entries with an effect whose condition a fight never meets
 
 
-def resolve(lo: Loadout, on_head: bool) -> Resolved:
+def resolve(lo: Shooter, on_head: bool) -> Resolved:
     """`on_head`: the shots land on a headshot spot (forms aimed at heads only)."""
     entries = lo.aimed() if lo.mark else lo.named
     first = _Pass(lo, on_head, None, entries)
@@ -85,12 +84,13 @@ def resolve(lo: Loadout, on_head: bool) -> Resolved:
 class _Pass:
     def __init__(
         self,
-        lo: Loadout,
+        lo: Shooter,
         on_head: bool,
         rates: Rates | None,
         entries: Sequence[tuple[str, Effects]],
     ) -> None:
         self.lo, self.on_head, self.rates = lo, on_head, rates
+        self.kills = lo.kill_triggers
         self.bonuses: list[Bonus] = []
         self.direct: list[float] = []
         self.forced: list[Effect] = []
@@ -112,7 +112,7 @@ class _Pass:
         self._note(name, e, stacks)
         if stacks <= 0:
             return
-        value = value_at(value_for(e, self.lo.weapon.weapon_type), e.operation, stacks)
+        value = value_at(value_for(e, self.lo.value_class), e.operation, stacks)
         if e.stat == Stat.DIRECT_DAMAGE:
             self.direct.append(value)
         else:
@@ -122,10 +122,10 @@ class _Pass:
         t = e.trigger
         if t == Trigger.ALWAYS:
             return 1.0
+        if t in self.kills:
+            return float(e.max_stacks) if t not in HEAD_KILL or self.lo.mark else 0.0
         if t in NEVER:
             return 0.0
-        if t in KILL:
-            return float(e.max_stacks) if t not in HEAD_KILL or self.lo.mark else 0.0
         if t in HEAD_HIT:
             return float(e.max_stacks) if self.on_head else 0.0
         if self.rates is None:
@@ -144,15 +144,15 @@ class _Pass:
         t = e.trigger
         if t == Trigger.ALWAYS or self.rates is None:
             return
-        if t in KILL and stacks > 0:
+        if t in self.kills and stacks > 0:
             _once(self.needs_kills, name)
         elif (
             t in NEVER
             or (t in HEAD_HIT and not self.on_head)
-            or (t in KILL and self.lo.mark is None)
+            or (t in self.kills and self.lo.mark is None)
         ):
             _once(self.inactive, name)
-        elif t not in KILL | HEAD_HIT | {Trigger.ON_NONCRIT} and all(
+        elif t not in self.kills | HEAD_HIT | {Trigger.ON_NONCRIT} and all(
             n != name for n, _, _ in self.held
         ):
             self.held.append((name, stacks, e.max_stacks))
@@ -163,7 +163,7 @@ def _once(names: list[str], name: str) -> None:
         names.append(name)
 
 
-def _rates(lo: Loadout, shot: Shot, on_head: bool) -> Rates:
+def _rates(lo: Shooter, shot: Shot, on_head: bool) -> Rates:
     shots = shot.rate * shooting_share(shot.firing, shot.rate)
     hits, crits, plain = [], [], []
     procs: dict[DamageType, float] = {}

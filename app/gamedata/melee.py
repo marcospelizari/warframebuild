@@ -7,7 +7,7 @@ from pydantic import Field
 
 from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
-from app.gamedata.models import BonusElement, Fraction, Model, NonNegative
+from app.gamedata.models import BonusElement, Fraction, ModCategory, Model, NonNegative
 
 Positive = Annotated[float, Field(gt=0)]
 
@@ -36,3 +36,12 @@ class MeleeWeapon(Model):
     bonus_element: BonusElement | None  # Kuva / Tenet / Coda melee
     incarnon: bool  # Incarnon form not calculated yet (G96)
     texture_location: str | None
+
+    @property
+    def mod_category(self) -> ModCategory:
+        return ModCategory.MELEE
+
+    @property
+    def weapon_type(self) -> str:
+        """WFCD type, for an arcane's slot limit (no melee arcane has one)."""
+        return "Melee"

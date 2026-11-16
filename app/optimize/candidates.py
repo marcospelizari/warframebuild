@@ -1,12 +1,12 @@
 """Mods the search may pick for one gun (PLAN R6, G47, G56)."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Protocol
 
 from app.domain import compatibility
 from app.domain.effects import Stat, Support
-from app.gamedata.models import Arcane, Effects, Mod, ModSet, Weapon
+from app.gamedata.models import Arcane, BonusElement, Effects, Mod, ModCategory, ModSet, Weapon
 from app.gamedata.store import GameData
 
 
@@ -23,8 +23,30 @@ def _primer_only(m: Mod) -> bool:
     return bool(m.effects.effects) and all(e.stat in PRIMER_ONLY for e in m.effects.effects)
 
 
-def fits(weapon: Weapon, m: Mod) -> bool:
-    """The mod can be equipped on the gun: same category, class and tags (G56, G82)."""
+class Slotted(Protocol):
+    """A weapon that takes mods and an arcane: a gun or a melee weapon."""
+
+    @property
+    def name(self) -> str: ...
+
+    @property
+    def weapon_type(self) -> str: ...  # an arcane's slot limit
+
+    @property
+    def mod_category(self) -> ModCategory: ...
+
+    @property
+    def mod_classes(self) -> Sequence[str]: ...
+
+    @property
+    def compatibility_tags(self) -> Sequence[str] | None: ...
+
+    @property
+    def bonus_element(self) -> BonusElement | None: ...
+
+
+def fits(weapon: Slotted, m: Mod) -> bool:
+    """The mod can be equipped on the weapon: same category, class and tags (G56, G82)."""
     return m.category == weapon.mod_category and compatibility.fits(
         weapon.mod_classes,
         weapon.compatibility_tags,
@@ -58,7 +80,7 @@ def unmodelled(data: GameData, weapon: Weapon) -> list[Unmodelled]:
     ]
 
 
-def arcane_fits(weapon: Weapon, a: Arcane) -> bool:
+def arcane_fits(weapon: Slotted, a: Arcane) -> bool:
     return a.category == weapon.mod_category and a.weapon_type in (None, weapon.weapon_type)
 
 

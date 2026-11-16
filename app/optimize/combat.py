@@ -21,7 +21,7 @@ from app.domain.headshot import Head
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.conditions import Resolved, resolve
-from app.optimize.loadout import Loadout
+from app.optimize.shooter import Shooter
 from app.optimize.timeline import Timeline
 
 
@@ -44,13 +44,13 @@ class Combat:
         return math.fsum(r.outcome.overkill for r in self.enemies) / max(1, len(self.enemies))
 
 
-def timeline(lo: Loadout, enemy: Enemy, rules: StatusRules) -> list[Event]:
+def timeline(lo: Shooter, enemy: Enemy, rules: StatusRules) -> list[Event]:
     """Damage events of `lo` against `enemy` (before its faction modifiers and defences)."""
     head, bane = _key(lo, enemy)
     return Timeline(lo, resolve(lo, head is not None), head, bane, rules).events()
 
 
-def _key(lo: Loadout, enemy: Enemy) -> tuple[Head | None, Faction | None]:
+def _key(lo: Shooter, enemy: Enemy) -> tuple[Head | None, Faction | None]:
     head = enemy.head if lo.mark is not None else None
     return (Head(head.multiplier, head.critical) if head else None, enemy.bane)
 
@@ -72,7 +72,7 @@ class Horizon:
 
 
 def combat(
-    lo: Loadout,
+    lo: Shooter,
     enemies: list[Enemy],
     factions: list[FactionModifiers],
     rules: StatusRules,

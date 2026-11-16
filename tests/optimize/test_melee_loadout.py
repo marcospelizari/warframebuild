@@ -1,0 +1,108 @@
+import math
+
+import pytest
+
+from app.domain.effects import DamageType, Faction
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.models import Mod
+from app.gamedata.store import GameData
+from app.optimize.conditions import resolve
+from app.optimize.loadout import BuildError
+from app.optimize.melee_loadout import melee_loadout
+
+
+def _weapon(data: GameData, name: str) -> MeleeWeapon:
+    return next(w for w in data.melee if w.name == name)
+
+
+def _mods(data: GameData, *names: str) -> list[Mod]:
+    by_name = {m.name: m for m in data.mods.mods}
+    return [by_name[n] for n in names]
+
+
+def test_unmodded_hit_is_the_weapon_s_normal_attack(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Skana Prime")
+    lo = melee_loadout(w, [])
+    shot = lo.shot(lo.body_bonuses())
+    hit = shot.hits[0]
+    assert hit.multishot == 1
+    assert hit.base_total == pytest.approx(math.fsum(w.damage.values()))
+    assert hit.critical_chance == pytest.approx(w.critical_chance)
+    assert shot.rate == pytest.approx(w.attack_speed)
+    assert shot.magazine is None
+
+
+def test_pressure_point_raises_base_damage(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Skana Prime")
+    plain = melee_loadout(w, [])
+    modded = melee_loadout(w, _mods(gamedata, "Pressure Point"))
+    before = plain.shot(plain.body_bonuses()).hits[0].modded_base
+    after = modded.shot(modded.body_bonuses()).hits[0].modded_base
+    assert after == pytest.approx(before * 2.2)  # +120% Melee Damage
+
+
+def test_fury_raises_attack_speed(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Glaive Prime")
+    lo = melee_loadout(w, _mods(gamedata, "Fury"))
+    assert lo.shot(lo.body_bonuses()).rate == pytest.approx(w.attack_speed * 1.3)
+
+
+def test_element_mod_adds_its_element(gamedata: GameData) -> None:
+    lo = melee_loadout(_weapon(gamedata, "Skana Prime"), _mods(gamedata, "Molten Impact"))
+    hit = lo.shot(lo.body_bonuses()).hits[0]
+    assert hit.damage[DamageType.HEAT] == pytest.approx(0.9 * hit.base_total, rel=0.02)
+
+
+def test_two_elements_combine_in_slot_order(gamedata: GameData) -> None:
+    lo = melee_loadout(
+        _weapon(gamedata, "Skana Prime"), _mods(gamedata, "Molten Impact", "North Wind")
+    )
+    hit = lo.shot(lo.body_bonuses()).hits[0]
+    assert DamageType.BLAST in hit.damage  # Heat + Cold
+    assert DamageType.HEAT not in hit.damage
+
+
+def test_tenet_bonus_element_adds_damage(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Tenet Exec")
+    plain = melee_loadout(w, [])
+    bonus = melee_loadout(w, [], bonus=DamageType.HEAT)
+    assert bonus.bonus_element == (DamageType.HEAT, 0.6)
+    hit = bonus.shot(bonus.body_bonuses()).hits[0]
+    base = plain.shot(plain.body_bonuses()).hits[0]
+    assert hit.damage[DamageType.HEAT] == pytest.approx(0.6 * base.base_total, rel=0.02)
+    with pytest.raises(BuildError, match="has no heat bonus"):
+        melee_loadout(_weapon(gamedata, "Skana Prime"), [], bonus=DamageType.HEAT)
+
+
+def test_faction_mod_multiplies_against_its_faction(gamedata: GameData) -> None:
+    lo = melee_loadout(_weapon(gamedata, "Skana Prime"), _mods(gamedata, "Smite Grineer"))
+    hit = lo.shot(lo.body_bonuses()).hits[0]
+    assert hit.faction_multiplier[Faction.GRINEER] == pytest.approx(1.3)
+
+
+def test_build_rules_are_the_gun_rules(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Skana Prime")
+    with pytest.raises(BuildError, match="twice"):
+        melee_loadout(w, _mods(gamedata, "Fury", "Fury"))
+    with pytest.raises(BuildError, match="clash"):
+        melee_loadout(w, _mods(gamedata, "Pressure Point", "Primed Pressure Point"))
+    gun_mod = next(m for m in gamedata.mods.mods if m.name == "Serration")
+    with pytest.raises(BuildError, match="primary mod"):
+        melee_loadout(w, [gun_mod])
+
+
+def test_per_combo_effects_are_left_out(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Skana Prime")
+    lo = melee_loadout(w, _mods(gamedata, "Blood Rush"))
+    assert lo.combo_only == ["Blood Rush"]
+    hit = lo.shot(lo.body_bonuses()).hits[0]
+    assert hit.critical_chance == pytest.approx(w.critical_chance)
+
+
+def test_melee_kill_stacks_count_at_max(gamedata: GameData) -> None:
+    """Berserker Fury (+35% attack speed per melee kill, 2 stacks): kills of the swing are
+    melee kills, at max stacks as gun kill stacks (G78)."""
+    w = _weapon(gamedata, "Skana Prime")
+    res = resolve(melee_loadout(w, _mods(gamedata, "Berserker Fury")), False)
+    assert res.needs_kills == ("Berserker Fury",)
+    assert res.shot.rate == pytest.approx(w.attack_speed * 1.7)

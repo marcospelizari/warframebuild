@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from app.domain import families
+from app.domain.conditions import KILL
 from app.domain.effects import DamageType, Trigger
 from app.domain.elements import ELEMENTS
 from app.domain.hit import AttackStats, Bonus
@@ -23,7 +24,7 @@ from app.gamedata.models import (
     Perk,
     Weapon,
 )
-from app.optimize.candidates import arcane_fits, fits
+from app.optimize.candidates import Slotted, arcane_fits, fits
 from app.optimize.head import HEAD_TRIGGERS
 from app.optimize.shot import Form, Shot, shot
 
@@ -38,7 +39,7 @@ class BuildError(ValueError):
 
 
 def check(
-    weapon: Weapon,
+    weapon: Slotted,
     mods: Sequence[Mod],
     bonus: DamageType | None,
     arcane: Arcane | None = None,
@@ -79,23 +80,24 @@ def check(
 
 
 def bonuses(
-    weapon: Weapon,
+    value_class: str,
     entries: Sequence[Effects],
     *,
     aiming: bool = False,
     triggers: frozenset[Trigger] = frozenset(),
 ) -> list[Bonus]:
     """Effects in slot order, max rank (Q33). By default unconditional and hip-fire: what the
-    arsenal shows. `triggers`: conditions counted as met, their effects at max stacks (R2)."""
+    arsenal shows. `triggers`: conditions counted as met, their effects at max stacks (R2);
+    `value_class`: the `Effect.class_values` key (the gun's WFCD type)."""
     out: list[Bonus] = []
     for entry in entries:
         for e in entry.effects:
             if e.while_aiming and not aiming:
                 continue
             if e.trigger == Trigger.ALWAYS:
-                out.append((e, value_for(e, weapon.weapon_type)))
+                out.append((e, value_for(e, value_class)))
             elif e.trigger in triggers:
-                out.append((e, value_for(e, weapon.weapon_type, e.max_stacks)))
+                out.append((e, value_for(e, value_class, e.max_stacks)))
     return out
 
 
@@ -173,8 +175,24 @@ class Loadout:
     sets: list[str]  # mod set entries in `named`
     note: str | None  # main_attack.json limit for this form
 
+    @property
+    def value_class(self) -> str:
+        return self.weapon.weapon_type
+
+    @property
+    def kill_triggers(self) -> frozenset[Trigger]:
+        return KILL
+
+    @property
+    def beam_ramp_start(self) -> float | None:
+        return self.weapon.beam_ramp_start
+
+    @property
+    def sniper_combo_min(self) -> int | None:
+        return self.weapon.sniper_combo_min
+
     def body_bonuses(self) -> list[Bonus]:
-        return bonuses(self.weapon, [e for _, e in self.named])
+        return bonuses(self.value_class, [e for _, e in self.named])
 
     def aimed(self) -> list[tuple[str, Effects]]:
         """Entries counted on a form aimed at heads: + the sniper's highest zoom."""
@@ -184,7 +202,7 @@ class Loadout:
     def head_bonuses(self, triggered: bool) -> list[Bonus]:
         entries = [e for _, e in self.aimed()]
         triggers = HEAD_TRIGGERS if triggered else frozenset()
-        return bonuses(self.weapon, entries, aiming=True, triggers=triggers)
+        return bonuses(self.value_class, entries, aiming=True, triggers=triggers)
 
     def shot(self, b: list[Bonus]) -> Shot:
         return shot(self.weapon, self.parts, self.no_multishot, b, self.bonus_element, self.form)

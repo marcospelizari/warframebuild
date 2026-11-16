@@ -31,8 +31,8 @@ from app.domain.status import (
 from app.domain.status_rules import StatusRules
 from app.optimize.conditions import Resolved
 from app.optimize.head import AOE, head_args
-from app.optimize.loadout import Loadout
 from app.optimize.procs import part_procs
+from app.optimize.shooter import Shooter
 
 HEAT = DamageType.HEAT
 TIME_EPS = 1e-6  # s
@@ -48,7 +48,7 @@ class Debuffs:
 
 @dataclass
 class Timeline:
-    lo: Loadout
+    lo: Shooter
     res: Resolved
     head: Head | None
     bane: Faction | None
@@ -88,7 +88,7 @@ class Timeline:
             return []
         hits, parts = self.shot.hits, self.lo.parts
         first = self.lo.parts[0][1]
-        ramp = first.beam_ramp_start if first else self.lo.weapon.beam_ramp_start
+        ramp = first.beam_ramp_start if first else self.lo.beam_ramp_start
         level, last = ramp or 1.0, 0.0  # beam damage share; time of the previous shot
         interval = 1 / self.shot.rate
         duration, procs = self.duration, self.procs
@@ -173,7 +173,7 @@ class Timeline:
         return out
 
     def _combo(self, hits: float) -> float:
-        minimum = self.lo.weapon.sniper_combo_min
+        minimum = self.lo.sniper_combo_min
         if not minimum or self.lo.mark is None:
             return 1.0  # sniper combo builds only while scoped (Sniper_Rifle)
         return sniper_combo_multiplier(math.floor(hits + 1e-9), minimum)

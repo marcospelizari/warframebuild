@@ -121,6 +121,13 @@ def test_the_real_gun_search_closure_leaves_out_api_and_pipeline() -> None:
     assert not closure & {"api", "pipeline", "parse", "cli.py"}
 
 
+def test_melee_mechanics_stay_outside_the_gun_search_closure() -> None:
+    closure = gamedata_release._closure(gamedata_release.APP, gamedata_release.GUN_SEARCH)
+    melee = {gamedata_release.APP / "optimize" / f for f in ("melee_loadout.py", "melee_combat.py")}
+    assert all(p.exists() for p in melee)
+    assert not closure & melee
+
+
 def test_same_key_again_replaces_the_release_in_place(tmp_path: Path) -> None:
     gamedata, reference = _sources(tmp_path)
     releases = tmp_path / "releases"
