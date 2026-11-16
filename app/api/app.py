@@ -44,7 +44,7 @@ NOT_PAGES = frozenset({"api", "img", "assets"})
 class Health(BaseModel):
     status: str
     version: str
-    release: str | None  # the release served; None: no builds (503 on /builds)
+    release: str | None  # the release served; None: no builds (503 here and on /builds)
 
 
 class SpaFiles(StaticFiles):
@@ -124,11 +124,16 @@ def create_app(
     app.include_router(updates.router)
     app.include_router(sitemap.router)
 
-    @app.get("/api/health")
-    def health() -> Health:
+    @app.get("/api/health", responses={503: {"model": Health}})
+    def health(response: Response) -> Health:
+        """503 `degraded` while no release is served: every /builds answer is a 503 then."""
         current = app.state.served.release if app.state.served else None
+        if current is None:
+            response.status_code = 503
         return Health(
-            status="ok", version=version("warframebuild"), release=current.id if current else None
+            status="ok" if current else "degraded",
+            version=version("warframebuild"),
+            release=current.id if current else None,
         )
 
     if web_dist.is_dir():

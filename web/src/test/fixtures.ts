@@ -167,6 +167,7 @@ const gun = (slug: string, name: string, extra: Partial<WeaponItem> = {}): Weapo
 
 export const weaponList: WeaponList = {
   dataset_hash: "h",
+  level: 120,
   weapons: [
     gun("soma-prime", "Soma Prime", { incarnon: true, image: "/img/weapons/soma-prime.png" }),
     gun("soma", "Soma"),

@@ -45,7 +45,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Health */
+        /**
+         * Health
+         * @description 503 `degraded` while no release is served: every /builds answer is a 503 then.
+         */
         get: operations["health_api_health_get"];
         put?: never;
         post?: never;
@@ -424,6 +427,8 @@ export interface components {
             support_before: components["schemas"]["Support"] | null;
             /** Unparsed */
             unparsed: string[];
+            /** Unparsed Before */
+            unparsed_before?: string[];
         };
         /** ExcludedWeapon */
         ExcludedWeapon: {
@@ -818,6 +823,8 @@ export interface components {
             dataset_hash: string;
             /** Excluded */
             excluded: components["schemas"]["ExcludedWeapon"][];
+            /** Level */
+            level: number;
             /** Weapons */
             weapons: components["schemas"]["WeaponItem"][];
         };
@@ -940,6 +947,15 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -29,7 +29,7 @@ def tier_list(data: GameData, release: Release, category: Category) -> bytes:
         release=release.id,
         category=category,
         fastest=fastest,
-        level=max(e.level for e in data.enemies),
+        level=data.enemy_level,
         factions=len({e.faction for e in data.enemies}),
         tiers=[
             Tier(name=name, up_to=None if math.isinf(top) else top, guns=by_tier[name])

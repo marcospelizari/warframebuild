@@ -73,3 +73,9 @@ test("secondary tab and tile text", async () => {
   expect(screen.getByText("1 of 1 secondaries")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Lex Prime/ })).toHaveTextContent("Pistol, MR 8");
 });
+
+test("the intro takes the enemy level from the data", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ ...weaponList, level: 130 }))));
+  renderPage(Home);
+  expect(await screen.findByText(/tested against level 130 Steel Path enemies/)).toBeInTheDocument();
+});

@@ -19,8 +19,9 @@ export function Home() {
             <span className={u.orn} aria-hidden="true" />
           </div>
           <p className="mt-3 mb-6 max-w-[60ch] text-base leading-relaxed text-soft">
-            Calculated mod builds for primaries and secondaries, tested against level 120 Steel Path
-            enemies. Worth checking in your arsenal.
+            Calculated mod builds for primaries and secondaries, tested against
+            {list.data ? ` level ${list.data.level}` : ""} Steel Path enemies. Worth checking in
+            your arsenal.
           </p>
           <GunSearch list={list.data} />
         </div>

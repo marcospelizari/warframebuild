@@ -55,6 +55,11 @@ class GameData:
         return {w.slug: w for w in self.weapons}
 
     @cached_property
+    def enemy_level(self) -> int:
+        """The level builds are scored at (the highest of the scored enemies)."""
+        return max(e.level for e in self.enemies)
+
+    @cached_property
     def incarnon_by_id(self) -> dict[str, Incarnon]:
         return {i.unique_name: i for i in self.incarnon}
 

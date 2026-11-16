@@ -186,9 +186,13 @@ def summary(u: Update) -> list[str]:
         out.append("Builds changed by our calculation, not by the game.")
     for kind, word in _KIND_WORDS.items():
         for change in (Change.CHANGED, Change.NEW, Change.REMOVED):
-            found = [c.name for c in u.entries if c.kind == kind and c.change == change]
+            of_kind = [c for c in u.entries if c.kind == kind and c.change == change]
+            found = [c.name for c in of_kind if c.text_changed]
             if found:
                 out.append(_sentence(found, word, change))
+    parsing = [c.name for c in u.entries if not c.text_changed]
+    if parsing:
+        out.append(f"Same game text, now read differently by our calculator: {_list(parsing)}.")
     stats = [g.name for g in u.guns if g.stats_changed]
     if stats:
         out.append(f"{_count(len(stats), 'gun')} with changed stats: {_list(stats)}.")

@@ -115,7 +115,7 @@ def test_unloadable_release_serves_gamedata_without_builds(tmp_path: Path, relea
     assert folder is not None
     (folder / "gamedata/meta.json").write_text('{"schema_version": 0}')
     with TestClient(create_app(web_dist=tmp_path, releases=broken)) as client:
-        assert client.get("/api/health").status_code == 200
+        assert client.get("/api/health").status_code == 503
         response = client.get("/api/weapons/soma-prime/builds")
         assert (response.status_code, response.json()["code"]) == (503, "no_release")
 
@@ -134,7 +134,9 @@ def test_release_from_other_calculator_code_is_not_served(tmp_path: Path, releas
         response = client.get("/api/weapons/soma-prime/builds")
         assert (response.status_code, response.json()["code"]) == (503, "no_release")
     with TestClient(create_app(web_dist=tmp_path, releases=releases)) as client:
-        assert client.get("/api/health").json()["release"] == current(releases).name  # type: ignore[union-attr]
+        health = client.get("/api/health")
+        assert health.status_code == 200 and health.json()["status"] == "ok"
+        assert health.json()["release"] == current(releases).name  # type: ignore[union-attr]
 
 
 def test_pruned_release_answers_503(tmp_path: Path, gamedata: GameData, releases: Path) -> None:

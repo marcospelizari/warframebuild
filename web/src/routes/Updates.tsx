@@ -137,8 +137,15 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function EntryRow({ entry }: { entry: EntryChange }) {
-  const removed = entry.before.filter((line) => !entry.after.includes(line));
-  const added = entry.after.filter((line) => !entry.before.includes(line));
+  // Same game text: only our reading of it changed, so compare what is not calculated.
+  const parsing =
+    entry.change === "changed" &&
+    entry.before.join("\n") === entry.after.join("\n");
+  const [before, after] = parsing
+    ? [entry.unparsed_before ?? [], entry.unparsed]
+    : [entry.before, entry.after];
+  const removed = before.filter((line) => !after.includes(line));
+  const added = after.filter((line) => !before.includes(line));
   const support =
     entry.support_before &&
     entry.support_after &&
@@ -155,6 +162,11 @@ function EntryRow({ entry }: { entry: EntryChange }) {
         </span>
         {support && <span className={u.tag}>{support}</span>}
       </p>
+      {parsing && (
+        <p className="m-0 mt-1.5 text-[13px] text-muted">
+          Game text unchanged. Lines our calculator does not calculate:
+        </p>
+      )}
       <ul className="m-0 mt-1.5 list-none p-0 font-game text-[14px] leading-relaxed">
         {removed.map((line) => (
           <li key={`-${line}`} className="text-[#ff9a7a]">
@@ -171,7 +183,7 @@ function EntryRow({ entry }: { entry: EntryChange }) {
           </li>
         ))}
       </ul>
-      {entry.unparsed.length > 0 && (
+      {!parsing && entry.unparsed.length > 0 && (
         <p className="m-0 mt-1.5 text-[13px] text-muted">
           Not calculated: {entry.unparsed.join("; ")}
         </p>

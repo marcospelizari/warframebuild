@@ -61,6 +61,7 @@ test("tiers with guns are shown best first with their ranges, marks and kill tim
   expect(within(bands[2]!).getByRole("link", { name: /Soma/ })).toHaveTextContent("10 s limit");
   expect(screen.getByText("Soma Prime, 0.4 s average kill")).toBeInTheDocument();
   expect(screen.getByText("level 120 Steel Path, 8 factions")).toBeInTheDocument();
+  expect(screen.getByText(/from the best build found/)).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith("/api/tiers/primary");
   expect(document.title).toBe("Primary tier list | warframeBuild");
 });

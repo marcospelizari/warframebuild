@@ -27,6 +27,7 @@ class ExcludedWeapon(ApiModel):
 
 class WeaponList(ApiModel):
     dataset_hash: str
+    level: int  # the scored enemies' level
     weapons: list[WeaponItem]
     # Guns the tool does not build, with why (G19); filtered by `q` only (no category stored).
     excluded: list[ExcludedWeapon]

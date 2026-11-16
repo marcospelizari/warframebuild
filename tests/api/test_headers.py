@@ -130,5 +130,6 @@ def test_a_public_server_answers_only_its_own_host(tmp_path: Path) -> None:
     app = create_app(web_dist=tmp_path, releases=tmp_path, public_origin="https://example.org")
     client = TestClient(app, base_url="https://evil.test")
     assert client.get("/api/health").status_code == 400
-    assert TestClient(app, base_url="https://example.org").get("/api/health").status_code == 200
-    assert TestClient(app, base_url="http://127.0.0.1:8000").get("/api/health").status_code == 200
+    # Host allowed: 503 only because tmp_path holds no release.
+    assert TestClient(app, base_url="https://example.org").get("/api/health").status_code == 503
+    assert TestClient(app, base_url="http://127.0.0.1:8000").get("/api/health").status_code == 503

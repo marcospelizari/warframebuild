@@ -19,9 +19,7 @@ from app.gamedata.store import GameData
 # web/index.html marks the block this module replaces.
 BLOCK = re.compile(r"<!-- page-meta -->.*?<!-- /page-meta -->", re.DOTALL)
 SITE = "warframeBuild"
-SCORED = "Calculated against level 120 Steel Path enemies."
 PRIMER = "primer"  # /w/<slug>/primer; no faction has this name
-PRIMED = "Statuses that make follow-up hits stronger, against level 120 Steel Path enemies."
 
 router = APIRouter()
 
@@ -44,6 +42,17 @@ def origin(value: str) -> str:
     if not ORIGIN.fullmatch(value):
         raise ValueError(f"public origin must look like https://example.org, got {value!r}")
     return value
+
+
+def _scored(data: GameData) -> str:
+    return f"Calculated against level {data.enemy_level} Steel Path enemies."
+
+
+def _primed(data: GameData) -> str:
+    return (
+        "Statuses that make follow-up hits stronger, "
+        f"against level {data.enemy_level} Steel Path enemies."
+    )
 
 
 def faction_slug(name: str) -> str:
@@ -108,18 +117,19 @@ def weapon_meta(
         )
         return Meta(
             f"{gun.name} build: mods, forma, arcane | {SITE}",
-            f"{line}{SCORED}".strip(),
+            f"{line}{_scored(data)}".strip(),
             f"/w/{gun.slug}",
             image,
         )
     if variant is None:  # no builds to check the faction against: the app explains
-        return Meta(f"{gun.name} build | {SITE}", SCORED, f"/w/{gun.slug}/{faction}", image)
+        return Meta(f"{gun.name} build | {SITE}", _scored(data), f"/w/{gun.slug}/{faction}", image)
     name = next((f for f in variant.factions if faction_slug(f) == faction), None)
     if name is None:
         return None
+    summary = _summary(data, variant.factions[name])
     return Meta(
         f"{gun.name} build against {name} | {SITE}",
-        f"{gun.name} build against {name}: {_summary(data, variant.factions[name])} {SCORED}",
+        f"{gun.name} build against {name}: {summary} {_scored(data)}",
         f"/w/{gun.slug}/{faction}",
         image,
     )
@@ -130,7 +140,9 @@ def _primer_meta(
 ) -> Meta | None:
     """None (a 404): only good primers have a Primer page."""
     if variant is None:
-        return Meta(f"{gun.name} primer build | {SITE}", PRIMED, f"/w/{gun.slug}/{PRIMER}", image)
+        return Meta(
+            f"{gun.name} primer build | {SITE}", _primed(data), f"/w/{gun.slug}/{PRIMER}", image
+        )
     if not good or variant.primer is None or variant.primer_numbers is None:
         return None
     n = variant.primer_numbers
@@ -138,7 +150,7 @@ def _primer_meta(
     line = f"Primes {reach}: follow-up hits do {n.boost:.1f}x damage."
     return Meta(
         f"{gun.name} primer build: status mods | {SITE}",
-        f"{gun.name} primer build: {_summary(data, variant.primer)} {line} {PRIMED}",
+        f"{gun.name} primer build: {_summary(data, variant.primer)} {line} {_primed(data)}",
         f"/w/{gun.slug}/{PRIMER}",
         image,
     )

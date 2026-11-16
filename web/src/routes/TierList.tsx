@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
 import type { Category, Tier, TierList, WeaponItem } from "@/api/client";
 import { getTiers, getWeapons } from "@/api/client";
 import { GunTile } from "@/components/GunTile";
 import u from "@/components/ui.module.css";
 import { trim } from "@/lib/format";
+import { SITE, usePageTitle } from "@/lib/usePageTitle";
 import s from "./TierList.module.css";
 
 const CLASSES: Record<Category, { label: string; plural: string }> = {
@@ -67,11 +67,7 @@ export function TierListPage({ category }: { category: string }) {
     enabled: known !== null,
   });
   const weapons = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
-  useEffect(() => {
-    document.title = known
-      ? `${CLASSES[known].label} tier list | warframeBuild`
-      : "Tier list | warframeBuild";
-  }, [known]);
+  usePageTitle(known ? `${CLASSES[known].label} tier list | ${SITE}` : `Tier list | ${SITE}`);
   const guns = new Map((weapons.data?.weapons ?? []).map((w) => [w.slug, w]));
   const error = tiers.error ?? weapons.error;
   const fastest = tiers.data?.tiers.flatMap((t) => t.guns)[0];
@@ -129,6 +125,10 @@ export function TierListPage({ category }: { category: string }) {
                 </dd>
               </div>
             )}
+            <div>
+              <dt>Best found</dt>
+              <dd>kill times are from the best build found; a faster one may exist</dd>
+            </div>
             <div>
               <dt className={s.mark}>10 s limit</dt>
               <dd>an enemy outlived the 10 s fight: the rank is less certain</dd>
