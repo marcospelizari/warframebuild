@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from app.domain.effects import DamageType, Stat, Support, Trigger
-from app.gamedata.models import Category, Weapon
+from app.gamedata.models import ModCategory, Weapon
 from app.pipeline.build import build
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
@@ -155,12 +155,12 @@ def test_hunter_munitions_text_names_slash(paths: Paths) -> None:
 def test_gun_arcanes_get_their_slot_from_wfcd(paths: Paths) -> None:
     arcanes = {a.name: a for a in build(paths.raw, paths.reference).arcanes}
     assert (arcanes["Primary Merciless"].category, arcanes["Primary Merciless"].weapon_type) == (
-        Category.PRIMARY,
+        ModCategory.PRIMARY,
         None,
     )
-    assert arcanes["Secondary Deadhead"].category == Category.SECONDARY
+    assert arcanes["Secondary Deadhead"].category == ModCategory.SECONDARY
     assert (arcanes["Shotgun Vendetta"].category, arcanes["Shotgun Vendetta"].weapon_type) == (
-        Category.PRIMARY,
+        ModCategory.PRIMARY,
         "Shotgun",
     )
     assert "Arcane Energize" not in arcanes  # Warframe arcane
@@ -240,7 +240,7 @@ def test_mod_keeps_de_description(paths: Paths) -> None:
 def test_untyped_gun_mod_gets_category_from_compat_name(paths: Paths) -> None:
     """Review 4 P2: DE files Sniper Ammo Mutation under type `---`."""
     mods = {m.name: m for m in build(paths.raw, paths.reference).mods}
-    assert mods["Sniper Ammo Mutation"].category == Category.PRIMARY
+    assert mods["Sniper Ammo Mutation"].category == ModCategory.PRIMARY
     assert "/Intermediate/" not in mods["Sniper Ammo Mutation"].unique_name
 
 

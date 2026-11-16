@@ -1,5 +1,5 @@
 {
-  "about": "Which mod classes each gun accepts (G82). A mod fits a gun when its export-plus `compat` is the gun, a gun in its export-plus parentName chain, a class listed here for the chain's root, its category class or the all-weapons class. A gun whose chain root has no row fails the refresh.",
+  "about": "Which mod classes each gun accepts (G82). A mod fits a gun when its export-plus `compat` is the gun, a gun in its export-plus parentName chain, a class listed here for the chain's root, its category class or the all-weapons class. A gun whose chain root has no row fails the refresh; a melee root without a row adds nothing, and instead every player melee mod must fit some melee weapon (G96).",
   "all": {
     "classes": [
       "/Lotus/Types/Game/LotusWeapon"
@@ -21,6 +21,13 @@
       ],
       "source": "Pistol_Mods:1: 'Pistol Mods can be equipped by secondary Pistols, Dual Pistols, Shotgun Sidearms, Crossbows, and Tomes'; :79 a Pistol mod for thrown weapons",
       "verified": "2026-11-10"
+    },
+    "melee": {
+      "classes": [
+        "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+      ],
+      "source": "export-plus: 146 of the 203 DE melee mods have this compat (the player melee base class, absent from melee parent chains); the saved Melee_Mods list (:1) names them melee mods (G96)",
+      "verified": "2026-11-16"
     }
   },
   "roots": {
@@ -179,6 +186,13 @@
       ],
       "source": "Shotgun_Mods:1 (Hek)",
       "verified": "2026-11-10"
+    },
+    "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeapon": {
+      "classes": [
+        "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase"
+      ],
+      "source": "Melee_Mods:389, :695: glaive mods are for thrown weapons such as Glaive, Glaive Prime, Halikar and Kestrel (export-plus compat LotusGlaiveWeaponBase; the glaives' chain root is LotusGlaiveWeapon)",
+      "verified": "2026-11-16"
     }
   }
 }

@@ -1,0 +1,161 @@
+[
+ {
+  "attack_speed": 1.2500001,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "GLAIVES_STANCE"
+  ],
+  "critical_chance": 0.22,
+  "critical_multiplier": 2.0,
+  "damage": {
+   "impact": 24.6,
+   "puncture": 24.6,
+   "slash": 114.8
+  },
+  "follow_through": 0.69999999,
+  "incarnon": false,
+  "mastery_req": 10,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Glaive Prime",
+  "polarities": [
+   "madurai",
+   "naramon"
+  ],
+  "range": 1.25,
+  "riven_disposition": 1.2,
+  "slug": "glaive-prime",
+  "stance_polarity": "naramon",
+  "status_chance": 0.30000001,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GlaivePrime.png!00_0M5UZZL7KiaKACTNDXy48Q",
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
+  "weapon_class": "Glaive"
+ },
+ {
+  "attack_speed": 1.0,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "SWORDS_STANCE"
+  ],
+  "critical_chance": 0.25999999,
+  "critical_multiplier": 2.5999999,
+  "damage": {
+   "impact": 31.500002,
+   "puncture": 31.500002,
+   "slash": 147.0
+  },
+  "follow_through": 0.60000002,
+  "incarnon": true,
+  "mastery_req": 12,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+   "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
+   "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Skana Prime",
+  "polarities": [
+   "madurai",
+   "naramon"
+  ],
+  "range": 2.5,
+  "riven_disposition": 1.2,
+  "slug": "skana-prime",
+  "stance_polarity": "madurai",
+  "status_chance": 0.25999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SkanaPrime.png!00_81M-p+WL77ORyizhuG9dnA",
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
+  "weapon_class": "Sword"
+ },
+ {
+  "attack_speed": 1.0,
+  "bonus_element": {
+   "elements": [
+    "impact",
+    "heat",
+    "cold",
+    "electricity",
+    "toxin",
+    "magnetic",
+    "radiation"
+   ],
+   "max_share": 0.6,
+   "page": "Tenet_Weapons"
+  },
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "HEAVY_BLADE_STANCE"
+  ],
+  "critical_chance": 0.38,
+  "critical_multiplier": 2.4000001,
+  "damage": {
+   "impact": 102.60001,
+   "slash": 87.399994
+  },
+  "follow_through": 0.60000002,
+  "incarnon": false,
+  "mastery_req": 16,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash"
+  ],
+  "name": "Tenet Exec",
+  "polarities": [],
+  "range": 2.8,
+  "riven_disposition": 1.2,
+  "slug": "tenet-exec",
+  "stance_polarity": "madurai",
+  "status_chance": 0.22000003,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBigSlash.png!00_oNWg5mktO5T0-I-tYBSX-A",
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
+  "weapon_class": "Heavy Blade"
+ },
+ {
+  "attack_speed": 1.1666667,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "NIKANAS_STANCE"
+  ],
+  "critical_chance": 0.19,
+  "critical_multiplier": 2.0999999,
+  "damage": {
+   "impact": 26.250002,
+   "puncture": 12.25,
+   "slash": 136.5
+  },
+  "follow_through": 0.69999999,
+  "incarnon": false,
+  "mastery_req": 11,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana"
+  ],
+  "name": "Skiajati",
+  "polarities": [
+   "umbra",
+   "umbra"
+  ],
+  "range": 2.7,
+  "riven_disposition": 1.2,
+  "slug": "skiajati",
+  "stance_polarity": "madurai",
+  "status_chance": 0.30000001,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skiajati.png!00_XuQGxgLZGa6U4p9jAotNZw",
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
+  "weapon_class": "Nikana"
+ }
+]

@@ -149,7 +149,7 @@ class _Context:
         return Mod(
             unique_name=PREFIX + "+".join(f"{r.trait.tag}={r.value:.6g}" for r in rolls),
             name=f"{self.kind.name} Riven",
-            category=self.weapon.category,
+            category=self.weapon.mod_category,
             compat_name=self.kind.name,
             polarity=None,  # capacity is not checked (module docstring)
             rarity="RIVEN",

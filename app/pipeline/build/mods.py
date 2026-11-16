@@ -7,7 +7,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from app.domain.polarity import Polarity
-from app.gamedata.models import Category, Mod, ModSet
+from app.gamedata.models import Mod, ModCategory, ModSet
 from app.pipeline.build.effects import Overrides, set_bonuses
 from app.pipeline.build.families import derive as derive_families
 from app.pipeline.build.inputs import records, require_verified
@@ -138,19 +138,24 @@ def _mod(
     )
 
 
-def _gun_compat(entries: list[dict[str, Any]]) -> dict[str, Category]:
+UNTYPED = "---"  # DE type of a few gun mods (Sniper Ammo Mutation)
+
+
+def _gun_compat(entries: list[dict[str, Any]]) -> dict[str, ModCategory]:
     """Compat names used by typed gun mods of exactly one category (Sniper -> primary)."""
-    seen: defaultdict[str, set[Category]] = defaultdict(set)
+    seen: defaultdict[str, set[ModCategory]] = defaultdict(set)
     for m in entries:
         if m.get("type") in MOD_CATEGORY and m.get("compatName"):
             seen[m["compatName"]].add(MOD_CATEGORY[m["type"]])
     return {name: next(iter(cats)) for name, cats in seen.items() if len(cats) == 1}
 
 
-def _category(m: dict[str, Any], compat: dict[str, Category]) -> Category | None:
+def _category(m: dict[str, Any], compat: dict[str, ModCategory]) -> ModCategory | None:
     """DE `type`, or for an untyped mod (`---`: Sniper Ammo Mutation) its gun compat name."""
     if m.get("type") in MOD_CATEGORY:
         return MOD_CATEGORY[m["type"]]
+    if m.get("type") != UNTYPED:
+        return None  # stances and the rest: not a weapon mod we build with
     return compat.get(m.get("compatName") or "")
 
 

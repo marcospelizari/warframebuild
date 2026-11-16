@@ -7,18 +7,28 @@ from app.pipeline.errors import RefreshError
 
 R = "/Lotus/Upgrades/Mods/Rifle/"
 MODS = [
-    {"uniqueName": R + "WeaponFireIterationsMod", "name": "Split Chamber"},
-    {"uniqueName": R + "WeaponFireIterationsSPMod", "name": "Galvanized Chamber"},
-    {"uniqueName": R + "Expert/WeaponFreezeDamageModExpert", "name": "Primed Cryo Rounds"},
-    {"uniqueName": R + "WeaponFreezeDamageMod", "name": "Cryo Rounds"},
-    {"uniqueName": R + "WeaponDamageAmountMod", "name": "Serration"},
+    {"uniqueName": R + "WeaponFireIterationsMod", "name": "Split Chamber", "_category": "primary"},
+    {
+        "uniqueName": R + "WeaponFireIterationsSPMod",
+        "name": "Galvanized Chamber",
+        "_category": "primary",
+    },
+    {
+        "uniqueName": R + "Expert/WeaponFreezeDamageModExpert",
+        "name": "Primed Cryo Rounds",
+        "_category": "primary",
+    },
+    {"uniqueName": R + "WeaponFreezeDamageMod", "name": "Cryo Rounds", "_category": "primary"},
+    {"uniqueName": R + "WeaponDamageAmountMod", "name": "Serration", "_category": "primary"},
     {
         "uniqueName": "/Lotus/Upgrades/Mods/DualSource/Rifle/SerratedRushMod",
         "name": "Amalgam Serration",
+        "_category": "primary",
     },
     {
         "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteArmamentsMod",
         "name": "Vigilante Armaments",
+        "_category": "primary",
     },
 ]
 
@@ -94,14 +104,27 @@ def test_prefixed_name_ending_with_a_mod_name_is_its_variant() -> None:
     p = "/Lotus/Upgrades/Mods/Pistol/"
     mods = [
         *MODS,
-        {"uniqueName": R + "WeaponPunctureDepthMod", "name": "Metal Auger"},
-        {"uniqueName": R + "ArgonakAmalgamMod", "name": "Amalgam Argonak Metal Auger"},
-        {"uniqueName": R + "InvisibleDamageMod", "name": "Spectral Serration"},
-        {"uniqueName": p + "WeaponPunctureDepthMod", "name": "Seeker"},
-        {"uniqueName": "/Lotus/Upgrades/Mods/Sets/Augur/AugurSeekerMod", "name": "Augur Seeker"},
+        {"uniqueName": R + "WeaponPunctureDepthMod", "name": "Metal Auger", "_category": "primary"},
+        {
+            "uniqueName": R + "ArgonakAmalgamMod",
+            "name": "Amalgam Argonak Metal Auger",
+            "_category": "primary",
+        },
+        {
+            "uniqueName": R + "InvisibleDamageMod",
+            "name": "Spectral Serration",
+            "_category": "primary",
+        },
+        {"uniqueName": p + "WeaponPunctureDepthMod", "name": "Seeker", "_category": "primary"},
+        {
+            "uniqueName": "/Lotus/Upgrades/Mods/Sets/Augur/AugurSeekerMod",
+            "name": "Augur Seeker",
+            "_category": "primary",
+        },
         {
             "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/SweepingSerrationMod",
             "name": "Sweeping Serration",
+            "_category": "primary",
         },
     ]
     families = derive(mods, {})

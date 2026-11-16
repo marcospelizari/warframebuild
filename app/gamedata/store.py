@@ -17,6 +17,7 @@ from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.images import PictureKind, picture_name
+from app.gamedata.melee import MeleeWeapon
 from app.gamedata.meta import Join, Meta
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, ModsFile, Weapon
 from app.gamedata.rivens import Rivens
@@ -34,6 +35,7 @@ DATA_FILES = (
     "archon_shards.json",
     "auras.json",
     "rivens.json",
+    "melee.json",
 )
 
 
@@ -52,6 +54,7 @@ class GameData:
     archon_shards: ArchonShards
     auras: Auras
     rivens: Rivens
+    melee: list[MeleeWeapon]
 
     @cached_property
     def weapon_by_slug(self) -> dict[str, Weapon]:
@@ -123,4 +126,5 @@ def load(gamedata_dir: Path) -> GameData:
         archon_shards=ArchonShards.model_validate_json(payloads["archon_shards.json"]),
         auras=Auras.model_validate_json(payloads["auras.json"]),
         rivens=Rivens.model_validate_json(payloads["rivens.json"]),
+        melee=TypeAdapter(list[MeleeWeapon]).validate_json(payloads["melee.json"]),
     )

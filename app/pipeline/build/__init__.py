@@ -7,6 +7,7 @@ from app.domain.archon_shards import ArchonShards
 from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
+from app.gamedata.melee import MeleeWeapon
 from app.gamedata.meta import Exclusion, Join
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, Weapon
 from app.gamedata.rivens import Rivens
@@ -18,6 +19,7 @@ from app.pipeline.build import (
     enemies,
     headshot,
     incarnon,
+    melee,
     mods,
     rivens,
     status_rules,
@@ -38,6 +40,7 @@ from app.pipeline.sources import (
     wiki_enemies,
     wiki_incarnon,
     wiki_local,
+    wiki_melee,
     wiki_progenitor,
     wiki_weapon_data,
 )
@@ -63,6 +66,8 @@ class Dataset:
     archon_shards: ArchonShards
     auras: Auras
     rivens: Rivens
+    melee: list[MeleeWeapon]  # PLAN G96
+    excluded_melee: list[Exclusion]  # no row in the wiki melee module
     overrides_off: list[SwitchedOff]  # entry text changed since written (U2)
     excluded_arcanes: list[Exclusion]  # new arcanes with incomplete data (U8)
     blast_missing: list[str]  # guns with an AoE attack no wiki module links (G49)
@@ -123,8 +128,9 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         arcane_gaps,
     )
     saved_pages = wiki_local.pages(reference_dir)
+    raw_perks = wiki_incarnon.load(raw_dir / "wiki", wiki_incarnon.native_stems(saved_pages))
     perks = incarnon.build(
-        wiki_incarnon.load(raw_dir / "wiki", wiki_incarnon.native_stems(saved_pages)),
+        raw_perks,
         gun_list,
         overrides,
         reference(reference_dir / "main_attack.json"),
@@ -158,6 +164,18 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         {w.weapon_type for w in gun_list},
         titles,
     )
+    melee_list, melee_out = melee.build(
+        records(load_json(de / "ExportWeapons_en.json"), "ExportWeapons"),
+        wiki_melee.load(raw_dir / "wiki"),
+        reference(reference_dir / weapon_classes.FILE),
+        weapon_tags_all,
+        weapon_parents,
+        textures,
+        wiki_progenitor.load(raw_dir / "wiki"),
+        {p.weapon.casefold() for p in raw_perks},
+        {w.slug for w in gun_list},
+    )
+    melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
         reference(reference_dir / rivens.FILE), records(upgrades, "ExportUpgrades"), plus, titles
     )
@@ -185,6 +203,8 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         shards,
         aura_list,
         riven_types,
+        melee_list,
+        melee_out,
         overrides.switched_off,
         arcane_gaps.excluded,
         blast_missing,
@@ -195,7 +215,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
 def _check_arcane_classes(arcane_list: list[Arcane], gun_list: list[Weapon]) -> None:
     """A class-limited arcane (Shotgun Vendetta) must fit at least one gun: the link is
     two WFCD strings, and a renamed class would otherwise fit nothing silently."""
-    classes = {(w.category, w.weapon_type) for w in gun_list}
+    classes = {(w.mod_category, w.weapon_type) for w in gun_list}
     unmatched = [
         f"{a.name} ({a.weapon_type})"
         for a in arcane_list

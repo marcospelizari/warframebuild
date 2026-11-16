@@ -551,12 +551,26 @@
         "enemy base health, shield, armor, base level, faction, Overguard (enemies.json, step 8a)"
       ]
     },
+    "Melee": {
+      "title": "Melee",
+      "impact": "medium",
+      "feeds": [
+        "melee follow-through and combo counter rules (G96)"
+      ]
+    },
+    "Melee_Mods": {
+      "title": "Melee_Mods",
+      "impact": "low",
+      "feeds": [
+        "weapon_classes.json melee rows (G96)"
+      ]
+    },
     "Module_Weapons_data_melee": {
       "title": "Module:Weapons/data/melee",
       "impact": "low",
       "format": "lua",
       "feeds": [
-        "melee weapons (later; not read yet)"
+        "melee.json: class, polarities, native Incarnon (G96)"
       ]
     },
     "Module_Weapons_data_primary": {

@@ -10,6 +10,7 @@ from app.domain.polarity import (
     Polarity,
     capacity,
     drain,
+    matches,
     solve,
 )
 
@@ -107,3 +108,10 @@ def test_a_piece_without_polarity_never_halves_and_gets_no_forma() -> None:
     assert layout is not None
     assert (layout.forma, layout.regular[0].polarity, layout.regular[0].drain) == (0, None, 18)
     assert solve([Piece(None, 18)], None, [], None, 17) is None  # never halved by a forma
+
+
+def test_any_slot_matches_every_polarity_but_umbra() -> None:
+    """Polarity:17: 'Any polarity except Umbra'."""
+    assert matches(Polarity.ANY, Polarity.ZENURIK)
+    assert not matches(Polarity.ANY, Polarity.UMBRA)
+    assert matches(Polarity.UMBRA, Polarity.UMBRA)

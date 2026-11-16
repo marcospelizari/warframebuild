@@ -72,12 +72,12 @@ def build(
     direct.check(
         {d["uniqueName"]: [a["name"] for a in w.get("attacks") or []] for d, w in kept}, gaps.ids
     )
-    slugs = _slugs([(d["uniqueName"], d["name"]) for d, _ in kept])
+    named = slugs([(d["uniqueName"], d["name"]) for d, _ in kept])
     weapons = []
     for d, w in kept:
         uid = d["uniqueName"]
         try:
-            weapons.append(_weapon(d, w, slugs[uid], textures.get(uid), tags, fire, module, direct))
+            weapons.append(_weapon(d, w, named[uid], textures.get(uid), tags, fire, module, direct))
         except DataGap as gap:
             gaps.exclude(uid, d["name"], gap)
     kept = [(d, w) for d, w in kept if d["uniqueName"] not in gaps.ids]
@@ -179,7 +179,8 @@ def _with_zoom(weapon: Weapon, data: WeaponData | None, overrides: Overrides) ->
     return weapon.model_copy(update={"zoom": effects})
 
 
-def _slugs(items: list[tuple[str, str]]) -> dict[str, str]:
+def slugs(items: list[tuple[str, str]]) -> dict[str, str]:
+    """uniqueName -> URL slug from the name; repeated names get the uniqueName's last part."""
     base = {uid: slugify(name) for uid, name in items}
     counts = Counter(base.values())
     out = {}

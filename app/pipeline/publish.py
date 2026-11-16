@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from app.domain.effects import Support
 from app.gamedata.changes import read_changes, read_snapshot
 from app.gamedata.meta import Meta, SourceRecord
-from app.gamedata.models import Category, Model, ModsFile
+from app.gamedata.models import Category, ModCategory, Model, ModsFile
 from app.gamedata.store import dataset_hash, load
 from app.pipeline.build import Dataset
 
@@ -101,6 +101,7 @@ def write(
         "archon_shards.json": dump(dataset.archon_shards),
         "auras.json": dump(dataset.auras),
         "rivens.json": dump(dataset.rivens),
+        "melee.json": dump(dataset.melee),
     }
     digest = dataset_hash(payloads)
     fetched = max((s.retrieved for s in sources if not s.path.startswith("wiki/")), default="")
@@ -108,6 +109,8 @@ def write(
     counts |= {c.value: sum(w.category == c for w in dataset.weapons) for c in Category}
     counts |= {
         "excluded_weapons": len(dataset.excluded_weapons),
+        "melee_weapons": len(dataset.melee),
+        "excluded_melee": len(dataset.excluded_melee),
         "mods": len(dataset.mods),
         "mod_sets": len(dataset.mod_sets),
         "arcanes": len(dataset.arcanes),
@@ -116,7 +119,7 @@ def write(
         "factions": len(dataset.factions),
     }
     counts |= {
-        f"arcanes_{c.value}": sum(a.category == c for a in dataset.arcanes) for c in Category
+        f"arcanes_{c.value}": sum(a.category == c for a in dataset.arcanes) for c in ModCategory
     }
     for kind, entries in (("mods", dataset.mods), ("arcanes", dataset.arcanes)):
         counts |= {
@@ -133,6 +136,7 @@ def write(
         sources=sorted(sources, key=lambda s: s.path),
         counts=counts,
         excluded_weapons=dataset.excluded_weapons,
+        excluded_melee=dataset.excluded_melee,
         denied_mods=dataset.denied_mods,
     )
     payloads["meta.json"] = dump(meta)

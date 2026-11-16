@@ -31,6 +31,11 @@ WEAPONS = (
     "Strun Wraith",  # shotgun, falloff
     "Vectis",  # reload replaces one shot interval
     "Vectis Prime",
+    # Melee (G96)
+    "Skana Prime",  # sword, polarities, Genesis Incarnon
+    "Glaive Prime",  # glaive: its own mod class root
+    "Tenet Exec",  # Tenet bonus element
+    "Skiajati",  # Umbra slots
 )
 MOD_NAMES = (
     "Serration",  # normal + beginner + intermediate
@@ -62,12 +67,22 @@ MOD_NAMES = (
     "Thunderbolt",
     "Rifle Amp",  # aura (aura_buffs.json)
     "Corrosive Projection",  # aura changing the enemy
+    # Melee (G96)
+    "Blood Rush",
+    "Condition Overload",
+    "Pressure Point",  # two DE entries: one denied (mod_filter.json)
+    "Quick Return",  # glaive-only
+    "Sacrificial Steel",  # Umbra polarity, set
+    "Sacrificial Pressure",
+    "Enduring Strike",  # Zenurik polarity (DE AP_POWER)
+    "Fury",  # incompatibility tag NO_ATTACK_SPEED
 )
 ARCANE_NAMES = (
     "Primary Merciless",
     "Secondary Deadhead",
     "Shotgun Vendetta",  # slot limited to shotguns
     "Arcane Energize",  # Warframe arcane, not a gun slot
+    "Melee Influence",  # melee arcane (G96)
 )
 
 

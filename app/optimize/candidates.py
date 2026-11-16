@@ -25,7 +25,7 @@ def _primer_only(m: Mod) -> bool:
 
 def fits(weapon: Weapon, m: Mod) -> bool:
     """The mod can be equipped on the gun: same category, class and tags (G56, G82)."""
-    return m.category == weapon.category and compatibility.fits(
+    return m.category == weapon.mod_category and compatibility.fits(
         weapon.mod_classes,
         weapon.compatibility_tags,
         m.compat_class,
@@ -59,7 +59,7 @@ def unmodelled(data: GameData, weapon: Weapon) -> list[Unmodelled]:
 
 
 def arcane_fits(weapon: Weapon, a: Arcane) -> bool:
-    return a.category == weapon.category and a.weapon_type in (None, weapon.weapon_type)
+    return a.category == weapon.mod_category and a.weapon_type in (None, weapon.weapon_type)
 
 
 def pool(weapon: Weapon, mods: Iterable[Mod], sets: Iterable[ModSet], primer: bool = False) -> Pool:

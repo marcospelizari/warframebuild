@@ -68,7 +68,7 @@ def _mod_list(data: GameData, gun: Weapon, img_dir: Path) -> ModList:
                 reason=None if ok else unfit,
             )
             for m in sorted(data.mods.mods, key=lambda m: (m.name, m.unique_name))
-            if m.category == gun.category
+            if m.category == gun.mod_category
             for ok in (fits(gun, m),)
         ],
         arcanes=[
@@ -83,7 +83,7 @@ def _mod_list(data: GameData, gun: Weapon, img_dir: Path) -> ModList:
                 reason=None if ok else f"{a.weapon_type} only",
             )
             for a in sorted(data.arcanes, key=lambda a: (a.name, a.unique_name))
-            if a.category == gun.category
+            if a.category == gun.mod_category
             for ok in (arcane_fits(gun, a),)
         ],
         perks=[

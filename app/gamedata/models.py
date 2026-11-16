@@ -12,8 +12,18 @@ from app.domain.status import ForcedProc
 
 
 class Category(StrEnum):
+    """A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96)."""
+
     PRIMARY = "primary"
     SECONDARY = "secondary"
+
+
+class ModCategory(StrEnum):
+    """The weapon slot a mod or arcane is for: a gun class, or melee (G96)."""
+
+    PRIMARY = "primary"
+    SECONDARY = "secondary"
+    MELEE = "melee"
 
 
 NonNegative = Annotated[float, Field(ge=0)]
@@ -142,6 +152,11 @@ class Weapon(Model):
     # Highest zoom level's bonus (wiki module Zoom, saved Sniper_Rifle); applies while aiming.
     zoom: Effects | None = None
 
+    @property
+    def mod_category(self) -> ModCategory:
+        """The mod and arcane slot this gun takes."""
+        return ModCategory(self.category.value)
+
 
 class ModSet(Model):
     unique_name: str
@@ -153,7 +168,7 @@ class ModSet(Model):
 class Mod(Model):
     unique_name: str
     name: str
-    category: Category
+    category: ModCategory
     compat_name: str
     polarity: Polarity | None  # None: a riven advised without a polarity (G95)
     rarity: str
@@ -177,7 +192,7 @@ class Mod(Model):
 class Arcane(Model):
     unique_name: str
     name: str
-    category: Category
+    category: ModCategory
     weapon_type: str | None  # slot limited to this WFCD weapon_type (Shotgun, Bow)
     rarity: str | None
     level_stats: list[list[str]]

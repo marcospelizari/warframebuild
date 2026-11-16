@@ -27,6 +27,148 @@
   "tradable": true,
   "type": "AURA"
  },
+ "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.png",
+  "incompatibilityTags": [
+   "NO_ATTACK_SPEED"
+  ],
+  "introducedAt": 1405676692,
+  "isStarter": true,
+  "name": "/Lotus/Language/Items/MeleeModFireRate",
+  "polarity": "AP_ATTACK",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner": {
+  "baseDrain": 4,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.png",
+  "introducedAt": 1405676692,
+  "isStarter": true,
+  "name": "/Lotus/Language/Items/MeleeModDamageAmount",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Channel/ChannelStatusMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/MeleeChanneling/ChannelingStatusChance.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON"
+  ],
+  "introducedAt": 1397107694,
+  "name": "/Lotus/Language/Items/ChannelStatusMod",
+  "polarity": "AP_POWER",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Event/ComboCritChanceMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/ComboCritChanceMod.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON"
+  ],
+  "introducedAt": 1453755248,
+  "name": "/Lotus/Language/Mods/ComboCritChanceMod",
+  "polarity": "AP_ATTACK",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponDamageIfVictimProcActive": {
+  "baseDrain": 10,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/WeaponDamageIfVictimProcActive.png",
+  "introducedAt": 1480627328,
+  "name": "/Lotus/Language/Mods/WeaponDamageIfVictimProcActive",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.png",
+  "incompatibilityTags": [
+   "NO_ATTACK_SPEED"
+  ],
+  "introducedAt": 1351177200,
+  "name": "/Lotus/Language/Items/MeleeModFireRate",
+  "polarity": "AP_ATTACK",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveReflectionDecreaseMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+  "compatName": "Thrown Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Unique/GlaiveRefractionMod.png",
+  "introducedAt": 1379122770,
+  "name": "/Lotus/Language/Items/MeleeModGlaiveReflectionIncrease",
+  "polarity": "AP_TACTIC",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.png",
+  "introducedAt": 1351177200,
+  "name": "/Lotus/Language/Items/MeleeModDamageAmount",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageOnHeavyKillMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.png",
+  "isFrivolous": true,
+  "name": "/Lotus/Language/Items/MeleeModDamageAmount",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritChanceModBeginner": {
   "baseDrain": 2,
   "codexSecret": false,
@@ -1885,6 +2027,50 @@
   "rarity": "UNCOMMON",
   "tradable": true,
   "type": "PRIMARY"
+ },
+ "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA": {
+  "baseDrain": 6,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Sets/Sacrifice/MeleeSacrificeModA.png",
+  "incompatibilityTags": [
+   "HOUND_WEAPON"
+  ],
+  "introducedAt": 1529023908,
+  "modSet": "/Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+  "modSetValues": [
+   0.25,
+   0.5
+  ],
+  "name": "/Lotus/Language/Mods/MeleeSacrificeModAName",
+  "polarity": "AP_UMBRA",
+  "rarity": "LEGENDARY",
+  "tradable": false,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB": {
+  "baseDrain": 6,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Sets/Sacrifice/MeleeSacrificeModB.png",
+  "incompatibilityTags": [
+   "HOUND_WEAPON"
+  ],
+  "introducedAt": 1529023908,
+  "modSet": "/Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+  "modSetValues": [
+   0.25,
+   0.5
+  ],
+  "name": "/Lotus/Language/Mods/MeleeSacrificeModBName",
+  "polarity": "AP_UMBRA",
+  "rarity": "LEGENDARY",
+  "tradable": false,
+  "type": "MELEE"
  },
  "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteArmamentsMod": {
   "baseDrain": 4,

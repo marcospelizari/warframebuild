@@ -60,6 +60,53 @@ TAGS = frozenset(
         "ZHUGE",
     }
 )
+# Melee (G96): the stance a weapon takes, spelled as export-plus spells them (2026-11-16).
+STANCE_TAGS = frozenset(
+    {
+        "BLADESAW_STANCE",
+        "BLADE_AND_WHIP_STANCE",
+        "CLAWS_STANCE_STANCE",
+        "DAGGERS_STANCE",
+        "DUAL_DAGGERS_STANCE",
+        "DUAL_KATANAS_STANCE",
+        "DUAL_SWORDS_STANCE",
+        "FIST_STANCE",
+        "GLAIVES_STANCE",
+        "GUNBLADE_STANCE",
+        "HAMMERS_STANCE",
+        "HEAVY SCYTHE_STANCE",
+        "HEAVY_BLADE_STANCE",
+        "LONG_KATANA_STANCE",
+        "MACHETES_STANCE",
+        "NIKANAS_STANCE",
+        "NUNCHAKU_STANCE",
+        "POLEARMS_STANCE",
+        "RAPIER_STANCE",
+        "SCYTHES_STANCE",
+        "SPARRING_STANCE",
+        "STAVES_STANCE",
+        "SWORDS_AND_SHIELD_STANCE",
+        "SWORDS_STANCE",
+        "TONFA_STANCE",
+        "WARFAN_STANCE",
+        "WHIPS_STANCE",
+    }
+)
+# Melee mod-only tags (2026-11-16): weapons they exclude (companion, exalted, Helminth, MOA)
+# or that cannot take the stat (NO_ATTACK_SPEED: Fury); no melee weapon we build carries one.
+MELEE_MOD_TAGS = frozenset(
+    {
+        "HELMINTH_WEAPON",
+        "HOUND_WEAPON",
+        "MOA_MOD",
+        "NO_ATTACK_SPEED",
+        "NO_FINISHER",
+        "NO_HEAVY_ATTACK",
+        "NO_SLIDE",
+        "POWER_WEAPON_LITE",
+    }
+)
+TAGS = TAGS | STANCE_TAGS | MELEE_MOD_TAGS
 
 
 class MissingExportPlus(RuntimeError):

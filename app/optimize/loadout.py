@@ -59,7 +59,7 @@ def check(
         if m.unique_name in seen:
             raise BuildError("duplicate_mod", f"{m.name} equipped twice", field)
         seen.add(m.unique_name)
-        if m.category != weapon.category:
+        if m.category != weapon.mod_category:
             raise BuildError("incompatible_mod", f"{m.name} is a {m.category} mod", field)
         if not fits(weapon, m):
             raise BuildError("incompatible_mod", f"{m.name} does not fit {weapon.name}", field)

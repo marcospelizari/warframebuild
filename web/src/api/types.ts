@@ -335,6 +335,7 @@ export interface components {
         };
         /**
          * Category
+         * @description A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96).
          * @enum {string}
          */
         Category: "primary" | "secondary";
@@ -605,7 +606,7 @@ export interface components {
          * Polarity
          * @enum {string}
          */
-        Polarity: "madurai" | "naramon" | "vazarin" | "any";
+        Polarity: "madurai" | "naramon" | "vazarin" | "zenurik" | "unairu" | "umbra" | "any";
         /**
          * Primer
          * @description The Primer build (G49): its score is the extra follow-up damage summed over the

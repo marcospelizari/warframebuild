@@ -1,0 +1,167 @@
+"""DE melee weapons + the wiki melee module -> melee weapons (PLAN G96)."""
+
+from typing import Any
+
+from pydantic import ValidationError
+
+from app.domain import compatibility
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.meta import Exclusion
+from app.gamedata.models import BonusElement, Mod, ModCategory
+from app.pipeline.build.weapons import slugs
+from app.pipeline.errors import RefreshError
+from app.pipeline.sources.de_export import DAMAGE_SLOT_COUNT, DAMAGE_SLOTS
+from app.pipeline.sources.export_plus import known
+from app.pipeline.sources.wiki_melee import MeleeRow
+from app.pipeline.sources.wiki_progenitor import Progenitor
+
+DE_CATEGORY = "Melee"
+NO_ROW = "not in the saved wiki melee module (class and polarities unknown)"
+NO_TAGS = "not in the saved export-plus (mod classes and tags unknown): re-save it"
+MIN_JOINED = 0.9  # fewer DE melee with a module row: the module is broken, not the weapons
+
+
+def build(
+    records: list[dict[str, Any]],
+    rows: dict[str, MeleeRow],
+    classes: dict[str, Any],
+    tags: dict[str, list[str]],
+    parents: dict[str, str],
+    textures: dict[str, str | None],
+    progenitors: dict[str, Progenitor],
+    incarnon: set[str],
+    taken: set[str],
+) -> tuple[list[MeleeWeapon], list[Exclusion]]:
+    """`classes`: reference/weapon_classes.json (its melee category row; root rows where a
+    class has its own mods; a root without a row adds nothing). `incarnon`: casefolded names
+    with Genesis evolutions (wiki_incarnon: "Mk1-Bo" is DE's "MK1-Bo"). `taken`: gun slugs,
+    which melee slugs must not repeat (one page per URL)."""
+    melee = [d for d in records if d.get("productCategory") == DE_CATEGORY]
+    joined = [d for d in melee if d["uniqueName"] in rows]
+    if melee and len(joined) < MIN_JOINED * len(melee):
+        raise RefreshError(
+            f"only {len(joined)} of {len(melee)} DE melee weapons are in the wiki melee module: "
+            "re-save Module:Weapons/data/melee"
+        )
+    excluded = [
+        Exclusion(unique_name=d["uniqueName"], name=d["name"], reason=NO_ROW)
+        for d in melee
+        if d["uniqueName"] not in rows
+    ]
+    excluded += [
+        Exclusion(unique_name=d["uniqueName"], name=d["name"], reason=NO_TAGS)
+        for d in joined
+        if d["uniqueName"] not in tags
+    ]
+    joined = [d for d in joined if d["uniqueName"] in tags]
+    named = slugs([(d["uniqueName"], d["name"]) for d in joined])
+    clash = sorted(set(named.values()) & taken)
+    if clash:
+        raise RefreshError(f"melee slugs repeat gun slugs: {clash}")
+    out = []
+    for d in joined:
+        row = rows[d["uniqueName"]]
+        out.append(
+            _weapon(
+                d,
+                row,
+                named[d["uniqueName"]],
+                tags,
+                _mod_classes(_chain(d["uniqueName"], parents), classes),
+                textures.get(d["uniqueName"]),
+                _bonus(progenitors.get(d["name"])),
+                row.native_incarnon or d["name"].casefold() in incarnon,
+            )
+        )
+    return sorted(out, key=lambda w: w.unique_name), excluded
+
+
+def _weapon(
+    d: dict[str, Any],
+    row: MeleeRow,
+    slug: str,
+    tags: dict[str, list[str]],
+    chain: list[str],
+    texture: str | None,
+    bonus: BonusElement | None,
+    incarnon: bool,
+) -> MeleeWeapon:
+    per_hit = d["damagePerShot"]
+    if len(per_hit) != DAMAGE_SLOT_COUNT or any(per_hit[len(DAMAGE_SLOTS) :]):
+        raise RefreshError(f"{d['name']}: damagePerShot format changed")
+    uid = d["uniqueName"]
+    try:
+        return MeleeWeapon(
+            unique_name=uid,
+            name=d["name"],
+            slug=slug,
+            weapon_class=row.weapon_class,
+            damage={t: float(v) for t, v in zip(DAMAGE_SLOTS, per_hit, strict=False) if v},
+            critical_chance=d["criticalChance"],
+            critical_multiplier=d["criticalMultiplier"],
+            status_chance=d["procChance"],
+            attack_speed=d["fireRate"],
+            range=d["range"],
+            follow_through=d["followThrough"],
+            combo_duration=d["comboDuration"],
+            polarities=row.polarities,
+            stance_polarity=row.stance_polarity,
+            mastery_req=d["masteryReq"],
+            riven_disposition=d["omegaAttenuation"],
+            mod_classes=chain,
+            compatibility_tags=known(tags[uid], d["name"]),
+            bonus_element=bonus,
+            incarnon=incarnon,
+            texture_location=texture,
+        )
+    except (ValidationError, KeyError) as error:
+        raise RefreshError(f"{d['name']}: invalid melee values: {error}") from error
+
+
+def _chain(unique_name: str, parents: dict[str, str]) -> list[str]:
+    chain = [unique_name]
+    while (parent := parents.get(chain[-1])) is not None and parent not in chain:
+        chain.append(parent)
+    return chain
+
+
+def _mod_classes(chain: list[str], classes: dict[str, Any]) -> list[str]:
+    category = classes.get("category", {}).get("melee")
+    if category is None:
+        raise RefreshError("reference/weapon_classes.json: no `category.melee` row (G96)")
+    root = classes.get("roots", {}).get(chain[-1], {})
+    every = classes.get("all", {}).get("classes", [])
+    return sorted({*chain, *category["classes"], *root.get("classes", []), *every})
+
+
+def check_mods_fit(mods: list[Mod], weapons: list[MeleeWeapon]) -> None:
+    """Every melee mod for player weapons fits some melee weapon: a new class whose own mods
+    fit nothing needs a root row in reference/weapon_classes.json (G96). Companion mods
+    (compat under /Pets/) are step 13."""
+    lost = sorted(
+        m.name
+        for m in mods
+        if m.category == ModCategory.MELEE
+        and "/Pets/" not in (m.compat_class or "")
+        and not any(
+            compatibility.fits(
+                w.mod_classes,
+                w.compatibility_tags,
+                m.compat_class,
+                m.compatibility_tags,
+                m.incompatibility_tags,
+            )
+            for w in weapons
+        )
+    )
+    if lost:
+        raise RefreshError(
+            f"melee mods that fit no melee weapon (add a root row to "
+            f"reference/weapon_classes.json): {lost}"
+        )
+
+
+def _bonus(p: Progenitor | None) -> BonusElement | None:
+    return (
+        BonusElement(elements=list(p.elements), max_share=p.max_share, page=p.page) if p else None
+    )

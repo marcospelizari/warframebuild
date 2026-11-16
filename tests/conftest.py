@@ -17,6 +17,37 @@ FIXTURE_RAW = ROOT / "tests/fixtures/raw"
 # Saved wiki copies stay private (G23): tests use this hand-written module in the format
 # of Module:Weapons/data/<slot>, with the values of the saved pages for a few guns.
 MODULE_STUBS = {
+    # Rows of the saved melee module for the fixture melee weapons (G96); Tenet Exec has no
+    # Polarities field (unknown in the module).
+    "Module_Weapons_data_melee": """return {
+\t["Glaive Prime"] = {
+\t\tClass = "Glaive",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
+\t\tPolarities = { "Madurai", "Naramon" },
+\t\tStancePolarity = "Naramon",
+\t\tTraits = { "Prime", "Vaulted" },
+\t},
+\t["Skana Prime"] = {
+\t\tClass = "Sword",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
+\t\tPolarities = { "Madurai", "Naramon" },
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Prime", "Vaulted", "Founder" },
+\t},
+\t["Skiajati"] = {
+\t\tClass = "Nikana",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
+\t\tPolarities = { "Umbra", "Umbra" },
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Tenno" },
+\t},
+\t["Tenet Exec"] = {
+\t\tClass = "Heavy Blade",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Corpus", "Tenet" },
+\t},
+}""",
     "Module_Weapons_data_primary": """return {
 \t["Lanka"] = {
 \t\tAttacks = {

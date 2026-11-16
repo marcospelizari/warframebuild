@@ -25,6 +25,12 @@
       "path_contains": "/PvPMods/",
       "reason": "Conclave (PvP) mod; cannot be equipped outside Conclave",
       "verified": "2026-11-08"
+    },
+    {
+      "id": "pressure-point-heavy-kill",
+      "path_contains": "/Melee/WeaponMeleeDamageOnHeavyKillMod",
+      "reason": "second 'Pressure Point' entry (rank 10, +200% Melee Damage, +120% combo count chance); the saved Melee_Mods page (:394) lists one Pressure Point; to confirm in game: the equippable one is rank 5, +120% Melee Damage (G96)",
+      "verified": "2026-11-16"
     }
   ],
   "allow": [

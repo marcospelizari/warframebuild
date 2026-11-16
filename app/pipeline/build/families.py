@@ -17,6 +17,7 @@ from uniqueNames and names, corrected by checked entries in reference/mod_famili
 import re
 from typing import Any
 
+from app.gamedata.models import ModCategory
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
 
@@ -31,8 +32,10 @@ def stem(unique_name: str) -> str:
 def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str, str]:
     """uniqueName -> family id, only for mods that share a family with another mod.
 
-    `mods` are raw entries with `uniqueName` and `name`. The id is the smallest stem
-    in the family, so it stays stable while members are added.
+    `mods` are raw entries with `uniqueName`, `name` and `_category`. A family never joins a
+    melee and a gun mod (they share stems, never a weapon); gun families span primary and
+    secondary as before. The id is the smallest stem in the family, so it stays stable while
+    members are added.
     """
     ids = {m["uniqueName"] for m in mods}
     parent = {uid: uid for uid in ids}
@@ -46,12 +49,13 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
     def union(a: str, b: str) -> None:
         parent[find(a)] = find(b)
 
-    by_stem: dict[str, str] = {}
-    by_name: dict[str, str] = {m["name"]: m["uniqueName"] for m in mods}
+    by_stem: dict[tuple[str, str], str] = {}
+    by_name = {(_side(m), m["name"]): m["uniqueName"] for m in mods}
     names = {m["uniqueName"]: m["name"] for m in mods}
+    side = {m["uniqueName"]: _side(m) for m in mods}
     for m in mods:
         uid = m["uniqueName"]
-        first = by_stem.setdefault(stem(uid), uid)
+        first = by_stem.setdefault((_side(m), stem(uid)), uid)
         if first != uid:
             union(uid, first)
         if m["name"].startswith(_NAME_PREFIXES):
@@ -59,7 +63,7 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
             # Longest other mod name the variant ends with: "Amalgam Argonak Metal Auger"
             # -> "Metal Auger".
             for i in range(1, len(words)):
-                base = by_name.get(" ".join(words[i:]))
+                base = by_name.get((_side(m), " ".join(words[i:])))
                 if base:
                     union(uid, base)
                     break
@@ -83,8 +87,14 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
             base_mods = [u for u in members if not names[u].startswith(_NAME_PREFIXES)] or members
             stems = [stem(uid) for uid in base_mods]
             family = min(stems, key=lambda s: (-stems.count(s), s))
+            if side[members[0]] == "melee":
+                family = f"melee:{family}"  # never the id of a gun family
             out |= dict.fromkeys(members, family)
     return out
+
+
+def _side(m: dict[str, Any]) -> str:
+    return "melee" if m["_category"] == ModCategory.MELEE else "gun"
 
 
 def _known(uids: list[str], ids: set[str], entry: dict[str, Any]) -> None:

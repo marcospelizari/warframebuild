@@ -37,6 +37,43 @@
   "weapon_type": null
  },
  {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "+210 Armor for 10s"
+   ]
+  },
+  "level_stats": [
+   [
+    "On Melee Kill: +35 Armor for 10s"
+   ],
+   [
+    "On Melee Kill: +70 Armor for 10s"
+   ],
+   [
+    "On Melee Kill: +105 Armor for 10s"
+   ],
+   [
+    "On Melee Kill: +140 Armor for 10s"
+   ],
+   [
+    "On Melee Kill: +175 Armor for 10s"
+   ],
+   [
+    "On Melee Kill: +210 Armor for 10s"
+   ]
+  ],
+  "name": "Melee Fortification",
+  "rarity": "UNCOMMON",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDA.png!00_LcJk-7YvlxsTElHoJNH4JQ",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
+  "weapon_type": null
+ },
+ {
   "category": "secondary",
   "effects": {
    "effects": [],
@@ -71,6 +108,80 @@
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDE.png!00_O+fSEem9EzsRZpdMe9f-Ig",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ]
+  },
+  "level_stats": [
+   [
+    "On Ability Cast: Gain 10% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ],
+   [
+    "On Ability Cast: Gain 20% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ],
+   [
+    "On Ability Cast: Gain 30% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ],
+   [
+    "On Ability Cast: Gain 40% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ],
+   [
+    "On Ability Cast: Gain 50% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ],
+   [
+    "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ]
+  ],
+  "name": "Melee Exposure",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCY.png!00_w9iyvSA5BmZ7vAqKXh6ngw",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ]
+  },
+  "level_stats": [
+   [
+    "Gain 0.5x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ],
+   [
+    "Gain 0.6x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ],
+   [
+    "Gain 0.7x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ],
+   [
+    "Gain 0.8x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ],
+   [
+    "Gain 0.9x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ],
+   [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ]
+  ],
+  "name": "Melee Doughty",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDM.png!00_W6KnK2OVzmX54w78Tv0nVA",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
   "weapon_type": null
  },
  {
@@ -111,6 +222,117 @@
   "weapon_type": null
  },
  {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks."
+   ]
+  },
+  "level_stats": [
+   [
+    "Enemies affected by Status Effects gain 1 additional stacks when they're knocked down or flung by melee attacks."
+   ],
+   [
+    "Enemies affected by Status Effects gain 2 additional stacks when they're knocked down or flung by melee attacks."
+   ],
+   [
+    "Enemies affected by Status Effects gain 3 additional stacks when they're knocked down or flung by melee attacks."
+   ],
+   [
+    "Enemies affected by Status Effects gain 4 additional stacks when they're knocked down or flung by melee attacks."
+   ],
+   [
+    "Enemies affected by Status Effects gain 5 additional stacks when they're knocked down or flung by melee attacks."
+   ],
+   [
+    "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks."
+   ]
+  ],
+  "name": "Melee Afflictions",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDH.png!00_oMK3CXCDLuNiGuahSSC3xg",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s."
+   ]
+  },
+  "level_stats": [
+   [
+    "On Shield Break:\n+25% Melee Damage on Heavy Attack and Heavy Attack kills restore +5% of max Shields for 20s."
+   ],
+   [
+    "On Shield Break:\n+50% Melee Damage on Heavy Attack and Heavy Attack kills restore +10% of max Shields for 20s."
+   ],
+   [
+    "On Shield Break:\n+75% Melee Damage on Heavy Attack and Heavy Attack kills restore +15% of max Shields for 20s."
+   ],
+   [
+    "On Shield Break:\n+100% Melee Damage on Heavy Attack and Heavy Attack kills restore +20% of max Shields for 20s."
+   ],
+   [
+    "On Shield Break:\n+125% Melee Damage on Heavy Attack and Heavy Attack kills restore +25% of max Shields for 20s."
+   ],
+   [
+    "On Shield Break:\n+150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s."
+   ]
+  ],
+  "name": "Melee Assimilation",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShieldBreakMeleeUp.png!00_cn1w3JMvwlCjiXecfK554Q",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
+   ]
+  },
+  "level_stats": [
+   [
+    "On Melee Hit: Gain 7% Critical Chance on your next Heavy Attack, up to 70%"
+   ],
+   [
+    "On Melee Hit: Gain 14% Critical Chance on your next Heavy Attack, up to 140%"
+   ],
+   [
+    "On Melee Hit: Gain 21% Critical Chance on your next Heavy Attack, up to 210%"
+   ],
+   [
+    "On Melee Hit: Gain 28% Critical Chance on your next Heavy Attack, up to 280%"
+   ],
+   [
+    "On Melee Hit: Gain 35% Critical Chance on your next Heavy Attack, up to 350%"
+   ],
+   [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
+   ]
+  ],
+  "name": "Melee Animosity",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCV.png!00_E7aLi-jDRokL+wXVhLP3mA",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+  "weapon_type": null
+ },
+ {
   "category": "primary",
   "effects": {
    "effects": [],
@@ -146,6 +368,82 @@
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCL.png!00_2i-QJpxbyBwSWPkjDInaVQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
   "weapon_type": "Bow"
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%.",
+    "Bonus halved for Overshields."
+   ]
+  },
+  "level_stats": [
+   [
+    "Gain 5% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ],
+   [
+    "Gain 10% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ],
+   [
+    "Gain 15% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ],
+   [
+    "Gain 20% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ],
+   [
+    "Gain 25% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ],
+   [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+   ]
+  ],
+  "name": "Melee Retaliation",
+  "rarity": "UNCOMMON",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCX.png!00_iX+SXZw+GCO4wQkcdz4fog",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s.",
+    "On Melee Electricity Status: Cannot refresh while active."
+   ]
+  },
+  "level_stats": [
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 10m for 3s. Cannot refresh while active."
+   ],
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 12m for 6s. Cannot refresh while active."
+   ],
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 14m for 9s. Cannot refresh while active."
+   ],
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 16m for 12s. Cannot refresh while active."
+   ],
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 18m for 15s. Cannot refresh while active."
+   ],
+   [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active."
+   ]
+  ],
+  "name": "Melee Influence",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCZ.png!00_dsyghPT1glDDUAzmHlS4SA",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+  "weapon_type": null
  },
  {
   "category": "secondary",
@@ -263,6 +561,43 @@
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDG.png!00_DfQSe4cpOE-AfDgNEDOrbg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission"
+   ]
+  },
+  "level_stats": [
+   [
+    "On Finisher Kill: Gain 1 Initial Combo for the rest of your mission"
+   ],
+   [
+    "On Finisher Kill: Gain 2 Initial Combo for the rest of your mission"
+   ],
+   [
+    "On Finisher Kill: Gain 3 Initial Combo for the rest of your mission"
+   ],
+   [
+    "On Finisher Kill: Gain 4 Initial Combo for the rest of your mission"
+   ],
+   [
+    "On Finisher Kill: Gain 5 Initial Combo for the rest of your mission"
+   ],
+   [
+    "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission"
+   ]
+  ],
+  "name": "Melee Crescendo",
+  "rarity": "LEGENDARY",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDB.png!00_+9cfcx7vh+eGMB0ttzDuIA",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
   "weapon_type": null
  },
  {
@@ -705,6 +1040,43 @@
   "weapon_type": null
  },
  {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius"
+   ]
+  },
+  "level_stats": [
+   [
+    "Kill an enemy affected by Magnetic Status for a 20% chance to pull in enemies within 18m radius"
+   ],
+   [
+    "Kill an enemy affected by Magnetic Status for a 25% chance to pull in enemies within 18m radius"
+   ],
+   [
+    "Kill an enemy affected by Magnetic Status for a 30% chance to pull in enemies within 18m radius"
+   ],
+   [
+    "Kill an enemy affected by Magnetic Status for a 35% chance to pull in enemies within 18m radius"
+   ],
+   [
+    "Kill an enemy affected by Magnetic Status for a 40% chance to pull in enemies within 18m radius"
+   ],
+   [
+    "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius"
+   ]
+  ],
+  "name": "Melee Vortex",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDC.png!00_OzXYyp4fYLlVkGqd+LkmnA",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
+  "weapon_type": null
+ },
+ {
   "category": "secondary",
   "effects": {
    "effects": [],
@@ -739,6 +1111,43 @@
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDV.png!00_yVdXXkzbsqtsIjPgeJO2zA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time"
+   ]
+  },
+  "level_stats": [
+   [
+    "On Base Critical Hits: 25% chance for your attack to strike a second time"
+   ],
+   [
+    "On Base Critical Hits: 40% chance for your attack to strike a second time"
+   ],
+   [
+    "On Base Critical Hits: 55% chance for your attack to strike a second time"
+   ],
+   [
+    "On Base Critical Hits: 70% chance for your attack to strike a second time"
+   ],
+   [
+    "On Base Critical Hits: 85% chance for your attack to strike a second time"
+   ],
+   [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time"
+   ]
+  ],
+  "name": "Melee Duplicate",
+  "rarity": "LEGENDARY",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCW.png!00_LEstytWWDh+PhmOqxXQoyw",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
   "weapon_type": null
  },
  {
@@ -1416,6 +1825,43 @@
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCG.png!00_3vECDRIeMpsRITfAXi9JSA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
+   ]
+  },
+  "level_stats": [
+   [
+    "x1.25 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 3m radius with a 2s Cooldown."
+   ],
+   [
+    "x1.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 3.5m radius with a 2s Cooldown."
+   ],
+   [
+    "x1.75 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 4m radius with a 2s Cooldown."
+   ],
+   [
+    "x2.00 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 4.5m radius with a 2s Cooldown."
+   ],
+   [
+    "x2.25 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5m radius with a 2s Cooldown."
+   ],
+   [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
+   ]
+  ],
+  "name": "Melee Careen",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDX.png!00_CeqsWyIdPalVFhYxXz0rew",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
   "weapon_type": null
  },
  {

@@ -20,12 +20,15 @@ class Polarity(StrEnum):
     MADURAI = "madurai"
     NARAMON = "naramon"
     VAZARIN = "vazarin"
+    ZENURIK = "zenurik"  # stance slots of some melee (Polarity:12)
+    UNAIRU = "unairu"  # stance slots of some melee (Polarity:13)
+    UMBRA = "umbra"  # only an Umbra Forma adds it (Polarity:15-16, :52)
     ANY = "any"  # matches every polarity but Umbra (Polarity:17-18)
 
 
 def matches(slot: Polarity, mod: Polarity | None) -> bool:
     """`mod` None: a mod counted without a polarity (a riven, G95) matches no slot."""
-    return mod is not None and (slot == mod or slot == Polarity.ANY)
+    return mod is not None and (slot == mod or (slot == Polarity.ANY and mod != Polarity.UMBRA))
 
 
 def drain(base: int, slot: Polarity | None, mod: Polarity | None) -> int:

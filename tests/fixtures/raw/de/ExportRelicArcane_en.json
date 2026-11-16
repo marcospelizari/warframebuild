@@ -5,6 +5,44 @@
    "levelStats": [
     {
      "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 10m for 3s. Cannot refresh while active."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 12m for 6s. Cannot refresh while active."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 14m for 9s. Cannot refresh while active."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 16m for 12s. Cannot refresh while active."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 18m for 15s. Cannot refresh while active."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active."
+     ]
+    }
+   ],
+   "name": "Melee Influence",
+   "rarity": "RARE",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread"
+  },
+  {
+   "codexSecret": true,
+   "levelStats": [
+    {
+     "stats": [
       "On Kill:\r\n+5% Damage for 4s. Stacks up to 12x."
      ]
     },
