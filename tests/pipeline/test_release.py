@@ -83,18 +83,42 @@ def test_key_changes_with_every_part() -> None:
     assert len({base.id, *(k.id for k in others)}) == 5
 
 
-def test_calculator_version_follows_domain_and_optimize_sources(tmp_path: Path) -> None:
-    for layer in ("domain", "gamedata", "optimize", "api"):
-        (tmp_path / layer).mkdir()
-        (tmp_path / layer / "x.py").write_text("a = 1\n")
+def test_calculator_version_follows_what_the_gun_search_imports(tmp_path: Path) -> None:
+    """Finding 4: only modules the entry point imports, directly or not, are hashed; a module
+    it never imports (melee mechanics, the API) leaves the version unchanged."""
+    files = {
+        "__init__.py": "",
+        "optimize/__init__.py": "",
+        "optimize/builds.py": "from app.optimize import scoring\nfrom app.domain.hit import f\n",
+        "optimize/scoring.py": "import app.gamedata.models\n",
+        "optimize/melee.py": "a = 1\n",
+        "domain/__init__.py": "",
+        "domain/hit.py": "def f(): pass\n",
+        "gamedata/__init__.py": "",
+        "gamedata/models.py": "a = 1\n",
+        "api/x.py": "a = 1\n",
+    }
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text)
     before = gamedata_release.calculator_version(tmp_path)
-    (tmp_path / "api/x.py").write_text("a = 2\n")
-    assert gamedata_release.calculator_version(tmp_path) == before
-    (tmp_path / "optimize/x.py").write_text("a = 2\n")
-    assert gamedata_release.calculator_version(tmp_path) != before
-    after_optimize = gamedata_release.calculator_version(tmp_path)
-    (tmp_path / "gamedata/x.py").write_text("a = 2\n")
-    assert gamedata_release.calculator_version(tmp_path) != after_optimize
+    for unrelated in ("optimize/melee.py", "api/x.py"):
+        (tmp_path / unrelated).write_text("a = 2\n")
+        assert gamedata_release.calculator_version(tmp_path) == before, unrelated
+    for imported in ("domain/hit.py", "gamedata/models.py", "domain/__init__.py"):
+        (tmp_path / imported).write_text("b = 3\n")
+        after = gamedata_release.calculator_version(tmp_path)
+        assert after != before, imported
+        before = after
+
+
+def test_the_real_gun_search_closure_leaves_out_api_and_pipeline() -> None:
+    closure = {
+        p.relative_to(gamedata_release.APP).parts[0]
+        for p in gamedata_release._closure(gamedata_release.APP, gamedata_release.GUN_SEARCH)
+    }
+    assert {"optimize", "domain", "gamedata"} <= closure
+    assert not closure & {"api", "pipeline", "parse", "cli.py"}
 
 
 def test_same_key_again_replaces_the_release_in_place(tmp_path: Path) -> None:

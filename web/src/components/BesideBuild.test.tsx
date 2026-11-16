@@ -84,6 +84,8 @@ test("riven: traits to look for best first, then the negatives that hurt least",
   const card = screen.getByRole("heading", { name: "Riven" }).parentElement!.parentElement!;
   expect(card).toHaveTextContent("Rifle riven");
   expect(card).toHaveTextContent("on an average riven in place of Vital Sense");
+  expect(card).toHaveTextContent("Where: in place of Vital Sense, the mod that costs least.");
+  expect(card).toHaveTextContent("Slot order matters only for elements");
   const traits = within(card).getByRole("list", { name: "Traits to look for" });
   expect(within(traits).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
     "Critical Chance+20%",

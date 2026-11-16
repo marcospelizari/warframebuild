@@ -183,3 +183,33 @@ def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:
     for slug in ("lex-prime", "hek"):
         stored = json.loads((folder / "builds" / f"{slug}.json").read_text())
         assert stored["variants"][0]["riven"] is not None
+
+
+def test_rows_that_cannot_apply_to_a_gun_leave_its_key_alone(gamedata: GameData) -> None:
+    """Finding 4: shared tables are filtered per gun, so a melee aura row or a secondary-only
+    shard buff rebuilds no primary gun."""
+    before = gun_keys(gamedata, "v", 1)
+    aura = gamedata.auras.auras[0].model_copy(
+        update={"unique_name": "/Melee/Aura", "weapon_types": ["Sword"]}
+    )
+    melee = dataclasses.replace(
+        gamedata, auras=gamedata.auras.model_copy(update={"auras": [*gamedata.auras.auras, aura]})
+    )
+    assert gun_keys(melee, "v", 1) == before
+    shard, buffs = next(
+        (s, b)
+        for s, b in gamedata.archon_shards.buffs.items()
+        if any(x.weapons == ["secondary"] for x in b)
+    )
+    changed = [
+        b.model_copy(update={"tauforged": b.tauforged + 1}) if b.weapons == ["secondary"] else b
+        for b in buffs
+    ]
+    shards = gamedata.archon_shards.model_copy(
+        update={"buffs": {**gamedata.archon_shards.buffs, shard: changed}}
+    )
+    after = gun_keys(dataclasses.replace(gamedata, archon_shards=shards), "v", 1)
+    category = {w.slug: w.category.value for w in gamedata.weapons}
+    assert {s for s in after if after[s] != before[s]} == {
+        s for s, c in category.items() if c == "secondary"
+    }

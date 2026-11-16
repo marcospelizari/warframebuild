@@ -25,16 +25,31 @@ export function RivenCard({ advice, pct }: Props) {
       </div>
       <p className={s.note}>
         Traits to look for, best first: what each adds on an average riven
-        {advice.replaces ? ` in place of ${advice.replaces}` : " in the empty slot"}.
+        {advice.replaces
+          ? ` in place of ${advice.replaces}`
+          : " in the empty slot"}
+        .
       </p>
       <ol className={s.rows} aria-label="Traits to look for">
         {positives.map((t) => (
           <li key={t.tag} className={s.row}>
             <span className="flex-1 text-cream">{t.name}</span>
-            <span className="text-cyan">{pct(t.score - advice.slot_free, advice.slot_free)}</span>
+            <span className="text-cyan">
+              {pct(t.score - advice.slot_free, advice.slot_free)}
+            </span>
           </li>
         ))}
       </ol>
+      <p className={s.note}>
+        Where:{" "}
+        {advice.replaces
+          ? `in place of ${advice.replaces}, the mod that costs least`
+          : "in the empty slot"}
+        . Slot order matters only for elements: a riven with Heat, Cold, Toxin
+        or Electricity combines in slot order like an element mod, so put it
+        where the build's combined elements stay the same. Other traits work in
+        any slot.
+      </p>
       {best && negatives.length > 0 && (
         <>
           <h4 className="mt-4 mb-0 text-[15px] font-semibold text-label">
