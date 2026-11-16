@@ -15,7 +15,7 @@ from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import forma
 from app.optimize.candidates import arcane_fits, pool
-from app.optimize.combat import combat
+from app.optimize.combat import Horizon, combat
 from app.optimize.conditions import resolve
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.primer import primed
@@ -70,9 +70,10 @@ def enemies_ranked(data: GameData, enemies: Sequence[Enemy]) -> Ranked:
     """1 / combat cost; equal costs (kill times move in whole shots) go to the build that
     deals more damage at the killing events (G32)."""
     fought = list(enemies)
+    horizon = Horizon()  # early stop: same outcomes, less timeline made
 
     def ranked(lo: Loadout) -> tuple[float, float]:
-        c = combat(lo, fought, data.factions, data.status_rules)
+        c = combat(lo, fought, data.factions, data.status_rules, horizon)
         return 1 / c.score, c.overkill
 
     return ranked
