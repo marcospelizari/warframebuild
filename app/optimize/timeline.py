@@ -113,19 +113,20 @@ class Timeline:
                 if direct:
                     combo_hits += hit.multishot
                 on_head = self.head if args is not None else None
-                factor = hit.hit_factor(
+                frozen_add, frozen = hit.frozen_bonus(chill)
+                factor = (self._combo(combo_hits) if direct else 1.0) * hit.hit_factor(
                     self.bane,
                     on_head,
                     flat=bool(args and args.flat),
                     extra_bonus=args.extra_bonus if args else 0.0,
                     extra_factor=args.extra_factor if args else 0.0,
                     chance_add=puncture.value(punct) if direct else 0.0,
-                    damage_add=cold.value(chill) if direct else 0.0,
-                ) * (self._combo(combo_hits) if direct else 1.0)
+                    damage_add=(cold.value(chill) if direct else 0.0) + frozen_add,
+                )
                 if ramp is not None:
                     factor *= level  # one target from the first tick (V10)
-                for dt, v in hit.damage.items():
-                    self._add(t, dt, v * hit.multishot * factor)
+                for dt, v in hit.damage.items():  # the frozen factor scales the hit, not DoT
+                    self._add(t, dt, v * hit.multishot * factor * frozen)
                 seed = dot_seed(hit.modded_base, factor)  # Bane already in `factor`
                 bane = hit.faction_multiplier.get(self.bane, 1.0) if self.bane else 1.0
                 for dt, p, ratio in own.seeded():

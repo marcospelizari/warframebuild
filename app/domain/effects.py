@@ -59,6 +59,13 @@ class Stat(StrEnum):
     INITIAL_COMBO = "initial_combo"  # combo points kept after a reset (Melee:696)
     SLAM_DAMAGE = "slam_damage"  # separate multiplier on slams (Melee:179)
     HEAVY_ATTACK_EFFICIENCY = "heavy_attack_efficiency"  # combo share kept (Melee_Combo:192)
+    # Melee arcanes (G97), applied by the melee loadouts:
+    EXTRA_HIT = "extra_hit"  # chance a base (tier-1) crit strikes again (Melee Duplicate)
+    # + critical multiplier per 1.0 of `damage_type`'s status chance (Melee Doughty)
+    CRITICAL_DAMAGE_PER_STATUS = "critical_damage_per_status"
+    FROZEN_DAMAGE = "frozen_damage"  # damage factor against frozen targets (Melee Careen)
+    FROZEN_CRITICAL_DAMAGE = "frozen_critical_damage"  # + crit multiplier against them
+    STATUS_SPREAD = "status_spread"  # elemental procs spread, value = radius m (Melee Influence)
 
 
 HEAVY_ATTACK = "Heavy Attack"  # `Effect.class_values` key for melee heavy attacks and slams
@@ -104,6 +111,8 @@ class Trigger(StrEnum):
     ON_ABILITY_CAST = "on_ability_cast"
     ON_MELEE_KILL = "on_melee_kill"
     FIRST_SHOT = "first_shot"  # first shot in the magazine
+    WARFRAME_SHIELDS = "warframe_shields"  # per current Warframe shields (Melee Retaliation)
+    NEXT_HEAVY_ATTACK = "next_heavy_attack"  # normal hits charge a heavy attack (Melee Animosity)
 
 
 # Forced procs the combat timeline models; any other trigger would be dropped there.
@@ -157,6 +166,7 @@ class Effect(BaseModel):
             Stat.PHYSICAL,
             Stat.FORCED_PROC,
             Stat.STATUS_STACK_CAP,
+            Stat.CRITICAL_DAMAGE_PER_STATUS,
         )
         typed = self.damage_type is not None
         if needs_type != typed and not (self.stat == Stat.STATUS_DAMAGE and typed):

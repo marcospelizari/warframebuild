@@ -483,6 +483,55 @@
         "combo multiplier per hit count, Initial Combo regeneration, Heavy Attack Efficiency (melee_rules.json, G96)"
       ]
     },
+    "Melee_Animosity": {
+      "title": "Melee_Animosity",
+      "impact": "low",
+      "feeds": [
+        "Melee Animosity: never active, no build mixes normal hits and heavy attacks (G97)"
+      ]
+    },
+    "Melee_Careen": {
+      "title": "Melee_Careen",
+      "impact": "medium",
+      "feeds": [
+        "Melee Careen: damage and critical damage against frozen targets, 10 Cold stacks (overrides.json, melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Doughty": {
+      "title": "Melee_Doughty",
+      "impact": "medium",
+      "feeds": [
+        "Melee Doughty: critical multiplier from Puncture status chance, rounding and cap (melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Duplicate": {
+      "title": "Melee_Duplicate",
+      "impact": "medium",
+      "feeds": [
+        "Melee Duplicate: tier-1 crits strike a second time (G97)"
+      ]
+    },
+    "Melee_Exposure": {
+      "title": "Melee_Exposure",
+      "impact": "low",
+      "feeds": [
+        "Melee Exposure: never active, ability cast (G97)"
+      ]
+    },
+    "Melee_Influence": {
+      "title": "Melee_Influence",
+      "impact": "medium",
+      "feeds": [
+        "Melee Influence: spread elements and faction factor (melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Retaliation": {
+      "title": "Melee_Retaliation",
+      "impact": "low",
+      "feeds": [
+        "Melee Retaliation: never active, Warframe shields (G97)"
+      ]
+    },
     "Mod": {
       "title": "Mod",
       "impact": "high",

@@ -20,13 +20,17 @@ _HEADERS: dict[str, Trigger] = {
     "on reload": Trigger.ON_RELOAD,
     "on ability cast": Trigger.ON_ABILITY_CAST,
     "on melee kill": Trigger.ON_MELEE_KILL,
+    "on melee hit": Trigger.ON_HIT,
+    "on base critical hits": Trigger.ON_CRIT,  # tier-1 crits (Melee Duplicate)
     "on status effect": Trigger.ON_STATUS,
 }
 # Any "<condition>: <text>" line is a header; an unknown condition is never modelled.
 _HEADER = re.compile(
     r"(?P<head>[A-Za-z][A-Za-z0-9 ,.%'-]{2,60}?)\s?:\s?(?P<rest>.{0,300})", re.IGNORECASE
 )
-_STATUS_HEADER = re.compile(r"On (?:Weapon )?(?P<type>[A-Za-z]{3,12}) Status(?: Effect)?", re.I)
+_STATUS_HEADER = re.compile(
+    r"On (?:Weapon |Melee )?(?P<type>[A-Za-z]{3,12}) Status(?: Effect)?", re.IGNORECASE
+)
 
 
 def dedupe(stats: list[str]) -> list[str]:

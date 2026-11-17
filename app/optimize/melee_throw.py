@@ -31,10 +31,11 @@ from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee import GlaiveThrow, MeleeWeapon
-from app.gamedata.melee_rules import MeleeRules
+from app.gamedata.melee_rules import MeleeArcaneRules, MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.loadout import bonuses
+from app.optimize.melee_arcanes import armed
 from app.optimize.melee_loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
 from app.optimize.melee_slam import with_damage
 from app.optimize.primer import DENSITY, MAX_PRIMED
@@ -51,6 +52,7 @@ class ThrowLoadout:
     combo: float  # its multiplier
     cycle_s: float  # one throw + explosion per cycle, after attack speed
     falloff: float  # average damage share over the explosion's disc
+    arcanes: MeleeArcaneRules | None = None  # no Melee Influence on glaives (Melee_Influence:48)
 
     @property
     def mark(self) -> Headshot | None:
@@ -84,8 +86,8 @@ class ThrowLoadout:
         scale = self.combo * self.falloff
         scaled = with_damage(explosion, {t: v * scale for t, v in explosion.damage.items()})
         hits = [
-            modded_hit(throw, normal_values(b), self.bonus_element),
-            modded_hit(scaled, b, self.bonus_element),
+            armed(modded_hit(throw, normal_values(b), self.bonus_element), b, self.arcanes),
+            armed(modded_hit(scaled, b, self.bonus_element), b, self.arcanes),
         ]
         thrown = self.parts[0][1]
         assert thrown is not None and thrown.fire_rate is not None
@@ -169,6 +171,7 @@ def throw_loadout(
         combo=multiplier,
         cycle_s=cycle,
         falloff=disc_falloff_average(g.edge_damage),
+        arcanes=rules.arcanes,
     )
 
 

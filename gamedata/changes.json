@@ -1,7 +1,178 @@
 {
- "entries": [],
- "from_hash": "231ec85b5e6faab5",
+ "entries": [
+  {
+   "after": [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+   "kind": "arcane",
+   "name": "Melee Animosity",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
+   ]
+  },
+  {
+   "after": [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
+   "kind": "arcane",
+   "name": "Melee Careen",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
+   ]
+  },
+  {
+   "after": [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
+   "kind": "arcane",
+   "name": "Melee Doughty",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+   ]
+  },
+  {
+   "after": [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time",
+    "category: melee",
+    "rarity: LEGENDARY",
+    "weapon_type: -"
+   ],
+   "before": [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time",
+    "category: melee",
+    "rarity: LEGENDARY",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
+   "kind": "arcane",
+   "name": "Melee Duplicate",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time"
+   ]
+  },
+  {
+   "after": [
+    "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+   "kind": "arcane",
+   "name": "Melee Exposure",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+   ]
+  },
+  {
+   "after": [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+   "kind": "arcane",
+   "name": "Melee Influence",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s.",
+    "On Melee Electricity Status: Cannot refresh while active."
+   ]
+  },
+  {
+   "after": [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+    "category: melee",
+    "rarity: UNCOMMON",
+    "weapon_type: -"
+   ],
+   "before": [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+    "category: melee",
+    "rarity: UNCOMMON",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+   "kind": "arcane",
+   "name": "Melee Retaliation",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%.",
+    "Bonus halved for Overshields."
+   ]
+  }
+ ],
+ "from_hash": "438fd2566198fe8b",
  "sources_changed": true,
- "to_hash": "438fd2566198fe8b",
+ "to_hash": "3537c42a0337b58e",
  "unavailable": null
 }

@@ -2,12 +2,12 @@
  "changed_on": "2026-11-17",
  "counts": {
   "arcanes": 46,
-  "arcanes_full": 13,
+  "arcanes_full": 20,
   "arcanes_melee": 12,
   "arcanes_partial": 0,
   "arcanes_primary": 16,
   "arcanes_secondary": 18,
-  "arcanes_unsupported": 33,
+  "arcanes_unsupported": 26,
   "enemies": 16,
   "excluded_melee": 4,
   "excluded_weapons": 2,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "438fd2566198fe8b",
+ "dataset_hash": "3537c42a0337b58e",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-12",
  "game_update": "Update 44.0",
- "schema_version": 30,
+ "schema_version": 31,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -632,16 +632,58 @@
    "url": "https://wiki.warframe.com/w/Melee"
   },
   {
+   "path": "wiki/Melee_Animosity.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "c608dcc9f4c93910",
+   "url": "https://wiki.warframe.com/w/Melee_Animosity"
+  },
+  {
+   "path": "wiki/Melee_Careen.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "3b8d277df6e194d3",
+   "url": "https://wiki.warframe.com/w/Melee_Careen"
+  },
+  {
    "path": "wiki/Melee_Combo.wikitext",
    "retrieved": "2026-11-16",
    "sha256_16": "0bff358fea22d748",
    "url": "https://wiki.warframe.com/w/Melee_Combo"
   },
   {
+   "path": "wiki/Melee_Doughty.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "eeabed813ed20b26",
+   "url": "https://wiki.warframe.com/w/Melee_Doughty"
+  },
+  {
+   "path": "wiki/Melee_Duplicate.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "b394d056e1ef9d5c",
+   "url": "https://wiki.warframe.com/w/Melee_Duplicate"
+  },
+  {
+   "path": "wiki/Melee_Exposure.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "adbb6c3a801b335c",
+   "url": "https://wiki.warframe.com/w/Melee_Exposure"
+  },
+  {
+   "path": "wiki/Melee_Influence.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "43ff5249509c5af5",
+   "url": "https://wiki.warframe.com/w/Melee_Influence"
+  },
+  {
    "path": "wiki/Melee_Mods.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "b2dfe079320134e8",
    "url": "https://wiki.warframe.com/w/Melee_Mods"
+  },
+  {
+   "path": "wiki/Melee_Retaliation.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "d76b3fbe5d78e361",
+   "url": "https://wiki.warframe.com/w/Melee_Retaliation"
   },
   {
    "path": "wiki/Mod.wikitext",

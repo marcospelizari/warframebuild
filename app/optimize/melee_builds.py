@@ -179,7 +179,14 @@ def build_loadout(
     if mode == "slam":
         return slam_loadout(weapon, mods, rules, bonus, arcane, sets, exilus)
     return melee_loadout(
-        weapon, mods, bonus, arcane, sets, exilus, combo=rules.combo.max_multiplier
+        weapon,
+        mods,
+        bonus,
+        arcane,
+        sets,
+        exilus,
+        combo=rules.combo.max_multiplier,
+        arcanes=rules.arcanes,
     )
 
 

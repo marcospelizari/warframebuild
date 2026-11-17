@@ -109,7 +109,7 @@ def line_effects(line: str, ctx: Context, melee: bool = False) -> list[Effect] |
     """Effects of one line, [] for nothing, None when not understood. `melee`: melee-only
     lines count (a gun's "+8 Range" is its beam's reach, not modelled)."""
     assert ctx.trigger is not None
-    if melee and (found := melee_effects(line, ctx.trigger)) is not None:
+    if melee and (found := melee_effects(line, ctx.trigger, ctx.trigger_damage_type)) is not None:
         return found
     if m := _FACTION.fullmatch(line):
         if m["faction"].lower() not in Faction.__members__.values():

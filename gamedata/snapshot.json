@@ -75,10 +75,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Exposure",
-   "support": "unsupported",
-   "unparsed": [
-    "Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus": {
    "kind": "arcane",
@@ -89,10 +87,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Doughty",
-   "support": "unsupported",
-   "unparsed": [
-    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour": {
    "kind": "arcane",
@@ -145,10 +141,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Animosity",
-   "support": "unsupported",
-   "unparsed": [
-    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot": {
    "kind": "arcane",
@@ -173,11 +167,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "Gain 30% Melee Damage for every 200 current Shields, up to 420%.",
-    "Bonus halved for Overshields."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread": {
    "kind": "arcane",
@@ -188,11 +179,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Influence",
-   "support": "unsupported",
-   "unparsed": [
-    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s.",
-    "On Melee Electricity Status: Cannot refresh while active."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo": {
    "kind": "arcane",
@@ -395,10 +383,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Duplicate",
-   "support": "unsupported",
-   "unparsed": [
-    "On Base Critical Hits: 100% chance for your attack to strike a second time"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture": {
    "kind": "arcane",
@@ -598,10 +584,8 @@
     "weapon_type: -"
    ],
    "name": "Melee Careen",
-   "support": "unsupported",
-   "unparsed": [
-    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed": {
    "kind": "arcane",

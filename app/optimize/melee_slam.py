@@ -37,12 +37,19 @@ from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_rules import MeleeRules
+from app.gamedata.melee_rules import MeleeArcaneRules, MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.head import AOE
 from app.optimize.loadout import bonuses
-from app.optimize.melee_loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
+from app.optimize.melee_arcanes import armed, spread_hits
+from app.optimize.melee_loadout import (
+    MELEE_KILLS,
+    at_combo,
+    bonus_element,
+    melee_entries,
+    spread_parts,
+)
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.shot import Shot
 
@@ -57,6 +64,8 @@ class SlamLoadout:
     combo: float  # its multiplier
     cycle_s: float  # one slam per cycle
     falloff: float  # average damage share over the slam's disc
+    arcanes: MeleeArcaneRules | None = None
+    spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
 
     @property
     def mark(self) -> Headshot | None:
@@ -85,12 +94,15 @@ class SlamLoadout:
         return bonuses(self.value_class, [e for _, e in self.named])
 
     def shot(self, b: list[Bonus]) -> Shot:
-        """One heavy slam: the base scaled by Slam Damage x combo x falloff, then modded."""
+        """One heavy slam: the base scaled by Slam Damage x combo x falloff, then modded, with
+        the melee arcanes; then the Melee Influence parts from the other enemies in the circle."""
         scale = modded(1.0, Stat.SLAM_DAMAGE, b) * self.combo * self.falloff
+        struck = self.parts[: len(self.parts) - len(self.spread)]
         hits = []
-        for stats, _ in self.parts:
+        for stats, _ in struck:
             scaled = {t: v * scale for t, v in stats.damage.items()}
-            hits.append(modded_hit(with_damage(stats, scaled), b, self.bonus_element))
+            hit = modded_hit(with_damage(stats, scaled), b, self.bonus_element)
+            hits.append(armed(hit, b, self.arcanes))
         firing = Firing(
             fire_rate=1 / self.cycle_s,
             charge_time=None,
@@ -103,7 +115,12 @@ class SlamLoadout:
             no_reload=True,
             reload_replaces_shot=False,
         )
-        return Shot(hits, effective_fire_rate(firing, 1.0), 1.0, None, firing, False)
+        rate = effective_fire_rate(firing, 1.0)
+        if self.spread and self.arcanes:
+            n = slam_crowd(self.weapon)
+            attack = struck[0][1]
+            hits += spread_hits(hits[0], attack, b, self.spread, self.arcanes, rate, n, n - 1)
+        return Shot(hits, rate, 1.0, None, firing, False)
 
 
 def with_damage(stats: AttackStats, damage: dict[DamageType, float]) -> AttackStats:
@@ -152,15 +169,19 @@ def slam_loadout(
         damage=dict(stats.damage),
         direct_bonus=DirectBonus.NONE,
     )
+    named, element = at_combo(entries, multiplier), bonus_element(weapon, bonus)
+    spread = spread_parts(named, stats, HEAVY_ATTACK, element, rules.arcanes)
     return SlamLoadout(
         weapon=weapon,
-        named=at_combo(entries, multiplier),
-        parts=[(stats, radial)],
-        bonus_element=bonus_element(weapon, bonus),
+        named=named,
+        parts=[(stats, radial)] * (1 + len(spread)),
+        bonus_element=element,
         combo_points=points,
         combo=multiplier,
         cycle_s=slam.cycle_s,
         falloff=disc_falloff_average(slam.edge_damage),
+        arcanes=rules.arcanes,
+        spread=spread,
     )
 
 

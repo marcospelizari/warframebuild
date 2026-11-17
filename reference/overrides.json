@@ -1,6 +1,25 @@
 {
   "about": "Effects for stat text the parser cannot model (R6), keyed by uniqueName (`#<perk>` for Incarnon perks, `#zoom` for a sniper's zoom bonus). `effects` (domain Effect fields) replace the parsed ones and set support to full unless `support` is given; `support` + `note` alone only adjust the status. Values come from the entry's own DE text or a saved wiki page named in `note`; never guessed. `text` is the entry's text the override was written for (mods: description + max-rank stats; perks: lines + notes; zoom: the zoom lines); when the text changes the override is switched off and listed by refresh, never applied to new text (G90 U2). Refresh fails on an entry that matches nothing or has no `text`.",
   "entries": {
+    "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll": {
+      "effects": [
+        {
+          "stat": "frozen_damage",
+          "value": 2.5,
+          "operation": "multiply"
+        },
+        {
+          "stat": "frozen_critical_damage",
+          "value": 1.0,
+          "operation": "add"
+        }
+      ],
+      "note": "Melee Careen: DE 'x2.50 Melee Damage against Frozen enemies'; Melee_Careen:46-47: only against fully frozen enemies (10 Cold stacks), which take +1.0x critical damage; the On Roll freeze is not counted (no rolling in a fight, PLAN G97)",
+      "text": [
+        "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
+      ],
+      "verified": "2026-11-17"
+    },
     "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Devouring Attrition": {
       "effects": [
         {

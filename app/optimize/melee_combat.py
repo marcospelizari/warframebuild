@@ -16,14 +16,12 @@ enemy-equivalent of damage, so wider reach and follow-through rank higher.
 from dataclasses import dataclass
 
 from app.domain.effects import Stat
-from app.domain.melee import enemies_hit, follow_through_total, swing_area
 from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.loadout import bonuses
-from app.optimize.melee_loadout import MeleeLoadout
-from app.optimize.primer import DENSITY, MAX_PRIMED
+from app.optimize.melee_loadout import MeleeLoadout, swing
 
 
 @dataclass(frozen=True)
@@ -48,8 +46,7 @@ def reach(lo: MeleeLoadout) -> float:
 def swing_crowd(lo: MeleeLoadout) -> tuple[float, float, float]:
     """(reach, enemies hit, follow-through damage total) of one normal swing."""
     r = reach(lo)
-    n = enemies_hit(DENSITY, swing_area(r), MAX_PRIMED)
-    return r, n, follow_through_total(lo.weapon.follow_through, n)
+    return r, *swing(lo.weapon, r)
 
 
 def melee_combat(

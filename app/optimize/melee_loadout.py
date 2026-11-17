@@ -4,6 +4,7 @@ attack at the modded attack speed. Same build rules, bonuses and hit model as gu
 Effects per combo multiplier (Blood Rush, Weeping Wounds) count value x (multiplier - 1) in
 the pool of the other crit / status mods (Blood_Rush:45-49, Weeping_Wounds:33-36), at the
 multiplier the caller gives: the max for normal attacks (G96 Q3), the slam's own for slams.
+Melee arcanes (G97) act on the modded hit (`melee_arcanes`).
 """
 
 from collections.abc import Mapping, Sequence
@@ -13,10 +14,14 @@ from app.domain.conditions import KILL
 from app.domain.effects import DamageType, Stat, Trigger
 from app.domain.fire_rate import Firing, effective_fire_rate
 from app.domain.hit import AttackStats, Bonus, modded_hit
+from app.domain.melee import enemies_hit, follow_through_total, swing_area
 from app.domain.stats import modded
 from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_rules import MeleeArcaneRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.loadout import bonuses, check, set_entries
+from app.optimize.melee_arcanes import armed, spread_hits, spread_types, spreads
+from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.shot import Shot
 
 NORMAL_ATTACK = "Normal Attack"  # `Effect.class_values` key of a normal hit (none set one)
@@ -27,9 +32,11 @@ MELEE_KILLS = KILL | {Trigger.ON_MELEE_KILL}  # its kills are melee kills (Berse
 class MeleeLoadout:
     weapon: MeleeWeapon
     named: list[tuple[str, Effects]]  # mods + arcane + set bonuses, per-combo at `combo`
-    parts: list[tuple[AttackStats, Attack | None]]  # the normal hit
+    parts: list[tuple[AttackStats, Attack | None]]  # the normal hit, then `spread` parts
     bonus_element: tuple[DamageType, float] | None
     combo: float  # combo multiplier the per-combo effects count at
+    arcanes: MeleeArcaneRules | None = None
+    spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
 
     @property
     def mark(self) -> Headshot | None:
@@ -59,8 +66,10 @@ class MeleeLoadout:
         return bonuses(self.value_class, [e for _, e in self.named])
 
     def shot(self, b: list[Bonus]) -> Shot:
-        """One normal hit; attack speed mods scale the weapon's attacks per second."""
-        hits = [modded_hit(stats, b, self.bonus_element) for stats, _ in self.parts]
+        """One normal hit (melee arcanes applied), then the Melee Influence spread parts;
+        attack speed mods scale the weapon's attacks per second."""
+        struck = self.parts[: len(self.parts) - len(self.spread)]
+        hits = [armed(modded_hit(s, b, self.bonus_element), b, self.arcanes) for s, _ in struck]
         firing = Firing(
             fire_rate=self.weapon.attack_speed,
             charge_time=None,
@@ -74,7 +83,17 @@ class MeleeLoadout:
             reload_replaces_shot=False,
         )
         factor = modded(1.0, Stat.FIRE_RATE, b)
-        return Shot(hits, effective_fire_rate(firing, factor), factor, None, firing, False)
+        rate = effective_fire_rate(firing, factor)
+        if self.spread and self.arcanes:
+            n, share = swing(self.weapon, modded(self.weapon.range, Stat.RANGE, b))
+            hits += spread_hits(hits[0], None, b, self.spread, self.arcanes, rate, n, share - 1)
+        return Shot(hits, rate, factor, None, firing, False)
+
+
+def swing(weapon: MeleeWeapon, reach: float) -> tuple[float, float]:
+    """(enemies hit, follow-through damage total) of one normal swing of `reach` m."""
+    n = enemies_hit(DENSITY, swing_area(reach), MAX_PRIMED)
+    return n, follow_through_total(weapon.follow_through, n)
 
 
 def melee_loadout(
@@ -86,9 +105,11 @@ def melee_loadout(
     exilus: Mod | None = None,
     *,
     combo: float,
+    arcanes: MeleeArcaneRules | None = None,
 ) -> MeleeLoadout:
     """`sets`: every mod set of `mods` by uniqueName; `exilus`: the mod in the exilus slot;
-    `combo`: the combo multiplier (the max for normal attacks, `MeleeRules.combo`)."""
+    `combo`: the combo multiplier (the max for normal attacks, `MeleeRules.combo`);
+    `arcanes`: the melee arcane rules (needed by Doughty, Careen and Influence)."""
     entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus)
     stats = AttackStats(
         damage=weapon.damage,
@@ -97,13 +118,31 @@ def melee_loadout(
         status_chance=weapon.status_chance,
         multishot=1.0,
     )
+    named, element = at_combo(entries, combo), bonus_element(weapon, bonus)
+    spread = spread_parts(named, stats, NORMAL_ATTACK, element, arcanes)
     return MeleeLoadout(
         weapon=weapon,
-        named=at_combo(entries, combo),
-        parts=[(stats, None)],
-        bonus_element=bonus_element(weapon, bonus),
+        named=named,
+        parts=[(stats, None)] * (1 + len(spread)),
+        bonus_element=element,
         combo=combo,
+        arcanes=arcanes,
+        spread=spread,
     )
+
+
+def spread_parts(
+    named: list[tuple[str, Effects]],
+    stats: AttackStats,
+    value_class: str,
+    element: tuple[DamageType, float] | None,
+    arcanes: MeleeArcaneRules | None,
+) -> tuple[DamageType, ...]:
+    """Types Melee Influence spreads from the unconditional hit; none without it."""
+    if not spreads(named):
+        return ()
+    hit = modded_hit(stats, bonuses(value_class, [e for _, e in named]), element)
+    return spread_types(hit, arcanes)
 
 
 def melee_entries(

@@ -1,6 +1,7 @@
 import pytest
 
-from app.domain.effects import HEAVY_ATTACK, Operation, Stat
+from app.domain.conditions import NEVER
+from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat, Support, Trigger
 from app.parse.effects import parse
 
 
@@ -64,3 +65,65 @@ def test_condition_overload_is_direct_damage_per_status_type() -> None:
     ).effects
     assert (effect.stat, effect.value, effect.per_status_type) == (Stat.DIRECT_DAMAGE, 0.8, True)
     assert parse(["+80% Melee Damage per Status Type affecting the target"]).effects == []
+
+
+# Melee arcanes at max rank (DE level stats, PLAN G97).
+DUPLICATE = "On Base Critical Hits: 100% chance for your attack to strike a second time"
+DOUGHTY = "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+INFLUENCE = (
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to "
+    "enemies within 20m for 18s. Cannot refresh while active."
+)
+EXPOSURE = "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+RETALIATION = (
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+)
+ANIMOSITY = "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
+
+
+def _arcane(line: str) -> Effect:
+    parsed = parse([line], melee=True)
+    assert parsed.support == Support.FULL
+    (effect,) = parsed.effects
+    return effect
+
+
+def test_duplicate_is_an_extra_hit_on_crits() -> None:
+    e = _arcane(DUPLICATE)
+    assert (e.stat, e.value, e.trigger) == (Stat.EXTRA_HIT, 1.0, Trigger.ON_CRIT)
+
+
+def test_doughty_is_crit_damage_per_puncture_status_chance() -> None:
+    e = _arcane(DOUGHTY)
+    assert (e.stat, e.damage_type, e.operation) == (
+        Stat.CRITICAL_DAMAGE_PER_STATUS,
+        DamageType.PUNCTURE,
+        Operation.ADD,
+    )
+    assert e.value == pytest.approx(10.0)  # 1.0x per 10% = 10x per 100%
+
+
+def test_influence_spreads_on_electricity_procs() -> None:
+    e = _arcane(INFLUENCE)
+    assert (e.stat, e.trigger, e.trigger_damage_type) == (
+        Stat.STATUS_SPREAD,
+        Trigger.ON_STATUS,
+        DamageType.ELECTRICITY,
+    )
+    assert (e.chance, e.duration_s, e.value) == (0.2, 18.0, 20.0)
+
+
+@pytest.mark.parametrize(
+    ("line", "trigger", "stacks"),
+    [
+        (EXPOSURE, Trigger.ON_ABILITY_CAST, 4),
+        (RETALIATION, Trigger.WARFRAME_SHIELDS, 14),
+        (ANIMOSITY, Trigger.NEXT_HEAVY_ATTACK, 10),
+    ],
+)
+def test_never_active_arcanes_parse_with_a_trigger_a_fight_never_meets(
+    line: str, trigger: Trigger, stacks: int
+) -> None:
+    e = _arcane(line)
+    assert (e.trigger, e.max_stacks) == (trigger, stacks)
+    assert e.trigger in NEVER

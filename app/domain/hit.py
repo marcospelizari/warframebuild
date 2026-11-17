@@ -31,6 +31,15 @@ class AttackStats:
 
 
 @dataclass(frozen=True)
+class Frozen:
+    """Bonus against a target at `stacks` or more Cold stacks (Melee Careen, Melee_Careen:46-47)."""
+
+    factor: float  # damage factor
+    critical_damage: float  # added to the critical multiplier
+    stacks: float
+
+
+@dataclass(frozen=True)
 class ModdedHit:
     damage: dict[DamageType, float]  # one projectile, quantized, damage bonuses applied
     critical_chance: float
@@ -56,6 +65,8 @@ class ModdedHit:
     noncrit_factor: float = 1.0  # damage factor only non-crits get (Devouring Attrition)
     stack_cap_bonus: dict[DamageType, int] = field(default_factory=dict)  # +N max stacks
     blast_radius: float = 0.0  # summed AoE radius bonus (Firestorm +0.44)
+    faction_hits: int = 1  # times the faction factor scales the hit (spread damage: 2)
+    frozen: Frozen | None = None  # bonus against frozen targets (timeline)
 
     @property
     def projectile_damage(self) -> float:
@@ -96,6 +107,13 @@ class ModdedHit:
             damage_add=damage_add,
         )
 
+    def frozen_bonus(self, cold_stacks: float) -> tuple[float, float]:
+        """(critical multiplier added, damage factor) at `cold_stacks` on the target."""
+        f = self.frozen
+        if f is None or cold_stacks < f.stacks - 1e-9:
+            return 0.0, 1.0
+        return f.critical_damage, f.factor
+
     def crit_chance(self, head: Head | None = None, *, flat: bool = False) -> float:
         """Weak-point crit chance counts only on a weak point hit above 1x."""
         return self.head_critical_chance if head and not flat else self.critical_chance
@@ -123,6 +141,8 @@ class ModdedHit:
         """Multiplier of one projectile's damage: faction x body part x crit average; also
         the DoT seed's hit multiplier (saved Damage_over_Time)."""
         faction_factor = self.faction_multiplier.get(faction, 1.0) if faction else 1.0
+        if self.faction_hits != 1:
+            faction_factor **= self.faction_hits
         crit_avg = crit.average_multiplier(
             self.crit_chance(head, flat=flat) + chance_add,
             self.critical_multiplier + damage_add,

@@ -280,18 +280,23 @@ def _keep_rows(table: Path, names: set[str]) -> None:
 
 
 def _keep_overrides(raw: Path, table: Path, perk_guns: set[str]) -> None:
-    """Zoom entries for fixture guns; perk entries only for the guns the stub pages cover."""
+    """Zoom entries for fixture guns; perk entries only for the guns the stub pages cover; mod
+    and arcane entries only for those in the fixture DE files."""
     guns = {
         w["uniqueName"]
         for name in ("Primary.json", "Secondary.json")
         for w in json.loads((raw / "wfcd" / name).read_text())
     }
+    upgrades = "".join(
+        (raw / "de" / name).read_text()
+        for name in ("ExportUpgrades_en.json", "ExportRelicArcane_en.json")
+    )
     data = json.loads(table.read_text())
 
     def keep(key: str) -> bool:
         uid, _, part = key.partition("#")
         if not part:
-            return True
+            return f'"{uid}"' in upgrades
         if part == "zoom":
             return uid in guns
         return uid.rsplit("/", 1)[-1] in perk_guns
