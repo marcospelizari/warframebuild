@@ -18,9 +18,43 @@ FIXTURE_RAW = ROOT / "tests/fixtures/raw"
 # of Module:Weapons/data/<slot>, with the values of the saved pages for a few guns.
 MODULE_STUBS = {
     # Rows of the saved melee module for the fixture melee weapons (G96); Tenet Exec has no
-    # Polarities field (unknown in the module).
+    # Polarities field (unknown in the module); Glaive Prime keeps its throw attacks.
     "Module_Weapons_data_melee": """return {
 \t["Glaive Prime"] = {
+\t\tAttacks = {
+\t\t\t{
+\t\t\t\tAttackName = "Throw",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Impact = 27, Puncture = 27, Slash = 126 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact", "Slash" },
+\t\t\t\tShotType = "Thrown",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t\t{
+\t\t\t\tAttackName = "Throw Bounce Explosion",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Blast = 296 },
+\t\t\t\tFalloff = { EndRange = 4.8, Reduction = 0.4, StartRange = 0 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact" },
+\t\t\t\tShotType = "AoE",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t\t{
+\t\t\t\tAttackName = "Throw Recall Explosion",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Blast = 592 },
+\t\t\t\tFalloff = { EndRange = 4.8, Reduction = 0, StartRange = 0 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact", "Slash" },
+\t\t\t\tShotType = "AoE",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t},
 \t\tClass = "Glaive",
 \t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
 \t\tPolarities = { "Madurai", "Naramon" },

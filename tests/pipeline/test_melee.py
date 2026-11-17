@@ -44,6 +44,10 @@ def test_refresh_builds_melee_weapons_apart_from_guns(refreshed: Paths) -> None:
     assert by_name["Tenet Exec"].polarities is None  # no Polarities field: unknown, not none
     assert by_name["Skiajati"].polarities == [Polarity.UMBRA, Polarity.UMBRA]
     assert not {w.slug for w in data.melee} & {w.slug for w in data.weapons}
+    glaive = by_name["Glaive Prime"].throw
+    assert glaive is not None and skana.throw is None  # module Class Glaive only
+    assert (glaive.explosion.damage, glaive.radius) == ({DamageType.BLAST: 592.0}, 4.8)
+    assert (skana.max_rank, by_name["Tenet Exec"].max_rank) == (30, 40)  # DE maxLevelCap
     assert data.meta.counts["melee_weapons"] == 4
 
 

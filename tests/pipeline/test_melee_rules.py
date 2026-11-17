@@ -34,6 +34,7 @@ def test_refresh_builds_the_committed_rules(paths: Paths, gamedata: GameData) ->
         0.7,
     )  # Melee:65, :686, :688
     assert slam.cycle_s == 1.0  # placeholder decision
+    assert rules.glaive_throw.throw_forced_proc == DamageType.IMPACT  # Glaive_(Weapon_Type):13
 
 
 def test_rows_need_a_verified_date_and_saved_page_sources() -> None:
@@ -44,6 +45,10 @@ def test_rows_need_a_verified_date_and_saved_page_sources() -> None:
     table = _table()
     table["heavy_slam"]["source"] = ["Unsaved_Page:3"]
     with pytest.raises(RefreshError, match="Unsaved_Page:3"):
+        melee_rules.build(table, _titles())
+    table = _table()
+    del table["glaive_throw"]["source"]
+    with pytest.raises(RefreshError, match="glaive_throw: `source`"):
         melee_rules.build(table, _titles())
     table = _table()
     del table["heavy_slam"]["verified"]

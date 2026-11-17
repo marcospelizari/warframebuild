@@ -1,5 +1,5 @@
 {
-  "about": "Melee rules (PLAN G96), built into gamedata/melee_rules.json; `source` = saved wiki page:line. `combo`: the multiplier is 2x after `hits_per_tier` consecutive hits, +1x per further tier, capped at `max_multiplier` (12x at 220 hits, Melee_Combo:59-92); it does not multiply normal attacks (`heavy_only`, Melee_Combo:13); after a heavy attack spends it, Initial Combo regenerates at `regen_per_s` points per second (Melee_Combo:135); Heavy Attack Efficiency keeps that share of the combo, at most `efficiency_cap` (Melee_Combo:190-197). `heavy_slam`: damage = `damage_multiplier` x weapon damage (Melee:686), single-element `damage_type` base composition (Melee:65), falling linearly from 100% at the centre to `edge_damage` at the radius (Melee:65, :688). `slam_cycle`: seconds per small jump-slam, a placeholder until timed in the Simulacrum (`decision`, no wiki source). Crowd density and the 12-enemy cap are the Primer's (app/optimize/primer.py DENSITY, MAX_PRIMED), not repeated here.",
+  "about": "Melee rules (PLAN G96), built into gamedata/melee_rules.json; `source` = saved wiki page:line. `combo`: the multiplier is 2x after `hits_per_tier` consecutive hits, +1x per further tier, capped at `max_multiplier` (12x at 220 hits, Melee_Combo:59-92); it does not multiply normal attacks (`heavy_only`, Melee_Combo:13); after a heavy attack spends it, Initial Combo regenerates at `regen_per_s` points per second (Melee_Combo:135); Heavy Attack Efficiency keeps that share of the combo, at most `efficiency_cap` (Melee_Combo:190-197). `heavy_slam`: damage = `damage_multiplier` x weapon damage (Melee:686), single-element `damage_type` base composition (Melee:65), falling linearly from 100% at the centre to `edge_damage` at the radius (Melee:65, :688). `glaive_throw`: a thrown glaive's hit has a guaranteed `throw_forced_proc` (Glaive_(Weapon_Type):13); the in-flight explosion is a heavy attack (Melee:565, Glaive_(Weapon_Type):15-16), the only glaive damage the combo multiplier and heavy-attack effects apply to (Melee:748, :1373); its damage, falloff and forced procs come from the wiki melee module. `slam_cycle`: seconds per small jump-slam, a placeholder until timed in the Simulacrum (`decision`, no wiki source). Crowd density and the 12-enemy cap are the Primer's (app/optimize/primer.py DENSITY, MAX_PRIMED), not repeated here.",
   "combo": {
     "hits_per_tier": 20,
     "max_multiplier": 12,
@@ -15,6 +15,11 @@
     "edge_damage": 0.7,
     "source": ["Melee:65", "Melee:686", "Melee:688"],
     "verified": "2026-11-16"
+  },
+  "glaive_throw": {
+    "throw_forced_proc": "impact",
+    "source": ["Glaive_(Weapon_Type):13", "Glaive_(Weapon_Type):15-16", "Melee:565", "Melee:748", "Melee:1373"],
+    "verified": "2026-11-17"
   },
   "slam_cycle": {
     "cycle_s": 1.0,

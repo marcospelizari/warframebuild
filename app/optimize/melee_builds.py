@@ -1,0 +1,194 @@
+"""Every searched build of one melee weapon (PLAN G96): the melee search entry point.
+
+Modes: `normal` for every weapon but glaives, `slam` beside it for slam-oriented weapons,
+`throw` for glaives only. Each mode: Recommended (every enemy, no faction mods) and one build
+per faction. Pool: fitting, fully modelled melee mods (a faction's damage mod only in that
+faction's build), exilus, melee arcanes; no Incarnon perks, no stance. Builds over capacity
+with any forma score 0 (never chosen). Capacity = 2 x max rank; unknown slot polarities are
+solved as none and flagged.
+
+Kuva/Tenet/Coda melee: every element's Recommended is searched per mode; the best one's
+element (ties in the listed order, as guns) gets the faction builds.
+"""
+
+from collections.abc import Callable, Generator, Sequence
+from dataclasses import dataclass
+from typing import Literal, Protocol
+
+from app.domain.effects import DamageType
+from app.domain.polarity import Layout, capacity, solve
+from app.gamedata.enemies import Enemy
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.models import Arcane, Mod
+from app.gamedata.store import GameData
+from app.optimize import forma
+from app.optimize.combat import Combat, Horizon
+from app.optimize.melee_combat import melee_combat
+from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
+from app.optimize.melee_slam import SlamLoadout, slam_combat, slam_loadout
+from app.optimize.melee_throw import ThrowLoadout, throw_combat, throw_loadout
+from app.optimize.scoring import arcane_options, combat_mods
+from app.optimize.search import MAX_EVALUATIONS, Option, Result, search
+from app.optimize.variants import Ranked, elements, ranked
+
+Mode = Literal["normal", "slam", "throw"]
+MeleeShooter = MeleeLoadout | SlamLoadout | ThrowLoadout
+
+
+def modes(weapon: MeleeWeapon) -> list[Mode]:
+    if weapon.throw is not None:
+        return ["throw"]
+    return ["normal", "slam"] if weapon.slam else ["normal"]
+
+
+@dataclass(frozen=True)
+class MeleeSearch:
+    """One search. faction None: Recommended (every enemy)."""
+
+    mode: Mode
+    bonus: DamageType | None
+    faction: str | None = None
+
+
+@dataclass(frozen=True)
+class MeleeBuild:
+    search: MeleeSearch
+    result: Result  # score = 1 / melee score (higher is better)
+    forma: Layout | None  # fewest forma; None: no layout fits
+    polarities_unknown: bool  # the module lists none: solved as no built-in polarity
+
+
+@dataclass(frozen=True)
+class MeleeBuilds:
+    weapon: str  # uniqueName
+    slug: str
+    builds: list[MeleeBuild]  # per mode: Recommended, then the factions in order
+    elements: dict[
+        Mode, list[tuple[DamageType, float]]
+    ]  # Recommended score per element, best first
+
+
+Plan = Generator[list[MeleeSearch], list[MeleeBuild], MeleeBuilds]
+
+
+def weapon_builds(
+    data: GameData, weapon: MeleeWeapon, budget: int = MAX_EVALUATIONS
+) -> MeleeBuilds:
+    """The plan run in this process; a parallel runner answers the same batches."""
+    steps = plan(data, weapon)
+    batch = next(steps)
+    while True:
+        try:
+            batch = steps.send([run(data, weapon, t, budget) for t in batch])
+        except StopIteration as stop:
+            done: MeleeBuilds = stop.value
+            return done
+
+
+def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
+    """Batches of independent searches; each batch is answered in order."""
+    factions = sorted({e.faction for e in data.enemies})
+    rolls: list[DamageType | None] = list(elements(weapon)) or [None]
+    first = [MeleeSearch(m, e) for m in modes(weapon) for e in rolls]
+    recs = yield first
+    tops: dict[Mode, MeleeBuild] = {}
+    rows: dict[Mode, list[tuple[DamageType, float]]] = {}
+    for mode in modes(weapon):
+        found = [b for b in recs if b.search.mode == mode]
+        if rolls == [None]:
+            tops[mode] = found[0]
+            continue
+        by = {b.search.bonus: b for b in found}
+        order = ranked(weapon, [Ranked(e, b.result) for e, b in by.items() if e is not None])
+        tops[mode] = by[order[0].element]
+        rows[mode] = [(r.element, r.recommended.score) for r in order]
+    rest = yield [MeleeSearch(m, tops[m].search.bonus, f) for m in modes(weapon) for f in factions]
+    builds: list[MeleeBuild] = []
+    for mode in modes(weapon):
+        builds += [tops[mode], *(b for b in rest if b.search.mode == mode)]
+    return MeleeBuilds(weapon.unique_name, weapon.slug, builds, rows)
+
+
+def run(data: GameData, weapon: MeleeWeapon, task: MeleeSearch, budget: int) -> MeleeBuild:
+    """One search and its forma layout."""
+    enemies = [e for e in data.enemies if task.faction is None or e.faction == task.faction]
+    if not enemies:
+        raise ValueError(f"no representative enemies for {task.faction!r}")
+    objective = melee_ranked(data, enemies)
+
+    def score(regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]) -> Rank:
+        if not forma.fits(weapon, regular, exilus):
+            return 0.0, 0.0
+        return objective(build_loadout(data, weapon, task.mode, regular, exilus, picks, task.bonus))
+
+    mods = combat_mods(data, weapon, task.faction)
+    found = search(mods, score, budget, [arcane_options(data, weapon)])
+    return MeleeBuild(
+        task, found, melee_forma(weapon, found.mods, found.exilus), weapon.polarities is None
+    )
+
+
+def build_loadout(
+    data: GameData,
+    weapon: MeleeWeapon,
+    mode: Mode,
+    mods: list[Mod],
+    exilus: Mod | None,
+    picks: Sequence[Option],
+    bonus: DamageType | None = None,
+) -> MeleeShooter:
+    """The loadout of a searched build; the one choice slot is the arcane."""
+    arcane = picks[0] if picks and isinstance(picks[0], Arcane) else None
+    rules, sets = data.melee_rules, data.set_by_id
+    if mode == "throw":
+        return throw_loadout(weapon, mods, rules, bonus, arcane, sets, exilus)
+    if mode == "slam":
+        return slam_loadout(weapon, mods, rules, bonus, arcane, sets, exilus)
+    return melee_loadout(
+        weapon, mods, bonus, arcane, sets, exilus, combo=rules.combo.max_multiplier
+    )
+
+
+Rank = tuple[float, float]
+
+
+class Scored(Protocol):
+    @property
+    def single(self) -> Combat: ...
+
+    @property
+    def score(self) -> float: ...
+
+
+def melee_ranked(data: GameData, enemies: Sequence[Enemy]) -> Callable[[MeleeShooter], Rank]:
+    """1 / melee score over `enemies`; ties go to more damage at the killing events (G32)."""
+    fought, horizon = list(enemies), Horizon()
+
+    def ranked_(lo: MeleeShooter) -> Rank:
+        c = melee_score(data, lo, fought, horizon)
+        return 1 / c.score, c.single.overkill
+
+    return ranked_
+
+
+def melee_score(
+    data: GameData, lo: MeleeShooter, enemies: list[Enemy], horizon: Horizon | None = None
+) -> Scored:
+    """The mode's combat: crowd and per-enemy score of a normal, slam or throw loadout."""
+    args = (enemies, data.factions, data.status_rules, horizon)
+    if isinstance(lo, ThrowLoadout):
+        return throw_combat(lo, *args)
+    if isinstance(lo, SlamLoadout):
+        return slam_combat(lo, *args)
+    return melee_combat(lo, *args)
+
+
+def melee_forma(weapon: MeleeWeapon, mods: Sequence[Mod], exilus: Mod | None) -> Layout | None:
+    """Fewest forma that fit; unknown built-in polarities count as none."""
+    return solve(
+        [forma.piece(m) for m in mods],
+        forma.piece(exilus) if exilus else None,
+        weapon.polarities or [],
+        weapon.exilus_polarity,
+        capacity(weapon.max_rank),
+    )

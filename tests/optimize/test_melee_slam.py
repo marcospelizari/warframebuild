@@ -2,6 +2,7 @@ import math
 
 import pytest
 
+from app.domain.direct_bonus import DirectBonus
 from app.domain.effects import DamageType
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Mod
@@ -74,3 +75,10 @@ def test_slam_crowd_is_the_full_circle_capped(gamedata: GameData) -> None:
     lo = slam_loadout(_weapon(data, "Tenet Exec"), [], data.melee_rules)
     scored = slam_combat(lo, data.enemies, data.factions, data.status_rules)
     assert scored.score == pytest.approx(scored.single.score / (math.pi * 16 / 8))
+
+
+def test_condition_overload_skips_the_slam(gamedata: GameData) -> None:
+    """Radial damage: no Condition Overload (Ruvox:141, Condition_Overload_(Mechanic):826)."""
+    lo = slam_loadout(_weapon(gamedata, "Tenet Exec"), [], gamedata.melee_rules)
+    ((_, radial),) = lo.parts
+    assert radial is not None and radial.direct_bonus == DirectBonus.NONE

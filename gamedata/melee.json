@@ -13,12 +13,14 @@
    "puncture": 45.599998,
    "slash": 106.4
   },
+  "exilus_polarity": null,
   "follow_through": 0.55000001,
   "heavy_slam_attack": 760.0,
   "heavy_slam_radial_damage": 570.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon",
    "/Lotus/Types/Game/LotusWeapon",
@@ -36,6 +38,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TeshinDualSwords.png!00_ugvRF-yR0n-JkiJBsywW0A",
+  "throw": null,
   "unique_name": "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon",
   "weapon_class": "Dual Nikanas"
  },
@@ -54,12 +57,14 @@
    "puncture": 63.0,
    "slash": 85.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 1044.0,
   "heavy_slam_radial_damage": 783.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
@@ -77,6 +82,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ArchonDualDaggers.png!00_ZXtWsgQ7cNzok6lpQYqWdw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
   "weapon_class": "Dual Daggers"
  },
@@ -94,12 +100,14 @@
    "puncture": 104.0,
    "slash": 103.99999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1300.0,
   "heavy_slam_radial_damage": 780.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep",
@@ -117,6 +125,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ArchonTrident.png!00_+dY2MQXKOSQ-ei9XMGDWRg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep",
   "weapon_class": "Polearm"
  },
@@ -134,12 +143,14 @@
    "puncture": 85.200005,
    "slash": 106.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 746.0,
   "heavy_slam_radial_damage": 639.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep",
@@ -155,6 +166,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.20999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ArchonWhip.png!00_Ig9oYfxFbbUZDx8UoBOl5g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep",
   "weapon_class": "Whip"
  },
@@ -172,12 +184,14 @@
    "puncture": 28.0,
    "slash": 13.999987
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1400.0,
   "heavy_slam_radial_damage": 840.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
@@ -193,6 +207,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.12,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Heliocor.png!00_KcIPv46FHaiBMAVG0zif1Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
   "weapon_class": "Hammer"
  },
@@ -209,12 +224,14 @@
    "electricity": 76.0,
    "impact": 52.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 512.0,
   "heavy_slam_radial_damage": 384.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/ClanTech/Energy/ElectroProd",
@@ -230,6 +247,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Prova.png!00_ldX36eO+NnZEeG295Wzo0Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/ClanTech/Energy/ElectroProd",
   "weapon_class": "Machete"
  },
@@ -246,12 +264,14 @@
    "electricity": 118.0,
    "impact": 80.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 792.0,
   "heavy_slam_radial_damage": 594.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/ClanTech/Energy/ElectroProd",
@@ -268,6 +288,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ProvaVandal.png!00_nHDoNuxzy4cDwpaZF-ZGvQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/ClanTech/Energy/VandalElectroProd",
   "weapon_class": "Machete"
  },
@@ -297,12 +318,14 @@
    "puncture": 9.9000006,
    "slash": 178.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 792.0,
   "heavy_slam_radial_damage": 594.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
@@ -318,6 +341,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBriefcase2HKatana.png!00_mHssncC4cVN1iN8lEOaUIQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
   "weapon_class": "Two-Handed Nikana"
  },
@@ -347,12 +371,14 @@
    "puncture": 82.080002,
    "slash": 136.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1140.0,
   "heavy_slam_radial_damage": 684.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
@@ -370,6 +396,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.38,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBriefcaseScythe.png!00_iSotI19vKPIUy1qhOWcULA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
   "weapon_class": "Scythe"
  },
@@ -387,12 +414,14 @@
    "impact": 82.0,
    "slash": 44.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpPrismaTonfa",
@@ -412,6 +441,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaOhma.png!00_+-Cq-285zoO1PlwUyjx+1Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpPrismaTonfa",
   "weapon_class": "Tonfa"
  },
@@ -429,12 +459,14 @@
    "impact": 76.0,
    "slash": 38.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 896.0,
   "heavy_slam_radial_damage": 672.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
@@ -450,6 +482,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Ohma.png!00_eKQ-cM8qjJdvERDoOIXU0w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
   "weapon_class": "Tonfa"
  },
@@ -468,12 +501,14 @@
    "puncture": 14.999999,
    "slash": 45.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 760.0,
   "heavy_slam_radial_damage": 570.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet",
@@ -491,6 +526,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpVenusHatchet.png!00_rvtztGJYXmGv2SD5ErU0FA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet",
   "weapon_class": "Machete"
  },
@@ -508,12 +544,14 @@
    "puncture": 40.799999,
    "slash": 55.199997
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
@@ -530,6 +568,65 @@
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ProteaPolarizerCrpGlaive.png!00_NLhiPeCv8lYl6LtKkO+jpA",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.2,
+    "critical_multiplier": 2.4,
+    "damage": {
+     "electricity": 500.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 8.0,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact",
+     "electricity"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.18
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.2,
+    "critical_multiplier": 2.4,
+    "damage": {
+     "impact": 24.0,
+     "puncture": 40.8,
+     "slash": 55.2
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.18
+   }
+  },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
   "weapon_class": "Glaive"
  },
@@ -548,12 +645,14 @@
    "puncture": 18.0,
    "slash": 92.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 920.0,
   "heavy_slam_radial_damage": 690.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
@@ -570,6 +669,65 @@
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpGlaive.png!00_q3EaqPRnP5dZbmsemThPYQ",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.14,
+    "critical_multiplier": 1.8,
+    "damage": {
+     "electricity": 690.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 6.0,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 0.833,
+    "forced_procs": [
+     "electricity"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.36
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.14,
+    "critical_multiplier": 1.8,
+    "damage": {
+     "electricity": 110.0,
+     "impact": 20.0,
+     "puncture": 40.0,
+     "slash": 80.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 0.833,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.36
+   }
+  },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
   "weapon_class": "Glaive"
  },
@@ -587,12 +745,14 @@
    "puncture": 74.800003,
    "slash": 83.599998
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 880.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon",
@@ -608,6 +768,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpGunBladeWeapon.png!00_aNiN6r9vfIf1OheSmzRXnw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon",
   "weapon_class": "Gunblade"
  },
@@ -624,12 +785,14 @@
    "impact": 233.99998,
    "slash": 126.00001
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1800.0,
   "heavy_slam_radial_damage": 1080.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
@@ -648,6 +811,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.38,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ArcaTitron.png!00_5sjfkLGI5FbBIsWugeM7LQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
   "weapon_class": "Hammer"
  },
@@ -665,12 +829,14 @@
    "puncture": 18.0,
    "slash": 17.999996
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
@@ -686,6 +852,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Obex.png!00_yX6CjneptXbBUxRfBsEXlA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
   "weapon_class": "Sparring"
  },
@@ -703,12 +870,14 @@
    "puncture": 22.5,
    "slash": 22.499996
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 600.0,
   "heavy_slam_radial_damage": 450.0,
   "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
@@ -725,6 +894,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaObex.png!00_FtjObXPRzUO2bb0F8Qyf1Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex",
   "weapon_class": "Sparring"
  },
@@ -741,12 +911,14 @@
    "electricity": 138.0,
    "slash": 96.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1170.0,
   "heavy_slam_radial_damage": 702.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon",
@@ -764,6 +936,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Serro.png!00_ehPUzsVyCxutuh9Ux4OOkA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -792,12 +965,14 @@
    "electricity": 140.0,
    "impact": 120.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1040.0,
   "heavy_slam_radial_damage": 780.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
@@ -813,6 +988,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpHammerShield.png!00_pWq497fdbpZky2rsFlvK3g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
   "weapon_class": "Sword and Shield"
  },
@@ -830,12 +1006,14 @@
    "puncture": 20.0,
    "slash": 25.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 354.0,
   "heavy_slam_radial_damage": 303.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
@@ -851,6 +1029,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Lecta.png!00_W36UW4CvziAujtA3iOgclQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
   "weapon_class": "Whip"
  },
@@ -869,12 +1048,14 @@
    "puncture": 38.0,
    "slash": 64.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 735.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
@@ -890,6 +1071,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpShockWhip.png!00_WH3ydERCUtyoNXbamM+fmw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
   "weapon_class": "Whip"
  },
@@ -907,12 +1089,14 @@
    "puncture": 17.300001,
    "slash": 147.05
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 692.0,
   "heavy_slam_radial_damage": 519.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
@@ -930,6 +1114,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Ripkas.png!00_a9A40Gl2xhkMQxxcOkfaAQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
   "weapon_class": "Claws"
  },
@@ -947,12 +1132,14 @@
    "puncture": 13.5,
    "slash": 243.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 1080.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerCombatKnife/GrineerCombatKnife",
@@ -970,6 +1157,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sheev.png!00_Xp+j5Lh+py4THytEmtKydg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerCombatKnife/GrineerCombatKnife",
   "weapon_class": "Dagger"
  },
@@ -987,12 +1175,14 @@
    "puncture": 24.1,
    "slash": 120.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1205.0,
   "heavy_slam_radial_damage": 723.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd",
@@ -1010,6 +1200,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.23000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Kesheg.png!00_t9WrJUpi4D3BxbN57wgNLA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd",
   "weapon_class": "Polearm"
  },
@@ -1027,12 +1218,14 @@
    "puncture": 30.000002,
    "slash": 9.9999905
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
@@ -1051,6 +1244,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/JatKittag.png!00_21K-3-16OW4g6GS-50nbpQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
   "weapon_class": "Hammer"
  },
@@ -1068,12 +1262,14 @@
    "puncture": 23.550001,
    "slash": 109.9
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 628.0,
   "heavy_slam_radial_damage": 471.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
@@ -1091,6 +1287,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualCleavers.png!00_F5fT0V2luAQolgf8YH6k4Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -1108,12 +1305,14 @@
    "puncture": 18.0,
    "slash": 84.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
@@ -1129,6 +1328,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Machete.png!00_9sMNlRQ-njNOsr4P0AFiug",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
   "weapon_class": "Machete"
  },
@@ -1146,12 +1346,14 @@
    "puncture": 13.3,
    "slash": 106.4
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 532.0,
   "heavy_slam_radial_damage": 399.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
@@ -1170,6 +1372,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaDualCleavers.png!00_lch7GmMVdNQuKV0H5fLmWA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaDualCleavers",
   "weapon_class": "Dual Swords"
  },
@@ -1187,12 +1390,14 @@
    "puncture": 28.950001,
    "slash": 135.09999
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 772.0,
   "heavy_slam_radial_damage": 579.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
@@ -1209,6 +1414,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.31,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaMachete.png!00_XZxBjtHGlawhSMh+awK3Nw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaMachete",
   "weapon_class": "Machete"
  },
@@ -1226,12 +1432,14 @@
    "puncture": 31.650002,
    "slash": 147.7
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 844.0,
   "heavy_slam_radial_damage": 633.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
@@ -1251,6 +1459,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/MacheteWraith.png!00_apUPx24SE3JrP-Kgy+jgJQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/WraithMacheteWeapon",
   "weapon_class": "Machete"
  },
@@ -1268,12 +1477,14 @@
    "puncture": 14.900001,
    "slash": 119.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 596.0,
   "heavy_slam_radial_damage": 447.0,
   "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
@@ -1289,6 +1500,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/AckAndBrunt.png!00_-n9C8MFNQgAeqTzNR3yGYg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
   "weapon_class": "Sword and Shield"
  },
@@ -1306,12 +1518,14 @@
    "puncture": 6.4500003,
    "slash": 116.1
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 451.0,
   "heavy_slam_radial_damage": 387.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
@@ -1327,6 +1541,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Atterax.png!00_qT-TTUcwS-Q8LaTyjbLRxg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
   "weapon_class": "Whip"
  },
@@ -1344,12 +1559,14 @@
    "puncture": 119.2,
    "slash": 14.899995
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 596.0,
   "heavy_slam_radial_damage": 447.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
@@ -1369,6 +1586,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.28999996,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Halikar.png!00_iVE0tYsl7Yxnn57f5-vMtQ",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.19,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "blast": 450.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.9,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.31
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.19,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "impact": 16.3,
+     "puncture": 130.4,
+     "slash": 16.3
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.31
+   }
+  },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
   "weapon_class": "Glaive"
  },
@@ -1386,12 +1661,14 @@
    "puncture": 180.0,
    "slash": 22.499992
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 900.0,
   "heavy_slam_radial_damage": 675.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
@@ -1413,6 +1690,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/HalikarWraith.png!00_Tf-k4aheFPKYMiFzLNADJQ",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.21,
+    "critical_multiplier": 2.3,
+    "damage": {
+     "blast": 658.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 5.1,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.39
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.21,
+    "critical_multiplier": 2.3,
+    "damage": {
+     "impact": 87.7,
+     "puncture": 87.7,
+     "slash": 87.7
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.17,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.39
+   }
+  },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/HalikarWraithWeapon",
   "weapon_class": "Glaive"
  },
@@ -1431,12 +1766,14 @@
    "puncture": 15.000001,
    "slash": 55.000004
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 840.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
@@ -1454,6 +1791,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TwinBasolk.png!00_PJLIULliop9xPng6Y2bv9w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
   "weapon_class": "Dual Swords"
  },
@@ -1471,12 +1809,14 @@
    "puncture": 45.0,
    "slash": 175.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/DualGrnEgyptSwdWeapon",
@@ -1492,6 +1832,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TwinKrohkur.png!00_iT02KbJcjNtJy-YF-m2EZQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/DualGrnEgyptSwdWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -1509,12 +1850,14 @@
    "puncture": 39.060001,
    "slash": 151.89999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 868.0,
   "heavy_slam_radial_damage": 651.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
@@ -1530,6 +1873,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Krohkur.png!00_6V8WKWzHUy7tb35x81yxZA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
   "weapon_class": "Sword"
  },
@@ -1547,12 +1891,14 @@
    "puncture": 45.310001,
    "slash": 114.25999
   },
+  "exilus_polarity": null,
   "follow_through": 1.0,
   "heavy_slam_attack": 197.0,
   "heavy_slam_radial_damage": 591.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer",
@@ -1568,6 +1914,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.26999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnGhoulSawWeapon.png!00_G8cFi64ZjppODyFnIFphDA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer",
   "weapon_class": "Assault Saw"
  },
@@ -1586,12 +1933,14 @@
    "puncture": 13.0,
    "slash": 45.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 872.0,
   "heavy_slam_radial_damage": 654.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon",
@@ -1610,6 +1959,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/JatKusar.png!00_91jAg6qB+kFvpefNprl8DQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon",
   "weapon_class": "Blade and Whip"
  },
@@ -1639,12 +1989,14 @@
    "puncture": 100.45,
    "slash": 28.699997
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1025.0,
   "heavy_slam_radial_damage": 615.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
@@ -1662,6 +2014,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.26999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnKuvaLichScytheWeapon.png!00_KBOFjpICZRh4xxt7Dz-nUg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
   "weapon_class": "Hammer"
  },
@@ -1679,12 +2032,14 @@
    "puncture": 17.9,
    "slash": 35.799999
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 716.0,
   "heavy_slam_radial_damage": 537.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnQueenSceptre/GrnQueenSceptreWeapon",
@@ -1702,6 +2057,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BrokenScepter.png!00_4wHuOlL64JOBzOqHwI5aGQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnQueenSceptre/GrnQueenSceptreWeapon",
   "weapon_class": "Staff"
  },
@@ -1719,12 +2075,14 @@
    "puncture": 93.239998,
    "slash": 166.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1332.0,
   "heavy_slam_radial_damage": 999.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
@@ -1743,6 +2101,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnSharbolaWeapon.png!00_4xT55jI7ei40AXalnjEdDQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
   "weapon_class": "Machete"
  },
@@ -1760,12 +2119,14 @@
    "puncture": 5.79,
    "slash": 77.200005
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 772.0,
   "heavy_slam_radial_damage": 579.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring",
@@ -1783,6 +2144,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.090000033,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnSpiderSparring.png!00_97QIK8-RcGEkX2Uw7XKakA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring",
   "weapon_class": "Sparring"
  },
@@ -1799,12 +2161,14 @@
    "impact": 11.25,
    "puncture": 213.75
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1125.0,
   "heavy_slam_radial_damage": 675.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
@@ -1820,6 +2184,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sydon.png!00_-9Hqh0Tti86-PJ1llUUO9A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
   "weapon_class": "Polearm"
  },
@@ -1837,12 +2202,14 @@
    "puncture": 25.110001,
    "slash": 234.36002
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 279.0,
   "heavy_slam_radial_damage": 837.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GunBlade/GrnGunBlade/GrnGunblade",
@@ -1858,6 +2225,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.31,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnGunblade.png!00_dvWrBotMjiQN-LdHrGKNrA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GunBlade/GrnGunBlade/GrnGunblade",
   "weapon_class": "Gunblade"
  },
@@ -1875,12 +2243,14 @@
    "puncture": 190.47897,
    "slash": 13.215286
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1170.0,
   "heavy_slam_radial_damage": 702.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/Scythe/GrnDrillScythe/GrnDrillScythe",
@@ -1899,6 +2269,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnDrillScythe.png!00_HBgtzHkw7NT9bV6yhmu6YA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/Scythe/GrnDrillScythe/GrnDrillScythe",
   "weapon_class": "Scythe"
  },
@@ -1915,12 +2286,14 @@
    "puncture": 33.0,
    "slash": 132.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 660.0,
   "heavy_slam_radial_damage": 495.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/Tonfa/GrnChainSawTonfa/GrnChainSawTonfaWeapon",
@@ -1938,6 +2311,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.20999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GrnChainSawTonfa.png!00_4yJJ+9coMSwmHyUJ7wvJjA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Grineer/Melee/Tonfa/GrnChainSawTonfa/GrnChainSawTonfaWeapon",
   "weapon_class": "Tonfa"
  },
@@ -1968,12 +2342,14 @@
    "puncture": 75.0,
    "slash": 70.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1425.0,
   "heavy_slam_radial_damage": 855.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 17,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaCaustacyst/CodaCaustacyst",
@@ -1992,6 +2368,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.40999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CodaCaustacyst.png!00_tUWU1TvrXkH9ksDNiiFlqA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaCaustacyst/CodaCaustacyst",
   "weapon_class": "Scythe"
  },
@@ -2021,12 +2398,14 @@
    "puncture": 140.0,
    "slash": 8.7499914
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 700.0,
   "heavy_slam_radial_damage": 525.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 17,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaHirudo",
@@ -2045,6 +2424,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CodaHirudo.png!00_iuB+qxEmbTeGGG2ftRpO3Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaHirudo",
   "weapon_class": "Sparring"
  },
@@ -2075,12 +2455,14 @@
    "slash": 66.0,
    "toxin": 79.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 940.0,
   "heavy_slam_radial_damage": 705.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 17,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaMire",
@@ -2099,6 +2481,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CodaMire.png!00_rW6gpM8u+mBbJJdvFvwv0w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaMire",
   "weapon_class": "Sword"
  },
@@ -2129,12 +2512,14 @@
    "slash": 65.0,
    "viral": 92.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1080.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 17,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaPathocyst/CodaPathocyst",
@@ -2155,6 +2540,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CodaPathocyst.png!00_GW4LOLrQkWIcwOYtXnswfw",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.12,
+    "critical_multiplier": 2.4,
+    "damage": {
+     "viral": 810.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.9,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 0.667,
+    "forced_procs": [
+     "impact",
+     "viral"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.36
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.22,
+    "critical_multiplier": 2.4,
+    "damage": {
+     "impact": 49.0,
+     "puncture": 45.0,
+     "slash": 80.0,
+     "viral": 123.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 0.667,
+    "forced_procs": [],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.36
+   }
+  },
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaPathocyst/CodaPathocyst",
   "weapon_class": "Glaive"
  },
@@ -2184,12 +2627,14 @@
    "puncture": 83.324997,
    "slash": 83.350006
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1250.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 17,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/InfestedLich/Melee/InfestedHammer/InfLichHammerWeapon",
@@ -2207,6 +2652,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfLichHammerWeapon.png!00_u-qaiCWXsR9ajve2y5NwDQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/InfestedHammer/InfLichHammerWeapon",
   "weapon_class": "Hammer"
  },
@@ -2225,12 +2671,14 @@
    "slash": 52.0,
    "toxin": 76.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 732.0,
   "heavy_slam_radial_damage": 549.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
@@ -2250,6 +2698,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Cerata.png!00_Sq-hqiJFprtXQZE2Qo1q5g",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.19,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "toxin": 666.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.8,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.0,
+    "forced_procs": [
+     "toxin",
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.3
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.19,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "impact": 33.0,
+     "puncture": 39.0,
+     "slash": 52.0,
+     "toxin": 77.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.0,
+    "forced_procs": [],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.33
+   }
+  },
   "unique_name": "/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
   "weapon_class": "Glaive"
  },
@@ -2268,12 +2774,14 @@
    "slash": 61.0,
    "viral": 89.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1048.0,
   "heavy_slam_radial_damage": 786.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/InfBoomerang/InfBoomerangWeapon",
@@ -2293,6 +2801,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfBoomerang.png!00_JIrxycYjijIwKrUK7uqIWA",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.17,
+    "critical_multiplier": 2.3,
+    "damage": {
+     "viral": 786.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.9,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 0.667,
+    "forced_procs": [
+     "impact",
+     "viral"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.33
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.17,
+    "critical_multiplier": 2.3,
+    "damage": {
+     "impact": 49.0,
+     "puncture": 43.0,
+     "slash": 78.0,
+     "viral": 118.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 0.667,
+    "forced_procs": [],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.33
+   }
+  },
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfBoomerang/InfBoomerangWeapon",
   "weapon_class": "Glaive"
  },
@@ -2311,12 +2877,14 @@
    "puncture": 71.0,
    "slash": 69.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1300.0,
   "heavy_slam_radial_damage": 780.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
@@ -2334,6 +2902,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.37,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Caustacyst.png!00_mCTNlyjE+waWzjYPyUFTcw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
   "weapon_class": "Scythe"
  },
@@ -2352,12 +2921,14 @@
    "slash": 87.0,
    "viral": 33.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 976.0,
   "heavy_slam_radial_damage": 732.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon",
@@ -2373,6 +2944,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.28999996,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfTransformClaws.png!00_MVsEjKsWad7kR6W6lQIZxw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon",
   "weapon_class": "Claws"
  },
@@ -2390,12 +2962,14 @@
    "puncture": 104.0,
    "slash": 6.4999938
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 520.0,
   "heavy_slam_radial_damage": 390.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
@@ -2413,6 +2987,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.11000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Hirudo.png!00_tFHFqun09+6OF4O4TeX7bg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
   "weapon_class": "Sparring"
  },
@@ -2430,12 +3005,14 @@
    "puncture": 59.400002,
    "slash": 201.96001
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 297.0,
   "heavy_slam_radial_damage": 891.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/InfWarfan/InfWarfanWeapon",
@@ -2454,6 +3031,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.37,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfWarfanWeapon.png!00_o9S7YWbz40OlFwjIDD2wkA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfWarfan/InfWarfanWeapon",
   "weapon_class": "Warfan"
  },
@@ -2470,12 +3048,14 @@
    "impact": 193.00002,
    "viral": 97.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 1160.0,
   "heavy_slam_radial_damage": 870.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
@@ -2494,6 +3074,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfNunchuck.png!00_J4idTZ9kK9Vv-3NYRdMyCw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
   "weapon_class": "Nunchaku"
  },
@@ -2510,12 +3091,14 @@
    "impact": 139.0,
    "viral": 145.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1420.0,
   "heavy_slam_radial_damage": 852.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff",
@@ -2533,6 +3116,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.26999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/InfStaff.png!00_AmEjGhWjC4m1BTNzyO7d0w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff",
   "weapon_class": "Polearm"
  },
@@ -2550,12 +3134,14 @@
    "puncture": 44.25,
    "slash": 79.650002
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 708.0,
   "heavy_slam_radial_damage": 531.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
@@ -2573,6 +3159,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Mios.png!00_TcZsQK8yslE4QSlgF7OppQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
   "weapon_class": "Blade and Whip"
  },
@@ -2591,12 +3178,14 @@
    "slash": 47.0,
    "toxin": 65.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 632.0,
   "heavy_slam_radial_damage": 474.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
@@ -2612,6 +3201,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.31,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Mire.png!00_JT5ExMSNhv2H4XHcrxhg3w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
   "weapon_class": "Sword"
  },
@@ -2629,12 +3219,14 @@
    "puncture": 11.85,
    "slash": 177.75
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1185.0,
   "heavy_slam_radial_damage": 711.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
@@ -2652,6 +3244,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.37,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Lesion.png!00_oXnf8Ibq7SO9xiPJGgFx7g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
   "weapon_class": "Polearm"
  },
@@ -2669,12 +3262,14 @@
    "puncture": 22.5,
    "slash": 105.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 525.0,
   "heavy_slam_radial_damage": 450.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Infested/Melee/Whip/InfestedWhip/InfestedWhipWeapon",
@@ -2692,6 +3287,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.28999996,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Scoliac.png!00_puVgGvMmKgkmrXRrxmWdcw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Infested/Melee/Whip/InfestedWhip/InfestedWhipWeapon",
   "weapon_class": "Whip"
  },
@@ -2709,12 +3305,14 @@
    "puncture": 51.0,
    "slash": 51.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 1020.0,
   "heavy_slam_radial_damage": 765.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
@@ -2730,6 +3328,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.28999996,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/LasGooSickle.png!00_pmXVksR6jEKm8AB7nHtIqA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -2746,12 +3345,14 @@
    "impact": 81.0,
    "puncture": 9.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 360.0,
   "heavy_slam_radial_damage": 270.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/MK1Series/MK1Bo",
@@ -2770,6 +3371,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Bo.png!00_R2JauEQP8wX+a+wNTUyDuA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/MK1Series/MK1Bo",
   "weapon_class": "Staff"
  },
@@ -2787,12 +3389,14 @@
    "puncture": 13.500001,
    "slash": 13.499998
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 360.0,
   "heavy_slam_radial_damage": 270.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/MK1Series/MK1Furax",
@@ -2809,6 +3413,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Furax.png!00_cFEY2FfimpWZXd6qvKsU8g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/MK1Series/MK1Furax",
   "weapon_class": "Fist"
  },
@@ -2825,12 +3430,14 @@
    "electricity": 180.0,
    "impact": 120.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 1200.0,
   "heavy_slam_radial_damage": 900.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Operator/Melee/DrifterTazer/DrifterTazerPlayerWep",
@@ -2846,6 +3453,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DrifterTazer.png!00_wZ2qZ9B9AMe1tEzxXbYWuA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Operator/Melee/DrifterTazer/DrifterTazerPlayerWep",
   "weapon_class": "Dagger"
  },
@@ -2863,12 +3471,14 @@
    "puncture": 17.76,
    "slash": 155.39999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 222.0,
   "heavy_slam_radial_damage": 666.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon",
@@ -2884,6 +3494,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BallasSword.png!00_DyKMMdrp9glI4-X3kz3awg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -2901,12 +3512,14 @@
    "puncture": 110.0,
    "slash": 77.000008
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 880.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
@@ -2922,6 +3535,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SentJointedScytheWeapon.png!00_y3CpZn-Gx4mP+n6Cjg4Srw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
   "weapon_class": "Scythe"
  },
@@ -2939,12 +3553,14 @@
    "puncture": 178.5,
    "slash": 10.49999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 840.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Syndicates/ArbitersOfHexis/Melee/AHBoltace",
@@ -2963,6 +3579,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Boltace.png!00_O-uOrPBu7gPOWg6R0-OHDg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/ArbitersOfHexis/Melee/AHBoltace",
   "weapon_class": "Tonfa"
  },
@@ -2980,12 +3597,14 @@
    "puncture": 28.0,
    "slash": 13.999987
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1400.0,
   "heavy_slam_radial_damage": 840.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
@@ -3002,6 +3621,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Heliocor.png!00_KcIPv46FHaiBMAVG0zif1Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/CephalonSuda/Melee/CSHeliocor",
   "weapon_class": "Hammer"
  },
@@ -3019,12 +3639,14 @@
    "puncture": 36.0,
    "slash": 11.999989
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1200.0,
   "heavy_slam_radial_damage": 720.0,
   "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Syndicates/NewLoka/Melee/NLMagistar",
@@ -3043,6 +3665,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SanctiMagistar.png!00_RHnIcUwX1lfO4ux2M9AVZQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/NewLoka/Melee/NLMagistar",
   "weapon_class": "Hammer"
  },
@@ -3060,12 +3683,14 @@
    "puncture": 30.0,
    "slash": 66.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 616.0,
   "heavy_slam_radial_damage": 528.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
@@ -3084,6 +3709,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SecuraLecta.png!00_T+uDGO2ni-7pngpFGulEHg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/PerrinSequence/Melee/PSLecta",
   "weapon_class": "Whip"
  },
@@ -3101,12 +3727,14 @@
    "radiation": 96.0,
    "slash": 62.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 984.0,
   "heavy_slam_radial_damage": 738.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Syndicates/RedVeil/Melee/RVDarkDagger",
@@ -3124,6 +3752,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/RaktaDarkDagger.png!00_qgH7rilxxUQ1l-BRxQNqiA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/RedVeil/Melee/RVDarkDagger",
   "weapon_class": "Dagger"
  },
@@ -3140,12 +3769,14 @@
    "impact": 10.650001,
    "puncture": 202.34999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1065.0,
   "heavy_slam_radial_damage": 639.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
@@ -3164,6 +3795,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sydon.png!00_-9Hqh0Tti86-PJ1llUUO9A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Syndicates/SteelMeridian/Melee/SMSydon",
   "weapon_class": "Polearm"
  },
@@ -3181,12 +3813,14 @@
    "puncture": 68.0,
    "slash": 36.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
@@ -3204,6 +3838,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ExaltedAWScytheWeapon.png!00_v4F0wfP-9vYfv89Cf85odQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
   "weapon_class": "Heavy Scythe"
  },
@@ -3221,12 +3856,14 @@
    "puncture": 20.0,
    "slash": 160.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
@@ -3242,6 +3879,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Scindo.png!00_yMtSsNjEFzSqOFJDTKGYsg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -3259,12 +3897,14 @@
    "puncture": 3.5,
    "slash": 63.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 280.0,
   "heavy_slam_radial_damage": 210.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
@@ -3282,6 +3922,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.050000012,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualZoren.png!00_5EMMo20VLcDSYx0S7jU+2w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -3300,12 +3941,14 @@
    "slash": 45.0,
    "toxin": 47.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 488.0,
   "heavy_slam_radial_damage": 366.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/DualInfestedAxesWeapon",
@@ -3323,6 +3966,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualIchor.png!00_jlwFErC9oAr-MW-jajONaA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/DualInfestedAxesWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -3340,12 +3984,14 @@
    "puncture": 25.0,
    "slash": 200.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1250.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
@@ -3364,6 +4010,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ScindoPrime.png!00_qK3ACIgCDn+EljI4IpI8Qw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeScindo/PrimeScindoWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -3381,12 +4028,14 @@
    "puncture": 8.8000002,
    "slash": 145.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1100.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 16,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/PrimeVorunaAxeWeapon",
@@ -3405,6 +4054,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SarofangPrime.png!00_DPtVgN3mos5NeFx-C7gfiQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeVorunaAxeWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -3422,12 +4072,14 @@
    "puncture": 7.0,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 560.0,
   "heavy_slam_radial_damage": 420.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
@@ -3448,6 +4100,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualZorenPrime.png!00_iZEyT+i4wOFuFHwJ5sRgEw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/PrimeZoren/PrimeZorenAxeWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -3465,12 +4118,14 @@
    "puncture": 8.0,
    "slash": 112.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon",
@@ -3488,6 +4143,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/WolfFrameAxeWeapon.png!00_pVzvat3BLfpHQ6C8yZgkzQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -3505,12 +4161,14 @@
    "puncture": 18.0,
    "slash": 17.999996
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 120.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
@@ -3526,6 +4184,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Kogake.png!00_ePoSdTifMljfrbNYdiaaOQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
   "weapon_class": "Sparring"
  },
@@ -3543,12 +4202,14 @@
    "puncture": 35.0,
    "slash": 98.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 560.0,
   "heavy_slam_radial_damage": 420.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
@@ -3564,6 +4225,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Venka.png!00_chWS1d2LFEQpAwfo7BCTOA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
   "weapon_class": "Claws"
  },
@@ -3581,12 +4243,14 @@
    "puncture": 15.900001,
    "slash": 58.299995
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 424.0,
   "heavy_slam_radial_damage": 318.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/CronusSword/CronusLongSword",
@@ -3604,6 +4268,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Cronus.png!00_3T8sdtSxPeTIozW8S08kBw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/CronusSword/CronusLongSword",
   "weapon_class": "Sword"
  },
@@ -3621,12 +4286,14 @@
    "puncture": 17.0,
    "slash": 136.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 680.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/CronusSword/PrimeCronusLongSword",
@@ -3645,6 +4312,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DakraPrime.png!00_T6nq10ZHKYyN1gRny8xeEA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/CronusSword/PrimeCronusLongSword",
   "weapon_class": "Sword"
  },
@@ -3661,12 +4329,14 @@
    "impact": 14.0,
    "puncture": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 560.0,
   "heavy_slam_radial_damage": 420.0,
   "heavy_slam_radius": 6.0,
   "incarnon": true,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Dagger/CeramicDagger",
@@ -3684,6 +4354,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CeramicDagger.png!00_s2+UrWOA0Vajd2OtBjmjxg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Dagger/CeramicDagger",
   "weapon_class": "Dagger"
  },
@@ -3702,12 +4373,14 @@
    "puncture": 76.0,
    "slash": 56.000004
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 832.0,
   "heavy_slam_radial_damage": 624.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
@@ -3725,6 +4398,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.13999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/HeatDagger.png!00_iRIz+ZBhkUbJ45JOcFn3WQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
   "weapon_class": "Dagger"
  },
@@ -3742,12 +4416,14 @@
    "radiation": 60.0,
    "slash": 36.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 616.0,
   "heavy_slam_radial_damage": 462.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Dagger/DarkDagger",
@@ -3763,6 +4439,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DarkDagger.png!00_v3yLOd+NFq+jpV3pkow2Cw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Dagger/DarkDagger",
   "weapon_class": "Dagger"
  },
@@ -3780,12 +4457,14 @@
    "puncture": 75.599998,
    "slash": 16.199997
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 432.0,
   "heavy_slam_radial_damage": 324.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
@@ -3803,6 +4482,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Fang.png!00_Igkp3gTJx2TmF5zLKaWn3g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
   "weapon_class": "Dual Daggers"
  },
@@ -3820,12 +4500,14 @@
    "puncture": 33.600002,
    "slash": 156.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 896.0,
   "heavy_slam_radial_damage": 672.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualDagger/DualEtherDagger",
@@ -3843,6 +4525,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EtherDaggers.png!00_RyHipzPXwYRMpFMa8d8Fbw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualEtherDagger",
   "weapon_class": "Dual Daggers"
  },
@@ -3860,12 +4543,14 @@
    "puncture": 124.6,
    "slash": 26.699995
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 712.0,
   "heavy_slam_radial_damage": 534.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
@@ -3884,6 +4569,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/FangPrime.png!00_SaNSXRtsB4bWcriCjFAjHQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualDagger/FangPrimeDagger",
   "weapon_class": "Dual Daggers"
  },
@@ -3901,12 +4587,14 @@
    "puncture": 9.6000004,
    "slash": 81.600006
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 384.0,
   "heavy_slam_radial_damage": 288.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
@@ -3922,6 +4610,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualKamas.png!00_uc01j95mZEmKtB+qRBKjEQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
   "weapon_class": "Dual Swords"
  },
@@ -3939,12 +4628,14 @@
    "puncture": 13.500001,
    "slash": 63.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 360.0,
   "heavy_slam_radial_damage": 270.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 1,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama",
@@ -3963,6 +4654,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Kama.png!00_amxdCH6W6eTTadVsBrZ+Qw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama",
   "weapon_class": "Machete"
  },
@@ -3980,12 +4672,14 @@
    "puncture": 27.000002,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 720.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
@@ -4001,6 +4695,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualEther.png!00_aPSK9E+fVkDP3tPIr9DzEg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
   "weapon_class": "Dual Swords"
  },
@@ -4018,12 +4713,14 @@
    "puncture": 22.050001,
    "slash": 102.9
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 588.0,
   "heavy_slam_radial_damage": 441.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
@@ -4041,6 +4738,7 @@
   "stance_polarity": "any",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualHeatSwords.png!00_zGx4o0ObaAHIlO080uj30g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
   "weapon_class": "Dual Swords"
  },
@@ -4058,12 +4756,14 @@
    "puncture": 18.0,
    "slash": 84.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
@@ -4079,6 +4779,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualSkanas.png!00_frOJHiV92n+cAy6PjYPn8w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
   "weapon_class": "Dual Swords"
  },
@@ -4096,12 +4797,14 @@
    "puncture": 20.25,
    "slash": 20.249996
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 540.0,
   "heavy_slam_radial_damage": 405.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
@@ -4117,6 +4820,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.11000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Furax.png!00_cFEY2FfimpWZXd6qvKsU8g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
   "weapon_class": "Fist"
  },
@@ -4134,12 +4838,14 @@
    "puncture": 20.85,
    "slash": 20.849997
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 556.0,
   "heavy_slam_radial_damage": 417.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
@@ -4156,6 +4862,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/FuraxWraith.png!00_ThPHnTj+1hZVd+Oa7OrDYA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Fist/FuraxWraith",
   "weapon_class": "Fist"
  },
@@ -4173,12 +4880,14 @@
    "puncture": 16.0,
    "slash": 112.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 640.0,
   "heavy_slam_radial_damage": 480.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
@@ -4196,6 +4905,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Tekko.png!00_WzQC+GKDkngAWzYpa7KmuQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
   "weapon_class": "Fist"
  },
@@ -4213,12 +4923,14 @@
    "puncture": 13.500001,
    "slash": 13.499998
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 360.0,
   "heavy_slam_radial_damage": 270.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
@@ -4234,6 +4946,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Ankyros.png!00_FDpNKCblQfut5WJXievCjA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
   "weapon_class": "Fist"
  },
@@ -4251,12 +4964,14 @@
    "puncture": 19.200001,
    "slash": 19.199997
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 512.0,
   "heavy_slam_radial_damage": 384.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
@@ -4276,6 +4991,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/AnkyrosPrime.png!00_BY-8LD9hj6PmZVphZEQT+Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gauntlet/PrimeAnkyros/PrimeAnkyros",
   "weapon_class": "Fist"
  },
@@ -4293,12 +5009,14 @@
    "puncture": 12.6,
    "slash": 12.599998
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 336.0,
   "heavy_slam_radial_damage": 252.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
@@ -4318,6 +5036,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Kestrel.png!00_5yZOOVU7DOGIrlsNJQig0Q",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.12,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "blast": 252.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 3.6,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.08,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.12
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.12,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "impact": 73.6,
+     "puncture": 9.2,
+     "slash": 9.2
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.08,
+    "forced_procs": [
+     "ragdoll"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.12
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
   "weapon_class": "Glaive"
  },
@@ -4335,12 +5111,14 @@
    "puncture": 15.750001,
    "slash": 73.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 420.0,
   "heavy_slam_radial_damage": 315.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 1,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -4360,6 +5138,62 @@
   "stance_polarity": "naramon",
   "status_chance": 0.12,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Glaive.png!00_rS3nfDsTfHrc4r6QQMOfSA",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.14,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "blast": 380.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.8,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.0,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.14
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.14,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "impact": 17.4,
+     "puncture": 17.4,
+     "slash": 81.2
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.0,
+    "forced_procs": [],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.14
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
   "weapon_class": "Glaive"
  },
@@ -4377,12 +5211,14 @@
    "puncture": 24.6,
    "slash": 114.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 656.0,
   "heavy_slam_radial_damage": 492.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -4403,6 +5239,66 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GlaivePrime.png!00_0M5UZZL7KiaKACTNDXy48Q",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.24,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "blast": 592.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.8,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.25,
+    "forced_procs": [
+     "impact",
+     "slash"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.32
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.24,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "impact": 27.0,
+     "puncture": 27.0,
+     "slash": 126.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.25,
+    "forced_procs": [
+     "impact",
+     "slash"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.32
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
   "weapon_class": "Glaive"
  },
@@ -4420,12 +5316,14 @@
    "puncture": 21.0,
    "slash": 31.499994
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 840.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
@@ -4446,6 +5344,64 @@
   "stance_polarity": "naramon",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/KestrelPrime.png!00_0B2NBbcifNBCj7nukfn+ZA",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.12,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "blast": 630.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 3.6,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.0,
+    "forced_procs": [
+     "impact"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.4
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.22,
+    "critical_multiplier": 2.1,
+    "damage": {
+     "impact": 184.0,
+     "puncture": 23.0,
+     "slash": 23.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.0,
+    "forced_procs": [
+     "ragdoll"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.4
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeKestrel/PrimeKestrel",
   "weapon_class": "Glaive"
  },
@@ -4463,12 +5419,14 @@
    "puncture": 9.75,
    "slash": 146.25
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 780.0,
   "heavy_slam_radial_damage": 585.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/TeshinGlaive/TnTeshinGlaiveWep",
@@ -4488,6 +5446,62 @@
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Orvius.png!00_RMzNREl8T-ulWlieuy7rOg",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.2,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "blast": 586.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.0,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 0.75,
+    "forced_procs": [
+     "cold"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.2
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.2,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "impact": 43.0,
+     "puncture": 10.75,
+     "slash": 161.25
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 0.75,
+    "forced_procs": [],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.2
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/TeshinGlaive/TnTeshinGlaiveWep",
   "weapon_class": "Glaive"
  },
@@ -4505,12 +5519,14 @@
    "puncture": 24.0,
    "slash": 112.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 800.0,
   "heavy_slam_radial_damage": 480.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
@@ -4526,6 +5542,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Gram.png!00_gCHNBPIwlbNZRcjbIouHFw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
   "weapon_class": "Heavy Blade"
  },
@@ -4543,12 +5560,14 @@
    "puncture": 32.0,
    "slash": 112.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 480.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
@@ -4566,6 +5585,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sarpa.png!00_HdihkbHjsy43ifNyi3Ds4A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
   "weapon_class": "Gunblade"
  },
@@ -4583,12 +5603,14 @@
    "puncture": 42.400002,
    "slash": 148.39999
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 636.0,
   "heavy_slam_radial_damage": 636.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gunblade/RedeemerPrime/RedeemerPrimeWep",
@@ -4608,6 +5630,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/RedeemerPrime.png!00_GNHatlbctklp3INa02v+3w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gunblade/RedeemerPrime/RedeemerPrimeWep",
   "weapon_class": "Gunblade"
  },
@@ -4625,12 +5648,14 @@
    "puncture": 36.0,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 540.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
@@ -4646,6 +5671,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Redeemer.png!00_Ed1bwR4jPEnl9YMmRxU-ag",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
   "weapon_class": "Gunblade"
  },
@@ -4663,12 +5689,14 @@
    "puncture": 37.200001,
    "slash": 37.199993
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1240.0,
   "heavy_slam_radial_damage": 744.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerPlayerWeapon",
@@ -4688,6 +5716,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DaxDuviriHammer.png!00_YtWIAbQel3gBdjgj0QBrxA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon",
   "weapon_class": "Hammer"
  },
@@ -4705,12 +5734,14 @@
    "puncture": 70.400002,
    "slash": 101.20001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1100.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
@@ -4728,6 +5759,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Volnus.png!00_lN4bI-i5m-EMGL9n5nyR0g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
   "weapon_class": "Hammer"
  },
@@ -4745,12 +5777,14 @@
    "puncture": 30.000002,
    "slash": 29.999996
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
@@ -4766,6 +5800,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Fragor.png!00_m2t9rnBrAxmRuhhJWO6-4A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
   "weapon_class": "Hammer"
  },
@@ -4784,12 +5819,14 @@
    "puncture": 20.0,
    "slash": 50.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1350.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
@@ -4807,6 +5844,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sibear.png!00_hhXvJ+XHZjHZgQdTUAC1UQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
   "weapon_class": "Hammer"
  },
@@ -4824,12 +5862,14 @@
    "puncture": 7.77,
    "slash": 119.14001
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1295.0,
   "heavy_slam_radial_damage": 777.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/ThrowingHammer",
@@ -4845,6 +5885,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Skins/WolfHammerSkin.png!00_1D5Gwi2UXKFzo5QuHnEKYw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/ThrowingHammer",
   "weapon_class": "Hammer"
  },
@@ -4862,12 +5903,14 @@
    "puncture": 33.599998,
    "slash": 134.40001
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1400.0,
   "heavy_slam_radial_damage": 840.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon",
@@ -4885,6 +5928,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DuviriHeavyScythe.png!00_JZKAkoEzGF9S-GiiontCnA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon",
   "weapon_class": "Heavy Scythe"
  },
@@ -4901,12 +5945,14 @@
    "puncture": 44.0,
    "slash": 176.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1100.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnOrionScytheWeapon",
@@ -4924,6 +5970,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnOrionScytheWeapon.png!00_XDMLWhSpmSAtieYwRQFTKA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnOrionScytheWeapon",
   "weapon_class": "Heavy Scythe"
  },
@@ -4940,12 +5987,14 @@
    "puncture": 125.0,
    "slash": 125.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1250.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnOrionSiriusScytheBaseWeapon",
@@ -4963,6 +6012,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnSiriusScytheWeapon.png!00_EEqrwhujfgVzGBbBDs8xVQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/HeavyScythe/TnOrionSiriusScythe/TnSiriusScytheWeapon",
   "weapon_class": "Heavy Scythe"
  },
@@ -4980,12 +6030,14 @@
    "puncture": 28.800001,
    "slash": 134.39999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 768.0,
   "heavy_slam_radial_damage": 576.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
@@ -5001,6 +6053,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EtherSword.png!00_0qSomMoCv-qi8vU+3Bg6qg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
   "weapon_class": "Sword"
  },
@@ -5018,12 +6071,14 @@
    "puncture": 18.0,
    "slash": 84.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
@@ -5039,6 +6094,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skana.png!00_bmOTwJx1ub-wL0Y+L9JzqA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
   "weapon_class": "Sword"
  },
@@ -5056,12 +6112,14 @@
    "puncture": 31.500002,
    "slash": 147.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 840.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
@@ -5081,6 +6139,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SkanaPrime.png!00_81M-p+WL77ORyizhuG9dnA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
   "weapon_class": "Sword"
  },
@@ -5098,12 +6157,14 @@
    "puncture": 31.500002,
    "slash": 10.49999
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1050.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 10.0,
   "incarnon": true,
   "mastery_req": 1,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyHammer",
@@ -5119,6 +6180,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Magistar.png!00_LFOp522oe5gxgqn+UnnUuQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon",
   "weapon_class": "Hammer"
  },
@@ -5135,12 +6197,14 @@
    "electricity": 100.0,
    "impact": 90.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 760.0,
   "heavy_slam_radial_damage": 570.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusNunchaku",
@@ -5156,6 +6220,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.35000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Ninkondi.png!00_pzfWecTKFDgN3Qz-bK3Saw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku",
   "weapon_class": "Nunchaku"
  },
@@ -5171,12 +6236,14 @@
   "damage": {
    "impact": 180.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 720.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusNunchaku",
@@ -5192,6 +6259,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Shaku.png!00_wLuVo-P2+8QacsSr4CLQwQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku",
   "weapon_class": "Nunchaku"
  },
@@ -5209,12 +6277,14 @@
    "puncture": 26.700001,
    "slash": 133.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 712.0,
   "heavy_slam_radial_damage": 534.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusMachete",
@@ -5232,6 +6302,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GazalMachete.png!00_VVheQVZXVNjQDMqA-oQfxA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete",
   "weapon_class": "Machete"
  },
@@ -5249,12 +6320,14 @@
    "puncture": 66.0,
    "slash": 110.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1100.0,
   "heavy_slam_radial_damage": 660.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5274,6 +6347,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DaxDuviriPolearm.png!00_-LCEym2EixLGJ8uIEP6l9w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -5291,12 +6365,14 @@
    "puncture": 27.6,
    "slash": 138.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 920.0,
   "heavy_slam_radial_damage": 552.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5314,6 +6390,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Tonbo.png!00_WnfP8ono4boKWE1LDvc1IA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep",
   "weapon_class": "Polearm"
  },
@@ -5330,12 +6407,14 @@
    "puncture": 37.800003,
    "slash": 88.199997
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 630.0,
   "heavy_slam_radial_damage": 378.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5353,6 +6432,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NaginataWeapon.png!00_mczdTOg8AJcDwaaUyR-Riw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon",
   "weapon_class": "Polearm"
  },
@@ -5370,12 +6450,14 @@
    "puncture": 27.750002,
    "slash": 129.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 925.0,
   "heavy_slam_radial_damage": 555.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5391,6 +6473,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Orthos.png!00_i3ushZsY5dZ545db6av9XA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -5408,12 +6491,14 @@
    "puncture": 12.0,
    "slash": 168.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1200.0,
   "heavy_slam_radial_damage": 720.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5434,6 +6519,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GuandaoPrime.png!00_fqWskpVoF9MiwefaXgq0kA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/PrimeGuandao/PrimeGuandaoWeapon",
   "weapon_class": "Polearm"
  },
@@ -5451,12 +6537,14 @@
    "puncture": 35.100002,
    "slash": 163.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1170.0,
   "heavy_slam_radial_damage": 702.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5473,6 +6561,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/OrthosPrime.png!00_RX8tFpnPEtpcICFzSBcCTA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/PrimePolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -5490,12 +6579,14 @@
    "puncture": 10.1,
    "slash": 141.39999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1010.0,
   "heavy_slam_radial_damage": 606.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5514,6 +6605,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.040000021,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Guandao.png!00_lhzRQdMqjSbE8cHcGEM-1w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -5531,12 +6623,14 @@
    "puncture": 63.920002,
    "slash": 82.720001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 940.0,
   "heavy_slam_radial_damage": 564.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusPolearm",
@@ -5555,6 +6649,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Cassowar.png!00_nUOVNk0mtnWIEz43yqqHjQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon",
   "weapon_class": "Polearm"
  },
@@ -5572,12 +6667,14 @@
    "puncture": 32.0,
    "slash": 120.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 640.0,
   "heavy_slam_radial_damage": 480.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
@@ -5596,6 +6693,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualKamasPrime.png!00_77a8w6P4wghgK0Gn1Ss5Mw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeDualKamas/PrimeDualKamas",
   "weapon_class": "Dual Swords"
  },
@@ -5613,12 +6711,14 @@
    "puncture": 40.5,
    "slash": 40.499992
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1350.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
@@ -5637,6 +6737,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/FragorPrime.png!00_1C8x1SQfYJkOFmeQUt2jRw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeFragor/PrimeFragor",
   "weapon_class": "Hammer"
  },
@@ -5654,12 +6755,14 @@
    "puncture": 36.300003,
    "slash": 36.299995
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 968.0,
   "heavy_slam_radial_damage": 726.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
@@ -5680,6 +6783,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.38,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/KogakePrime.png!00_CDEfBVhDEh2ZMP-ZDe43cA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeKogake/KogakePrimeKnuckles",
   "weapon_class": "Sparring"
  },
@@ -5698,12 +6802,14 @@
    "puncture": 28.0,
    "slash": 50.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 936.0,
   "heavy_slam_radial_damage": 702.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusNunchaku",
@@ -5723,6 +6829,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NinkondiPrime.png!00_eUhLtLJsntG5v287JwMhWA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeNinkondi/PrimeNikondi",
   "weapon_class": "Nunchaku"
  },
@@ -5738,12 +6845,14 @@
   "damage": {
    "heat": 318.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1272.0,
   "heavy_slam_radial_damage": 954.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -5764,6 +6873,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SilvaAegisPrime.png!00_jckFMe0S-s7thDpt8II0+g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeSilvaAegis/PrimeSilvaAegis",
   "weapon_class": "Sword and Shield"
  },
@@ -5781,12 +6891,14 @@
    "puncture": 25.200001,
    "slash": 115.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 720.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
@@ -5806,6 +6918,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TekkoPrime.png!00_xyPv976y6ymb8bqHqT91gA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeTekko/PrimeTekko",
   "weapon_class": "Fist"
  },
@@ -5823,12 +6936,14 @@
    "puncture": 37.600002,
    "slash": 141.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 752.0,
   "heavy_slam_radial_damage": 564.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
@@ -5848,6 +6963,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/VenkaPrime.png!00_h4f2Bbo2STVE4A73AnA2eQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeVenKa/PrimeVenkaClaws",
   "weapon_class": "Claws"
  },
@@ -5865,12 +6981,14 @@
    "puncture": 80.0,
    "slash": 115.00001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1250.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
@@ -5890,6 +7008,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/VolnusPrime.png!00_CM7EpibTWV3kq5-+ttuyow",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/PrimeVolnus/VolnusPrimeWeapon",
   "weapon_class": "Hammer"
  },
@@ -5907,12 +7026,14 @@
    "puncture": 27.000002,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 900.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusScythe",
@@ -5930,6 +7051,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EtherReaper.png!00_GH9+KP+Q6431XiCc9e4KjA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon",
   "weapon_class": "Scythe"
  },
@@ -5947,12 +7069,14 @@
    "puncture": 136.0,
    "slash": 8.4999924
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 850.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusScythe",
@@ -5970,6 +7094,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Anku.png!00_F87U85Gb9pONnzoFW9MvJw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe",
   "weapon_class": "Scythe"
  },
@@ -5987,12 +7112,14 @@
    "puncture": 122.5,
    "slash": 85.750008
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1225.0,
   "heavy_slam_radial_damage": 735.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
@@ -6011,6 +7138,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/VenatoPrime.png!00_lsaYtkfSDfxpL07jiZ3Q2Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/PrimeVento/PrimeVentoScythe",
   "weapon_class": "Scythe"
  },
@@ -6028,12 +7156,14 @@
    "puncture": 30.000002,
    "slash": 140.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 800.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusScythe",
@@ -6049,6 +7179,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ReaperPrime.png!00_-XvI3Z50I6EcHL2+GOQRgg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/ReaperWeapon",
   "weapon_class": "Scythe"
  },
@@ -6066,12 +7197,14 @@
    "puncture": 34.5,
    "slash": 161.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1150.0,
   "heavy_slam_radial_damage": 690.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusScythe",
@@ -6087,6 +7220,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Hate.png!00_A4ia+89Y-KcPkBiBzzBizw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/StalkerScytheWeapon",
   "weapon_class": "Scythe"
  },
@@ -6103,12 +7237,14 @@
    "puncture": 168.0,
    "slash": 72.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1200.0,
   "heavy_slam_radial_damage": 720.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusScythe",
@@ -6127,6 +7263,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnChoirScythe.png!00_IFaFTJl6fafuV91tnnaBfg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe",
   "weapon_class": "Scythe"
  },
@@ -6144,12 +7281,14 @@
    "puncture": 33.0,
    "slash": 66.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 440.0,
   "heavy_slam_radial_damage": 330.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -6165,6 +7304,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualRaza.png!00_Feu62q2rsYdhr0esYUUnWw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas",
   "weapon_class": "Dual Swords"
  },
@@ -6182,12 +7322,14 @@
    "puncture": 19.5,
    "slash": 19.499996
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 520.0,
   "heavy_slam_radial_damage": 390.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusStaff",
@@ -6205,6 +7347,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.20999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Amphis.png!00_-BXeYwOvKT4wIRx-2AkmaQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff",
   "weapon_class": "Staff"
  },
@@ -6222,12 +7365,14 @@
    "puncture": 12.400001,
    "slash": 99.200005
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 496.0,
   "heavy_slam_radial_damage": 372.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusStaff",
@@ -6245,6 +7390,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Tipedo.png!00_tc8s62VyZiAfX5MaS2VzwQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
   "weapon_class": "Staff"
  },
@@ -6261,12 +7407,14 @@
    "impact": 158.39999,
    "puncture": 17.6
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 704.0,
   "heavy_slam_radial_damage": 528.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -6286,6 +7434,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BoPrime.png!00_VVJGjOjj1w+oskxGmkKQyQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/PrimeBo/PrimeBoWeapon",
   "weapon_class": "Staff"
  },
@@ -6302,12 +7451,14 @@
    "electricity": 60.0,
    "impact": 70.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 520.0,
   "heavy_slam_radial_damage": 390.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -6325,6 +7476,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Cadus.png!00_GOcau1sNlmfNPBcDUiWP7g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/SingleStaff",
   "weapon_class": "Staff"
  },
@@ -6341,12 +7493,14 @@
    "impact": 126.0,
    "puncture": 14.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 560.0,
   "heavy_slam_radial_damage": 420.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -6364,6 +7518,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Bo.png!00_R2JauEQP8wX+a+wNTUyDuA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/Staff",
   "weapon_class": "Staff"
  },
@@ -6381,12 +7536,14 @@
    "puncture": 17.0,
    "slash": 136.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 680.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusStaff",
@@ -6406,6 +7563,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TipedoPrime.png!00_yLhIISHXG+9k5KVrYYpH0g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/TipedoPrime/TipedoPrimeWeapon",
   "weapon_class": "Staff"
  },
@@ -6423,12 +7581,14 @@
    "impact": 80.0,
    "slash": 68.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1490.0,
   "heavy_slam_radial_damage": 894.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -6446,6 +7606,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Zenistar.png!00_e7dWfal8bTLAN6-DwzSVlQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SunDialAxe/SundialAxeWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -6474,12 +7635,14 @@
    "impact": 102.60001,
    "slash": 87.399994
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 950.0,
   "heavy_slam_radial_damage": 570.0,
   "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 16,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -6495,6 +7658,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBigSlash.png!00_oNWg5mktO5T0-I-tYBSX-A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
   "weapon_class": "Heavy Blade"
  },
@@ -6512,12 +7676,14 @@
    "puncture": 18.75,
    "slash": 87.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 500.0,
   "heavy_slam_radial_damage": 375.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 2,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -6533,6 +7699,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NamiSkyla.png!00_cbwKYnxA8wmcFpivvXSCsw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
   "weapon_class": "Dual Swords"
  },
@@ -6550,12 +7717,14 @@
    "puncture": 25.800001,
    "slash": 120.4
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 688.0,
   "heavy_slam_radial_damage": 516.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusMachete",
@@ -6573,6 +7742,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.25,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NamiSolo.png!00_KdF254LOBDYkxVtZtD9Rlg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass",
   "weapon_class": "Machete"
  },
@@ -6590,12 +7760,14 @@
    "radiation": 80.0,
    "slash": 60.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1040.0,
   "heavy_slam_radial_damage": 780.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -6611,6 +7783,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DarkSword.png!00_VIzceD5m+JNYq18bFCwDUg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DarkSword/DarkLongSword",
   "weapon_class": "Sword"
  },
@@ -6628,12 +7801,14 @@
    "puncture": 108.0,
    "slash": 107.99999
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1080.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -6653,6 +7828,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DaxDuviriKatana.png!00_2bcYPlG2jqreFDw4107fww",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon",
   "weapon_class": "Nikana"
  },
@@ -6670,12 +7846,14 @@
    "puncture": 34.0,
    "slash": 85.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 850.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongKatanaSword",
@@ -6694,6 +7872,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DaxDuviriTwoHandedKatana.png!00_rb-4Zd4hj3q7ULxg+BZigw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon",
   "weapon_class": "Two-Handed Nikana"
  },
@@ -6711,12 +7890,14 @@
    "puncture": 14.2,
    "slash": 113.6
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 568.0,
   "heavy_slam_radial_damage": 426.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -6734,6 +7915,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DexDakra.png!00_ixqyjb3jbAH50ejSrSR2GA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DexTheSecond/DexTheSecond",
   "weapon_class": "Dual Swords"
  },
@@ -6751,12 +7933,14 @@
    "puncture": 4.5500002,
    "slash": 172.89999
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 910.0,
   "heavy_slam_radial_damage": 546.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -6774,6 +7958,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Galatine.png!00_vXMmn2RU8KRpUy188rUxrQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword",
   "weapon_class": "Heavy Blade"
  },
@@ -6791,12 +7976,14 @@
    "puncture": 14.7,
    "slash": 117.6
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 588.0,
   "heavy_slam_radial_damage": 441.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -6814,6 +8001,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/HeatSword.png!00_PsOT-P2Aam0EdSrloKHjnA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/HeatSword/HeatLongSword",
   "weapon_class": "Sword"
  },
@@ -6831,12 +8019,14 @@
    "puncture": 24.0,
    "slash": 90.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 480.0,
   "heavy_slam_radial_damage": 360.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -6854,6 +8044,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/JawSword.png!00_4BRSNJ58xOBSjk+MvvoEnQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/JawSword/JawLongSword",
   "weapon_class": "Sword"
  },
@@ -6871,12 +8062,14 @@
    "puncture": 25.200001,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 672.0,
   "heavy_slam_radial_damage": 504.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -6896,6 +8089,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Dex2023Nikana.png!00_9y1xwDAFJ3aPudDqF0q+mg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Dex2023Nikana/Dex2023Nikana",
   "weapon_class": "Nikana"
  },
@@ -6913,12 +8107,14 @@
    "puncture": 14.2,
    "slash": 120.7
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 568.0,
   "heavy_slam_radial_damage": 426.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -6937,6 +8133,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Nikana.png!00_NFa4qBeZAgoDwlQRW03IQA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
   "weapon_class": "Nikana"
  },
@@ -6954,12 +8151,14 @@
    "puncture": 18.800001,
    "slash": 159.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 752.0,
   "heavy_slam_radial_damage": 564.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -6978,6 +8177,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DragonNikana.png!00_-93WUXdZEAa6QjR2UUu7Tw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana",
   "weapon_class": "Nikana"
  },
@@ -6996,12 +8196,14 @@
    "slash": 72.000008,
    "toxin": 87.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 1092.0,
   "heavy_slam_radial_damage": 819.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 6,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDagger",
@@ -7019,6 +8221,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Karyst.png!00_swniW9VJ0z2ST3k-HUVYww",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger",
   "weapon_class": "Dagger"
  },
@@ -7036,12 +8239,14 @@
    "puncture": 99.900002,
    "slash": 133.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1665.0,
   "heavy_slam_radial_damage": 999.0,
   "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7060,6 +8265,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.33000004,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NWOrokinSword.png!00_hf6J66ITaeiQ+F16bkJuBA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/NWIIIOrokinSword/NWOrokinSword",
   "weapon_class": "Heavy Blade"
  },
@@ -7077,12 +8283,14 @@
    "puncture": 119.0,
    "slash": 30.6
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 595.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusRapier",
@@ -7102,6 +8310,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/DestrezaPrime.png!00_qAnVMP-2gozVZgcuM98aYw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PRapier/DestrezaPrime",
   "weapon_class": "Rapier"
  },
@@ -7119,12 +8328,14 @@
    "puncture": 22.5,
    "slash": 120.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 600.0,
   "heavy_slam_radial_damage": 450.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -7142,6 +8353,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PangolinSword.png!00_9nd0Cl5B60vJebYwxZoTrA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PangolinSword/PangolinLongSword",
   "weapon_class": "Sword"
  },
@@ -7160,12 +8372,14 @@
    "puncture": 12.0,
    "slash": 88.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 800.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -7181,6 +8395,7 @@
   "stance_polarity": "unairu",
   "status_chance": 0.18000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PlasmaSword.png!00_vsFuO1JnQL0Jl+qeAn9voA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PlasmaSword/PlasmaLongSword",
   "weapon_class": "Sword"
  },
@@ -7198,12 +8413,14 @@
    "puncture": 54.000004,
    "slash": 104.39999
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 720.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -7223,6 +8440,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualKeresPrime.png!00_vAeOENDdBKNb10aP9hdOMQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeDualKeres/PrimeDualKeresWeapon",
   "weapon_class": "Dual Swords"
  },
@@ -7240,12 +8458,14 @@
    "puncture": 7.0,
    "slash": 266.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1400.0,
   "heavy_slam_radial_damage": 840.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7265,6 +8485,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GalatinePrime.png!00_nJ+Q12NJVKbwYgtn2uu2Fg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeGalatine/PrimeGalatine",
   "weapon_class": "Heavy Blade"
  },
@@ -7282,12 +8503,14 @@
    "puncture": 15.0,
    "slash": 225.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 300.0,
   "heavy_slam_radial_damage": 900.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
@@ -7307,6 +8530,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GramPrime.png!00_d0wAWHkxLH6VWC7vGYacKw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeGram/PrimeGram",
   "weapon_class": "Heavy Blade"
  },
@@ -7325,12 +8549,14 @@
    "slash": 102.0,
    "toxin": 96.000008
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 1376.0,
   "heavy_slam_radial_damage": 1032.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDagger",
@@ -7350,6 +8576,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/KarystPrime.png!00_0siJAyM1occ7jQ4+-sbOtg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeKaryst/PrimeKrisDagger",
   "weapon_class": "Dagger"
  },
@@ -7367,12 +8594,14 @@
    "puncture": 9.9000006,
    "slash": 178.2
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 792.0,
   "heavy_slam_radial_damage": 594.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -7392,6 +8621,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NikanaPrime.png!00_hE2A4o4eHvlherKIii1D+g",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeKatana/PrimeNikana",
   "weapon_class": "Nikana"
  },
@@ -7408,12 +8638,14 @@
    "impact": 145.60001,
    "slash": 114.4
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1300.0,
   "heavy_slam_radial_damage": 780.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7433,6 +8665,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/MasseterPrime.png!00_aimr5B9QrkjE9z50OdmcHQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeMasseter/PrimeMasseter",
   "weapon_class": "Heavy Blade"
  },
@@ -7450,12 +8683,14 @@
    "puncture": 36.0,
    "slash": 126.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 720.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -7476,6 +8711,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/NamiSkylaPrime.png!00_QP+f1OJW6tG8TQ5fnwj7jg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeNamiSkyla/PrimeNamiSkyla",
   "weapon_class": "Dual Swords"
  },
@@ -7493,12 +8729,14 @@
    "puncture": 64.400002,
    "slash": 110.4
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 736.0,
   "heavy_slam_radial_damage": 552.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualDagger",
@@ -7518,6 +8756,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/OkinaPrime.png!00_W+Fhzn+JgNLVvYIRW0trqQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeOkina/PrimeOkina",
   "weapon_class": "Dual Daggers"
  },
@@ -7535,12 +8774,14 @@
    "puncture": 37.200001,
    "slash": 198.40001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 992.0,
   "heavy_slam_radial_damage": 744.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -7560,6 +8801,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PangolinPrime.png!00_KsoFA-u2QiX6StsTUqqvBA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimePangolinSword/PrimePangolinSword",
   "weapon_class": "Sword"
  },
@@ -7578,12 +8820,14 @@
    "radiation": 80.0,
    "slash": 76.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1150.0,
   "heavy_slam_radial_damage": 690.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongKatanaSword",
@@ -7603,6 +8847,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TatsuPrime.png!00_HWu2d32RPpsLbpnzAgaPhQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeTatsu/PrimeTatsuWeapon",
   "weapon_class": "Two-Handed Nikana"
  },
@@ -7620,12 +8865,14 @@
    "puncture": 32.399998,
    "slash": 43.199989
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1350.0,
   "heavy_slam_radial_damage": 810.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 15,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7644,6 +8891,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.31999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/WarPrime.png!00_4SLva3lKPzan5rbWf0vU+Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon",
   "weapon_class": "Heavy Blade"
  },
@@ -7661,12 +8909,14 @@
    "puncture": 34.5,
    "slash": 66.699997
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 460.0,
   "heavy_slam_radial_damage": 345.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualSword",
@@ -7682,6 +8932,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.13999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DualKeres.png!00_7u0o1BMi1yDceJmZh7RWZg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords",
   "weapon_class": "Dual Swords"
  },
@@ -7700,12 +8951,14 @@
    "puncture": 38.0,
    "slash": 66.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 1080.0,
   "heavy_slam_radial_damage": 648.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusChainedSword",
@@ -7724,6 +8977,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/OperationsLacera.png!00_etUDK-lTY7zo6nxvGjlPsg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/OperationsLacera",
   "weapon_class": "Blade and Whip"
  },
@@ -7742,12 +8996,14 @@
    "puncture": 38.0,
    "slash": 66.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 864.0,
   "heavy_slam_radial_damage": 648.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusChainedSword",
@@ -7765,6 +9021,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.44999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Lacera.png!00_dpmW4OMbGwfN54keXKsabQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios",
   "weapon_class": "Blade and Whip"
  },
@@ -7782,12 +9039,14 @@
    "puncture": 60.0,
    "slash": 70.000008
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1250.0,
   "heavy_slam_radial_damage": 750.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7805,6 +9064,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/War.png!00_6LtrE72lQPRQlRFQD48PXg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoGreatSword",
   "weapon_class": "Heavy Blade"
  },
@@ -7822,12 +9082,14 @@
    "puncture": 18.700001,
    "slash": 149.60001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 748.0,
   "heavy_slam_radial_damage": 561.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
@@ -7846,6 +9108,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BrokenWar.png!00_Uz-QSauH9Cr8gHwM+wd3xg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword",
   "weapon_class": "Sword"
  },
@@ -7863,12 +9126,14 @@
    "puncture": 63.0,
    "slash": 70.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.80000001,
   "heavy_slam_attack": 560.0,
   "heavy_slam_radial_damage": 420.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 5,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDualDagger",
@@ -7886,6 +9151,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Okina.png!00_6O+eFpz9yPukm2UrfV6bHA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TennoSai/TennoSais",
   "weapon_class": "Dual Daggers"
  },
@@ -7903,12 +9169,14 @@
    "puncture": 140.0,
    "slash": 50.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 700.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusRapier",
@@ -7926,6 +9194,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Endura.png!00_phql2r8WyPtDzok8XVvSjQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/ThreeLeaf/ThreeLeaf",
   "weapon_class": "Rapier"
  },
@@ -7942,12 +9211,14 @@
    "impact": 134.96001,
    "slash": 106.04
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1205.0,
   "heavy_slam_radial_damage": 723.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -7963,6 +9234,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnChiselKanabo.png!00_xRpI9pUXxXRjCVHwo+2t4w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo",
   "weapon_class": "Heavy Blade"
  },
@@ -7978,12 +9250,14 @@
   "damage": {
    "slash": 222.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 888.0,
   "heavy_slam_radial_damage": 666.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusChainedSword",
@@ -8001,6 +9275,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Dorrclave.png!00_ZRpxwIyJZwY3Z2lANWhCFw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip",
   "weapon_class": "Blade and Whip"
  },
@@ -8018,12 +9293,14 @@
    "puncture": 140.0,
    "slash": 39.999996
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1000.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongKatanaSword",
@@ -8039,6 +9316,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.10000002,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnRailjackGreatKatana.png!00_5sM0zIZRbdyQSQAsqmBNgA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon",
   "weapon_class": "Two-Handed Nikana"
  },
@@ -8057,12 +9335,14 @@
    "radiation": 72.0,
    "slash": 68.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 1070.0,
   "heavy_slam_radial_damage": 642.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusLongKatanaSword",
@@ -8078,6 +9358,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/TnTwoHandedKatana.png!00_bwnRj7jk+w-3EnQpwMpYdw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
   "weapon_class": "Two-Handed Nikana"
  },
@@ -8095,12 +9376,14 @@
    "puncture": 134.3,
    "slash": 19.75
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 553.0,
   "heavy_slam_radial_damage": 474.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 7,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusRapier",
@@ -8118,6 +9401,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.13999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Destreza.png!00_zeLct+yNATynhRfAPZKpag",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier",
   "weapon_class": "Rapier"
  },
@@ -8135,12 +9419,14 @@
    "puncture": 12.25,
    "slash": 136.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 700.0,
   "heavy_slam_radial_damage": 525.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -8159,6 +9445,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skiajati.png!00_XuQGxgLZGa6U4p9jAotNZw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
   "weapon_class": "Nikana"
  },
@@ -8175,12 +9462,14 @@
    "impact": 60.0,
    "slash": 240.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 900.0,
   "heavy_slam_radial_damage": 900.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8201,6 +9490,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/DaxDuviriMaceShieldWeapon.png!00_LxP23wmGn1vLDabVsY27nA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon",
   "weapon_class": "Sword and Shield"
  },
@@ -8216,12 +9506,14 @@
   "damage": {
    "heat": 98.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 392.0,
   "heavy_slam_radial_damage": 294.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 0,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8237,6 +9529,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SilvaAegis.png!00_TdBIHlR1O4nfn2W6XuWLSA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield",
   "weapon_class": "Sword and Shield"
  },
@@ -8253,12 +9546,14 @@
    "impact": 39.400002,
    "slash": 157.60001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 788.0,
   "heavy_slam_radial_damage": 591.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 9,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8276,6 +9571,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.31,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/MortiforShieldAndSword.png!00_JREtwwFSgih+ZORcx4szMQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MortiforShieldAndSword/MortiforShieldAndSword",
   "weapon_class": "Sword and Shield"
  },
@@ -8292,12 +9588,14 @@
    "impact": 207.2,
    "puncture": 88.800003
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1184.0,
   "heavy_slam_radial_damage": 888.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8313,6 +9611,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.36000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PacifistShieldSword.png!00_+N6TIUcar-fpwbdiD42zgg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
   "weapon_class": "Sword and Shield"
  },
@@ -8329,12 +9628,14 @@
    "impact": 210.0,
    "puncture": 90.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 1200.0,
   "heavy_slam_radial_damage": 900.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8354,6 +9655,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.38,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CobraCranePrime.png!00_iXdhl+kgwtmTCQJNcCxdoQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PrimeCobraAndCrane/PrimeCobraAndCraneWeapon",
   "weapon_class": "Sword and Shield"
  },
@@ -8371,12 +9673,14 @@
    "puncture": 27.84,
    "slash": 107.88
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 696.0,
   "heavy_slam_radial_damage": 522.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusSwordShield",
@@ -8392,6 +9696,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SigmaOctantis.png!00_qNzWDebfdUJFeFhjHFtwHQ",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/SundialSwordBoard/SundialBoardSword",
   "weapon_class": "Sword and Shield"
  },
@@ -8409,12 +9714,14 @@
    "puncture": 140.8,
    "slash": 17.599995
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 704.0,
   "heavy_slam_radial_damage": 528.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 4,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusTonfa",
@@ -8430,6 +9737,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Boltace.png!00_O-uOrPBu7gPOWg6R0-OHDg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
   "weapon_class": "Tonfa"
  },
@@ -8447,12 +9755,14 @@
    "puncture": 13.0,
    "slash": 104.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 520.0,
   "heavy_slam_radial_damage": 390.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 3,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusTonfa",
@@ -8468,6 +9778,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Kronen.png!00_3O2o006WMqE4AKXGfXNmvw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa",
   "weapon_class": "Tonfa"
  },
@@ -8485,12 +9796,14 @@
    "puncture": 21.200001,
    "slash": 169.60001
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 848.0,
   "heavy_slam_radial_damage": 636.0,
   "heavy_slam_radius": 9.0,
   "incarnon": false,
   "mastery_req": 13,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusTonfa",
@@ -8510,6 +9823,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/KronenPrime.png!00_Ttc-ySfHolH59j6ZUdg0Aw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinnerPrime/TonfaContestWinnerPrimeWeapon",
   "weapon_class": "Tonfa"
  },
@@ -8527,12 +9841,14 @@
    "puncture": 13.5,
    "slash": 202.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 225.0,
   "heavy_slam_radial_damage": 675.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusWarfan",
@@ -8552,6 +9868,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.34000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GunsenPrime.png!00_2m1prIea1bvckEw2jrmWug",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/PrimeGunsen/PrimeGunsenWeapon",
   "weapon_class": "Warfan"
  },
@@ -8569,12 +9886,14 @@
    "puncture": 46.0,
    "slash": 156.40001
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 230.0,
   "heavy_slam_radial_damage": 690.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusWarfan",
@@ -8590,6 +9909,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.12,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BrokenFrameWarfan.png!00_pHotb6oM0PoXxdiVAFPE1Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon",
   "weapon_class": "Warfan"
  },
@@ -8607,12 +9927,14 @@
    "puncture": 28.799999,
    "slash": 129.60001
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 180.0,
   "heavy_slam_radial_damage": 540.0,
   "heavy_slam_radius": 8.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusWarfan",
@@ -8631,6 +9953,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/MoonWarfan.png!00_9qbUtgFtMphbICAac3QoFA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/TnMoonWarfan/MoonWarfanWeapon",
   "weapon_class": "Warfan"
  },
@@ -8648,12 +9971,14 @@
    "puncture": 19.199999,
    "slash": 128.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 160.0,
   "heavy_slam_radial_damage": 480.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusWarfan",
@@ -8671,6 +9996,7 @@
   "stance_polarity": "naramon",
   "status_chance": 0.27999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Gunsen.png!00_pXa4lqUBJS2akh5n5KMG+w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon",
   "weapon_class": "Warfan"
  },
@@ -8686,12 +10012,14 @@
   "damage": {
    "toxin": 168.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.5,
   "heavy_slam_attack": 588.0,
   "heavy_slam_radial_damage": 504.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusWhip",
@@ -8709,6 +10037,7 @@
   "stance_polarity": "zenurik",
   "status_chance": 0.39999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SpiderWhip.png!00_HNX9gvOGIpjyMWhurfNZVA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Whips/SpiderWhip/SpiderWhipWeapon",
   "weapon_class": "Whip"
  },
@@ -8726,12 +10055,14 @@
    "puncture": 144.0,
    "slash": 180.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.89999998,
   "heavy_slam_attack": 1440.0,
   "heavy_slam_radial_damage": 1080.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusDagger",
@@ -8750,6 +10081,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ZarimanDaggerWeapon.png!00_Hwz0DaIElagA6kT0RzKiDw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Zariman/Melee/Dagger/ZarimanDaggerWeapon",
   "weapon_class": "Dagger"
  },
@@ -8766,12 +10098,14 @@
    "puncture": 90.0,
    "slash": 210.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1500.0,
   "heavy_slam_radial_damage": 900.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/HeavyScytheWeapon",
@@ -8787,6 +10121,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.24000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ZarimanHeavyScythe.png!00_wMPRcyTngdiO6VP+M7yJ-Q",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Zariman/Melee/HeavyScythe/ZarimanHeavyScythe/ZarimanHeavyScytheWeapon",
   "weapon_class": "Heavy Scythe"
  },
@@ -8804,12 +10139,14 @@
    "puncture": 20.0,
    "slash": 160.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 800.0,
   "heavy_slam_radial_damage": 600.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusTonfa",
@@ -8828,6 +10165,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/ZarimanTonfa.png!00_2dPqzXljwaE-q0nq+p4rRw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Zariman/Melee/Tonfas/ZarimanTonfaWeapon",
   "weapon_class": "Tonfa"
  },
@@ -8843,12 +10181,14 @@
   "damage": {
    "impact": 170.0
   },
+  "exilus_polarity": "madurai",
   "follow_through": 0.89999998,
   "heavy_slam_attack": 680.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 9.0,
   "incarnon": true,
   "mastery_req": 14,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusFist",
@@ -8866,6 +10206,7 @@
   "stance_polarity": "vazarin",
   "status_chance": 0.19999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EntFistIncarnon.png!00_A+hHMQHca0jzzYbp59ZSRg",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
   "weapon_class": "Fist"
  },
@@ -8881,12 +10222,14 @@
   "damage": {
    "impact": 340.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.40000001,
   "heavy_slam_attack": 1700.0,
   "heavy_slam_radial_damage": 1020.0,
   "heavy_slam_radius": 10.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyHammer",
@@ -8904,6 +10247,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.14999998,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EntSphereHammer.png!00_N-cQ6LmqoUPsEXKlqPoy8w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer",
   "weapon_class": "Hammer"
  },
@@ -8921,12 +10265,14 @@
    "puncture": 25.500002,
    "slash": 119.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 680.0,
   "heavy_slam_radial_damage": 510.0,
   "heavy_slam_radius": 8.0,
   "incarnon": true,
   "mastery_req": 8,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
@@ -8943,6 +10289,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.15999997,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaSkana.png!00_gKFRy2Z9T-5aZDQzwO4G3w",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/VoidTrader/PrismaSkana",
   "weapon_class": "Sword"
  }

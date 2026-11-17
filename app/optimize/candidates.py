@@ -84,7 +84,9 @@ def arcane_fits(weapon: Slotted, a: Arcane) -> bool:
     return a.category == weapon.mod_category and a.weapon_type in (None, weapon.weapon_type)
 
 
-def pool(weapon: Weapon, mods: Iterable[Mod], sets: Iterable[ModSet], primer: bool = False) -> Pool:
+def pool(
+    weapon: Slotted, mods: Iterable[Mod], sets: Iterable[ModSet], primer: bool = False
+) -> Pool:
     """Fitting mods with fully modelled damage effects, their own or their set's bonus (R6;
     e.g. Vigilante Supplies). Mods with identical effects, tags and polarity and no family
     or set collapse into the lowest drain (G47). Mods that only change what the primer

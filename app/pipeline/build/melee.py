@@ -11,7 +11,7 @@ from app.gamedata.meta import Exclusion
 from app.gamedata.models import BonusElement, Mod, ModCategory
 from app.pipeline.build.weapons import slugs
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.de_export import DAMAGE_SLOT_COUNT, DAMAGE_SLOTS
+from app.pipeline.sources.de_export import DAMAGE_SLOT_COUNT, DAMAGE_SLOTS, DEFAULT_MAX_RANK
 from app.pipeline.sources.export_plus import known
 from app.pipeline.sources.wiki_melee import MeleeRow
 from app.pipeline.sources.wiki_progenitor import Progenitor
@@ -118,13 +118,16 @@ def _weapon(
             heavy_slam_radius=d["heavySlamRadius"],
             slam=slam,
             polarities=row.polarities,
+            exilus_polarity=row.exilus_polarity,
             stance_polarity=row.stance_polarity,
+            max_rank=d.get("maxLevelCap", DEFAULT_MAX_RANK),
             mastery_req=d["masteryReq"],
             riven_disposition=d["omegaAttenuation"],
             mod_classes=chain,
             compatibility_tags=known(tags[uid], d["name"]),
             bonus_element=bonus,
             incarnon=incarnon,
+            throw=row.throw,
             texture_location=texture,
         )
     except (ValidationError, KeyError) as error:

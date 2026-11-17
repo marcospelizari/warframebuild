@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-16",
+ "changed_on": "2026-11-17",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 13,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "06a6f037302777ba",
+ "dataset_hash": "1a94742954b2365b",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-12",
  "game_update": "Update 44.0",
- "schema_version": 29,
+ "schema_version": 30,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -486,6 +486,18 @@
    "retrieved": "2026-11-09",
    "sha256_16": "205d92fca58c0cc0",
    "url": "https://wiki.warframe.com/w/Gas_Damage"
+  },
+  {
+   "path": "wiki/Glaive_(Weapon_Type).wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "ad68167a236d7115",
+   "url": "https://wiki.warframe.com/w/Glaive_(Weapon_Type)"
+  },
+  {
+   "path": "wiki/Glaive_Prime.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "3eaef58062423ad6",
+   "url": "https://wiki.warframe.com/w/Glaive_Prime"
   },
   {
    "path": "wiki/Grineer.wikitext",

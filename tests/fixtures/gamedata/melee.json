@@ -13,12 +13,14 @@
    "puncture": 24.6,
    "slash": 114.8
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 656.0,
   "heavy_slam_radial_damage": 492.0,
   "heavy_slam_radius": 6.0,
   "incarnon": false,
   "mastery_req": 10,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -39,6 +41,66 @@
   "stance_polarity": "naramon",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GlaivePrime.png!00_0M5UZZL7KiaKACTNDXy48Q",
+  "throw": {
+   "explosion": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.24,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "blast": 592.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.8,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.25,
+    "forced_procs": [
+     "impact",
+     "slash"
+    ],
+    "multishot": null,
+    "name": "Throw Recall Explosion",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.32
+   },
+   "throw": {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.24,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "impact": 27.0,
+     "puncture": 27.0,
+     "slash": 126.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 1.25,
+    "forced_procs": [
+     "impact",
+     "slash"
+    ],
+    "multishot": null,
+    "name": "Throw",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Thrown",
+    "status_chance": 0.32
+   }
+  },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
   "weapon_class": "Glaive"
  },
@@ -56,12 +118,14 @@
    "puncture": 31.500002,
    "slash": 147.0
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 840.0,
   "heavy_slam_radial_damage": 630.0,
   "heavy_slam_radius": 7.0,
   "incarnon": true,
   "mastery_req": 12,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
@@ -81,6 +145,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.25999999,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SkanaPrime.png!00_81M-p+WL77ORyizhuG9dnA",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
   "weapon_class": "Sword"
  },
@@ -109,12 +174,14 @@
    "impact": 102.60001,
    "slash": 87.399994
   },
+  "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 950.0,
   "heavy_slam_radial_damage": 570.0,
   "heavy_slam_radius": 4.0,
   "incarnon": false,
   "mastery_req": 16,
+  "max_rank": 40,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
@@ -130,6 +197,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.22000003,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBigSlash.png!00_oNWg5mktO5T0-I-tYBSX-A",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
   "weapon_class": "Heavy Blade"
  },
@@ -147,12 +215,14 @@
    "puncture": 12.25,
    "slash": 136.5
   },
+  "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 700.0,
   "heavy_slam_radial_damage": 525.0,
   "heavy_slam_radius": 7.0,
   "incarnon": false,
   "mastery_req": 11,
+  "max_rank": 30,
   "mod_classes": [
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
@@ -171,6 +241,7 @@
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
   "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skiajati.png!00_XuQGxgLZGa6U4p9jAotNZw",
+  "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
   "weapon_class": "Nikana"
  }

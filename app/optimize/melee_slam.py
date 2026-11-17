@@ -22,14 +22,15 @@ average falloff / N enemies (lower is better).
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from app.domain.direct_bonus import DirectBonus
 from app.domain.effects import HEAVY_ATTACK, DamageType, Stat, Trigger
 from app.domain.fire_rate import Firing, effective_fire_rate
 from app.domain.hit import AttackStats, Bonus, modded_hit
 from app.domain.melee import (
     combo_multiplier,
+    disc_area,
     disc_falloff_average,
     enemies_hit,
-    slam_area,
     slam_combo,
 )
 from app.domain.stats import modded
@@ -39,6 +40,7 @@ from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_rules import MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
+from app.optimize.head import AOE
 from app.optimize.loadout import bonuses
 from app.optimize.melee_loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
 from app.optimize.primer import DENSITY, MAX_PRIMED
@@ -88,7 +90,7 @@ class SlamLoadout:
         hits = []
         for stats, _ in self.parts:
             scaled = {t: v * scale for t, v in stats.damage.items()}
-            hits.append(modded_hit(_with(stats, scaled), b, self.bonus_element))
+            hits.append(modded_hit(with_damage(stats, scaled), b, self.bonus_element))
         firing = Firing(
             fire_rate=1 / self.cycle_s,
             charge_time=None,
@@ -104,7 +106,7 @@ class SlamLoadout:
         return Shot(hits, effective_fire_rate(firing, 1.0), 1.0, None, firing, False)
 
 
-def _with(stats: AttackStats, damage: dict[DamageType, float]) -> AttackStats:
+def with_damage(stats: AttackStats, damage: dict[DamageType, float]) -> AttackStats:
     return AttackStats(
         damage=damage,
         critical_chance=stats.critical_chance,
@@ -139,10 +141,21 @@ def slam_loadout(
         status_chance=weapon.status_chance,
         multishot=1.0,
     )
+    # Radial damage: no Condition Overload (Ruvox:141, Condition_Overload_(Mechanic):826).
+    radial = Attack(
+        name="Heavy Slam",
+        fire_rate=1 / slam.cycle_s,
+        critical_chance=stats.critical_chance,
+        critical_multiplier=stats.critical_multiplier,
+        status_chance=stats.status_chance,
+        shot_type=AOE,
+        damage=dict(stats.damage),
+        direct_bonus=DirectBonus.NONE,
+    )
     return SlamLoadout(
         weapon=weapon,
         named=at_combo(entries, multiplier),
-        parts=[(stats, None)],
+        parts=[(stats, radial)],
         bonus_element=bonus_element(weapon, bonus),
         combo_points=points,
         combo=multiplier,
@@ -163,7 +176,7 @@ class SlamCombat:
 
 
 def slam_crowd(weapon: MeleeWeapon) -> float:
-    return enemies_hit(DENSITY, slam_area(weapon.heavy_slam_radius), MAX_PRIMED)
+    return enemies_hit(DENSITY, disc_area(weapon.heavy_slam_radius), MAX_PRIMED)
 
 
 def slam_combat(

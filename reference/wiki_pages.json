@@ -455,6 +455,20 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
+    "Glaive_(Weapon_Type)": {
+      "title": "Glaive_(Weapon_Type)",
+      "impact": "low",
+      "feeds": [
+        "glaive throw: guaranteed Impact on the thrown hit, explosion is a heavy attack (melee_rules.json, G96)"
+      ]
+    },
+    "Glaive_Prime": {
+      "title": "Glaive_Prime",
+      "impact": "low",
+      "feeds": [
+        "glaive explosion: the recall explosion, no falloff, no Condition Overload, radius not changed by Range (G96)"
+      ]
+    },
     "Melee_Combo": {
       "title": "Melee_Combo",
       "impact": "medium",

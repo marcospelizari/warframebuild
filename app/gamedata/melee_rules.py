@@ -26,6 +26,11 @@ class HeavySlamRules(Model):
     cycle_s: Positive  # one small jump-slam (placeholder, owner decision)
 
 
+class GlaiveThrowRules(Model):
+    throw_forced_proc: DamageType  # guaranteed on the thrown glaive's hit
+
+
 class MeleeRules(Model):
     combo: ComboRules
     heavy_slam: HeavySlamRules
+    glaive_throw: GlaiveThrowRules

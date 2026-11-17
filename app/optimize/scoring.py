@@ -14,7 +14,7 @@ from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import forma
-from app.optimize.candidates import arcane_fits, pool
+from app.optimize.candidates import Slotted, arcane_fits, pool
 from app.optimize.combat import Horizon, combat
 from app.optimize.conditions import resolve
 from app.optimize.loadout import Loadout, loadout
@@ -148,7 +148,7 @@ def best_combat(
     return _search(data, weapon, combat_mods(data, weapon, faction), objective, bonus, budget)
 
 
-def combat_mods(data: GameData, weapon: Weapon, faction: str | None) -> list[Mod]:
+def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mod]:
     """The pool without faction damage mods, except those of `faction`'s enemies."""
     banes = {e.bane for e in data.enemies if e.faction == faction} if faction else set()
     return [m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if _allowed(m, banes)]
@@ -157,13 +157,7 @@ def combat_mods(data: GameData, weapon: Weapon, faction: str | None) -> list[Mod
 def choices(data: GameData, weapon: Weapon) -> list[list[Option]]:
     """Choice slots: the arcane, then one per Incarnon EVO tier; only fully modelled entries
     with effects (R6); None = empty or a perk without damage effects."""
-    arcanes: list[Option] = [None]
-    arcanes += [
-        a
-        for a in sorted(data.arcanes, key=lambda a: a.unique_name)
-        if arcane_fits(weapon, a) and _modelled(a.effects.support, a.effects.effects)
-    ]
-    out = [arcanes]
+    out = [arcane_options(data, weapon)]
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
     all_perks = incarnon.perks if incarnon else []
     for tier in sorted({p.tier for p in all_perks}):
@@ -174,6 +168,17 @@ def choices(data: GameData, weapon: Weapon) -> list[list[Option]]:
         ]
         out.append([None, *perks])
     return out
+
+
+def arcane_options(data: GameData, weapon: Slotted) -> list[Option]:
+    """The arcane slot: empty, or a fitting, fully modelled arcane with effects (R6)."""
+    arcanes: list[Option] = [None]
+    arcanes += [
+        a
+        for a in sorted(data.arcanes, key=lambda a: a.unique_name)
+        if arcane_fits(weapon, a) and _modelled(a.effects.support, a.effects.effects)
+    ]
+    return arcanes
 
 
 def build_loadout(

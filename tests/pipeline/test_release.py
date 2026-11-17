@@ -123,7 +123,8 @@ def test_the_real_gun_search_closure_leaves_out_api_and_pipeline() -> None:
 
 def test_melee_mechanics_stay_outside_the_gun_search_closure() -> None:
     closure = gamedata_release._closure(gamedata_release.APP, gamedata_release.GUN_SEARCH)
-    melee = {gamedata_release.APP / "optimize" / f for f in ("melee_loadout.py", "melee_combat.py")}
+    names = ("melee_loadout.py", "melee_combat.py", "melee_slam.py", "melee_throw.py")
+    melee = {gamedata_release.APP / "optimize" / f for f in (*names, "melee_builds.py")}
     assert all(p.exists() for p in melee)
     assert not closure & melee
 
@@ -156,3 +157,13 @@ def test_a_release_whose_gamedata_differs_from_its_key_is_refused(tmp_path: Path
     with pytest.raises(release.ReleaseError, match="changed during the run"):
         release.publish(releases, stale, ROOT / "gamedata", reference, _builds("a"), {"a"})
     assert current(releases) is None
+
+
+def test_the_melee_search_entry_reaches_every_melee_mechanic() -> None:
+    """The melee entry point's closure holds the melee modules, so they key melee builds."""
+    closure = gamedata_release._closure(gamedata_release.APP, "app.optimize.melee_builds")
+    optimize = gamedata_release.APP / "optimize"
+    names = ("melee_builds.py", "melee_loadout.py", "melee_combat.py", "melee_slam.py")
+    assert {optimize / f for f in (*names, "melee_throw.py")} <= closure
+    layers = {p.relative_to(gamedata_release.APP).parts[0] for p in closure}
+    assert not layers & {"api", "pipeline", "parse", "cli.py"}

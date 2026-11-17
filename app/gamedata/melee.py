@@ -7,9 +7,28 @@ from pydantic import Field
 
 from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
-from app.gamedata.models import BonusElement, Fraction, ModCategory, Model, NonNegative
+from app.gamedata.models import Attack, BonusElement, Fraction, ModCategory, Model, NonNegative
 
 Positive = Annotated[float, Field(gt=0)]
+
+
+class GlaiveThrow(Model):
+    """A glaive's throw (wiki module attacks, G96): the direct hit on the target, and the
+    in-flight explosion, a heavy attack whose Falloff runs from 0 to its radius."""
+
+    throw: Attack
+    explosion: Attack
+
+    @property
+    def radius(self) -> float:
+        assert self.explosion.falloff is not None and self.explosion.falloff.end
+        return self.explosion.falloff.end
+
+    @property
+    def edge_damage(self) -> float:
+        """Damage share at the radius (1 - the Falloff reduction)."""
+        assert self.explosion.falloff is not None
+        return 1 - (self.explosion.falloff.reduction or 0.0)
 
 
 class MeleeWeapon(Model):
@@ -36,13 +55,16 @@ class MeleeWeapon(Model):
     # Built-in regular slots; None: the wiki module does not say (60 rows, 2026-11-16): the
     # forma plan then assumes none and says so. [] = the module lists none.
     polarities: list[Polarity] | None
-    stance_polarity: Polarity | None
+    exilus_polarity: Polarity | None
+    stance_polarity: Polarity | None  # stance slot not modelled (G96)
+    max_rank: int  # DE maxLevelCap or 30; capacity = 2 x max rank with a catalyst
     mastery_req: int
     riven_disposition: NonNegative
     mod_classes: list[str]  # export-plus parent chain (mod compatibility, G82)
     compatibility_tags: list[str]
     bonus_element: BonusElement | None  # Kuva / Tenet / Coda melee
     incarnon: bool  # Incarnon form not calculated yet (G96)
+    throw: GlaiveThrow | None  # glaives (module `Class` Glaive): a throw build only
     texture_location: str | None
 
     @property
