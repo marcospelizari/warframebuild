@@ -605,3 +605,25 @@ def test_bad_main_attack_row_fails(paths: Paths, change: dict[str, Any]) -> None
 def test_fixture_overrides_match_their_text(paths: Paths) -> None:
     """Guard: a stub page that drifts from the real text would silently switch overrides off."""
     assert build(paths.raw, paths.reference).overrides_off == []
+
+
+def test_expert_rule_keeps_primed_and_galvanized() -> None:
+    """Melee Galvanized mods live under /Melee/Expert/ (Galvanized Steel in the arsenal)."""
+    from app.pipeline.build.mods import _deny_rule
+
+    rules = json.loads((Path(__file__).parents[2] / "reference/mod_filter.json").read_text())
+    expert = "/Lotus/Upgrades/Mods/Melee/Expert/"
+    assert (
+        _deny_rule(
+            {"uniqueName": expert + "WeaponCritChanceSPMod", "name": "Galvanized Steel"},
+            rules["rules"],
+        )
+        is None
+    )
+    assert (
+        _deny_rule(
+            {"uniqueName": expert + "WeaponCritChanceModExpert", "name": "True Steel"},
+            rules["rules"],
+        )
+        == "expert"
+    )

@@ -1889,6 +1889,29 @@
     "+150% Critical Chance for Slide Attack"
    ]
   },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod": {
+   "kind": "mod",
+   "lines": [
+    "+110% Critical Chance (x2 for Heavy Attacks)",
+    "On Melee Kill:\n+30% Critical Damage for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritChanceMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Steel",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert": {
    "kind": "mod",
    "lines": [
@@ -1908,6 +1931,29 @@
     "rarity: LEGENDARY"
    ],
    "name": "Primed Fury",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod": {
+   "kind": "mod",
+   "lines": [
+    "+50% Heavy Attack Efficiency",
+    "On Melee Kill:\n+20 Initial Combo for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Reflex",
    "support": "full",
    "unparsed": []
   },
@@ -2084,6 +2130,29 @@
     "rarity: LEGENDARY"
    ],
    "name": "Primed Reach",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod": {
+   "kind": "mod",
+   "lines": [
+    "+80% Status Damage",
+    "On Melee Kill:\n+30% Status Chance for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Elementalist",
    "support": "full",
    "unparsed": []
   },
@@ -11116,9 +11185,8 @@
     "rarity: RARE"
    ],
    "name": "Spring-Loaded Blade",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "+1 Range for 24s.",
     "Stacks up to 2 times."
    ]
   },

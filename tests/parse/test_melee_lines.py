@@ -127,3 +127,22 @@ def test_never_active_arcanes_parse_with_a_trigger_a_fight_never_meets(
     e = _arcane(line)
     assert (e.trigger, e.max_stacks) == (trigger, stacks)
     assert e.trigger in NEVER
+
+
+def test_galvanized_reflex_stacks_initial_combo_on_melee_kill() -> None:
+    """DE text: "On Melee Kill:" "+20 Initial Combo for 20s. Stacks up to 4x." """
+    parsed = parse(
+        [
+            "+50% Heavy Attack Efficiency",
+            "On Melee Kill:\r\n+20 Initial Combo for 20s. Stacks up to 4x.",
+        ],
+        melee=True,
+    )
+    assert parsed.support == Support.FULL and not parsed.unparsed
+    combo = next(e for e in parsed.effects if e.stat == Stat.INITIAL_COMBO)
+    assert (combo.value, combo.trigger, combo.duration_s, combo.max_stacks) == (
+        20.0,
+        Trigger.ON_MELEE_KILL,
+        20.0,
+        4,
+    )

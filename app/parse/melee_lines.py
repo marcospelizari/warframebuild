@@ -8,7 +8,12 @@ from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
 _COUNTS = {"range": Stat.RANGE, "initial combo": Stat.INITIAL_COMBO}
-_COUNT = re.compile(rf"{_NUM} (?P<stat>Range|Initial Combo)", re.IGNORECASE)
+# "+20 Initial Combo for 20s. Stacks up to 4x." (Galvanized Reflex, under "On Melee Kill:")
+_COUNT = re.compile(
+    rf"{_NUM} (?P<stat>Range|Initial Combo)"
+    r"(?: for (?P<dur>\d{1,3})s\.?(?: Stacks up to (?P<stacks>\d{1,3})x\.?)?)?",
+    re.IGNORECASE,
+)
 # "+60% Critical Chance (x2 for Heavy Attacks)" (Sacrificial Steel)
 _HEAVY_X2 = re.compile(rf"{_NUM}% Critical Chance \(x2 for Heavy Attacks\)", re.IGNORECASE)
 # "+40% Critical Chance stacks with Combo Multiplier" (Blood Rush),
@@ -74,7 +79,14 @@ def melee_effects(
     if m := _COUNT.fullmatch(line):
         stat = _COUNTS[m["stat"].lower()]
         return [
-            Effect(stat=stat, value=float(m["value"]), operation=Operation.ADD, trigger=trigger)
+            Effect(
+                stat=stat,
+                value=float(m["value"]),
+                operation=Operation.ADD,
+                trigger=trigger,
+                duration_s=float(m["dur"]) if m["dur"] else None,
+                max_stacks=int(m["stacks"]) if m["stacks"] else 1,
+            )
         ]
     if m := _HEAVY_X2.fullmatch(line):
         value = _pct(m["value"])

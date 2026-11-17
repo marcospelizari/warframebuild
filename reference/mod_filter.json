@@ -1,5 +1,5 @@
 {
-  "about": "Gun mods are chosen by uniqueName, never by name (G11/G31). A rule denies a mod when its uniqueName contains `path_contains`, unless its name starts with `unless_name_starts`. `allow` lists mods kept regardless (`id` = uniqueName), each with its reason. Refresh fails on a gun-mod name still duplicated after filtering.",
+  "about": "Gun mods are chosen by uniqueName, never by name (G11/G31). A rule denies a mod when its uniqueName contains `path_contains`, unless its name starts with one of `unless_name_starts`. `allow` lists mods kept regardless (`id` = uniqueName), each with its reason. Refresh fails on a gun-mod name still duplicated after filtering.",
   "rules": [
     {
       "id": "beginner",
@@ -16,8 +16,8 @@
     {
       "id": "expert",
       "path_contains": "/Expert/",
-      "unless_name_starts": "Primed",
-      "reason": "non-Primed /Expert/ copy with higher values; not in the game or on the wiki (in-game check, 2026-11-07)",
+      "unless_name_starts": ["Primed", "Galvanized"],
+      "reason": "non-Primed /Expert/ copy with higher values; not in the game or on the wiki (in-game check, 2026-11-07); melee Galvanized mods also live under /Melee/Expert/ (Galvanized_Mods, arsenal Bo Prime 2026-11-17)",
       "verified": "2026-11-08"
     },
     {

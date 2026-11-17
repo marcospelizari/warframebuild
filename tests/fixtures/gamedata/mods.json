@@ -3121,6 +3121,115 @@
    "unique_name": "/Lotus/Upgrades/Mods/Melee/Event/SlideAttackCritChanceMod"
   },
   {
+   "base_drain": 2,
+   "category": "melee",
+   "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "compat_name": "Melee",
+   "compatibility_tags": [],
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {
+       "Heavy Attack": 2.2
+      },
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "critical_chance",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.1,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": 20.0,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 4,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "critical_damage",
+      "trigger": "on_melee_kill",
+      "trigger_damage_type": null,
+      "value": 0.3,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": "melee:WeaponCritChanceMod",
+   "fusion_limit": 10,
+   "incompatibility_tags": [],
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+10% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+2.7% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+20% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+5.5% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+30% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+8.2% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+40% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+10.9% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+50% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+13.6% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+60% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+16.4% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+70% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+19.1% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+80% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+21.8% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+90% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+24.5% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+100% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+27.3% Critical Damage for 20s. Stacks up to 4x."
+    ],
+    [
+     "+110% Critical Chance (x2 for Heavy Attacks)",
+     "On Melee Kill:\n+30% Critical Damage for 20s. Stacks up to 4x."
+    ]
+   ],
+   "mod_set": null,
+   "name": "Galvanized Steel",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Melee/Galvanized/WeaponCritChanceSPMod.jpg!00_ZAJ3QFMEHpSusR6UMnu--A",
+   "unique_name": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod"
+  },
+  {
    "base_drain": 4,
    "category": "melee",
    "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -3200,6 +3309,113 @@
    "rarity": "LEGENDARY",
    "texture_location": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.jpg!00_im+d-+5RkNzDl-Knurv-XQ",
    "unique_name": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert"
+  },
+  {
+   "base_drain": 2,
+   "category": "melee",
+   "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "compat_name": "Melee",
+   "compatibility_tags": [],
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "heavy_attack_efficiency",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.5,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": 20.0,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 4,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "initial_combo",
+      "trigger": "on_melee_kill",
+      "trigger_damage_type": null,
+      "value": 20.0,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 10,
+   "incompatibility_tags": [],
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+4.5% Heavy Attack Efficiency",
+     "On Melee Kill:\n+2 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+9.1% Heavy Attack Efficiency",
+     "On Melee Kill:\n+4 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+13.6% Heavy Attack Efficiency",
+     "On Melee Kill:\n+6 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+18.2% Heavy Attack Efficiency",
+     "On Melee Kill:\n+7 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+22.7% Heavy Attack Efficiency",
+     "On Melee Kill:\n+9 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+27.3% Heavy Attack Efficiency",
+     "On Melee Kill:\n+11 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+31.8% Heavy Attack Efficiency",
+     "On Melee Kill:\n+13 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+36.4% Heavy Attack Efficiency",
+     "On Melee Kill:\n+15 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+40.9% Heavy Attack Efficiency",
+     "On Melee Kill:\n+17 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+45.5% Heavy Attack Efficiency",
+     "On Melee Kill:\n+19 Initial Combo for 20s. Stacks up to 4x."
+    ],
+    [
+     "+50% Heavy Attack Efficiency",
+     "On Melee Kill:\n+20 Initial Combo for 20s. Stacks up to 4x."
+    ]
+   ],
+   "mod_set": null,
+   "name": "Galvanized Reflex",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Melee/Galvanized/WeaponHeavyAttackEfficiencySPMod.jpg!00_tNURTR7HmrijgZkQaqSGAA",
+   "unique_name": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod"
   },
   {
    "base_drain": 2,
@@ -3832,6 +4048,113 @@
    "rarity": "LEGENDARY",
    "texture_location": "/Lotus/Interface/Cards/Images/Melee/MeleeRangeMod.jpg!00_qnYPlPngaS0bOsKi9U9qyw",
    "unique_name": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeRangeIncModExpert"
+  },
+  {
+   "base_drain": 2,
+   "category": "melee",
+   "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "compat_name": "Melee",
+   "compatibility_tags": [],
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "status_damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.8,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": 20.0,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 4,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "status_chance",
+      "trigger": "on_melee_kill",
+      "trigger_damage_type": null,
+      "value": 0.3,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 10,
+   "incompatibility_tags": [],
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+7.3% Status Damage",
+     "On Melee Kill:\n+2.7% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+14.5% Status Damage",
+     "On Melee Kill:\n+5.5% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+21.8% Status Damage",
+     "On Melee Kill:\n+8.2% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+29.1% Status Damage",
+     "On Melee Kill:\n+10.9% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+36.4% Status Damage",
+     "On Melee Kill:\n+13.6% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+43.6% Status Damage",
+     "On Melee Kill:\n+16.4% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+50.9% Status Damage",
+     "On Melee Kill:\n+19.1% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+58.2% Status Damage",
+     "On Melee Kill:\n+21.8% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+65.4% Status Damage",
+     "On Melee Kill:\n+24.5% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+72.7% Status Damage",
+     "On Melee Kill:\n+27.3% Status Chance for 20s. Stacks up to 4x."
+    ],
+    [
+     "+80% Status Damage",
+     "On Melee Kill:\n+30% Status Chance for 20s. Stacks up to 4x."
+    ]
+   ],
+   "mod_set": null,
+   "name": "Galvanized Elementalist",
+   "polarity": "vazarin",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Melee/Galvanized/WeaponMeleeStatusChanceSPMod.jpg!00_M-OWbXE5Oi9MsdRfvDuFbw",
+   "unique_name": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod"
   },
   {
    "base_drain": 6,
@@ -30023,12 +30346,29 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": 24.0,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "range",
+      "trigger": "on_status",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     }
+    ],
     "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
+    "support": "partial",
     "unparsed": [
-     "+1 Range for 24s.",
      "Stacks up to 2 times."
     ]
    },

@@ -164,8 +164,8 @@ def _category(m: dict[str, Any], compat: dict[str, ModCategory]) -> ModCategory 
 def _deny_rule(m: dict[str, Any], rules: list[dict[str, Any]]) -> str | None:
     for rule in rules:
         if rule["path_contains"] in m["uniqueName"]:
-            prefix = rule.get("unless_name_starts")
-            if prefix and m["name"].startswith(prefix):
+            prefixes = tuple(rule.get("unless_name_starts", ()))
+            if prefixes and m["name"].startswith(prefixes):
                 continue
             return str(rule["id"])
     return None
