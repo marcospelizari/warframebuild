@@ -1,8 +1,7 @@
 import { useState } from "react";
 import type { Category, WeaponItem } from "@/api/client";
 import { browse, NO_FILTERS, typesIn } from "@/lib/gun-filter";
-import b from "./GunBrowser.module.css";
-import { GunTile } from "./GunTile";
+import { type BrowseFilters, FilterRow, Tiles } from "./BrowseParts";
 import u from "./ui.module.css";
 
 const LIMIT = 30;
@@ -18,10 +17,9 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
   const [all, setAll] = useState(false);
   const list = weapons ?? [];
   const kept = browse(list, { tab, ...filters });
-  const shown = all ? kept : kept.slice(0, LIMIT);
   const inTab = list.filter((w) => w.category === tab).length;
   const plural = TABS.find(([id]) => id === tab)?.[2];
-  const set = (change: Partial<typeof NO_FILTERS>) => {
+  const set = (change: Partial<BrowseFilters>) => {
     setFilters({ ...filters, ...change });
     setAll(false);
   };
@@ -52,63 +50,21 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
           ))}
         </div>
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Weapon type" className="flex flex-wrap gap-1.5">
-          {["all", ...typesIn(list, tab)].map((t) => (
-            <button
-              key={t}
-              className={u.chip}
-              type="button"
-              aria-pressed={filters.type === t}
-              onClick={() => set({ type: t })}
-            >
-              {t === "all" ? "All types" : t}
-            </button>
-          ))}
-        </div>
-        <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-line sm:block" />
-        <button
-          className={u.chip}
-          type="button"
-          aria-pressed={filters.incarnon}
-          onClick={() => set({ incarnon: !filters.incarnon })}
-        >
-          Incarnon
-        </button>
-        <button
-          className={u.chip}
-          type="button"
-          aria-pressed={filters.progenitor}
-          onClick={() => set({ progenitor: !filters.progenitor })}
-        >
-          Kuva, Tenet or Coda
-        </button>
-        <span className="ml-auto text-sm text-muted" aria-live="polite">
-          {weapons ? `${kept.length} of ${inTab} ${plural}` : "Loading guns…"}
-        </span>
-      </div>
-      {weapons && kept.length === 0 && (
-        <p className="mt-7 mb-0 text-soft">
-          No gun matches these filters.{" "}
-          <button className={u.lnk} type="button" onClick={() => set(NO_FILTERS)}>
-            Clear filters
-          </button>
-        </p>
-      )}
-      <ul className={b.grid}>
-        {shown.map((w) => (
-          <li key={w.slug}>
-            <GunTile gun={w} />
-          </li>
-        ))}
-      </ul>
-      {!all && kept.length > LIMIT && (
-        <div className="mt-6 flex justify-center">
-          <button className={u.act} type="button" onClick={() => setAll(true)}>
-            Show all {kept.length} guns
-          </button>
-        </div>
-      )}
+      <FilterRow
+        types={typesIn(list, tab)}
+        filters={filters}
+        onChange={set}
+        count={weapons ? `${kept.length} of ${inTab} ${plural}` : "Loading guns…"}
+      />
+      <Tiles
+        loaded={!!weapons}
+        kept={kept}
+        limit={LIMIT}
+        all={all}
+        onAll={() => setAll(true)}
+        onClear={() => set(NO_FILTERS)}
+        noun={{ one: "gun", many: "guns" }}
+      />
     </section>
   );
 }

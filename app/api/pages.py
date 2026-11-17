@@ -3,13 +3,15 @@ canonical URL and link-preview tags, so crawlers and chat previews see each gun 
 running JavaScript. An unknown gun or faction gets a real 404 (the app shows its own page)."""
 
 import re
-from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
+from app.api.melee_pages import MELEE_TIERS, melee_meta
+from app.api.melee_response import melee_by_slug
+from app.api.page_meta import SITE, Meta, faction_slug
 from app.api.serving import served
 from app.gamedata.builds import Build, Variant, WeaponBuilds
 from app.gamedata.models import Category, Weapon
@@ -18,19 +20,9 @@ from app.gamedata.store import GameData
 
 # web/index.html marks the block this module replaces.
 BLOCK = re.compile(r"<!-- page-meta -->.*?<!-- /page-meta -->", re.DOTALL)
-SITE = "warframeBuild"
 PRIMER = "primer"  # /w/<slug>/primer; no faction has this name
 
 router = APIRouter()
-
-
-@dataclass(frozen=True)
-class Meta:
-    title: str
-    description: str
-    path: str  # canonical path
-    image: str | None = None
-    noindex: bool = False
 
 
 ORIGIN = re.compile(r"https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?")
@@ -53,10 +45,6 @@ def _primed(data: GameData) -> str:
         "Statuses that make follow-up hits stronger, "
         f"against level {data.enemy_level} Steel Path enemies."
     )
-
-
-def faction_slug(name: str) -> str:
-    return name.lower().replace(" ", "-")
 
 
 def render(page: str, meta: Meta, site: str) -> str:
@@ -168,7 +156,11 @@ def _page(request: Request, slug: str, faction: str | None) -> HTMLResponse:
     now = served(request)
     data: GameData = now.data
     gun = data.weapon_by_slug.get(slug)
-    meta = weapon_meta(data, now.release, gun, faction) if gun else None
+    melee = None if gun else melee_by_slug(data).get(slug)
+    if gun:
+        meta = weapon_meta(data, now.release, gun, faction)
+    else:
+        meta = melee_meta(data, now.release, melee, faction) if melee else None
     address = site(request)
     if meta is None:
         missing = Meta(f"Page not found | {SITE}", "No such gun or faction.", "/", noindex=True)
@@ -215,6 +207,8 @@ def about_page(request: Request) -> HTMLResponse:
 @router.get("/tier-list/{category}", include_in_schema=False)
 def tier_page(request: Request, category: str) -> HTMLResponse:
     """An unknown class (an old or shared link) gets the app's page with a real 404."""
+    if category == "melee":
+        return _static(request, MELEE_TIERS)
     if category not in set(Category):
         missing = Meta(f"Page not found | {SITE}", "No such tier list.", "/", noindex=True)
         return _static(request, missing, 404)

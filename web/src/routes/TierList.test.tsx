@@ -1,7 +1,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import type { TierList } from "@/api/client";
-import { weaponList } from "@/test/fixtures";
+import type { MeleeTierList, TierList } from "@/api/client";
+import { meleeList, weaponList } from "@/test/fixtures";
 import { renderPage } from "@/test/render";
 import { TierListPage } from "./TierList";
 
@@ -79,7 +79,7 @@ test("tiers with guns are shown best first with their ranges, marks and kill tim
   expect(document.title).toBe("Primary tier list | warframeBuild");
 });
 
-test.each(["melee", "constructor"])(
+test.each(["archguns", "constructor"])(
   "an unknown class (%s) asks for one and calls no API for it",
   async (category) => {
     const fetch = serve(list);
@@ -129,4 +129,65 @@ test("weapon type chips hide the other types, tiers unchanged", async () => {
   expect(bands[0]).toHaveTextContent("4–8× the fastest kill"); // still relative to the class
   fireEvent.click(within(types).getByRole("button", { name: "All" }));
   expect(screen.getAllByRole("region")).toHaveLength(3);
+});
+
+const meleeTiers: MeleeTierList = {
+  release: "r1",
+  fastest: 0.2,
+  level: 120,
+  factions: 8,
+  tiers: [
+    { name: "S", up_to: 2, weapons: [{ slug: "tenet-exec", mode: "slam", kill_time: 0.2, partial: false }] },
+    {
+      name: "A",
+      up_to: 4,
+      weapons: [
+        { slug: "glaive-prime", mode: "throw", kill_time: 0.5, partial: true },
+        { slug: "skana-prime", mode: "normal", kill_time: 0.7, partial: false },
+      ],
+    },
+    ...["B", "C", "D", "E"].map((name, i) => ({ name, up_to: 2 ** (i + 3), weapons: [] })),
+    { name: "F", up_to: null, weapons: [] },
+  ],
+};
+
+test("melee tab: rows labelled with their mode, class chips", async () => {
+  const fetch = vi.fn(async (url: string) =>
+    new Response(JSON.stringify(url === "/api/melee/tiers" ? meleeTiers : meleeList)),
+  );
+  vi.stubGlobal("fetch", fetch);
+  renderPage(() => <TierListPage category="melee" />);
+  const bands = await screen.findAllByRole("region");
+  expect(bands.map((b) => within(b).getByRole("heading").textContent)).toEqual(["Tier S", "Tier A"]);
+  const exec = within(bands[0]!).getByRole("link", { name: /Tenet Exec/ });
+  expect(exec).toHaveAttribute("href", "/w/tenet-exec");
+  expect(exec).toHaveTextContent("Slam: 0.2 s per enemy");
+  const glaive = within(bands[1]!).getByRole("link", { name: /Glaive Prime/ });
+  expect(glaive).toHaveTextContent("Throw: 0.5 s per enemy");
+  expect(glaive).toHaveTextContent("Incarnon not calculated");
+  expect(screen.getByText("Tenet Exec, 0.2 s per enemy hit")).toBeInTheDocument();
+  const types = screen.getByRole("group", { name: "Weapon type" });
+  expect(within(types).getAllByRole("button").map((b) => b.textContent)).toEqual([
+    "All",
+    "Glaive (1)",
+    "Heavy Blade (1)",
+    "Sword (1)",
+  ]);
+  fireEvent.click(within(types).getByRole("button", { name: "Glaive (1)" }));
+  expect(screen.getAllByRole("region")).toHaveLength(1);
+  expect(fetch).not.toHaveBeenCalledWith("/api/tiers/melee");
+  expect(document.title).toBe("Melee tier list | warframeBuild");
+});
+
+test("melee being rebuilt says so", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) =>
+      url === "/api/melee/tiers"
+        ? new Response(JSON.stringify({ code: "melee_rebuilding", message: "x" }), { status: 503 })
+        : new Response(JSON.stringify(meleeList)),
+    ),
+  );
+  renderPage(() => <TierListPage category="melee" />);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Melee builds are being rebuilt");
 });

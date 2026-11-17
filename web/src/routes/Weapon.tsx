@@ -9,7 +9,7 @@ import { factionSlug, PRIMER } from "@/lib/faction";
 const BUSY = new Set(["no_release", "release_mismatch", "release_gone"]);
 
 /** Page states (F5): what a player can do when there is no build to show. */
-function Problem({ error }: { error: Error }) {
+export function Problem({ error }: { error: Error }) {
   const failure = error instanceof ApiFailure ? error : null;
   let text = `Could not load this gun: ${error.message}`;
   if (failure?.status === 404) text = "There is no gun at this address.";
@@ -19,7 +19,7 @@ function Problem({ error }: { error: Error }) {
   return <NotShown text={text} />;
 }
 
-function NotShown({ text }: { text: string }) {
+export function NotShown({ text }: { text: string }) {
   return (
     <main className="mx-auto max-w-[1376px] px-4 py-16 text-center sm:px-8">
       <p role="alert" className="m-0 text-lg text-soft">
@@ -34,9 +34,10 @@ function NotShown({ text }: { text: string }) {
   );
 }
 
-type Props = { slug: string; faction: string | null; code?: string };
+// waiting: the melee list is not known yet, so a 404 may still be a melee page.
+type Props = { slug: string; faction: string | null; code?: string; waiting?: boolean };
 
-export function WeaponPage({ slug, faction, code }: Props) {
+export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
   const builds = useQuery({ queryKey: ["builds", slug], queryFn: () => getBuilds(slug) });
   const mods = useQuery({ queryKey: ["mods", slug], queryFn: () => getMods(slug) });
   const list = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
@@ -57,7 +58,8 @@ export function WeaponPage({ slug, faction, code }: Props) {
   }, [gun, name, isPrimer]);
 
   const error = builds.error ?? mods.error;
-  if (error) return <Problem error={error} />;
+  const maybeMelee = waiting && error instanceof ApiFailure && error.status === 404;
+  if (error && !maybeMelee) return <Problem error={error} />;
   if (!builds.data || !mods.data) {
     return (
       <main className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">

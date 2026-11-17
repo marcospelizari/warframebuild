@@ -125,8 +125,8 @@ def test_tier_list_pages_carry_their_own_title(client: TestClient) -> None:
 
 
 def test_unknown_tier_list_is_the_app_page_with_a_404(client: TestClient) -> None:
-    """An old or shared link (e.g. a future melee list) gets HTML, not a JSON error."""
-    response = client.get("/tier-list/melee")
+    """An old or shared link gets HTML, not a JSON error."""
+    response = client.get("/tier-list/archguns")
     assert response.status_code == 404
     assert response.headers["content-type"].startswith("text/html")
     assert "<title>Page not found | warframeBuild</title>" in response.text

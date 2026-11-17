@@ -38,21 +38,7 @@ export function ScoreStrip({ build, faction, baseline = null }: Props) {
         <span className={`${s.more} text-[15px] text-cyan`} />
       </summary>
       <div className="px-1 pt-0.5 pb-5">
-        <dl className={s.kills}>
-          {enemies.map((e) => (
-            <div key={e.unique_name} className={s.led}>
-              <dt>
-                <span className="text-cream">{e.name}</span>
-                {!faction && <span className="text-xs">{e.faction}</span>}
-              </dt>
-              <dd>
-                {e.ttk == null
-                  ? `not killed in ${combat.cap_s} s (${Math.round(e.removed * 100)}%)`
-                  : `${trim(e.ttk, 2)} s`}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <KillList enemies={enemies} capS={combat.cap_s} factions={!faction} />
         <div className="mt-4 flex flex-wrap items-start gap-x-12 gap-y-2">
           <ul className={s.notes}>
             {build.headshot && (
@@ -72,6 +58,29 @@ export function ScoreStrip({ build, faction, baseline = null }: Props) {
         </div>
       </div>
     </details>
+  );
+}
+
+type KillProps = { enemies: Build["combat"]["enemies"]; capS: number; factions: boolean };
+
+/** Each enemy's kill time (or share removed by the cap); `factions`: name each one's. */
+export function KillList({ enemies, capS, factions }: KillProps) {
+  return (
+    <dl className={s.kills}>
+      {enemies.map((e) => (
+        <div key={e.unique_name} className={s.led}>
+          <dt>
+            <span className="text-cream">{e.name}</span>
+            {factions && <span className="text-xs">{e.faction}</span>}
+          </dt>
+          <dd>
+            {e.ttk == null
+              ? `not killed in ${capS} s (${Math.round(e.removed * 100)}%)`
+              : `${trim(e.ttk, 2)} s`}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

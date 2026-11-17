@@ -1,18 +1,41 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { Category, Tier, TierList, WeaponItem } from "@/api/client";
-import { getTiers, getWeapons } from "@/api/client";
-import { GunTile } from "@/components/GunTile";
+import type { Category, MeleeMode, MeleeTierList, TierList } from "@/api/client";
+import { ApiFailure, getMelee, getMeleeTiers, getTiers, getWeapons } from "@/api/client";
+import { GunTile, type Tileable } from "@/components/GunTile";
 import u from "@/components/ui.module.css";
 import { trim } from "@/lib/format";
+import { MODE_LABEL } from "@/lib/melee";
 import { SITE, usePageTitle } from "@/lib/usePageTitle";
 import s from "./TierList.module.css";
 
-const CLASSES: Record<Category, { label: string; plural: string }> = {
+type Kind = Category | "melee";
+
+const CLASSES: Record<Kind, { label: string; plural: string }> = {
   primary: { label: "Primary", plural: "primaries" },
   secondary: { label: "Secondary", plural: "secondaries" },
+  melee: { label: "Melee", plural: "melee weapons" },
 };
+
+/** One ranked weapon: a gun, or a melee weapon by its best mode (G98). */
+type Row = { slug: string; kill_time: number; capped: boolean; partial: boolean; mode?: MeleeMode };
+type Tier = { name: string; up_to: number | null; rows: Row[] };
+type Ranked = { fastest: number; level: number; factions: number; tiers: Tier[] };
+
+function fromGuns(list: TierList): Ranked {
+  return { ...list, tiers: list.tiers.map((t) => ({ ...t, rows: t.guns })) };
+}
+
+function fromMelee(list: MeleeTierList): Ranked {
+  return {
+    ...list,
+    tiers: list.tiers.map((t) => ({
+      ...t,
+      rows: t.weapons.map((w) => ({ ...w, capped: false })),
+    })),
+  };
+}
 
 function seconds(value: number): string {
   return `${trim(value, 2)} s`;
@@ -29,16 +52,17 @@ function range(tier: Tier, before: number | null, fastest: number): string {
 }
 
 type BandsProps = {
-  list: TierList;
-  guns: Map<string, WeaponItem>;
+  list: Ranked;
+  guns: Map<string, Tileable>;
   only: string | null;
+  melee: boolean;
 };
 
 /** Tiers stay relative to the whole class; `only` (a weapon type) just hides the rest. */
-function Bands({ list, guns, only }: BandsProps) {
+function Bands({ list, guns, only, melee }: BandsProps) {
   const bands = list.tiers.map((tier, i) => {
     const from = list.tiers[i - 1]?.up_to ?? null; // the tier above's limit
-    const shown = tier.guns.filter(
+    const shown = tier.rows.filter(
       (g) =>
         guns.has(g.slug) &&
         (only === null || guns.get(g.slug)!.weapon_type === only),
@@ -57,17 +81,21 @@ function Bands({ list, guns, only }: BandsProps) {
         <div className={s.body}>
           <p className={s.range}>
             {range(tier, from, list.fastest)} · {shown.length}{" "}
-            {shown.length === 1 ? "gun" : "guns"}
+            {melee ? "melee" : shown.length === 1 ? "gun" : "guns"}
           </p>
           <ul className={s.grid}>
             {shown.map((g) => (
               <li key={g.slug}>
                 <GunTile gun={guns.get(g.slug)!}>
                   <span className="text-[13px] text-cyan">
-                    {seconds(g.kill_time)} average kill
+                    {g.mode
+                      ? `${MODE_LABEL[g.mode]}: ${seconds(g.kill_time)} per enemy`
+                      : `${seconds(g.kill_time)} average kill`}
                   </span>
                   {g.capped && <span className={s.mark}>10 s limit</span>}
-                  {g.partial && <span className={s.mark}>May be stronger</span>}
+                  {g.partial && (
+                    <span className={s.mark}>{melee ? "Incarnon not calculated" : "May be stronger"}</span>
+                  )}
                 </GunTile>
               </li>
             ))}
@@ -81,29 +109,37 @@ function Bands({ list, guns, only }: BandsProps) {
 
 /** G92: one weapon class ranked S to F by its Recommended builds' kill times. */
 export function TierListPage({ category }: { category: string }) {
-  const known = Object.hasOwn(CLASSES, category)
-    ? (category as Category)
-    : null;
-  const tiers = useQuery({
+  const known = Object.hasOwn(CLASSES, category) ? (category as Kind) : null;
+  const melee = known === "melee";
+  const gunTiers = useQuery({
     queryKey: ["tiers", known],
-    queryFn: () => getTiers(known!),
-    enabled: known !== null,
+    queryFn: () => getTiers(known as Category),
+    enabled: known !== null && !melee,
   });
-  const weapons = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
+  const meleeTiers = useQuery({ queryKey: ["melee-tiers"], queryFn: getMeleeTiers, enabled: melee });
+  const gunList = useQuery({ queryKey: ["weapons"], queryFn: getWeapons, enabled: !melee });
+  const meleeList = useQuery({ queryKey: ["melee"], queryFn: getMelee, enabled: melee });
+  const tiers = {
+    data: melee
+      ? meleeTiers.data && fromMelee(meleeTiers.data)
+      : gunTiers.data && fromGuns(gunTiers.data),
+    error: melee ? meleeTiers.error : gunTiers.error,
+  };
+  const weapons = melee ? meleeList : gunList;
   usePageTitle(
     known
       ? `${CLASSES[known].label} tier list | ${SITE}`
       : `Tier list | ${SITE}`,
   );
-  const guns = new Map((weapons.data?.weapons ?? []).map((w) => [w.slug, w]));
+  const guns = new Map<string, Tileable>((weapons.data?.weapons ?? []).map((w) => [w.slug, w]));
   const error = tiers.error ?? weapons.error;
-  const fastest = tiers.data?.tiers.flatMap((t) => t.guns)[0];
+  const fastest = tiers.data?.tiers.flatMap((t) => t.rows)[0];
   // Weapon types in this class, with counts; the pick is kept per class.
   const [picked, setPicked] = useState<
-    Partial<Record<Category, string | null>>
+    Partial<Record<Kind, string | null>>
   >({});
   const counts = new Map<string, number>();
-  for (const g of tiers.data?.tiers.flatMap((t) => t.guns) ?? []) {
+  for (const g of tiers.data?.tiers.flatMap((t) => t.rows) ?? []) {
     const type = guns.get(g.slug)?.weapon_type;
     if (type) counts.set(type, (counts.get(type) ?? 0) + 1);
   }
@@ -121,14 +157,14 @@ export function TierListPage({ category }: { category: string }) {
         <span className={u.orn} aria-hidden="true" />
       </div>
       <p className="mx-auto mt-3 mb-6 max-w-[64ch] text-center text-base leading-relaxed text-soft">
-        Every gun ranked by how fast its Recommended build kills Steel Path
-        enemies, against the fastest gun of its class. Calculated, not voted.
+        Every weapon ranked by how fast its Recommended build kills Steel Path
+        enemies, against the fastest of its class. Calculated, not voted.
       </p>
       <nav
         aria-label="Weapon class"
         className="flex justify-center border-b border-line"
       >
-        {(Object.keys(CLASSES) as Category[]).map((c) => (
+        {(Object.keys(CLASSES) as Kind[]).map((c) => (
           <Link
             key={c}
             className={u.tab}
@@ -143,6 +179,10 @@ export function TierListPage({ category }: { category: string }) {
       {!known ? (
         <p role="alert" className="mt-8 text-center text-soft">
           There is no tier list for “{category}”. Pick a class above.
+        </p>
+      ) : error instanceof ApiFailure && error.code === "melee_rebuilding" ? (
+        <p role="alert" className="mt-8 text-center text-soft">
+          Melee builds are being rebuilt for a new version of the calculator. Try again later.
         </p>
       ) : error ? (
         <p role="alert" className="mt-8 text-center text-soft">
@@ -167,7 +207,7 @@ export function TierListPage({ category }: { category: string }) {
                 <dt>Fastest</dt>
                 <dd>
                   {guns.get(fastest.slug)!.name}, {seconds(fastest.kill_time)}{" "}
-                  average kill
+                  {melee ? "per enemy hit" : "average kill"}
                 </dd>
               </div>
             )}
@@ -177,23 +217,41 @@ export function TierListPage({ category }: { category: string }) {
                 kill times are from the best build found; a faster one may exist
               </dd>
             </div>
-            <div>
-              <dt className={s.mark}>10 s limit</dt>
-              <dd>
-                an enemy outlived the 10 s fight: the rank is less certain
-              </dd>
-            </div>
-            <div>
-              <dt className={s.mark}>May be stronger</dt>
-              <dd>an Incarnon evolution is not fully calculated</dd>
-            </div>
+            {melee ? (
+              <>
+                <div>
+                  <dt>Mode</dt>
+                  <dd>
+                    each weapon by its best attack (Normal, Slam or Throw): kill time
+                    of one enemy, shared over the enemies one attack hits
+                  </dd>
+                </div>
+                <div>
+                  <dt className={s.mark}>Incarnon not calculated</dt>
+                  <dd>ranked in its normal form; the Incarnon form may be stronger</dd>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <dt className={s.mark}>10 s limit</dt>
+                  <dd>
+                    an enemy outlived the 10 s fight: the rank is less certain
+                  </dd>
+                </div>
+                <div>
+                  <dt className={s.mark}>May be stronger</dt>
+                  <dd>an Incarnon evolution is not fully calculated</dd>
+                </div>
+              </>
+            )}
           </dl>
           <TypeFilter
             types={types}
             picked={only}
             onPick={(t) => known && setPicked({ ...picked, [known]: t })}
           />
-          <Bands list={tiers.data} guns={guns} only={only} />
+          <Bands list={tiers.data} guns={guns} only={only} melee={melee} />
         </>
       )}
     </main>

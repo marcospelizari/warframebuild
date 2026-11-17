@@ -1,0 +1,95 @@
+"""A melee weapon's stored builds -> the melee /builds response (PLAN G98): each build is
+re-scored by the melee code for its kill times and crowd; no search."""
+
+from pathlib import Path
+
+from app.api.build_response import combat_ref, slot_ref
+from app.api.mod_items import arcane_item, mod_item
+from app.api.schemas.build import ArcaneRef, BonusElement
+from app.api.schemas.melee import (
+    Crowd,
+    MeleeBuild,
+    MeleeBuildsResponse,
+    MeleeModeBuilds,
+    MeleeRef,
+)
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_builds import MeleeBuild as Stored
+from app.gamedata.release import Release
+from app.gamedata.store import GameData
+from app.optimize.loadout import MAX_SLOTS
+from app.optimize.melee_builds import build_loadout, melee_score, modes
+from app.optimize.melee_combat import MeleeCombat
+from app.optimize.melee_slam import SlamCombat
+from app.optimize.melee_throw import ThrowCombat, glaive
+
+
+def melee_by_slug(data: GameData) -> dict[str, MeleeWeapon]:
+    return {m.slug: m for m in data.melee}
+
+
+def melee_ref(weapon: MeleeWeapon) -> MeleeRef:
+    return MeleeRef(slug=weapon.slug, name=weapon.name, weapon_type=weapon.weapon_class)
+
+
+def expand(data: GameData, release: Release, slug: str, img_dir: Path) -> bytes:
+    """`slug` must be a known melee slug; StaleRelease when the melee builds are stale."""
+    stored = release.melee_builds(slug)
+    weapon = melee_by_slug(data)[slug]
+    builds = stored.builds
+    mod_ids = {m for b in builds for m in [*b.mods, *([b.exilus] if b.exilus else [])]}
+    arcane_ids = {b.arcane for b in builds if b.arcane}
+    out = MeleeBuildsResponse(
+        release=release.id,
+        dataset_hash=release.dataset_hash,
+        weapon=melee_ref(weapon),
+        incarnon=weapon.incarnon,
+        polarities_unknown=stored.polarities_unknown,
+        modes=[_mode(data, weapon, [b for b in builds if b.mode == m]) for m in modes(weapon)],
+        mods=[mod_item(data.mod_by_id[m], img_dir) for m in sorted(mod_ids)],
+        arcanes=[arcane_item(data.arcane_by_id[a], img_dir) for a in sorted(arcane_ids)],
+    )
+    return out.model_dump_json().encode()
+
+
+def _mode(data: GameData, weapon: MeleeWeapon, builds: list[Stored]) -> MeleeModeBuilds:
+    """`builds`: one mode's, Recommended first, then the factions."""
+    rec = builds[0]
+    return MeleeModeBuilds(
+        mode=rec.mode,
+        recommended=_build(data, weapon, rec),
+        factions={b.faction: _build(data, weapon, b) for b in builds[1:] if b.faction},
+    )
+
+
+def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
+    mods = [data.mod_by_id[m] for m in b.mods]
+    exilus = data.mod_by_id[b.exilus] if b.exilus else None
+    arcane = data.arcane_by_id[b.arcane] if b.arcane else None
+    lo = build_loadout(data, weapon, b.mode, mods, exilus, [arcane] if arcane else [], b.element)
+    enemies = [e for e in data.enemies if b.faction is None or e.faction == b.faction]
+    scored = melee_score(data, lo, enemies)
+    if isinstance(scored, MeleeCombat):
+        crowd = Crowd(enemies=scored.enemies, share=scored.share, reach=scored.reach, radius=None)
+    else:
+        assert isinstance(scored, SlamCombat | ThrowCombat)
+        radius = glaive(weapon).radius if b.mode == "throw" else weapon.heavy_slam_radius
+        crowd = Crowd(enemies=scored.enemies, share=scored.enemies, reach=None, radius=radius)
+    bonus = lo.bonus_element
+    padded = [*mods, *[None] * (MAX_SLOTS - len(mods))]
+    return MeleeBuild(
+        mode=b.mode,
+        faction=b.faction,
+        status=b.status,
+        evaluations=b.evaluations,
+        score=b.score,
+        kill_time=1 / b.score,
+        forma=b.forma,
+        slots=[slot_ref(i, m) for i, m in enumerate(padded)],
+        exilus=slot_ref(MAX_SLOTS, exilus) if exilus else None,
+        arcane=ArcaneRef(unique_name=arcane.unique_name, name=arcane.name) if arcane else None,
+        bonus_element=BonusElement(damage_type=bonus[0], share=bonus[1]) if bonus else None,
+        combo=lo.combo,
+        crowd=crowd,
+        combat=combat_ref(scored.single, aimed=False),
+    )

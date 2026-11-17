@@ -6,9 +6,15 @@ import { GunPicture } from "./GunPicture";
 import t from "./GunTile.module.css";
 import u from "./ui.module.css";
 
-/** A gun's picture tile linking to its builds (home list, tier list). `children`: extra
+/** What a tile shows: a gun, or a melee weapon (its class as the type). */
+export type Tileable = Pick<
+  WeaponItem,
+  "slug" | "name" | "image" | "weapon_type" | "mastery" | "incarnon" | "progenitor"
+> & { good_primer?: boolean };
+
+/** A weapon's picture tile linking to its builds (home list, tier list). `children`: extra
  * lines under the name. */
-export function GunTile({ gun, children }: { gun: WeaponItem; children?: ReactNode }) {
+export function GunTile({ gun, children }: { gun: Tileable; children?: ReactNode }) {
   const tag = tagOf(gun);
   return (
     <Link className={t.tile} to="/w/$slug" params={{ slug: gun.slug }}>

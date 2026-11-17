@@ -6,16 +6,19 @@ response JSON or an error tuple, since ApiFailure does not cross a process bound
 """
 
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from app.api.build_response import build_response
 from app.api.builds_response import expand
 from app.api.errors import ApiFailure
+from app.api.melee_response import expand as expand_melee
+from app.api.melee_tiers import melee_tier_list
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
 from app.api.schemas.build import CalcRequest
 from app.api.tiers_response import tier_list
 from app.gamedata.models import Category
-from app.gamedata.release import Release
+from app.gamedata.release import Release, StaleRelease
 from app.gamedata.store import GameData, load
 
 Outcome = tuple[bytes, None] | tuple[None, tuple[int, str, str, str | None]]
@@ -56,6 +59,28 @@ def tiers(release: Release, category: Category) -> Outcome:
         return tier_list(_worker_data(), release, category), None
     except FileNotFoundError:  # a later build-all pruned this server's release
         return None, (503, "release_gone", "builds were replaced, try again", None)
+
+
+GONE = (503, "release_gone", "builds were replaced, try again", None)
+MELEE_STALE = (503, "melee_rebuilding", "melee builds are being rebuilt", None)
+
+
+def melee_builds(release: Release, slug: str, img_dir: Path) -> Outcome:
+    try:
+        return expand_melee(_worker_data(), release, slug, img_dir), None
+    except FileNotFoundError:
+        return None, GONE
+    except StaleRelease:
+        return None, MELEE_STALE
+
+
+def melee_tiers(release: Release) -> Outcome:
+    try:
+        return melee_tier_list(_worker_data(), release), None
+    except FileNotFoundError:
+        return None, GONE
+    except StaleRelease:
+        return None, MELEE_STALE
 
 
 async def run(

@@ -1,4 +1,4 @@
-"""Gun icons and mod / arcane pictures from DE ExportManifest into cache/img/ (never
+"""Gun and melee icons and mod / arcane pictures from DE ExportManifest into cache/img/ (never
 committed)."""
 
 import re
@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.gamedata.images import PictureKind, image_path, picture_name, picture_path
+from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.pipeline.sources import atomic_write
 from app.pipeline.sources.de_export import BASE_URL
@@ -26,7 +27,7 @@ class Picture:
     path: Path
 
 
-def weapon_pictures(weapons: list[Weapon], img_dir: Path) -> list[Picture]:
+def weapon_pictures(weapons: Sequence[Weapon | MeleeWeapon], img_dir: Path) -> list[Picture]:
     return [
         Picture(w.name, w.texture_location, image_path(img_dir, w.slug))
         for w in weapons

@@ -4,7 +4,7 @@ import { AboutPage } from "./routes/About";
 import { Home } from "./routes/Home";
 import { TierListPage } from "./routes/TierList";
 import { UpdatesPage } from "./routes/Updates";
-import { WeaponPage } from "./routes/Weapon";
+import { AnyWeaponPage } from "./routes/AnyWeapon";
 
 const rootRoute = createRootRoute({ component: SiteLayout });
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Home });
@@ -27,9 +27,12 @@ const tierRoute = createRoute({
     return <TierListPage category={category} />;
   },
 });
-// ?b= carries an edited build (F1); anything else in the query is dropped.
-const search = (raw: Record<string, unknown>): { b?: string } =>
-  typeof raw.b === "string" ? { b: raw.b } : {};
+// ?b= carries an edited gun build (F1), ?mode= a melee page's attack tab (G98); anything
+// else in the query is dropped.
+const search = (raw: Record<string, unknown>): { b?: string; mode?: string } => ({
+  ...(typeof raw.b === "string" ? { b: raw.b } : {}),
+  ...(typeof raw.mode === "string" ? { mode: raw.mode } : {}),
+});
 
 const weaponRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -37,8 +40,8 @@ const weaponRoute = createRoute({
   validateSearch: search,
   component: function Weapon() {
     const { slug } = weaponRoute.useParams();
-    const { b } = weaponRoute.useSearch();
-    return <WeaponPage slug={slug} faction={null} code={b} />;
+    const { b, mode } = weaponRoute.useSearch();
+    return <AnyWeaponPage slug={slug} faction={null} code={b} mode={mode} />;
   },
 });
 // Faction builds have their own URL (G88), e.g. /w/soma-prime/the-murmur.
@@ -48,8 +51,8 @@ const factionRoute = createRoute({
   validateSearch: search,
   component: function Faction() {
     const { slug, faction } = factionRoute.useParams();
-    const { b } = factionRoute.useSearch();
-    return <WeaponPage slug={slug} faction={faction} code={b} />;
+    const { b, mode } = factionRoute.useSearch();
+    return <AnyWeaponPage slug={slug} faction={faction} code={b} mode={mode} />;
   },
 });
 

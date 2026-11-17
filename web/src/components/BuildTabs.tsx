@@ -8,16 +8,18 @@ type Props = {
   faction: string | null; // a faction name, PRIMER, or null = Recommended
   level: number;
   primer: boolean; // the gun has a Primer build
+  mode?: string; // melee: the mode tab, kept across build links
 };
 
 /** Recommended / Faction builds / Primer as links: every build has its own URL (G88). */
-export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
+export function BuildTabs({ slug, factions, faction, level, primer, mode }: Props) {
+  const search = mode ? { mode } : undefined;
   const first = factions[0];
   const isPrimer = faction === PRIMER;
   const note = isPrimer
     ? "Fire it for a moment to spread statuses, then switch to your main weapon: its hits do more damage on the primed enemies."
     : faction === null
-      ? `One build to keep equipped: the fastest average kill against level ${level} Steel Path enemies of all ${factions.length} factions.`
+      ? `One build to keep equipped: the fastest ${mode ? "kill per enemy hit" : "average kill"} against level ${level} Steel Path enemies of all ${factions.length} factions.`
       : `The fastest kills against level ${level} Steel Path ${faction} enemies. Swap to it for missions against that faction.`;
   return (
     <>
@@ -30,6 +32,7 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
           className={u.tab}
           to="/w/$slug"
           params={{ slug }}
+          search={search}
           activeOptions={{ exact: true }}
           aria-current={faction === null ? "page" : undefined}
         >
@@ -41,6 +44,7 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
             className={u.tab}
             to="/w/$slug/$faction"
             params={{ slug, faction: factionSlug(faction && !isPrimer ? faction : first) }}
+            search={search}
             aria-current={faction !== null && !isPrimer ? "page" : undefined}
           >
             Faction builds
@@ -70,6 +74,7 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
               className={`${u.chip} inline-flex items-center no-underline`}
               to="/w/$slug/$faction"
               params={{ slug, faction: factionSlug(f) }}
+              search={search}
               aria-current={f === faction ? "page" : undefined}
             >
               {f}

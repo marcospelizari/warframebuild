@@ -2,6 +2,10 @@ import type {
   Build,
   BuildsResponse,
   Forma,
+  MeleeBuild,
+  MeleeBuildsResponse,
+  MeleeItem,
+  MeleeList,
   ModItem,
   ModList,
   StoredBuild,
@@ -177,4 +181,64 @@ export const weaponList: WeaponList = {
     ...Array.from({ length: 31 }, (_, i) => gun(`braton-${i}`, `Braton ${i}`)),
   ],
   excluded: [{ name: "Sirocco", reason: "a Drifter weapon" }],
+};
+
+const blade = (slug: string, name: string, extra: Partial<MeleeItem> = {}): MeleeItem => ({
+  slug,
+  name,
+  weapon_type: "Sword",
+  modes: ["normal"],
+  incarnon: false,
+  progenitor: false,
+  mastery: 10,
+  image: null,
+  ...extra,
+});
+
+export const meleeList: MeleeList = {
+  dataset_hash: "h",
+  level: 120,
+  weapons: [
+    blade("skana-prime", "Skana Prime"),
+    blade("tenet-exec", "Tenet Exec", { weapon_type: "Heavy Blade", modes: ["normal", "slam"], progenitor: true }),
+    blade("glaive-prime", "Glaive Prime", { weapon_type: "Glaive", modes: ["throw"], incarnon: true }),
+    blade("soma-sword", "Somatic Blade", { weapon_type: "Sword" }),
+  ],
+};
+
+export const meleeBuild = (mode: MeleeBuild["mode"], faction: string | null, killTime: number): MeleeBuild => ({
+  mode,
+  faction,
+  status: "best_found",
+  evaluations: 500,
+  score: 1 / killTime,
+  kill_time: killTime,
+  forma,
+  slots: build.slots,
+  exilus: null,
+  arcane: build.arcane ?? null,
+  bonus_element: null,
+  combo: mode === "normal" ? 12 : 3.5,
+  crowd:
+    mode === "normal"
+      ? { enemies: 2.5, share: 1.8, reach: 3.2, radius: null }
+      : { enemies: 6, share: 6, reach: null, radius: 6 },
+  combat: build.combat,
+});
+
+const meleeMode = (mode: MeleeBuild["mode"], killTime: number) => ({
+  mode,
+  recommended: meleeBuild(mode, null, killTime),
+  factions: { Grineer: meleeBuild(mode, "Grineer", killTime), "The Murmur": meleeBuild(mode, "The Murmur", killTime) },
+});
+
+export const meleeBuilds: MeleeBuildsResponse = {
+  release: "r",
+  dataset_hash: "h",
+  weapon: { slug: "tenet-exec", name: "Tenet Exec", weapon_type: "Heavy Blade" },
+  incarnon: false,
+  polarities_unknown: true,
+  modes: [meleeMode("normal", 0.5), meleeMode("slam", 0.2)],
+  mods: [serration, chamber],
+  arcanes: items.arcanes,
 };

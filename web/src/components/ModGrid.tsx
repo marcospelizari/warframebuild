@@ -5,9 +5,9 @@ import { ModCard } from "./ModCard";
 import s from "./ModCard.module.css";
 
 type Props = {
-  build: Build;
+  build: Pick<Build, "slots" | "exilus" | "arcane">; // a gun or melee build
   forma: Forma | null;
-  items: ModList;
+  items: Pick<ModList, "mods" | "arcanes">; // cards of at least the build's mods
   weaponType: string;
   why?: (id: string) => string | null; // F8 line per mod / arcane
   onPick?: (target: Target) => void; // editor
