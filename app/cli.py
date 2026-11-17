@@ -72,7 +72,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     chk = sub.add_parser("check", help="after a game update: what changed, what to re-check")
     chk.add_argument("--offline", action="store_true", help="skip the DE/WFCD source check")
-    every = sub.add_parser("build-all", help="precompute every gun's builds into a new release")
+    every = sub.add_parser(
+        "build-all", help="precompute every gun's and melee weapon's builds into a new release"
+    )
     every.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
     every.add_argument(
         "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
@@ -84,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     smp = sub.add_parser(
         "sample",
-        help="build-all of 10 guns into cache/sample/ for `serve --sample` (minutes, not hours)",
+        help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
+        "(minutes, not hours)",
     )
     smp.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
     smp.add_argument(

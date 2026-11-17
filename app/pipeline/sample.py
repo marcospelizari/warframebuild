@@ -1,5 +1,5 @@
-"""`wfb sample`: a release of a few guns, made exactly like build-all, in minutes instead of
-hours: to check a change before the full run and to work on the web app
+"""`wfb sample`: a release of a few guns and melee weapons, made exactly like build-all, in
+minutes instead of hours: to check a change before the full run and to work on the web app
 (`wfb serve --sample`). It has its own folders; the real release is never touched."""
 
 from collections.abc import Callable
@@ -22,10 +22,13 @@ GUNS = (
     "Sicarus Prime",
     "Ballistica Prime",
 )
+# A sword (normal), a slam weapon with a bonus element (normal + slam), a glaive (throw).
+MELEE = ("Skana Prime", "Tenet Exec", "Glaive Prime")
 
 
 def paths(root: Path) -> build_all.Paths:
-    """The sample's own gamedata copy (GUNS only) and releases folder under cache/sample/."""
+    """The sample's own gamedata copy (GUNS and MELEE only) and releases folder under
+    cache/sample/."""
     return build_all.Paths(
         root / "cache/sample/gamedata",
         root / "reference",
@@ -42,7 +45,7 @@ def run(
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
 ) -> list[str]:
-    """Copy `gamedata` with only GUNS into `sample.gamedata`, then build-all on it; guns whose
-    inputs did not change are copied from the previous sample release."""
-    frozen_data.write(gamedata, sample.gamedata, GUNS)
+    """Copy `gamedata` with only GUNS and MELEE into `sample.gamedata`, then build-all on it;
+    weapons whose inputs did not change are copied from the previous sample release."""
+    frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE)
     return build_all.run(sample, workers, budget, progress, rivens)

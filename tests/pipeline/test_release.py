@@ -1,3 +1,5 @@
+import json
+import shutil
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -5,7 +7,8 @@ import pytest
 
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.release import current
+from app.gamedata.melee_builds import MeleeBuild, MeleeWeaponBuilds
+from app.gamedata.release import StaleRelease, current, open_current
 from app.gamedata.store import load
 from app.pipeline import release
 
@@ -79,8 +82,9 @@ def test_key_changes_with_every_part() -> None:
         release.Key("d", "x", "c", 1),
         release.Key("d", "r", "x", 1),
         release.Key("d", "r", "c", 2),
+        release.Key("d", "r", "c", 1, melee="m"),
     ]
-    assert len({base.id, *(k.id for k in others)}) == 5
+    assert len({base.id, *(k.id for k in others)}) == 6
 
 
 def test_calculator_version_follows_what_the_gun_search_imports(tmp_path: Path) -> None:
@@ -167,3 +171,95 @@ def test_the_melee_search_entry_reaches_every_melee_mechanic() -> None:
     assert {optimize / f for f in (*names, "melee_throw.py")} <= closure
     layers = {p.relative_to(gamedata_release.APP).parts[0] for p in closure}
     assert not layers & {"api", "pipeline", "parse", "cli.py"}
+
+
+def _melee(slug: str) -> MeleeWeaponBuilds:
+    build = MeleeBuild(
+        mode="throw",
+        faction=None,
+        element=None,
+        mods=["/m"],
+        exilus=None,
+        arcane=None,
+        score=1.5,
+        status="best_found",
+        evaluations=3,
+        forma=None,
+    )
+    return MeleeWeaponBuilds(
+        weapon=f"/{slug}", slug=slug, polarities_unknown=True, builds=[build], elements=[]
+    )
+
+
+def _with_melee(tmp_path: Path) -> Path:
+    gamedata, reference = _sources(tmp_path)
+    releases = tmp_path / "releases"
+    key = release.Key(DATASET, "ref", "calc", 1, melee="mcalc")
+    stored: list[WeaponBuilds | MeleeWeaponBuilds] = [*_builds("a"), _melee("m")]
+    release.publish(
+        releases, key, gamedata, reference, stored, {"a"}, melee={"m"}, melee_keys={"m": "k"}
+    )
+    return releases
+
+
+def test_melee_builds_round_trip_through_a_release(tmp_path: Path) -> None:
+    """G96: `melee/<slug>.json` beside `builds/`, its own version and input keys."""
+    releases = _with_melee(tmp_path)
+    folder = current(releases)
+    assert folder is not None
+    assert [p.name for p in (folder / "melee").iterdir()] == ["m.json"]
+    assert [p.name for p in (folder / "builds").iterdir()] == ["a.json"]
+    manifest = json.loads((folder / "manifest.json").read_text())
+    assert manifest["melee_calculator_version"] == "mcalc"
+    assert (manifest["melee_weapons"], manifest["melee_builds"]) == (1, {"best_found": 1})
+    assert json.loads((folder / "melee_inputs.json").read_text()) == {"m": "k"}
+    served = open_current(releases, "calc", "mcalc")
+    assert served is not None and served.melee
+    assert served.melee_builds("m") == _melee("m")
+
+
+def test_a_melee_version_mismatch_still_serves_the_guns(tmp_path: Path) -> None:
+    """Melee code changed since the release: guns served, melee marked stale."""
+    releases = _with_melee(tmp_path)
+    served = open_current(releases, "calc", "other")
+    assert served is not None and not served.melee
+    assert served.builds("a").slug == "a"
+    with pytest.raises(StaleRelease):
+        served.melee_builds("m")
+    with pytest.raises(StaleRelease):  # a gun version mismatch still stops serving
+        open_current(releases, "other", "mcalc")
+
+
+def test_missing_melee_builds_leave_current_unchanged(tmp_path: Path) -> None:
+    gamedata, reference = _sources(tmp_path)
+    releases = tmp_path / "releases"
+    key = release.Key(DATASET, "ref", "calc", 1, melee="mcalc")
+    with pytest.raises(release.ReleaseError, match="melee do not match"):
+        release.publish(releases, key, gamedata, reference, _builds("a"), {"a"}, melee={"m"})
+    assert current(releases) is None
+
+
+def test_gun_and_melee_versions_change_apart(tmp_path: Path) -> None:
+    """Finding 4: a melee-only module edit keeps the gun version and the reverse."""
+    app = tmp_path / "app"
+    shutil.copytree(gamedata_release.APP, app, ignore=shutil.ignore_patterns("__pycache__"))
+    melee = gamedata_release.MELEE_SEARCH
+
+    def versions() -> tuple[str, str]:
+        return (
+            gamedata_release.calculator_version(app),
+            gamedata_release.calculator_version(app, melee),
+        )
+
+    gun, mel = versions()
+    with (app / "optimize/melee_throw.py").open("a") as f:
+        f.write("# edit\n")
+    assert versions()[0] == gun and versions()[1] != mel
+    gun, mel = versions()
+    with (app / "optimize/stored_build.py").open("a") as f:
+        f.write("# edit\n")
+    assert versions()[0] != gun and versions()[1] == mel
+    gun, mel = versions()
+    with (app / "optimize/search.py").open("a") as f:  # shared by both searches
+        f.write("# edit\n")
+    assert versions()[0] != gun and versions()[1] != mel

@@ -1,8 +1,9 @@
 """Releases of precomputed builds (PLAN C4, E10).
 
 `cache/releases/<id>/` holds copies of `gamedata/` and `reference/`, `builds/<slug>.json`
-and `manifest.json`. The id is the cache key: dataset hash, reference hash, calculator
-version (hash of the `domain`, `gamedata` and `optimize` sources) and the search budget.
+(guns), `melee/<slug>.json` (G96) and `manifest.json`. The id is the cache key: dataset hash,
+reference hash, the gun and melee calculator versions (hash of each search's import closure)
+and the search budget.
 A release is written into a hidden temp folder, validated, renamed, and only then does the `current`
 pointer file switch to it; an interrupted run leaves `current` unchanged. The last
 `KEEP` releases stay.
@@ -19,10 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.release import POINTER, PRIMERS, current
+from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.release import MELEE, POINTER, PRIMERS, current
 from app.gamedata.store import load
 from app.optimize.primer import good_primers
-from app.pipeline import updates
+from app.pipeline import melee_inputs, updates
 from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump, exclusive
 
@@ -40,11 +42,13 @@ class Key:
     calculator: str
     budget: int
     rivens: bool = False  # riven advice searched (G95, build-all --rivens)
+    melee: str = ""  # melee calculator version (G96); "": no melee builds
 
     @property
     def id(self) -> str:
         text = f"{self.dataset}\0{self.reference}\0{self.calculator}\0{self.budget}"
         text += "\0rivens" if self.rivens else ""  # without it, ids stay as before
+        text += f"\0melee:{self.melee}" if self.melee else ""
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -61,15 +65,19 @@ def publish(
     key: Key,
     gamedata: Path,
     reference: Path,
-    builds: Iterable[WeaponBuilds],
+    builds: Iterable[WeaponBuilds | MeleeWeaponBuilds],
     expected: set[str],
     today: str | None = None,
     inputs: dict[str, str] | None = None,
+    melee: set[str] | None = None,
+    melee_keys: dict[str, str] | None = None,
 ) -> Path:
-    """Write the release from `builds` (consumed as they come), validate, switch `current`.
-    `expected`: the slug of every gun that must have builds. The caller holds `lock`.
-    `updates.json` compares it with the current release (U10); `inputs` (per-gun input
-    keys, U3) goes to `inputs.json` for the next incremental run."""
+    """Write the release from `builds` (guns and melee, consumed as they come), validate,
+    switch `current`. `expected`: the slug of every gun that must have builds; `melee`: of
+    every melee weapon (None: the release has no melee builds). The caller holds `lock`.
+    `updates.json` compares it with the current release (U10); `inputs` and `melee_keys`
+    (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
+    incremental run."""
     for old in releases.glob(".*.tmp.old"):  # crash between the two renames below
         live = releases / old.name.removeprefix(".").removesuffix(".tmp.old")
         if not live.exists():
@@ -87,10 +95,16 @@ def publish(
         raise ReleaseError(f"gamedata/ changed during the run ({key.dataset} -> {copied})")
     shutil.copytree(reference, temp / "reference")
     (temp / "builds").mkdir()
+    (temp / MELEE).mkdir()
     statuses: Counter[str] = Counter()
+    melee_statuses: Counter[str] = Counter()
     unplaced = 0
     primers: dict[str, tuple[float, float, float]] = {}
     for b in builds:
+        if isinstance(b, MeleeWeaponBuilds):
+            (temp / MELEE / f"{b.slug}.json").write_bytes(dump(b))
+            melee_statuses.update(x.status for x in b.builds)
+            continue
         (temp / "builds" / f"{b.slug}.json").write_bytes(dump(b))
         first = b.variants[0] if b.variants else None
         if first and first.primer and first.primer_numbers:
@@ -101,8 +115,9 @@ def publish(
             for build in (v.max, v.recommended, *v.factions.values(), *primer):
                 statuses[build.status] += 1
                 unplaced += build.forma is None
-    _validate(temp / "builds", expected)
-    manifest = {
+    _validate(temp / "builds", expected, WeaponBuilds)
+    _validate(temp / MELEE, melee or set(), MeleeWeaponBuilds)
+    manifest: dict[str, object] = {
         "id": key.id,
         "dataset_hash": key.dataset,
         "reference_hash": key.reference,
@@ -113,10 +128,18 @@ def publish(
         "builds": dict(sorted(statuses.items())),
         "no_forma_layout": unplaced,
     }
+    if melee is not None:
+        manifest |= {
+            "melee_calculator_version": key.melee,
+            "melee_weapons": len(melee),
+            "melee_builds": dict(sorted(melee_statuses.items())),
+        }
     (temp / "manifest.json").write_bytes(dump(manifest))
     (temp / PRIMERS).write_bytes(dump({"good": good_primers(primers)}))
     if inputs is not None:
         (temp / INPUTS).write_bytes(dump(dict(sorted(inputs.items()))))
+    if melee_keys is not None:
+        (temp / melee_inputs.INPUTS).write_bytes(dump(dict(sorted(melee_keys.items()))))
     updates.write(temp, current(releases), key.id, today or datetime.date.today().isoformat())
     old = releases / f".{key.id}.tmp.old"  # same key again: the live copy goes last
     _sync(temp)  # on disk before `current` can name it: a power cut leaves no empty files
@@ -130,14 +153,18 @@ def publish(
     return final
 
 
-def _validate(builds: Path, expected: set[str]) -> None:
+def _validate(
+    builds: Path, expected: set[str], schema: type[WeaponBuilds] | type[MeleeWeaponBuilds]
+) -> None:
     found = {p.stem for p in builds.glob("*.json")}
     if found != expected:
         missing = sorted(expected - found)
         extra = sorted(found - expected)
-        raise ReleaseError(f"builds do not match the guns: missing {missing}, extra {extra}")
+        raise ReleaseError(
+            f"{builds.name} do not match the weapons: missing {missing}, extra {extra}"
+        )
     for p in sorted(builds.glob("*.json")):
-        WeaponBuilds.model_validate_json(p.read_bytes())
+        schema.model_validate_json(p.read_bytes())
 
 
 def _point(releases: Path, release_id: str) -> None:

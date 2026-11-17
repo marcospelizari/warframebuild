@@ -1,0 +1,37 @@
+"""Schema of a release's melee builds, one file per melee weapon under `melee/` (PLAN G96)."""
+
+from typing import Literal
+
+from app.domain.effects import DamageType
+from app.gamedata.builds import Forma
+from app.gamedata.models import Model
+
+MeleeMode = Literal["normal", "slam", "throw"]
+
+
+class MeleeBuild(Model):
+    mode: MeleeMode
+    faction: str | None  # None: Recommended (every enemy)
+    element: DamageType | None  # Kuva/Tenet/Coda bonus; None: the weapon has none
+    mods: list[str]  # uniqueNames, slot order
+    exilus: str | None
+    arcane: str | None  # uniqueName
+    score: float  # 1 / melee score (higher is better)
+    status: Literal["optimal", "best_found"]
+    evaluations: int
+    forma: Forma | None  # None: no layout fits
+
+
+class MeleeElementRow(Model):
+    mode: MeleeMode
+    element: DamageType
+    rank: int  # 1 = best Recommended search of the mode
+    searched: float  # Recommended score with this element
+
+
+class MeleeWeaponBuilds(Model):
+    weapon: str  # uniqueName
+    slug: str
+    polarities_unknown: bool  # the module lists no slot polarities: forma solved as none
+    builds: list[MeleeBuild]  # per mode: Recommended, then the factions in order
+    elements: list[MeleeElementRow]  # empty without a bonus element

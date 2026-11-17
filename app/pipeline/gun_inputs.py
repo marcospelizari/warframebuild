@@ -33,8 +33,8 @@ _SKIP = {"texture_location"}
 
 def gun_keys(data: GameData, calculator: str, budget: int, rivens: bool = False) -> dict[str, str]:
     """`rivens` False: the riven data is not read, so it is not hashed either."""
-    extra = [WITH_RIVENS, _dump(data.rivens)] if rivens else []
-    shared = _digest([calculator, budget, *(_dump(getattr(data, f)) for f in SHARED), *extra])
+    extra = [WITH_RIVENS, dumped(data.rivens)] if rivens else []
+    shared = digest([calculator, budget, *(dumped(getattr(data, f)) for f in SHARED), *extra])
     sets = {s.unique_name: s for s in data.mods.sets}
     keys = {}
     for gun in data.weapons:
@@ -45,30 +45,30 @@ def gun_keys(data: GameData, calculator: str, budget: int, rivens: bool = False)
         )
         incarnon = data.incarnon_by_id.get(gun.unique_name)
         shards = {
-            shard.value: [_dump(b) for b in buffs if gun.category.value in b.weapons]
+            shard.value: [dumped(b) for b in buffs if gun.category.value in b.weapons]
             for shard, buffs in sorted(data.archon_shards.buffs.items())
         }
-        keys[gun.slug] = _digest(
+        keys[gun.slug] = digest(
             [
                 shared,
-                _dump(gun),
-                _dump(mods),
-                _dump([sets[s] for s in used_sets if s in sets]),
-                _dump(arcanes),
-                _dump(incarnon) if incarnon else None,
+                dumped(gun),
+                dumped(mods),
+                dumped([sets[s] for s in used_sets if s in sets]),
+                dumped(arcanes),
+                dumped(incarnon) if incarnon else None,
                 shards,
-                _dump(data.auras.for_weapon(gun.weapon_type)),
+                dumped(data.auras.for_weapon(gun.weapon_type)),
             ]
         )
     return keys
 
 
-def _dump(value: BaseModel | Sequence[BaseModel]) -> object:
+def dumped(value: BaseModel | Sequence[BaseModel]) -> object:
     if isinstance(value, BaseModel):
         return value.model_dump(mode="json", exclude=_SKIP & set(type(value).model_fields))
-    return [_dump(v) for v in value]
+    return [dumped(v) for v in value]
 
 
-def _digest(parts: list[object]) -> str:
+def digest(parts: list[object]) -> str:
     text = json.dumps(parts, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(text.encode()).hexdigest()[:16]

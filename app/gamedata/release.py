@@ -8,11 +8,13 @@ from functools import cached_property
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
+from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.updates import Updates, read_updates
 
 APP = Path(__file__).resolve().parents[1]  # the `app` package
 POINTER = "current"
 PRIMERS = "primers.json"  # {"good": [slugs]}: guns shown as good primers (G49)
+MELEE = "melee"  # melee builds folder (G96)
 
 
 def current(releases: Path) -> Path | None:
@@ -28,6 +30,7 @@ class Release:
     folder: Path
     id: str
     dataset_hash: str
+    melee: bool = False  # melee builds made by the running melee code (G96)
 
     @property
     def gamedata(self) -> Path:
@@ -52,14 +55,25 @@ class Release:
             (self.folder / "builds" / f"{slug}.json").read_bytes()
         )
 
+    def melee_builds(self, slug: str) -> MeleeWeaponBuilds:
+        """`slug` must be a known melee slug; only when `melee` (else they are stale)."""
+        if not self.melee:
+            raise StaleRelease(f"release {self.id}: melee builds from other calculator code")
+        return MeleeWeaponBuilds.model_validate_json(
+            (self.folder / MELEE / f"{slug}.json").read_bytes()
+        )
+
 
 class StaleRelease(ValueError):
     """The release was built by other calculator code than the one running."""
 
 
-def open_current(releases: Path, calculator: str | None = None) -> Release | None:
-    """`calculator`: the running code's version (default: this checkout's); a release built
-    by other code fails, so stale builds are never served as current (E10)."""
+def open_current(
+    releases: Path, calculator: str | None = None, melee: str | None = None
+) -> Release | None:
+    """`calculator`: the running gun code's version (default: this checkout's); a release
+    built by other code fails, so stale builds are never served as current (E10). `melee`:
+    the running melee code's version; a mismatch only marks the melee builds stale (G96)."""
     folder = current(releases)
     if folder is None:
         return None
@@ -69,7 +83,10 @@ def open_current(releases: Path, calculator: str | None = None) -> Release | Non
         raise StaleRelease(
             f"built by calculator {manifest['calculator_version']}, running {expected}"
         )
-    return Release(folder, manifest["id"], manifest["dataset_hash"])
+    fresh = manifest.get("melee_calculator_version") == (
+        melee or calculator_version(APP, MELEE_SEARCH)
+    )
+    return Release(folder, manifest["id"], manifest["dataset_hash"], fresh)
 
 
 def tree_hash(folder: Path, pattern: str) -> str:
@@ -82,6 +99,7 @@ def tree_hash(folder: Path, pattern: str) -> str:
 
 
 GUN_SEARCH = "app.optimize.builds"  # entry point of the gun search (build-all, sample)
+MELEE_SEARCH = "app.optimize.melee_builds"  # entry point of the melee search (G96)
 
 
 def calculator_version(app_dir: Path, entry: str = GUN_SEARCH) -> str:

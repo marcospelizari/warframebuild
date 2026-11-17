@@ -13,10 +13,11 @@ element (ties in the listed order, as guns) gets the faction builds.
 
 from collections.abc import Callable, Generator, Sequence
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Protocol
 
 from app.domain.effects import DamageType
 from app.domain.polarity import Layout, capacity, solve
+from app.gamedata import melee_builds as stored_melee
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Arcane, Mod
@@ -28,10 +29,10 @@ from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
 from app.optimize.melee_slam import SlamLoadout, slam_combat, slam_loadout
 from app.optimize.melee_throw import ThrowLoadout, throw_combat, throw_loadout
 from app.optimize.scoring import arcane_options, combat_mods
-from app.optimize.search import MAX_EVALUATIONS, Option, Result, search
+from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded, search
 from app.optimize.variants import Ranked, elements, ranked
 
-Mode = Literal["normal", "slam", "throw"]
+Mode = stored_melee.MeleeMode
 MeleeShooter = MeleeLoadout | SlamLoadout | ThrowLoadout
 
 
@@ -69,6 +70,39 @@ class MeleeBuilds:
 
 
 Plan = Generator[list[MeleeSearch], list[MeleeBuild], MeleeBuilds]
+
+
+def stored(found: MeleeBuilds) -> stored_melee.MeleeWeaponBuilds:
+    """The builds as written to the release (`melee/<slug>.json`)."""
+
+    def build(b: MeleeBuild) -> stored_melee.MeleeBuild:
+        r = b.result
+        arcane = r.picks[0] if r.picks and isinstance(r.picks[0], Arcane) else None
+        return stored_melee.MeleeBuild(
+            mode=b.search.mode,
+            faction=b.search.faction,
+            element=b.search.bonus,
+            mods=[m.unique_name for m in r.mods],
+            exilus=r.exilus.unique_name if r.exilus else None,
+            arcane=arcane.unique_name if arcane else None,
+            score=rounded(r.score),
+            status=r.status,
+            evaluations=r.evaluations,
+            forma=forma.stored_forma(b.forma),
+        )
+
+    rows = [
+        stored_melee.MeleeElementRow(mode=mode, element=e, rank=i + 1, searched=rounded(score))
+        for mode, ranked_ in found.elements.items()
+        for i, (e, score) in enumerate(ranked_)
+    ]
+    return stored_melee.MeleeWeaponBuilds(
+        weapon=found.weapon,
+        slug=found.slug,
+        polarities_unknown=any(b.polarities_unknown for b in found.builds),
+        builds=[build(b) for b in found.builds],
+        elements=rows,
+    )
 
 
 def weapon_builds(

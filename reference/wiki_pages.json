@@ -132,6 +132,13 @@
         "representative Sentient enemy (enemies.json, step 8)"
       ]
     },
+    "Condition_Overload": {
+      "title": "Condition_Overload",
+      "impact": "low",
+      "feeds": [
+        "melee Condition Overload: adds with damage mods, not on slams or glaive explosions, on the thrown glaive (G96)"
+      ]
+    },
     "Condition_Overload_(Mechanic)": {
       "title": "Condition_Overload_(Mechanic)",
       "impact": "high",

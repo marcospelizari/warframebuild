@@ -4,6 +4,7 @@ import hashlib
 import json
 import multiprocessing
 import os
+import shutil
 import time
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
@@ -15,8 +16,9 @@ from app.gamedata.release import current
 from app.gamedata.store import GameData, load
 from app.optimize.builds import Search
 from app.optimize.candidates import fits
-from app.pipeline import build_all, frozen_data, refresh, release, search_pool
+from app.pipeline import build_all, frozen_data, melee_inputs, refresh, release, search_pool
 from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
+from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths as RefreshPaths
 
@@ -50,11 +52,13 @@ def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
     assert a is not None and b is not None
     assert a.name == b.name
     assert _same_tree(a, b)
-    guns = {w.slug for w in load(FIXTURE_GAMEDATA).weapons}
+    data = load(FIXTURE_GAMEDATA)
+    guns, melee = {w.slug for w in data.weapons}, {w.slug for w in data.melee}
     assert {p.stem for p in (a / "builds").glob("*.json")} == guns
+    assert {p.stem for p in (a / "melee").glob("*.json")} == melee
     assert os.environ.get("PYTHONHASHSEED") == seed  # set for the workers only
     assert lines[0].startswith("build-all: ") and "2 workers" in lines[0]  # before any gun
-    assert len(lines) == 1 + len(guns)
+    assert len(lines) == 1 + len(guns) + len(melee)
 
 
 def test_a_held_lock_fails_before_any_work(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -142,6 +146,59 @@ def test_every_gamedata_field_is_hashed_or_never_read() -> None:
     fields = {f.name for f in dataclasses.fields(GameData)}
     assert fields == HASHED | NOT_READ
     assert not HASHED & NOT_READ
+
+
+def test_every_gamedata_field_is_in_the_melee_key_or_never_read() -> None:
+    fields = {f.name for f in dataclasses.fields(GameData)}
+    assert fields == melee_inputs.HASHED | melee_inputs.NOT_READ
+    assert not melee_inputs.HASHED & melee_inputs.NOT_READ
+
+
+def test_gun_and_melee_rows_key_only_their_class(gamedata: GameData) -> None:
+    """A melee weapon row rebuilds only that weapon; a gun row rebuilds no melee."""
+    guns, melee = gun_keys(gamedata, "v", 1), melee_keys(gamedata, "m", 1)
+    skana = next(w for w in gamedata.melee if w.name == "Skana Prime")
+    changed = [
+        w.model_copy(update={"range": w.range + 1}) if w is skana else w for w in gamedata.melee
+    ]
+    edited = dataclasses.replace(gamedata, melee=changed)
+    assert gun_keys(edited, "v", 1) == guns
+    after = melee_keys(edited, "m", 1)
+    assert {s for s in after if after[s] != melee[s]} == {skana.slug}
+    lenz = gamedata.weapons[0]
+    weapons = [lenz.model_copy(update={"critical_chance": 0.9}), *gamedata.weapons[1:]]
+    assert melee_keys(dataclasses.replace(gamedata, weapons=weapons), "m", 1) == melee
+    assert melee_keys(gamedata, "other", 1) != melee  # the melee calculator version
+
+
+def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> None:
+    """Finding 4 end to end: hashed sources are a copy of `app`; an edit to a melee module
+    re-searches the melee only, an edit to a gun-only module the guns only."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    app = tmp_path / "app"
+    shutil.copytree(ROOT / "app", app, ignore=shutil.ignore_patterns("__pycache__"))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", app)
+
+    def searched() -> set[str]:
+        lines: list[str] = []
+        build_all.run(paths, workers=2, budget=1, progress=lines.append)
+        return {line.split()[1] for line in lines[1:]}
+
+    assert searched() == {"lex-prime", "skana-prime"}
+    assert searched() == set()  # nothing changed: both copied
+    first = current(paths.releases)
+    with (app / "optimize/melee_slam.py").open("a") as f:
+        f.write("# edit\n")
+    assert searched() == {"skana-prime"}
+    second = current(paths.releases)
+    assert first is not None and second is not None and first != second
+    assert _same_tree(first / "builds", second / "builds")
+    with (app / "optimize/builds.py").open("a") as f:
+        f.write("# edit\n")
+    assert searched() == {"lex-prime"}
+    third = current(paths.releases)
+    assert third is not None and _same_tree(second / "melee", third / "melee")
 
 
 def test_slowest_guns_start_first(gamedata: GameData) -> None:
