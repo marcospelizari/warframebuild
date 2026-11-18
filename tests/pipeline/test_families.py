@@ -142,7 +142,7 @@ def test_checked_joins_in_reference_apply(paths) -> None:  # type: ignore[no-unt
     assert mods["Galvanized Aptitude"].family == mods["Rifle Aptitude"].family is not None
 
 
-def test_dual_stat_crit_mods_clash_with_the_base_crit_mod(paths) -> None:  # type: ignore[no-untyped-def]
+def test_mods_the_data_does_not_link_clash(paths) -> None:  # type: ignore[no-untyped-def]
     """R15 (arsenal, 2026-11-08) and saved Mod/Compatibility; the data does not link them."""
     from app.domain.families import clashes
     from app.pipeline.build import build
@@ -153,6 +153,7 @@ def test_dual_stat_crit_mods_clash_with_the_base_crit_mod(paths) -> None:  # typ
         ("Blunderbuss", "Critical Deceleration"),
         ("Pistol Gambit", "Creeping Bullseye"),
         ("Thunderbolt", "Mending Shot"),  # saved Mod/Compatibility
+        ("Fury", "Berserker Fury"),  # saved Mod/Compatibility:266; Karyst Prime had both
     ]:
         pair = [(mods[n].unique_name, mods[n].family) for n in (base, dual)]
         assert clashes(pair) == [(mods[base].unique_name, mods[dual].unique_name)]

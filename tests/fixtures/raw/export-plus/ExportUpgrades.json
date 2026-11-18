@@ -27,6 +27,24 @@
   "tradable": true,
   "type": "AURA"
  },
+ "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeBerserkerMod.png",
+  "incompatibilityTags": [
+   "NO_ATTACK_SPEED"
+  ],
+  "introducedAt": 1405676692,
+  "isStarter": true,
+  "name": "/Lotus/Language/Items/MeleeModCritFireRateBonus",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner": {
   "baseDrain": 4,
   "codexSecret": false,
@@ -93,6 +111,40 @@
   "name": "/Lotus/Language/Mods/ComboCritChanceMod",
   "polarity": "AP_ATTACK",
   "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert": {
+  "baseDrain": 4,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeBerserkerMod.png",
+  "incompatibilityTags": [
+   "NO_ATTACK_SPEED"
+  ],
+  "isFrivolous": true,
+  "name": "/Lotus/Language/Items/MeleeModCritFireRateBonus",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
+  "tradable": false,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeBerserkerMod.png",
+  "incompatibilityTags": [
+   "NO_ATTACK_SPEED"
+  ],
+  "introducedAt": 1379122770,
+  "name": "/Lotus/Language/Items/MeleeModCritFireRateBonus",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
   "tradable": true,
   "type": "MELEE"
  },

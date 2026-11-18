@@ -34,8 +34,8 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
 
     `mods` are raw entries with `uniqueName`, `name` and `_category`. A family never joins a
     melee and a gun mod (they share stems, never a weapon); gun families span primary and
-    secondary as before. The id is the smallest stem in the family, so it stays stable while
-    members are added.
+    secondary as before. The id is the commonest base-mod stem, ties to the smallest; ids are
+    only compared, so a join may rename a family.
     """
     ids = {m["uniqueName"] for m in mods}
     parent = {uid: uid for uid in ids}

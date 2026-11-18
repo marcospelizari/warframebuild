@@ -106,7 +106,7 @@ def calculator_version(app_dir: Path, entry: str = GUN_SEARCH) -> str:
     """E10, per weapon class: the source of every `app` module the class's search entry
     point imports, directly or not, and the packages they sit in. A module that search never
     imports (another class's mechanics, the API) cannot change its builds, so it is left
-    out (`BUILD_ALL_EARLY_STOP.md` finding 4). `app_dir`: the `app` package folder."""
+    out (wiki `buildAll/buildAll_04.md` finding 4). `app_dir`: the `app` package folder."""
     digest = hashlib.sha256()
     for path in sorted(_closure(app_dir, entry)):
         digest.update(path.relative_to(app_dir).as_posix().encode() + b"\0")

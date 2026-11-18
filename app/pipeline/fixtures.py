@@ -76,6 +76,7 @@ MOD_NAMES = (
     "Sacrificial Pressure",
     "Enduring Strike",  # Zenurik polarity (DE AP_POWER)
     "Fury",  # incompatibility tag NO_ATTACK_SPEED
+    "Berserker Fury",  # joined to Fury (saved Mod/Compatibility)
 )
 ARCANE_NAMES = (
     "Primary Merciless",

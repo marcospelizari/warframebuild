@@ -84,6 +84,20 @@
       "reason": "Mending Shot inherits Rifle/BowExplosionChanceMod (Thunderbolt): same parent type",
       "source": "saved Mod/Compatibility (Mod Incompatibility)",
       "verified": "2026-11-08"
+    },
+    {
+      "id": "berserker-fury-fury",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod"
+      ],
+      "names": [
+        "Fury",
+        "Berserker Fury"
+      ],
+      "reason": "Berserker Fury inherits Melee/WeaponFireRateMod (Fury); Primed Fury joins through its stem",
+      "source": "saved Mod/Compatibility (Mod Incompatibility); Berserker_Fury Notes",
+      "verified": "2026-11-18"
     }
   ],
   "split": []

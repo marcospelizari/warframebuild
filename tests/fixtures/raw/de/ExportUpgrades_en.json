@@ -1551,6 +1551,49 @@
    "baseDrain": 4,
    "codexSecret": false,
    "compatName": "Melee",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
+      "On Melee Kill:\r\n+5.8% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+11.7% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+17.5% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+23.3% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+29.2% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+35% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    }
+   ],
+   "name": "Berserker Fury",
+   "polarity": "AP_ATTACK",
+   "rarity": "RARE",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": false,
+   "compatName": "Melee",
    "fusionLimit": 10,
    "levelStats": [
     {
@@ -1742,6 +1785,39 @@
    "levelStats": [
     {
      "stats": [
+      "On Melee Kill:\r\n+5.8% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+11.7% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+17.5% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+23.3% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    }
+   ],
+   "name": "Berserker Fury",
+   "polarity": "AP_ATTACK",
+   "rarity": "RARE",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 3,
+   "levelStats": [
+    {
+     "stats": [
       "+5% Attack Speed"
      ]
     },
@@ -1799,6 +1875,74 @@
    "rarity": "COMMON",
    "type": "MELEE",
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": true,
+   "compatName": "Melee",
+   "fusionLimit": 10,
+   "levelStats": [
+    {
+     "stats": [
+      "On Melee Kill:\r\n+5.8% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+11.7% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+17.5% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+23.3% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+29.2% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+35% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+40.8% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+46.7% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+52.5% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+58.3% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    },
+    {
+     "stats": [
+      "On Melee Kill:\r\n+64.2% Attack Speed for 10s. Stacks up to 2x."
+     ]
+    }
+   ],
+   "name": "Berserker Fury",
+   "polarity": "AP_ATTACK",
+   "rarity": "RARE",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert"
   },
   {
    "baseDrain": 4,

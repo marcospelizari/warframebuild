@@ -1,5 +1,5 @@
 """gamedata/ schema: melee weapons (PLAN G96), apart from guns so a melee change keys only
-melee (BUILD_ALL_EARLY_STOP.md finding 4)."""
+melee (wiki buildAll/buildAll_04.md finding 4)."""
 
 from typing import Annotated
 
