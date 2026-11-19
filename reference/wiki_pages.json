@@ -317,6 +317,20 @@
         "per-status direct-damage bonus, not on AoE (step 4)"
       ]
     },
+    "Galvanized_Elementalist": {
+      "title": "Galvanized_Elementalist",
+      "impact": "medium",
+      "feeds": [
+        "mod family: not with Melee Elementalist (reference/mod_families.json)"
+      ]
+    },
+    "Galvanized_Reflex": {
+      "title": "Galvanized_Reflex",
+      "impact": "medium",
+      "feeds": [
+        "mod family: not with Reflex Coil (reference/mod_families.json)"
+      ]
+    },
     "Galvanized_Savvy": {
       "title": "Galvanized_Savvy",
       "impact": "high",
@@ -331,11 +345,32 @@
         "per-status direct-damage bonus, not on AoE (step 4)"
       ]
     },
+    "Galvanized_Steel": {
+      "title": "Galvanized_Steel",
+      "impact": "medium",
+      "feeds": [
+        "mod family: variant of True Steel (already joined by DE name)"
+      ]
+    },
     "Gas_Damage": {
       "title": "Gas_Damage",
       "impact": "high",
       "feeds": [
         "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+      ]
+    },
+    "Glaive_(Weapon_Type)": {
+      "title": "Glaive_(Weapon_Type)",
+      "impact": "low",
+      "feeds": [
+        "glaive throw: guaranteed Impact on the thrown hit, explosion is a heavy attack (melee_rules.json, G96)"
+      ]
+    },
+    "Glaive_Prime": {
+      "title": "Glaive_Prime",
+      "impact": "low",
+      "feeds": [
+        "glaive explosion: the recall explosion, no falloff, no Condition Overload, radius not changed by Range (G96)"
       ]
     },
     "Grineer": {
@@ -462,25 +497,12 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
-    "Glaive_(Weapon_Type)": {
-      "title": "Glaive_(Weapon_Type)",
-      "impact": "low",
-      "feeds": [
-        "glaive throw: guaranteed Impact on the thrown hit, explosion is a heavy attack (melee_rules.json, G96)"
-      ]
-    },
-    "Glaive_Prime": {
-      "title": "Glaive_Prime",
-      "impact": "low",
-      "feeds": [
-        "glaive explosion: the recall explosion, no falloff, no Condition Overload, radius not changed by Range (G96)"
-      ]
-    },
-    "Melee_Combo": {
-      "title": "Melee_Combo",
+    "Melee": {
+      "title": "Melee",
       "impact": "medium",
       "feeds": [
-        "combo multiplier per hit count, Initial Combo regeneration, Heavy Attack Efficiency (melee_rules.json, G96)"
+        "melee follow-through and combo counter rules (G96)",
+        "heavy slam damage, element and falloff (melee_rules.json, G96)"
       ]
     },
     "Melee_Animosity": {
@@ -495,6 +517,13 @@
       "impact": "medium",
       "feeds": [
         "Melee Careen: damage and critical damage against frozen targets, 10 Cold stacks (overrides.json, melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Combo": {
+      "title": "Melee_Combo",
+      "impact": "medium",
+      "feeds": [
+        "combo multiplier per hit count, Initial Combo regeneration, Heavy Attack Efficiency (melee_rules.json, G96)"
       ]
     },
     "Melee_Doughty": {
@@ -523,6 +552,13 @@
       "impact": "medium",
       "feeds": [
         "Melee Influence: spread elements and faction factor (melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Mods": {
+      "title": "Melee_Mods",
+      "impact": "low",
+      "feeds": [
+        "weapon_classes.json melee rows (G96)"
       ]
     },
     "Melee_Retaliation": {
@@ -633,21 +669,6 @@
       "format": "lua",
       "feeds": [
         "enemy base health, shield, armor, base level, faction, Overguard (enemies.json, step 8a)"
-      ]
-    },
-    "Melee": {
-      "title": "Melee",
-      "impact": "medium",
-      "feeds": [
-        "melee follow-through and combo counter rules (G96)",
-        "heavy slam damage, element and falloff (melee_rules.json, G96)"
-      ]
-    },
-    "Melee_Mods": {
-      "title": "Melee_Mods",
-      "impact": "low",
-      "feeds": [
-        "weapon_classes.json melee rows (G96)"
       ]
     },
     "Module_Weapons_data_melee": {

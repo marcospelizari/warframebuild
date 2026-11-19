@@ -18,7 +18,7 @@ NOT_READ = frozenset(
         "meta",
         "joins",
         "weapons",
-        "incarnon",  # melee Incarnon forms not calculated (G96)
+        "incarnon",  # gun Incarnon data (melee evolutions are in melee.json)
         "archon_shards",
         "auras",
         "reference_head",

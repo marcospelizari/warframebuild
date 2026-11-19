@@ -14,6 +14,7 @@ class RivenTrait(Model):
     text: str  # game text, `|val|` where the value goes
     coefficient: Positive  # `b`: per rank and scale step, sign dropped (Riven_Mods:997)
     effects: Effects  # parsed at one unit of value (+100%; faction x2)
+    curse: bool  # can roll as the negative trait (not elements, punch through: Riven_Mods:1544)
 
 
 class RivenType(Model):

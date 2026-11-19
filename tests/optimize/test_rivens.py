@@ -44,6 +44,9 @@ def test_traits_rank_best_first_and_negatives_least_harmful_first(
     assert all(n.roll.value < 0 for n in advice.negatives)
     best = advice.positives[0]
     assert best.roll.trait.tag not in {n.roll.trait.tag for n in advice.negatives}
+    # Elements and punch through never roll negative (Riven_Mods:1544).
+    cursed = {n.roll.trait.tag for n in advice.negatives}
+    assert not cursed & {"WeaponFireDamageMod", "WeaponToxinDamageMod", "WeaponPunctureDepthMod"}
     zoom = next(n for n in advice.negatives if n.roll.trait.tag == "WeaponZoomFovMod")
     assert rounded(zoom.score) == rounded(best.score)  # a utility trait costs nothing
     negatives = [rounded(n.score) for n in advice.negatives]

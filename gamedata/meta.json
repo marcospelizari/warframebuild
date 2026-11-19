@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "f00b0f9b29b2207a",
+ "dataset_hash": "ba54a5d90209049a",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-17",
  "game_update": "Update 44.0",
- "schema_version": 32,
+ "schema_version": 33,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -488,10 +488,22 @@
    "url": "https://wiki.warframe.com/w/Galvanized_Aptitude"
   },
   {
+   "path": "wiki/Galvanized_Elementalist.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "a35bf85d6534516b",
+   "url": "https://wiki.warframe.com/w/Galvanized_Elementalist"
+  },
+  {
    "path": "wiki/Galvanized_Mods.wikitext",
    "retrieved": "2026-11-15",
    "sha256_16": "8665698ff94b7bd0",
    "url": "https://wiki.warframe.com/w/Galvanized_Mods"
+  },
+  {
+   "path": "wiki/Galvanized_Reflex.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "00573a2b49eb61e5",
+   "url": "https://wiki.warframe.com/w/Galvanized_Reflex"
   },
   {
    "path": "wiki/Galvanized_Savvy.wikitext",
@@ -504,6 +516,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "a3e989f618c11d5c",
    "url": "https://wiki.warframe.com/w/Galvanized_Shot"
+  },
+  {
+   "path": "wiki/Galvanized_Steel.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "5bf9d04b02b6ecc7",
+   "url": "https://wiki.warframe.com/w/Galvanized_Steel"
   },
   {
    "path": "wiki/Gas_Damage.wikitext",

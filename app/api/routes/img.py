@@ -9,7 +9,6 @@ from fastapi import APIRouter, Request
 from fastapi.responses import FileResponse
 
 from app.api.errors import ApiFailure
-from app.api.melee_response import melee_by_slug
 from app.api.serving import served
 from app.gamedata.images import PictureKind, image_path, picture_path
 from app.gamedata.store import GameData
@@ -41,7 +40,7 @@ def _file(path: Path, cache: dict[str, str] = CACHE_DAY) -> FileResponse:
 def icon(name: str, request: Request) -> FileResponse:
     data: GameData = served(request).data
     slug = name.removesuffix(".png") if name.endswith(".png") else None
-    known = slug is not None and (slug in data.weapon_by_slug or slug in melee_by_slug(data))
+    known = slug is not None and (slug in data.weapon_by_slug or slug in data.melee_by_slug)
     if not known:
         raise _missing()
     return _file(image_path(request.app.state.img_dir, name.removesuffix(".png")))

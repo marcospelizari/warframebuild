@@ -63,6 +63,26 @@
   "tradable": true,
   "type": "MELEE"
  },
+ "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeChannelingEfficiencyModBeginner": {
+  "baseDrain": 2,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeChargeRateMod.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON",
+   "POWER_WEAPON_LITE",
+   "NO_HEAVY_ATTACK"
+  ],
+  "isStarter": true,
+  "name": "/Lotus/Language/Items/MeleeModChargeRate",
+  "polarity": "AP_TACTIC",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner": {
   "baseDrain": 4,
   "codexSecret": true,
@@ -131,6 +151,89 @@
   "tradable": false,
   "type": "MELEE"
  },
+ "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod": {
+  "baseDrain": 2,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/Galvanized/WeaponHeavyAttackEfficiencySPMod.png",
+  "incompatibilityTags": [],
+  "introducedAt": 1727881546,
+  "name": "/Lotus/Language/Mods/WeaponHeavyAttackEfficiencySPMod",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeChannelingEfficiencyModExpert": {
+  "baseDrain": 2,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeChargeRateMod.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON",
+   "POWER_WEAPON_LITE",
+   "NO_HEAVY_ATTACK"
+  ],
+  "isFrivolous": true,
+  "name": "/Lotus/Language/Items/MeleeModChargeRate",
+  "polarity": "AP_TACTIC",
+  "rarity": "UNCOMMON",
+  "tradable": false,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod": {
+  "baseDrain": 2,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/Galvanized/WeaponMeleeStatusChanceSPMod.png",
+  "introducedAt": 1727881546,
+  "name": "/Lotus/Language/Mods/WeaponMeleeStatusChanceSPMod",
+  "polarity": "AP_DEFENSE",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeChannelingEfficiencyeModIntermediate": {
+  "baseDrain": 2,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeChargeRateMod.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON",
+   "POWER_WEAPON_LITE",
+   "NO_HEAVY_ATTACK"
+  ],
+  "isFrivolous": true,
+  "name": "/Lotus/Language/Items/MeleeModChargeRate",
+  "polarity": "AP_TACTIC",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/DoubleMods/MeleeStatusDamageDuoMod.png",
+  "introducedAt": 1718723953,
+  "name": "/Lotus/Language/Upgrades/MeleeStatusDamageDuoModName",
+  "polarity": "AP_DEFENSE",
+  "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod": {
   "baseDrain": 4,
   "codexSecret": false,
@@ -190,6 +293,26 @@
   "name": "/Lotus/Language/Items/MeleeModGlaiveReflectionIncrease",
   "polarity": "AP_TACTIC",
   "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod": {
+  "baseDrain": 2,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeChargeRateMod.png",
+  "incompatibilityTags": [
+   "SENTINEL_WEAPON",
+   "HOUND_WEAPON",
+   "POWER_WEAPON_LITE",
+   "NO_HEAVY_ATTACK"
+  ],
+  "introducedAt": 1351177200,
+  "name": "/Lotus/Language/Items/MeleeModChargeRate",
+  "polarity": "AP_TACTIC",
+  "rarity": "UNCOMMON",
   "tradable": true,
   "type": "MELEE"
  },

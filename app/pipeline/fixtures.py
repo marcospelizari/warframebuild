@@ -77,6 +77,10 @@ MOD_NAMES = (
     "Enduring Strike",  # Zenurik polarity (DE AP_POWER)
     "Fury",  # incompatibility tag NO_ATTACK_SPEED
     "Berserker Fury",  # joined to Fury (saved Mod/Compatibility)
+    "Reflex Coil",
+    "Galvanized Reflex",  # joined to Reflex Coil (Galvanized_Reflex)
+    "Melee Elementalist",
+    "Galvanized Elementalist",  # joined to Melee Elementalist (Galvanized_Elementalist)
 )
 ARCANE_NAMES = (
     "Primary Merciless",

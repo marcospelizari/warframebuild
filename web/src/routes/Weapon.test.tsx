@@ -149,7 +149,7 @@ test("an unknown faction says so", async () => {
 test("an unknown gun says so and links back", async () => {
   const error = { code: "unknown_weapon", message: "no such weapon", field: "slug" };
   renderAt("/w/nope", () => new Response(JSON.stringify(error), { status: 404 }));
-  expect(await screen.findByRole("alert")).toHaveTextContent("There is no gun at this address.");
+  expect(await screen.findByRole("alert")).toHaveTextContent("There is no weapon at this address.");
   expect(screen.getByRole("link", { name: "Browse all guns" })).toBeInTheDocument();
 });
 

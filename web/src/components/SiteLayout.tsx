@@ -64,7 +64,7 @@ export function SiteLayout() {
           )}
           <nav aria-label="Main" className="flex gap-6 text-[15px]">
             <Link to="/" hash="browse">
-              All guns
+              All weapons
             </Link>
             <Link to="/tier-list/$category" params={{ category: "primary" }}>
               Tier list

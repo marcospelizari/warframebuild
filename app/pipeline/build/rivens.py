@@ -13,7 +13,17 @@ from app.pipeline.sources.export_plus import ExportPlus, known
 
 FILE = "rivens.json"
 VALUE = "|val|"
-_KEYS = {"about", "verified", "source", "scale", "max_rank", "types", "shapes", "spliced"}
+_KEYS = {
+    "about",
+    "verified",
+    "source",
+    "scale",
+    "max_rank",
+    "types",
+    "shapes",
+    "spliced",
+    "no_curse",
+}
 
 
 def build(
@@ -27,16 +37,16 @@ def build(
     require_verified(table, FILE, "rivens")
     require_cites(table["source"], FILE, "rivens", titles)
     by_id = {u["uniqueName"]: u for u in upgrades}
-    spliced = set(table["spliced"])
+    spliced, no_curse = set(table["spliced"]), set(table["no_curse"])
     types = []
     for name, row in table["types"].items():
         veiled, unveiled = (by_id.get(row.get(k, "")) for k in ("veiled", "unveiled"))
         if veiled is None or unveiled is None or "upgradeEntries" not in unveiled:
             raise RefreshError(f"reference/{FILE} {name}: riven not in DE ExportUpgrades")
         entries = unveiled["upgradeEntries"]
-        unknown = spliced - {e["tag"] for e in entries}
+        unknown = (spliced | no_curse) - {e["tag"] for e in entries}
         if unknown:
-            raise RefreshError(f"reference/{FILE} {name}: spliced tags not in DE: {unknown}")
+            raise RefreshError(f"reference/{FILE} {name}: tags not in DE: {unknown}")
         tags = plus.mod_tags.get(veiled["uniqueName"])
         drain = plus.mod_drain.get(unveiled["uniqueName"])
         if drain is None or drain[1] != table["max_rank"]:
@@ -51,7 +61,11 @@ def build(
                 compat_class=plus.mod_compat.get(veiled["uniqueName"]),
                 compatibility_tags=known(tags.compatibility, name) if tags else None,
                 incompatibility_tags=known(tags.incompatibility, name) if tags else None,
-                traits=[_trait(e, name) for e in entries if e["tag"] not in spliced],
+                traits=[
+                    _trait(e, name, e["tag"] not in no_curse)
+                    for e in entries
+                    if e["tag"] not in spliced
+                ],
             )
         )
     try:
@@ -61,7 +75,7 @@ def build(
         raise RefreshError(f"reference/{FILE}: {error}") from error
 
 
-def _trait(entry: dict[str, Any], riven: str) -> RivenTrait:
+def _trait(entry: dict[str, Any], riven: str, curse: bool) -> RivenTrait:
     """The first value carries the text; any other must be the same value without text
     (Fire Rate's bow copy: the text says x2 for Bows)."""
     first, *rest = entry["upgradeValues"]
@@ -77,4 +91,5 @@ def _trait(entry: dict[str, Any], riven: str) -> RivenTrait:
         text=text,
         coefficient=abs(first["value"]),
         effects=parsed([unit]),
+        curse=curse,
     )

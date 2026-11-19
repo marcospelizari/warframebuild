@@ -176,3 +176,10 @@ test("melee: Recommended notes it is also the Single-target build", async () => 
   expect(await screen.findByText(/Also the best Single-target build/)).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Single-target" })).toBeNull();
 });
+
+test("a cold melee link asks no gun endpoints", async () => {
+  const { fetch } = renderAt("/w/tenet-exec");
+  expect(await screen.findByRole("heading", { level: 1, name: "Tenet Exec" })).toBeInTheDocument();
+  const asked = fetch.mock.calls.map(([url]) => url);
+  expect(asked.filter((u) => u.startsWith("/api/weapons/") || u.startsWith("/api/mods"))).toEqual([]);
+});

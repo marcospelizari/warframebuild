@@ -9,7 +9,6 @@ from fastapi import APIRouter, Request, Response
 
 from app.api import jobs
 from app.api.errors import ApiFailure
-from app.api.melee_response import melee_by_slug
 from app.api.schemas.base import ApiError
 from app.api.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
 from app.api.schemas.tiers import TierBuild
@@ -91,7 +90,7 @@ async def melee_tiers(request: Request, build: TierBuild = "recommended") -> Res
 @router.get("/api/melee/{slug}/builds", response_model=MeleeBuildsResponse, responses=ERRORS)
 async def melee_builds(slug: str, request: Request) -> Response:
     now = served(request)
-    if slug not in melee_by_slug(now.data):  # also keeps `slug` from naming any other file
+    if slug not in now.data.melee_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such melee weapon", "slug")
     release = _fresh(now)
     etag = f'"{release.id}-{request.app.state.api_version}"'

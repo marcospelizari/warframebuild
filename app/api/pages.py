@@ -10,7 +10,6 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
 from app.api.melee_pages import MELEE_TIERS, melee_meta
-from app.api.melee_response import melee_by_slug
 from app.api.page_meta import SINGLE_TARGET, SITE, Meta, faction_slug
 from app.api.serving import served
 from app.gamedata.builds import Build, Variant, WeaponBuilds
@@ -170,7 +169,7 @@ def _page(request: Request, slug: str, faction: str | None) -> HTMLResponse:
     now = served(request)
     data: GameData = now.data
     gun = data.weapon_by_slug.get(slug)
-    melee = None if gun else melee_by_slug(data).get(slug)
+    melee = None if gun else data.melee_by_slug.get(slug)
     if gun:
         meta = weapon_meta(data, now.release, gun, faction)
     else:

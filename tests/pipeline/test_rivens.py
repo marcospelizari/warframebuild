@@ -72,7 +72,8 @@ def test_traits_are_parsed_at_one_unit(paths: Paths) -> None:
     [
         (lambda t: t.pop("verified"), "keys must be"),
         (lambda t: t.update(source=["Nope:1"]), "saved page"),
-        (lambda t: t["spliced"].append("WeaponNope"), "spliced tags not in DE"),
+        (lambda t: t["spliced"].append("WeaponNope"), "tags not in DE"),
+        (lambda t: t["no_curse"].append("WeaponNope"), "tags not in DE"),
         (lambda t: t["types"]["Rifle"].update(unveiled="/Nope"), "not in DE"),
         (lambda t: t["shapes"][0].update(curse_factor=0.5), "rivens.json"),
         (lambda t: t.update(max_rank=9), "does not match max_rank"),

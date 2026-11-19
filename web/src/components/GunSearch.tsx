@@ -138,10 +138,10 @@ export function GunSearch({ list, melee, compact = false }: Props) {
                     onClick={() => type("")}
                   >
                     <GunPicture src={s.weapon.image} small />
-                    <span className="flex-1 text-lg">{s.weapon.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-lg">{s.weapon.name}</span>
                     {tagOf(s.weapon) && <span className={u.tag}>{tagOf(s.weapon)}</span>}
                     {s.kind === "melee" && <span className={u.tag}>Melee</span>}
-                    <span className="text-sm text-muted">
+                    <span className={`text-sm text-muted ${h.kind}`}>
                       {s.kind === "gun"
                         ? `${cap(s.weapon.category)} ${s.weapon.weapon_type.toLowerCase()}`
                         : s.weapon.weapon_type}

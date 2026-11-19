@@ -9,35 +9,34 @@ import { factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 const BUSY = new Set(["no_release", "release_mismatch", "release_gone"]);
 
 /** Page states (F5): what a player can do when there is no build to show. */
-export function Problem({ error }: { error: Error }) {
+export function Problem({ error, melee = false }: { error: Error; melee?: boolean }) {
   const failure = error instanceof ApiFailure ? error : null;
-  let text = `Could not load this gun: ${error.message}`;
-  if (failure?.status === 404) text = "There is no gun at this address.";
+  let text = `Could not load this weapon: ${error.message}`;
+  if (failure?.status === 404) text = "There is no weapon at this address.";
   else if (failure?.code && BUSY.has(failure.code))
     text = "Builds are being updated. Try again in a few minutes.";
   else if (failure?.status === 429) text = "Too many requests. Wait a moment, then reload.";
-  return <NotShown text={text} />;
+  return <NotShown text={text} melee={melee} />;
 }
 
-export function NotShown({ text }: { text: string }) {
+export function NotShown({ text, melee = false }: { text: string; melee?: boolean }) {
   return (
     <main className="mx-auto max-w-[1376px] px-4 py-16 text-center sm:px-8">
       <p role="alert" className="m-0 text-lg text-soft">
         {text}
       </p>
       <p className="mt-4">
-        <Link to="/" hash="browse">
-          Browse all guns
+        <Link to="/" search={melee ? { kind: "melee" } : {}} hash="browse">
+          {melee ? "Browse all melee weapons" : "Browse all guns"}
         </Link>
       </p>
     </main>
   );
 }
 
-// waiting: the melee list is not known yet, so a 404 may still be a melee page.
-type Props = { slug: string; faction: string | null; code?: string; waiting?: boolean };
+type Props = { slug: string; faction: string | null; code?: string };
 
-export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
+export function WeaponPage({ slug, faction, code }: Props) {
   const builds = useQuery({ queryKey: ["builds", slug], queryFn: () => getBuilds(slug) });
   const mods = useQuery({ queryKey: ["mods", slug], queryFn: () => getMods(slug) });
   const list = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
@@ -63,11 +62,10 @@ export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
   }, [gun, name, isPrimer, isSingle]);
 
   const error = builds.error ?? mods.error;
-  const maybeMelee = waiting && error instanceof ApiFailure && error.status === 404;
-  if (error && !maybeMelee) return <Problem error={error} />;
+  if (error) return <Problem error={error} />;
   if (!builds.data || !mods.data) {
     return (
-      <main className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
+      <main role="status" className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
         Loading builds…
       </main>
     );

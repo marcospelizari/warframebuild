@@ -28,10 +28,6 @@ from app.optimize.melee_throw import ThrowCombat, glaive
 from app.optimize.single_target import same_picks, single_target
 
 
-def melee_by_slug(data: GameData) -> dict[str, MeleeWeapon]:
-    return {m.slug: m for m in data.melee}
-
-
 def melee_ref(weapon: MeleeWeapon) -> MeleeRef:
     return MeleeRef(slug=weapon.slug, name=weapon.name, weapon_type=weapon.weapon_class)
 
@@ -39,7 +35,7 @@ def melee_ref(weapon: MeleeWeapon) -> MeleeRef:
 def expand(data: GameData, release: Release, slug: str, img_dir: Path) -> bytes:
     """`slug` must be a known melee slug; StaleRelease when the melee builds are stale."""
     stored = release.melee_builds(slug)
-    weapon = melee_by_slug(data)[slug]
+    weapon = data.melee_by_slug[slug]
     builds = stored.builds
     mod_ids = {m for b in builds for m in [*b.mods, *([b.exilus] if b.exilus else [])]}
     arcane_ids = {b.arcane for b in builds if b.arcane}

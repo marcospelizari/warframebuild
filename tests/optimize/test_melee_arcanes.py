@@ -141,6 +141,18 @@ def test_no_influence_on_glaives(gamedata: GameData) -> None:
     assert spread == plain
 
 
+def test_no_influence_on_heavy_slams(gamedata: GameData) -> None:
+    """Melee Influence triggers only from direct melee strikes (Melee_Influence:46)."""
+    w = _weapon(gamedata, "Tenet Exec")
+    mods = _mods(gamedata, "Pressure Point", "Voltaic Strike")
+    rank = melee_ranked(gamedata, gamedata.enemies)
+    plain = rank(build_loadout(gamedata, w, "slam", mods, None, ()))
+    spread = rank(
+        build_loadout(gamedata, w, "slam", mods, None, (_arcane(gamedata, "Melee Influence"),))
+    )
+    assert spread == plain
+
+
 def test_never_active_arcanes_are_offered_but_score_nothing(gamedata: GameData) -> None:
     w = _weapon(gamedata, "Skana Prime")
     offered = {a.name for a in arcane_options(gamedata, w) if a is not None}

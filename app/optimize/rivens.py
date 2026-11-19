@@ -81,7 +81,9 @@ def advise(
     if not positives:
         return None
     best = positives[0].roll
-    curses = [ctx.roll(t, shape.curse_factor) for t in usable if t.tag != best.trait.tag]
+    curses = [
+        ctx.roll(t, shape.curse_factor) for t in usable if t.curse and t.tag != best.trait.tag
+    ]
     negatives = sorted((ctx.place([best, c]) for c in curses), key=_order)
     return Advice(kind.name, ctx.replaces, ctx.free[0], positives, negatives)
 

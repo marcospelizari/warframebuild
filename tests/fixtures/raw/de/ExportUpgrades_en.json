@@ -1429,6 +1429,49 @@
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod"
   },
   {
+   "baseDrain": 2,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
+      "+10% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+20% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+30% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+50% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Heavy Attack Efficiency"
+     ]
+    }
+   ],
+   "name": "Reflex Coil",
+   "polarity": "AP_TACTIC",
+   "rarity": "UNCOMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod"
+  },
+  {
    "baseDrain": 4,
    "codexSecret": false,
    "compatName": "Thrown Melee",
@@ -1589,6 +1632,213 @@
    "rarity": "RARE",
    "type": "MELEE",
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
+      "+15% Status Damage",
+      "+10% Heavy Attack Wind Up Speed"
+     ]
+    },
+    {
+     "stats": [
+      "+30% Status Damage",
+      "+20% Heavy Attack Wind Up Speed"
+     ]
+    },
+    {
+     "stats": [
+      "+45% Status Damage",
+      "+30% Heavy Attack Wind Up Speed"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Status Damage",
+      "+40% Heavy Attack Wind Up Speed"
+     ]
+    },
+    {
+     "stats": [
+      "+75% Status Damage",
+      "+50% Heavy Attack Wind Up Speed"
+     ]
+    },
+    {
+     "stats": [
+      "+90% Status Damage",
+      "+60% Heavy Attack Wind Up Speed"
+     ]
+    }
+   ],
+   "name": "Melee Elementalist",
+   "polarity": "AP_DEFENSE",
+   "rarity": "UNCOMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod"
+  },
+  {
+   "baseDrain": 2,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 10,
+   "levelStats": [
+    {
+     "stats": [
+      "+7.3% Status Damage",
+      "On Melee Kill:\r\n+2.7% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+14.5% Status Damage",
+      "On Melee Kill:\r\n+5.5% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+21.8% Status Damage",
+      "On Melee Kill:\r\n+8.2% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+29.1% Status Damage",
+      "On Melee Kill:\r\n+10.9% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+36.4% Status Damage",
+      "On Melee Kill:\r\n+13.6% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+43.6% Status Damage",
+      "On Melee Kill:\r\n+16.4% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+50.9% Status Damage",
+      "On Melee Kill:\r\n+19.1% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+58.2% Status Damage",
+      "On Melee Kill:\r\n+21.8% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+65.4% Status Damage",
+      "On Melee Kill:\r\n+24.5% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+72.7% Status Damage",
+      "On Melee Kill:\r\n+27.3% Status Chance for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+80% Status Damage",
+      "On Melee Kill:\r\n+30% Status Chance for 20s. Stacks up to 4x."
+     ]
+    }
+   ],
+   "name": "Galvanized Elementalist",
+   "polarity": "AP_DEFENSE",
+   "rarity": "RARE",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod"
+  },
+  {
+   "baseDrain": 2,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 10,
+   "levelStats": [
+    {
+     "stats": [
+      "+4.5% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+2 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+9.1% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+4 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+13.6% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+6 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+18.2% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+7 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+22.7% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+9 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+27.3% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+11 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+31.8% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+13 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+36.4% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+15 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+40.9% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+17 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+45.5% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+19 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    },
+    {
+     "stats": [
+      "+50% Heavy Attack Efficiency",
+      "On Melee Kill:\r\n+20 Initial Combo for 20s. Stacks up to 4x."
+     ]
+    }
+   ],
+   "name": "Galvanized Reflex",
+   "polarity": "AP_ATTACK",
+   "rarity": "RARE",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod"
   },
   {
    "baseDrain": 4,
@@ -1844,6 +2094,39 @@
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner"
   },
   {
+   "baseDrain": 2,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 3,
+   "levelStats": [
+    {
+     "stats": [
+      "+10% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+20% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+30% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Heavy Attack Efficiency"
+     ]
+    }
+   ],
+   "name": "Reflex Coil",
+   "polarity": "AP_TACTIC",
+   "rarity": "UNCOMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeChannelingEfficiencyModBeginner"
+  },
+  {
    "baseDrain": 4,
    "codexSecret": true,
    "compatName": "Melee",
@@ -1943,6 +2226,117 @@
    "rarity": "RARE",
    "type": "MELEE",
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert"
+  },
+  {
+   "baseDrain": 2,
+   "codexSecret": true,
+   "compatName": "Melee",
+   "fusionLimit": 10,
+   "levelStats": [
+    {
+     "stats": [
+      "+10% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+20% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+30% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+50% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+70% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+80% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+90% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+100% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+110% Heavy Attack Efficiency"
+     ]
+    }
+   ],
+   "name": "Reflex Coil",
+   "polarity": "AP_TACTIC",
+   "rarity": "UNCOMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeChannelingEfficiencyModExpert"
+  },
+  {
+   "baseDrain": 2,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
+      "+10% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+20% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+30% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+50% Heavy Attack Efficiency"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Heavy Attack Efficiency"
+     ]
+    }
+   ],
+   "name": "Reflex Coil",
+   "polarity": "AP_TACTIC",
+   "rarity": "UNCOMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeChannelingEfficiencyeModIntermediate"
   },
   {
    "baseDrain": 4,

@@ -39,6 +39,7 @@
    "traits": [
     {
      "coefficient": 0.01333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -69,6 +70,7 @@
     },
     {
      "coefficient": 0.016666001,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -99,6 +101,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -129,6 +132,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -159,6 +163,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -189,6 +194,7 @@
     },
     {
      "coefficient": 0.00667,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -221,6 +227,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -251,6 +258,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -281,6 +289,7 @@
     },
     {
      "coefficient": 0.01111,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -311,6 +320,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -341,6 +351,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -371,6 +382,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -401,6 +413,7 @@
     },
     {
      "coefficient": 0.0055499999,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -413,6 +426,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -443,6 +457,7 @@
     },
     {
      "coefficient": 0.018333299,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -473,6 +488,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -503,6 +519,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -515,6 +532,7 @@
     },
     {
      "coefficient": 0.029999999,
+     "curse": false,
      "effects": {
       "effects": [],
       "note": null,
@@ -527,6 +545,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -539,6 +558,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -569,6 +589,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -599,6 +620,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -629,6 +651,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -659,6 +682,7 @@
     },
     {
      "coefficient": 0.006666,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -682,6 +706,7 @@
    "traits": [
     {
      "coefficient": 0.01333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -712,6 +737,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -742,6 +768,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -772,6 +799,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -802,6 +830,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -832,6 +861,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -864,6 +894,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -894,6 +925,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -924,6 +956,7 @@
     },
     {
      "coefficient": 0.01111,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -954,6 +987,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -984,6 +1018,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1014,6 +1049,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -1044,6 +1080,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1056,6 +1093,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1086,6 +1124,7 @@
     },
     {
      "coefficient": 0.018300001,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1116,6 +1155,7 @@
     },
     {
      "coefficient": 0.0133,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1146,6 +1186,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1158,6 +1199,7 @@
     },
     {
      "coefficient": 0.029999999,
+     "curse": false,
      "effects": {
       "effects": [],
       "note": null,
@@ -1170,6 +1212,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1182,6 +1225,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1212,6 +1256,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1242,6 +1287,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1272,6 +1318,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1302,6 +1349,7 @@
     },
     {
      "coefficient": 0.0046660001,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1325,6 +1373,7 @@
    "traits": [
     {
      "coefficient": 0.01333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1355,6 +1404,7 @@
     },
     {
      "coefficient": 0.016666001,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1385,6 +1435,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1415,6 +1466,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -1445,6 +1497,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -1475,6 +1528,7 @@
     },
     {
      "coefficient": 0.0082999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1505,6 +1559,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -1535,6 +1590,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1565,6 +1621,7 @@
     },
     {
      "coefficient": 0.01111,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1595,6 +1652,7 @@
     },
     {
      "coefficient": 0.013333,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1625,6 +1683,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1655,6 +1714,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": false,
      "effects": {
       "effects": [
        {
@@ -1685,6 +1745,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1697,6 +1758,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1727,6 +1789,7 @@
     },
     {
      "coefficient": 0.0244,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1757,6 +1820,7 @@
     },
     {
      "coefficient": 0.0133,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1787,6 +1851,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1799,6 +1864,7 @@
     },
     {
      "coefficient": 0.029999999,
+     "curse": false,
      "effects": {
       "effects": [],
       "note": null,
@@ -1811,6 +1877,7 @@
     },
     {
      "coefficient": 0.0099999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,
@@ -1823,6 +1890,7 @@
     },
     {
      "coefficient": 0.0055550002,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1853,6 +1921,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1883,6 +1952,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1913,6 +1983,7 @@
     },
     {
      "coefficient": 0.0049999999,
+     "curse": true,
      "effects": {
       "effects": [
        {
@@ -1943,6 +2014,7 @@
     },
     {
      "coefficient": 0.0088999998,
+     "curse": true,
      "effects": {
       "effects": [],
       "note": null,

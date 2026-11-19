@@ -43,13 +43,12 @@ from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.head import AOE
 from app.optimize.loadout import bonuses
-from app.optimize.melee_arcanes import armed, spread_hits
+from app.optimize.melee_arcanes import armed
 from app.optimize.melee_loadout import (
     MELEE_KILLS,
     at_combo,
     bonus_element,
     melee_entries,
-    spread_parts,
 )
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.shot import Shot
@@ -66,7 +65,6 @@ class SlamLoadout:
     cycle_s: float  # one slam per cycle
     falloff: float  # average damage share over the slam's disc
     arcanes: MeleeArcaneRules | None = None
-    spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
 
     @property
     def mark(self) -> Headshot | None:
@@ -96,12 +94,12 @@ class SlamLoadout:
 
     def shot(self, b: list[Bonus]) -> Shot:
         """One heavy slam: the base scaled by Slam Damage x combo x falloff, then modded, with
-        the melee arcanes; then the Melee Influence parts from the other enemies in the circle."""
+        the melee arcanes. No Melee Influence: it triggers only from direct strikes
+        (Melee_Influence:46)."""
         b, base = weapon_base(self.weapon, b)
         scale = modded(1.0, Stat.SLAM_DAMAGE, b) * self.combo * self.falloff * base
-        struck = self.parts[: len(self.parts) - len(self.spread)]
         hits = []
-        for stats, _ in struck:
+        for stats, _ in self.parts:
             scaled = {t: v * scale for t, v in stats.damage.items()}
             hit = modded_hit(with_damage(stats, scaled), b, self.bonus_element)
             hits.append(armed(hit, b, self.arcanes))
@@ -118,20 +116,16 @@ class SlamLoadout:
             reload_replaces_shot=False,
         )
         rate = effective_fire_rate(firing, 1.0)
-        if self.spread and self.arcanes:
-            n = slam_crowd(self.weapon)
-            attack = struck[0][1]
-            hits += spread_hits(hits[0], attack, b, self.spread, self.arcanes, rate, n, n - 1)
         return Shot(hits, rate, 1.0, None, firing, False)
 
 
 def weapon_base(weapon: MeleeWeapon, b: list[Bonus]) -> tuple[list[Bonus], float]:
-    """Incarnon "+N base damage" raises the weapon damage a heavy slam is a multiple of
-    (Melee:686): the other bonuses and the factor on the slam's own base."""
+    """Incarnon "+N base damage" is added to the heavy slam once, not multiplied by the heavy
+    attack multiplier (Melee:681): the other bonuses and the factor on the slam's own base."""
     add = math.fsum(v for e, v in b if _base_damage(e))
     if not add:
         return b, 1.0
-    total = math.fsum(weapon.damage.values())
+    total = weapon.heavy_slam_radial_damage
     return [(e, v) for e, v in b if not _base_damage(e)], (total + add) / total
 
 
@@ -188,18 +182,16 @@ def slam_loadout(
         direct_bonus=DirectBonus.NONE,
     )
     named, element = at_combo(entries, multiplier), bonus_element(weapon, bonus)
-    spread = spread_parts(named, stats, HEAVY_ATTACK, element, rules.arcanes)
     return SlamLoadout(
         weapon=weapon,
         named=named,
-        parts=[(stats, radial)] * (1 + len(spread)),
+        parts=[(stats, radial)],
         bonus_element=element,
         combo_points=points,
         combo=multiplier,
         cycle_s=slam.cycle_s,
         falloff=disc_falloff_average(slam.edge_damage),
         arcanes=rules.arcanes,
-        spread=spread,
     )
 
 

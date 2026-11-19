@@ -92,8 +92,9 @@ def test_two_perks_of_one_tier_are_refused(gamedata: GameData) -> None:
         chosen(_weapon(gamedata, "Bo Prime"), ["Stalwart Oak", "Swordsman's Flourish"])
 
 
-def test_base_damage_perk_raises_the_slam_by_its_multiple(gamedata: GameData) -> None:
-    """A heavy slam is 3x weapon damage (Melee:686): +30 base damage adds 90 to it."""
+def test_base_damage_perk_adds_once_to_the_slam(gamedata: GameData) -> None:
+    """Incarnon base damage is not multiplied by the heavy attack multiplier (Melee:681):
+    +30 base damage adds 30 to the 3x slam, not 90."""
     bo = _weapon(gamedata, "Bo Prime")
     rules = gamedata.melee_rules
     perk = [(p.name, p.effects) for p in chosen(bo, ["Swordsman's Flourish"])]
@@ -101,8 +102,9 @@ def test_base_damage_perk_raises_the_slam_by_its_multiple(gamedata: GameData) ->
     raised = slam_loadout(bo, [], rules, incarnon=perk)
     before = plain.shot(plain.body_bonuses()).hits[0].base_total
     after = raised.shot(raised.body_bonuses()).hits[0].base_total
-    total = math.fsum(bo.damage.values())
-    assert after == pytest.approx(before * (total + 30) / total)
+    slam = bo.heavy_slam_radial_damage
+    assert after == pytest.approx(before * (slam + 30) / slam)
+    assert slam == pytest.approx(3 * math.fsum(bo.damage.values()))  # Melee:686
 
 
 def test_search_picks_perks_and_counts_them(gamedata: GameData) -> None:

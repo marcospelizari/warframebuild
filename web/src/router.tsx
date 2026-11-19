@@ -6,6 +6,7 @@ import { TierListPage } from "./routes/TierList";
 import { UpdatesPage } from "./routes/Updates";
 import { AnyWeaponPage } from "./routes/AnyWeapon";
 import { readHome } from "./lib/home-view";
+import { readTiers } from "./lib/tier-view";
 
 const rootRoute = createRootRoute({ component: SiteLayout });
 // The home query keeps the Guns / Melee switch, gun tab, filters and "Show all" (Back returns to them).
@@ -29,6 +30,7 @@ const updatesRoute = createRoute({
 const tierRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/tier-list/$category",
+  validateSearch: readTiers, // build switch and type chip (Back and reload keep them)
   component: function Tiers() {
     const { category } = tierRoute.useParams();
     return <TierListPage category={category} />;

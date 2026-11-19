@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import type { MeleeTierList, TierList } from "@/api/client";
 import { meleeList, weaponList } from "@/test/fixtures";
@@ -123,13 +123,14 @@ test("weapon type chips hide the other types, tiers unchanged", async () => {
       .map((b) => b.textContent),
   ).toEqual(["All", "Rifle (2)", "Shotgun (1)"]);
   fireEvent.click(within(types).getByRole("button", { name: "Shotgun (1)" }));
+  await waitFor(() => expect(screen.getAllByRole("region")).toHaveLength(1));
   const bands = screen.getAllByRole("region");
   expect(bands.map((b) => within(b).getByRole("heading").textContent)).toEqual([
     "Tier B",
   ]);
   expect(bands[0]).toHaveTextContent("4–8× the fastest kill"); // still relative to the class
   fireEvent.click(within(types).getByRole("button", { name: "All" }));
-  expect(screen.getAllByRole("region")).toHaveLength(3);
+  await waitFor(() => expect(screen.getAllByRole("region")).toHaveLength(3));
 });
 
 const meleeTiers: MeleeTierList = {
@@ -176,7 +177,7 @@ test("melee tab: rows labelled with their mode, class chips", async () => {
     "Sword (1)",
   ]);
   fireEvent.click(within(types).getByRole("button", { name: "Glaive (1)" }));
-  expect(screen.getAllByRole("region")).toHaveLength(1);
+  await waitFor(() => expect(screen.getAllByRole("region")).toHaveLength(1));
   expect(fetch).not.toHaveBeenCalledWith("/api/tiers/melee");
   expect(document.title).toBe("Melee tier list | warframeBuild");
 });
@@ -208,16 +209,20 @@ test("the build switch ranks by the Single-target builds", async () => {
     ),
   );
   vi.stubGlobal("fetch", fetch);
-  renderPage(() => <TierListPage category="primary" />);
+  const router = renderPage(() => <TierListPage category="primary" />);
   const group = await screen.findByRole("group", { name: "Ranked build" });
   const recommended = within(group).getByRole("button", { name: "Recommended" });
   expect(recommended).toHaveAttribute("aria-pressed", "true");
   fireEvent.click(within(group).getByRole("button", { name: "Single-target" }));
-  expect(within(group).getByRole("button", { name: "Single-target" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
+  await waitFor(() =>
+    expect(within(group).getByRole("button", { name: "Single-target" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    ),
   );
   expect(await screen.findByText(/how fast its Single-target build kills/)).toBeInTheDocument();
   expect(screen.getByText(/Galvanized mods get no kill stacks/)).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith("/api/tiers/primary?build=single_target");
+  // Kept in the URL, so Back and reload show the same list.
+  expect(router.state.location.search).toEqual({ build: "single_target" });
 });

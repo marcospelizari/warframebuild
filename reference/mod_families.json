@@ -98,6 +98,34 @@
       "reason": "Berserker Fury inherits Melee/WeaponFireRateMod (Fury); Primed Fury joins through its stem",
       "source": "saved Mod/Compatibility (Mod Incompatibility); Berserker_Fury Notes",
       "verified": "2026-11-18"
+    },
+    {
+      "id": "galvanized-reflex-reflex-coil",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod",
+        "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod"
+      ],
+      "names": [
+        "Reflex Coil",
+        "Galvanized Reflex"
+      ],
+      "reason": "cannot be equipped together: Galvanized Reflex is the Galvanized variant of Reflex Coil; DE names differ",
+      "source": "in-game arsenal check; saved Galvanized_Reflex:2, Galvanized_Mods:34",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "galvanized-elementalist-melee-elementalist",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod",
+        "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod"
+      ],
+      "names": [
+        "Melee Elementalist",
+        "Galvanized Elementalist"
+      ],
+      "reason": "cannot be equipped together: Galvanized Elementalist is the Galvanized variant of Melee Elementalist; DE names differ",
+      "source": "in-game arsenal check; saved Galvanized_Elementalist:2, Galvanized_Mods:34",
+      "verified": "2026-11-19"
     }
   ],
   "split": []

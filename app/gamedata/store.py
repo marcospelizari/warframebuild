@@ -64,6 +64,10 @@ class GameData:
         return {w.slug: w for w in self.weapons}
 
     @cached_property
+    def melee_by_slug(self) -> dict[str, MeleeWeapon]:
+        return {m.slug: m for m in self.melee}
+
+    @cached_property
     def enemy_level(self) -> int:
         """The level builds are scored at (the highest of the scored enemies)."""
         return max(e.level for e in self.enemies)

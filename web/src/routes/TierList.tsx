@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import type { Category, MeleeMode, MeleeTierList, TierBuild, TierList } from "@/api/client";
 import { ApiFailure, getMelee, getMeleeTiers, getTiers, getWeapons } from "@/api/client";
 import { GunTile, type Tileable } from "@/components/GunTile";
 import u from "@/components/ui.module.css";
 import { trim } from "@/lib/format";
+import { readTiers, type TierSearch } from "@/lib/tier-view";
 import { MODE_LABEL } from "@/lib/melee";
 import { SITE, usePageTitle } from "@/lib/usePageTitle";
 import s from "./TierList.module.css";
@@ -117,7 +117,17 @@ function Bands({ list, guns, only, melee }: BandsProps) {
 export function TierListPage({ category }: { category: string }) {
   const known = Object.hasOwn(CLASSES, category) ? (category as Kind) : null;
   const melee = known === "melee";
-  const [build, setBuild] = useState<TierBuild>("recommended"); // kept across classes
+  // Build switch and type chip live in the URL, so Back and reload keep them.
+  const view = readTiers(useSearch({ strict: false }));
+  const navigate = useNavigate();
+  const show = (next: TierSearch) =>
+    void navigate({
+      to: ".",
+      search: readTiers(next),
+      replace: true,
+      resetScroll: false,
+    });
+  const build: TierBuild = view.build ?? "recommended"; // kept across classes
   const gunTiers = useQuery({
     queryKey: ["tiers", known, build],
     queryFn: () => getTiers(known as Category, build),
@@ -145,17 +155,14 @@ export function TierListPage({ category }: { category: string }) {
   const guns = new Map<string, Tileable>((weapons.data?.weapons ?? []).map((w) => [w.slug, w]));
   const error = tiers.error ?? weapons.error;
   const fastest = tiers.data?.tiers.flatMap((t) => t.rows)[0];
-  // Weapon types in this class, with counts; the pick is kept per class.
-  const [picked, setPicked] = useState<
-    Partial<Record<Kind, string | null>>
-  >({});
+  // Weapon types in this class, with counts.
   const counts = new Map<string, number>();
   for (const g of tiers.data?.tiers.flatMap((t) => t.rows) ?? []) {
     const type = guns.get(g.slug)?.weapon_type;
     if (type) counts.set(type, (counts.get(type) ?? 0) + 1);
   }
   const types = [...counts].sort((a, b) => a[0].localeCompare(b[0]));
-  const chosen = known ? (picked[known] ?? null) : null;
+  const chosen = known ? (view.type ?? null) : null;
   const only = chosen !== null && counts.has(chosen) ? chosen : null;
 
   return (
@@ -181,6 +188,7 @@ export function TierListPage({ category }: { category: string }) {
             className={u.tab}
             to="/tier-list/$category"
             params={{ category: c }}
+            search={view.build ? { build: view.build } : {}}
             aria-current={c === known ? "page" : undefined}
           >
             {CLASSES[c].label}
@@ -195,7 +203,7 @@ export function TierListPage({ category }: { category: string }) {
               type="button"
               className={u.chip}
               aria-pressed={build === b}
-              onClick={() => setBuild(b)}
+              onClick={() => show({ ...view, build: b })}
             >
               {BUILDS[b]}
             </button>
@@ -283,7 +291,7 @@ export function TierListPage({ category }: { category: string }) {
           <TypeFilter
             types={types}
             picked={only}
-            onPick={(t) => known && setPicked({ ...picked, [known]: t })}
+            onPick={(t) => show({ ...view, type: t ?? undefined })}
           />
           <Bands list={tiers.data} guns={guns} only={only} melee={melee} />
         </>

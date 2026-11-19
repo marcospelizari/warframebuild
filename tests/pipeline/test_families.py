@@ -154,6 +154,8 @@ def test_mods_the_data_does_not_link_clash(paths) -> None:  # type: ignore[no-un
         ("Pistol Gambit", "Creeping Bullseye"),
         ("Thunderbolt", "Mending Shot"),  # saved Mod/Compatibility
         ("Fury", "Berserker Fury"),  # saved Mod/Compatibility:266; Karyst Prime had both
+        ("Reflex Coil", "Galvanized Reflex"),  # Galvanized_Reflex:2, Galvanized_Mods:34; arsenal
+        ("Melee Elementalist", "Galvanized Elementalist"),  # Galvanized_Elementalist:2; arsenal
     ]:
         pair = [(mods[n].unique_name, mods[n].family) for n in (base, dual)]
         assert clashes(pair) == [(mods[base].unique_name, mods[dual].unique_name)]

@@ -50,23 +50,23 @@ export function MeleePage({ slug, faction, mode, item }: Props) {
     const failure = builds.error instanceof ApiFailure ? builds.error : null;
     if (failure?.code === "melee_rebuilding")
       return (
-        <NotShown text="Melee builds are being rebuilt for a new version of the calculator. Gun builds are not affected. Try again later." />
+        <NotShown melee text="Melee builds are being rebuilt for a new version of the calculator. Gun builds are not affected. Try again later." />
       );
-    return <Problem error={builds.error} />;
+    return <Problem melee error={builds.error} />;
   }
   if (!builds.data) {
     return (
-      <main className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
+      <main role="status" className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
         Loading builds…
       </main>
     );
   }
-  if (!shown) return <NotShown text={`No builds for ${item.name} yet.`} />;
+  if (!shown) return <NotShown melee text={`No builds for ${item.name} yet.`} />;
   if (isSingle && !shown.single_target) {
-    return <NotShown text={`${item.name} has no Single-target build yet.`} />;
+    return <NotShown melee text={`${item.name} has no Single-target build yet.`} />;
   }
   if (faction !== null && !isSingle && !name) {
-    return <NotShown text="There is no such faction build for this weapon." />;
+    return <NotShown melee text="There is no such faction build for this weapon." />;
   }
   const build = name
     ? shown.factions[name]!

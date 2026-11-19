@@ -1,7 +1,7 @@
 {
-  "about": "Riven trait values (PLAN G95) from the saved Riven_Mods page: v = b x scale x (rank + 1) x disposition x factor x roll (Riven_Mods:997). `b` per trait and riven type comes from DE ExportUpgrades (`upgradeEntries` of the unveiled riven); the disposition is each gun's own `riven_disposition`. `types`: the guns' riven types, each with its veiled riven (its compatibility decides which guns use it) and its unveiled riven (its trait list). `shapes`: the bonus and curse factor per number of positive and negative traits. `spliced`: DE tags of the traits only a Riven Splicer makes (not advised, G95).",
+  "about": "Riven trait values (PLAN G95) from the saved Riven_Mods page: v = b x scale x (rank + 1) x disposition x factor x roll (Riven_Mods:997). `b` per trait and riven type comes from DE ExportUpgrades (`upgradeEntries` of the unveiled riven); the disposition is each gun's own `riven_disposition`. `types`: the guns' riven types, each with its veiled riven (its compatibility decides which guns use it) and its unveiled riven (its trait list). `shapes`: the bonus and curse factor per number of positive and negative traits. `spliced`: DE tags of the traits only a Riven Splicer makes (not advised, G95). `no_curse`: DE tags of the traits that never roll as the negative trait: elemental damage and punch through (Riven_Mods:1544).",
   "verified": "2026-11-16",
-  "source": ["Riven_Mods:997", "Riven_Mods:1008", "Riven_Mods:1016", "Riven_Mods:1029", "Riven_Mods:1041", "Riven_Mods:1306"],
+  "source": ["Riven_Mods:997", "Riven_Mods:1008", "Riven_Mods:1016", "Riven_Mods:1029", "Riven_Mods:1041", "Riven_Mods:1306", "Riven_Mods:1544"],
   "scale": 10,
   "max_rank": 8,
   "types": {
@@ -39,5 +39,6 @@
     "WeaponStatusDamage",
     "WeaponWeakpointCriticalChance",
     "WeaponWeakpointDamage"
-  ]
+  ],
+  "no_curse": ["WeaponElectricityDamageMod", "WeaponFireDamageMod", "WeaponFreezeDamageMod", "WeaponToxinDamageMod", "WeaponPunctureDepthMod"]
 }

@@ -15,3 +15,4 @@
 .findSm{font:400 16px/1.2 var(--font-sans);padding:6px 0;min-height:40px}
 .suggSm{left:0;right:auto;margin-top:6px;width:min(460px,calc(100vw - 32px))}
 .none{padding:12px 14px;color:var(--color-soft);text-align:left}
+@media (max-width:480px){.suggSm .kind{display:none}}
