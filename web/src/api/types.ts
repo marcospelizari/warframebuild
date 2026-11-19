@@ -598,6 +598,8 @@ export interface components {
          */
         MeleeBuild: {
             arcane: components["schemas"]["ArcaneRef"] | null;
+            /** Assumptions */
+            assumptions: components["schemas"]["Assumption"][];
             bonus_element: components["schemas"]["BonusElement"] | null;
             combat: components["schemas"]["Combat"];
             /** Combo */
@@ -616,6 +618,8 @@ export interface components {
              * @enum {string}
              */
             mode: "normal" | "slam" | "throw";
+            /** Perks */
+            perks: components["schemas"]["MeleePerk"][];
             /** Score */
             score: number;
             /** Slots */
@@ -690,6 +694,13 @@ export interface components {
              * @default false
              */
             single_target_same: boolean;
+        };
+        /** MeleePerk */
+        MeleePerk: {
+            /** Name */
+            name: string;
+            /** Tier */
+            tier: number;
         };
         /** MeleeRef */
         MeleeRef: {

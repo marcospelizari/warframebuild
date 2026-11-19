@@ -2,7 +2,8 @@
 column per variant) and the native weapons' own pages. Wiki-derived: CC BY-NC-SA 3.0.
 
 Rows: perk name, description bullets, per-variant values ("X = 24<br>Y = 30"), notes.
-EVO1 (the form itself) is skipped; Incarnon Form stats come from WFCD attacks.
+EVO1 (the form itself) is a row of tier 1 whose lines are its stat sub-bullets ("**+100% Melee
+Damage"); guns take their Incarnon Form stats from WFCD attacks instead.
 """
 
 import re
@@ -30,10 +31,13 @@ _VALUE = re.compile(r"\b([XYZ]) = ([^<\n]+)", re.I)
 _TEMPLATE = re.compile(r"\{\{([^{}]*)\}\}")
 
 
+FORM_TIER = 1  # EVO1: the Incarnon Form itself
+
+
 @dataclass(frozen=True)
 class RawPerk:
     weapon: str  # display name of one variant
-    tier: int
+    tier: int  # FORM_TIER: the form's stats
     name: str
     lines: list[str]
     notes: list[str]
@@ -91,7 +95,7 @@ def _table(block: str, body: str, single: str | None) -> list[RawPerk]:
             if m := _TIER.match(line):
                 tier = int(m.group(1))
         cells = _cells(lines)
-        if tier < 2 or len(cells) < 2:
+        if tier < FORM_TIER or len(cells) < 2:
             continue
         name, desc = clean(cells[0][1]), cells[1][1]
         values: list[dict[str, str]] = []
@@ -108,7 +112,8 @@ def _table(block: str, body: str, single: str | None) -> list[RawPerk]:
         notes = _bullets(rest[0][1]) if rest else []
         for i, weapon in enumerate(variants):
             filled = _fill(desc, values[i] if values else {})
-            out.append(RawPerk(str(weapon), tier, name, _bullets(filled), notes))
+            lines = _stat_bullets(filled) if tier == FORM_TIER else _bullets(filled)
+            out.append(RawPerk(str(weapon), tier, name, lines, notes))
     return out
 
 
@@ -138,6 +143,13 @@ def _fill(text: str, values: dict[str, str]) -> str:
     for key, value in values.items():
         text = re.sub(rf"(?<![A-Za-z]){key}(?![A-Za-z])", value.strip(), text)
     return text.replace("%%", "%")
+
+
+def _stat_bullets(text: str) -> list[str]:
+    """The form's stat lines: second-level bullets under its description."""
+    return [
+        ln for ln in (clean(x.lstrip("*")) for x in text.split("\n") if x.startswith("**")) if ln
+    ]
 
 
 def _bullets(text: str) -> list[str]:

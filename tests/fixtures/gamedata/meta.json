@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-17",
+ "changed_on": "2026-11-19",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "18b7d5f4d4cf6df7",
+ "dataset_hash": "b45b6cd7b5e37e43",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-17",
  "game_update": "Update 44.0",
- "schema_version": 31,
+ "schema_version": 32,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -210,6 +210,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "d4abcdff2f7effa8",
    "url": "https://wiki.warframe.com/w/Battalyst"
+  },
+  {
+   "path": "wiki/Berserker_Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "5d08e78aa2546052",
+   "url": "https://wiki.warframe.com/w/Berserker_Fury"
   },
   {
    "path": "wiki/Blast_Damage.wikitext",
@@ -458,10 +464,22 @@
    "url": "https://wiki.warframe.com/w/Felarx"
   },
   {
+   "path": "wiki/Finisher.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "5ede39b71c97189a",
+   "url": "https://wiki.warframe.com/w/Finisher"
+  },
+  {
    "path": "wiki/Fire_Rate.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "80e2b859aed5a0ca",
    "url": "https://wiki.warframe.com/w/Fire_Rate"
+  },
+  {
+   "path": "wiki/Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "f394577764226842",
+   "url": "https://wiki.warframe.com/w/Fury"
   },
   {
    "path": "wiki/Galvanized_Aptitude.wikitext",
@@ -858,6 +876,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "617977ba87ae126e",
    "url": "https://wiki.warframe.com/w/Primary_Mods"
+  },
+  {
+   "path": "wiki/Primed_Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "0893aa0f48fe2891",
+   "url": "https://wiki.warframe.com/w/Primed_Fury"
   },
   {
    "path": "wiki/Priming.wikitext",

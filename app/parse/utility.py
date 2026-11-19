@@ -12,14 +12,16 @@ _UTILITY_STATS = (
     r"|Magazine Reloaded/s when Holstered|Aim Glide/Wall Latch Duration|Arcane Revive"
     r"|Energy Regen/s|Energy"
     # Melee (G96): heavy slams have no wind-up (Melee:709); combo is held fixed
-    r"|Heavy Attack Wind Up Speed|Parry Angle|Gore Chance|(?:Additional )?Combo Count Chance"
+    r"|Heavy Attack Wind ?Up Speed|Parry Angle|Gore Chance|(?:Additional )?Combo Count Chance"
+    r"|Bullet Jump|Parkour Velocity"
 )
 _UTILITY = re.compile(
     r"(?:and )?[+-]?\d{1,4}(?:\.\d{1,3})?(?:%|m|s)? (?:to )?(?:" + _UTILITY_STATS + r")"
-    r"(?: (?:when|while) (?:Aiming|Aim Gliding|Airborne|Sliding|Crouching))?"
+    r"(?: (?:when|while) (?:Aiming|Aim Gliding|Airborne|Sliding|Crouching|Blocking))?"
     r"(?: and [+-]?\d{1,4}%? (?:" + _UTILITY_STATS + r"))?(?: for \d{1,3}s)?\.?"
     r"(?: Stacks up to \d{1,3}x\.?)?"
     r"|Increase (?:Accuracy|(?:Weapon )?Recoil) by [+-]?\d{1,3}%\.?"
+    r"|Combo Timer paus(?:es|ed) when weapon is holstered\.?"
     r"|Improves the Blast Radius of weapons with Radial Attacks\.?"
     r"|Reveals target on Minimap for \+?\d{1,3}s\.?"
     r"|Reduces the chance an enemy will hear gunfire by \d{1,3}%\.?"

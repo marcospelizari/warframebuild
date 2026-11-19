@@ -5,7 +5,8 @@ from collections.abc import Sequence
 from app.api.schemas.build import Assumption, Combat, Source
 from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Weapon
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.models import Perk, Weapon
 from app.optimize.conditions import Resolved
 from app.optimize.evaluate import Evaluation
 
@@ -134,3 +135,22 @@ def assumptions(
 
 def source(title: str | None) -> Source | None:
     return Source(kind="wiki", url=WIKI + title) if title else None
+
+
+def incarnon_melee(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[Assumption]:
+    """A melee build in Incarnon Form (PLAN G99 Q3, Q6; entry: Incarnon:186): its steady
+    state and the perk conditions counted as met."""
+    ev = weapon.evolutions
+    if ev is None:
+        return []
+    text = (
+        "Always in Incarnon Form, as mid-mission: entering it (combo, then a heavy attack) "
+        "is not counted. Counted: the form's own stats and the chosen evolutions; "
+        "not counted yet: the form's weapon-specific mechanics"
+    )
+    out = [Assumption(id="incarnon_form", text=text, source=source("Incarnon"))]
+    met = [f"{p.name} ({', '.join(ev.met[p.name])})" for p in perks if p.name in ev.met]
+    if met:
+        text = "Evolution conditions counted as met: " + ", ".join(met)
+        out.append(Assumption(id="incarnon_met", text=text))
+    return out

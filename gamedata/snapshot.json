@@ -2267,8 +2267,7 @@
    "name": "Guardian Derision",
    "support": "unsupported",
    "unparsed": [
-    "Blocking taunts enemies within 15 meters to target you instead of allies.",
-    "+30% Combo Count Chance while Blocking"
+    "Blocking taunts enemies within 15 meters to target you instead of allies."
    ]
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod": {

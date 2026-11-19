@@ -81,7 +81,7 @@ def test_careen_counts_only_once_the_target_is_frozen(gamedata: GameData) -> Non
     """x2.5 and +1.0x critical damage at 10 Cold stacks (Melee_Careen:46-47)."""
     w = _weapon(gamedata, "Skana Prime")
     cold_build = ("North Wind", "Vicious Frost", "Weeping Wounds", "Drifting Contact")
-    mods = _mods(gamedata, *cold_build, "Primed Fury", "Berserker Fury", "Pressure Point")
+    mods = _mods(gamedata, *cold_build, "Quickening", "Berserker Fury", "Pressure Point")
     rules = gamedata.melee_rules.arcanes
     enemy = next(e for e in gamedata.enemies if e.name == "Charger")
     plain = melee_loadout(w, mods, combo=TOP)
@@ -166,7 +166,7 @@ def test_careen_leaves_damage_over_time_unscaled(gamedata: GameData) -> None:
     """The x2.5 scales the hit only; bleed ticks gain only the +1.0x critical damage."""
     w = _weapon(gamedata, "Skana Prime")
     cold_build = ("North Wind", "Vicious Frost", "Weeping Wounds", "Drifting Contact")
-    mods = _mods(gamedata, *cold_build, "Primed Fury", "Berserker Fury", "Pressure Point")
+    mods = _mods(gamedata, *cold_build, "Primed Fury", "Quickening", "Pressure Point")
     rules = gamedata.melee_rules.arcanes
     enemy = next(e for e in gamedata.enemies if e.name == "Charger")
     plain = melee_loadout(w, mods, combo=TOP)
@@ -176,4 +176,5 @@ def test_careen_leaves_damage_over_time_unscaled(gamedata: GameData) -> None:
     slash = INDEX[DamageType.SLASH]
     before = [e.unarmored[slash] for e in timeline(plain, enemy, gamedata.status_rules)]
     after = [e.unarmored[slash] for e in timeline(careen, enemy, gamedata.status_rules)]
-    assert 1 < after[-1] / before[-1] < 1.5  # frozen bleed: +1.0x critical damage only
+    last = max(i for i, v in enumerate(before) if v)  # the last bleed tick
+    assert 1 < after[last] / before[last] < 1.5  # frozen bleed: +1.0x critical damage only

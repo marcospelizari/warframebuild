@@ -4433,8 +4433,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Blocking taunts enemies within 15 meters to target you instead of allies.",
-     "+30% Combo Count Chance while Blocking"
+     "Blocking taunts enemies within 15 meters to target you instead of allies."
     ]
    },
    "exilus": true,

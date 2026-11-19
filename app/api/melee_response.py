@@ -3,6 +3,7 @@ re-scored by the melee code for its kill times and crowd; no search."""
 
 from pathlib import Path
 
+from app.api.assumptions import incarnon_melee
 from app.api.build_response import combat_ref, slot_ref
 from app.api.mod_items import arcane_item, mod_item
 from app.api.schemas.build import ArcaneRef, BonusElement
@@ -11,6 +12,7 @@ from app.api.schemas.melee import (
     MeleeBuild,
     MeleeBuildsResponse,
     MeleeModeBuilds,
+    MeleePerk,
     MeleeRef,
 )
 from app.gamedata.melee import MeleeWeapon
@@ -20,6 +22,7 @@ from app.gamedata.store import GameData
 from app.optimize.loadout import MAX_SLOTS
 from app.optimize.melee_builds import build_loadout, melee_score, modes
 from app.optimize.melee_combat import MeleeCombat
+from app.optimize.melee_incarnon import chosen
 from app.optimize.melee_slam import SlamCombat
 from app.optimize.melee_throw import ThrowCombat, glaive
 from app.optimize.single_target import same_picks, single_target
@@ -62,7 +65,9 @@ def _mode(data: GameData, weapon: MeleeWeapon, builds: list[Stored]) -> MeleeMod
         recommended=_build(data, weapon, rec),
         factions={b.faction: _build(data, weapon, b) for b in builds[1:] if b.faction},
         single_target=_build(single_target(data), weapon, single) if single else None,
-        single_target_same=single is not None and same_picks(single, rec),
+        single_target_same=single is not None
+        and same_picks(single, rec)
+        and sorted(single.perks) == sorted(rec.perks),
     )
 
 
@@ -70,7 +75,8 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
     mods = [data.mod_by_id[m] for m in b.mods]
     exilus = data.mod_by_id[b.exilus] if b.exilus else None
     arcane = data.arcane_by_id[b.arcane] if b.arcane else None
-    lo = build_loadout(data, weapon, b.mode, mods, exilus, [arcane] if arcane else [], b.element)
+    perks = sorted(chosen(weapon, b.perks), key=lambda p: p.tier)
+    lo = build_loadout(data, weapon, b.mode, mods, exilus, [arcane, *perks], b.element)
     enemies = [e for e in data.enemies if b.faction is None or e.faction == b.faction]
     scored = melee_score(data, lo, enemies)
     if isinstance(scored, MeleeCombat):
@@ -92,8 +98,10 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         slots=[slot_ref(i, m) for i, m in enumerate(padded)],
         exilus=slot_ref(MAX_SLOTS, exilus) if exilus else None,
         arcane=ArcaneRef(unique_name=arcane.unique_name, name=arcane.name) if arcane else None,
+        perks=[MeleePerk(tier=p.tier, name=p.name) for p in perks],
         bonus_element=BonusElement(damage_type=bonus[0], share=bonus[1]) if bonus else None,
         combo=lo.combo,
         crowd=crowd,
         combat=combat_ref(scored.single, aimed=False),
+        assumptions=incarnon_melee(weapon, perks),
     )

@@ -166,7 +166,7 @@ test("melee tab: rows labelled with their mode, class chips", async () => {
   expect(exec).toHaveTextContent("Slam: 0.2 s per enemy");
   const glaive = within(bands[1]!).getByRole("link", { name: /Glaive Prime/ });
   expect(glaive).toHaveTextContent("Throw: 0.5 s per enemy");
-  expect(glaive).toHaveTextContent("Incarnon not calculated");
+  expect(glaive).toHaveTextContent("Incarnon partly calculated");
   expect(screen.getByText("Tenet Exec, 0.2 s per enemy hit")).toBeInTheDocument();
   const types = screen.getByRole("group", { name: "Weapon type" });
   expect(within(types).getAllByRole("button").map((b) => b.textContent)).toEqual([

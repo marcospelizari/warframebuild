@@ -1,5 +1,5 @@
 from app.domain.effects import Operation, Stat, Support, Trigger
-from app.parse.incarnon import parse_perk
+from app.parse.incarnon import met_conditions, parse_perk
 
 
 def test_base_stat_lines() -> None:
@@ -38,3 +38,31 @@ def test_stacking_note_keeps_perk_partial() -> None:
         ["+20% Status Chance"], ["Bonuses are added after mods as a flat value."]
     )
     assert parsed.support == Support.PARTIAL
+
+
+def test_melee_conditions_counted_as_met() -> None:
+    """G99 Q6: a warframe-gated melee perk counts as met; guns keep it unmodelled."""
+    lines = ["Increase Base Damage by +150.", "With Armor Over 450: +70% Heavy Attack Efficiency."]
+    melee, _ = parse_perk(lines, [], melee=True)
+    assert melee.support == Support.FULL
+    assert [(e.stat, e.trigger) for e in melee.effects] == [
+        (Stat.DAMAGE, Trigger.ALWAYS),
+        (Stat.HEAVY_ATTACK_EFFICIENCY, Trigger.ALWAYS),
+    ]
+    assert parse_perk(lines, [])[0].support == Support.PARTIAL
+    assert met_conditions(lines) == ["With Armor Over 450"]
+
+
+def test_melee_condition_header_on_its_own_line() -> None:
+    """Bo's Stalwart Oak: the header, then its lines (Incarnon_Evolutions:474-476)."""
+    lines = ["With Armor over 450:", "+30 Parry Angle", "+300% Combo Count Chance while Blocking."]
+    parsed, _ = parse_perk(lines, [], melee=True)
+    assert parsed.support == Support.FULL and parsed.effects == []
+
+
+def test_melee_range_line() -> None:
+    parsed, _ = parse_perk(["+0.5 Range"], [], melee=True)
+    assert [(e.stat, e.value, e.operation) for e in parsed.effects] == [
+        (Stat.RANGE, 0.5, Operation.ADD)
+    ]
+    assert parse_perk(["+0.5 Range"], [])[0].support == Support.UNSUPPORTED

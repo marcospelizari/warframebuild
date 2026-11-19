@@ -3262,7 +3262,7 @@
     "unparsed": []
    },
    "exilus": false,
-   "family": "melee:WeaponFireRateMod",
+   "family": "melee:WeaponCritFireRateBonusMod",
    "fusion_limit": 10,
    "incompatibility_tags": [
     "NO_ATTACK_SPEED"
@@ -4433,8 +4433,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Blocking taunts enemies within 15 meters to target you instead of allies.",
-     "+30% Combo Count Chance while Blocking"
+     "Blocking taunts enemies within 15 meters to target you instead of allies."
     ]
    },
    "exilus": true,
@@ -4642,7 +4641,7 @@
     "unparsed": []
    },
    "exilus": false,
-   "family": null,
+   "family": "melee:WeaponCritFireRateBonusMod",
    "fusion_limit": 5,
    "incompatibility_tags": [
     "NO_ATTACK_SPEED"
@@ -5092,7 +5091,7 @@
     "unparsed": []
    },
    "exilus": false,
-   "family": "melee:WeaponFireRateMod",
+   "family": "melee:WeaponCritFireRateBonusMod",
    "fusion_limit": 5,
    "incompatibility_tags": [
     "NO_ATTACK_SPEED"

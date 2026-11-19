@@ -19,11 +19,12 @@ follow-through does not apply to slams (Melee:35, :817). Score = single-target s
 average falloff / N enemies (lower is better).
 """
 
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import HEAVY_ATTACK, DamageType, Stat, Trigger
+from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat, Trigger
 from app.domain.fire_rate import Firing, effective_fire_rate
 from app.domain.hit import AttackStats, Bonus, modded_hit
 from app.domain.melee import (
@@ -96,7 +97,8 @@ class SlamLoadout:
     def shot(self, b: list[Bonus]) -> Shot:
         """One heavy slam: the base scaled by Slam Damage x combo x falloff, then modded, with
         the melee arcanes; then the Melee Influence parts from the other enemies in the circle."""
-        scale = modded(1.0, Stat.SLAM_DAMAGE, b) * self.combo * self.falloff
+        b, base = weapon_base(self.weapon, b)
+        scale = modded(1.0, Stat.SLAM_DAMAGE, b) * self.combo * self.falloff * base
         struck = self.parts[: len(self.parts) - len(self.spread)]
         hits = []
         for stats, _ in struck:
@@ -123,6 +125,20 @@ class SlamLoadout:
         return Shot(hits, rate, 1.0, None, firing, False)
 
 
+def weapon_base(weapon: MeleeWeapon, b: list[Bonus]) -> tuple[list[Bonus], float]:
+    """Incarnon "+N base damage" raises the weapon damage a heavy slam is a multiple of
+    (Melee:686): the other bonuses and the factor on the slam's own base."""
+    add = math.fsum(v for e, v in b if _base_damage(e))
+    if not add:
+        return b, 1.0
+    total = math.fsum(weapon.damage.values())
+    return [(e, v) for e, v in b if not _base_damage(e)], (total + add) / total
+
+
+def _base_damage(e: Effect) -> bool:
+    return e.stat == Stat.DAMAGE and e.operation == Operation.BASE
+
+
 def with_damage(stats: AttackStats, damage: dict[DamageType, float]) -> AttackStats:
     return AttackStats(
         damage=damage,
@@ -141,8 +157,10 @@ def slam_loadout(
     arcane: Arcane | None = None,
     sets: Mapping[str, ModSet] | None = None,
     exilus: Mod | None = None,
+    incarnon: Sequence[tuple[str, Effects]] = (),
 ) -> SlamLoadout:
-    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus)
+    """`incarnon`: Incarnon Form and perk entries (`melee_incarnon.form_entries`)."""
+    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     # Initial Combo and efficiency: unconditional, melee-kill stacks at max (G78).
     b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=MELEE_KILLS)
     combo, slam = rules.combo, rules.heavy_slam

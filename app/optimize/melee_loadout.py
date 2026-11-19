@@ -106,11 +106,13 @@ def melee_loadout(
     *,
     combo: float,
     arcanes: MeleeArcaneRules | None = None,
+    incarnon: Sequence[tuple[str, Effects]] = (),
 ) -> MeleeLoadout:
     """`sets`: every mod set of `mods` by uniqueName; `exilus`: the mod in the exilus slot;
     `combo`: the combo multiplier (the max for normal attacks, `MeleeRules.combo`);
-    `arcanes`: the melee arcane rules (needed by Doughty, Careen and Influence)."""
-    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus)
+    `arcanes`: the melee arcane rules (needed by Doughty, Careen and Influence);
+    `incarnon`: Incarnon Form and perk entries (`melee_incarnon.form_entries`)."""
+    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     stats = AttackStats(
         damage=weapon.damage,
         critical_chance=weapon.critical_chance,
@@ -152,12 +154,15 @@ def melee_entries(
     arcane: Arcane | None,
     sets: Mapping[str, ModSet] | None,
     exilus: Mod | None,
+    incarnon: Sequence[tuple[str, Effects]] = (),
 ) -> list[tuple[str, Effects]]:
-    """Checked entries in slot order: mods, exilus, arcane, set bonuses (gun build rules)."""
+    """Checked entries in slot order: mods, exilus, Incarnon entries, arcane, set bonuses
+    (gun build rules)."""
     check(weapon, mods, bonus, arcane, exilus)
     mods = [*mods, *([exilus] if exilus else [])]
     return (
         [(m.name, m.effects) for m in mods]
+        + list(incarnon)
         + ([(arcane.name, arcane.effects)] if arcane else [])
         + set_entries(mods, sets or {})
     )

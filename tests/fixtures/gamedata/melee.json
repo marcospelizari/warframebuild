@@ -13,6 +13,7 @@
    "puncture": 24.6,
    "slash": 114.8
   },
+  "evolutions": null,
   "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 656.0,
@@ -118,6 +119,290 @@
    "puncture": 31.500002,
    "slash": 147.0
   },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "met": {},
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 10.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "partial",
+      "unparsed": [
+       "With Overshields: +80% Heavy Attack Efficiency"
+      ]
+     },
+     "form": "both",
+     "name": "Guardian's Promise",
+     "text": [
+      "Increase Base Damage by +10.",
+      "With Overshields: +80% Heavy Attack Efficiency."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 10.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "partial",
+      "unparsed": [
+       "+9 Combo Count on undamaged enemies"
+      ]
+     },
+     "form": "both",
+     "name": "Wartime Nerve",
+     "text": [
+      "Increase Base Damage by +10.",
+      "+9 Combo Count on undamaged enemies.",
+      "Enemies are undamaged as long as their health and shield have not been damaged.",
+      "Damaging Overguard is not taken into account."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.4,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Orokin Reach",
+     "text": [
+      "+0.4 Range"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Resolute Force",
+     "text": [
+      "+6s Combo Duration"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Swift Break",
+     "text": [
+      "+50% Heavy Attack Wind Up Speed."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "critical_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.02,
+        "while_aiming": false
+       },
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.04,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Survivor's Edge",
+     "text": [
+      "Increase Base Critical Chance by +2%.",
+      "Increase Base Status Chance by +4%."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.1,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Elemental Excess",
+     "text": [
+      "Increase Base Status Chance by +10%."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "critical_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.04,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Absolute Valor",
+     "text": [
+      "Increase Base Critical Chance by +4%."
+     ],
+     "tier": 4
+    }
+   ]
+  },
   "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 840.0,
@@ -150,6 +435,361 @@
   "weapon_class": "Sword"
  },
  {
+  "attack_speed": 1.0833334,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "STAVES_STANCE"
+  ],
+  "critical_chance": 0.23999999,
+  "critical_multiplier": 2.5999999,
+  "damage": {
+   "impact": 158.39999,
+   "puncture": 17.6
+  },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "range",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 4.0,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "heavy_attack_efficiency",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.5,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "met": {
+    "Stalwart Oak": [
+     "With Armor over 450"
+    ],
+    "Swordsman's Flourish": [
+     "With Melee Weapon Equipped"
+    ]
+   },
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 34.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Stalwart Oak",
+     "text": [
+      "Increase Base Damage by +34.",
+      "With Armor over 450:",
+      "+30 Parry Angle",
+      "+300% Combo Count Chance while Blocking."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 30.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Swordsman's Flourish",
+     "text": [
+      "Increase Base Damage by +30.",
+      "With Melee Weapon Equipped: +100% Combo Count Chance.",
+      "Combo Count Chance bonus requires manually equipping the melee, either by holding the weapon swap key (default F) or going into a mission with only the melee weapon equipped.",
+      "Combo Count Chance bonus does not affect quickswap melee attacks."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.5,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Orokin Reach",
+     "text": [
+      "+0.5 Range"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Base Heavy Attack Efficiency set at 20%"
+      ]
+     },
+     "form": "both",
+     "name": "Overhand",
+     "text": [
+      "Base Heavy Attack Efficiency set at 20%"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Swordsman's Celerity",
+     "text": [
+      "+20% Movement Speed",
+      "Movement Speed bonus applies at all times."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "+40% chance of Slash Status on Impact Status Effect"
+      ]
+     },
+     "form": "both",
+     "name": "Flashing Bleed",
+     "text": [
+      "+40% chance of Slash Status on Impact Status Effect.",
+      "On enemies that are knocked down, Impact effects will not apply but the bleed still will."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "critical_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.06,
+        "while_aiming": false
+       },
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.06,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Subtle Force",
+     "text": [
+      "Increase Base Critical Chance by +6%.",
+      "Increase Base Status Chance by +6%."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.3,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Absolute Dominion",
+     "text": [
+      "Increase Base Status Chance by +30%."
+     ],
+     "tier": 4
+    }
+   ]
+  },
+  "exilus_polarity": null,
+  "follow_through": 0.5,
+  "heavy_slam_attack": 704.0,
+  "heavy_slam_radial_damage": 528.0,
+  "heavy_slam_radius": 7.0,
+  "incarnon": true,
+  "mastery_req": 5,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Staff/BaseStaff",
+   "/Lotus/Weapons/Tenno/Melee/Staff/PrimeBo/PrimeBoWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Staff/Staff"
+  ],
+  "name": "Bo Prime",
+  "polarities": [
+   "vazarin",
+   "madurai"
+  ],
+  "range": 3.0,
+  "riven_disposition": 1.2,
+  "slam": false,
+  "slug": "bo-prime",
+  "stance_polarity": "unairu",
+  "status_chance": 0.31999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/BoPrime.png!00_VVJGjOjj1w+oskxGmkKQyQ",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Staff/PrimeBo/PrimeBoWeapon",
+  "weapon_class": "Staff"
+ },
+ {
   "attack_speed": 1.0,
   "bonus_element": {
    "elements": [
@@ -174,6 +814,7 @@
    "impact": 102.60001,
    "slash": 87.399994
   },
+  "evolutions": null,
   "exilus_polarity": null,
   "follow_through": 0.60000002,
   "heavy_slam_attack": 950.0,
@@ -215,6 +856,7 @@
    "puncture": 12.25,
    "slash": 136.5
   },
+  "evolutions": null,
   "exilus_polarity": null,
   "follow_through": 0.69999999,
   "heavy_slam_attack": 700.0,

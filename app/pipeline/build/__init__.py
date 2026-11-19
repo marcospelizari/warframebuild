@@ -21,6 +21,7 @@ from app.pipeline.build import (
     headshot,
     incarnon,
     melee,
+    melee_incarnon,
     melee_rules,
     mods,
     rivens,
@@ -169,7 +170,8 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     )
     evolutions: dict[str, list[str]] = {}
     for p in raw_perks:
-        evolutions.setdefault(p.weapon.casefold(), []).extend(p.lines)
+        if p.tier != wiki_incarnon.FORM_TIER:
+            evolutions.setdefault(p.weapon.casefold(), []).extend(p.lines)
     melee_numbers = melee_rules.build(reference(reference_dir / melee_rules.FILE), titles)
     melee_list, melee_out = melee.build(
         records(load_json(de / "ExportWeapons_en.json"), "ExportWeapons"),
@@ -183,6 +185,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         {w.slug for w in gun_list},
         melee_numbers.heavy_slam,
     )
+    melee_list = melee_incarnon.apply(raw_perks, melee_list, overrides)
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
         reference(reference_dir / rivens.FILE), records(upgrades, "ExportUpgrades"), plus, titles

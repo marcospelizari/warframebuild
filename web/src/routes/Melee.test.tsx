@@ -23,7 +23,12 @@ const glaive: MeleeBuildsResponse = {
     {
       ...meleeBuilds.modes[1]!,
       mode: "throw",
-      recommended: { ...meleeBuilds.modes[1]!.recommended, mode: "throw" },
+      recommended: {
+        ...meleeBuilds.modes[1]!.recommended,
+        mode: "throw",
+        perks: [{ tier: 2, name: "Swordsman's Flourish" }],
+        assumptions: [{ id: "incarnon_form", text: "Always in Incarnon Form, as mid-mission" }],
+      },
     },
   ],
 };
@@ -123,7 +128,9 @@ test("a glaive has only the Throw tab and explains it", async () => {
   expect(within(attack).getAllByRole("link").map((t) => t.textContent)).toEqual(["Throw"]);
   const notes = screen.getByRole("region", { name: "How melee is calculated" });
   expect(notes).toHaveTextContent("Glaive throw: throw the glaive, then detonate it in flight");
-  expect(notes).toHaveTextContent("Incarnon form not calculated");
+  expect(notes).toHaveTextContent("Always in Incarnon Form, as mid-mission.");
+  const stats = screen.getByRole("complementary", { name: "Calculated numbers of this build" });
+  expect(stats).toHaveTextContent("INCARNON EVOLUTIONSEVO IISwordsman's Flourish");
   expect(notes).not.toHaveTextContent("polarities are unknown");
 });
 

@@ -39,7 +39,7 @@ GUNS = (
 )
 TRIMMED = ("weapons.json", "joins.json", "incarnon.json")  # filtered to GUNS
 # Melee weapons the melee tests use (G96); melee.json is filtered to these.
-MELEE = ("Glaive Prime", "Skana Prime", "Skiajati", "Tenet Exec")
+MELEE = ("Bo Prime", "Glaive Prime", "Skana Prime", "Skiajati", "Tenet Exec")
 
 
 def write(

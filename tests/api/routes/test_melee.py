@@ -206,3 +206,15 @@ def test_melee_single_target_tier_list(client: TestClient) -> None:
     modes = client.get("/api/melee/skana-prime/builds").json()["modes"]
     best = max(modes, key=lambda m: m["single_target"]["score"])
     assert rows["skana-prime"]["kill_time"] == pytest.approx(best["single_target"]["kill_time"])
+
+
+def test_incarnon_builds_state_the_form_and_list_their_evolutions(client: TestClient) -> None:
+    """G99: always in Incarnon Form, stated; the chosen perks are the weapon's, one per tier."""
+    body = client.get("/api/melee/skana-prime/builds").json()
+    for mode in body["modes"]:
+        for b in [mode["recommended"], *mode["factions"].values()]:
+            assert "incarnon_form" in [a["id"] for a in b["assumptions"]]
+            tiers = [p["tier"] for p in b["perks"]]
+            assert tiers == sorted(set(tiers)) and len(tiers) <= 3
+    glaive = client.get("/api/melee/glaive-prime/builds").json()["modes"][0]["recommended"]
+    assert glaive["assumptions"] == [] and glaive["perks"] == []

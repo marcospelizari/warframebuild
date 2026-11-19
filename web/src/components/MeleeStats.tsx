@@ -3,6 +3,8 @@ import { trim } from "@/lib/format";
 import { Capacity, ProgenitorBonus, Row } from "./ArsenalParts";
 import s from "./StatsPanel.module.css";
 
+const EVO = ["", "", "II", "III", "IV", "V"]; // game names of the Incarnon tiers
+
 /** The melee build's numbers: capacity and what the melee score is made of (G98). */
 export function MeleeStats({ build }: { build: MeleeBuild }) {
   const { crowd } = build;
@@ -11,6 +13,19 @@ export function MeleeStats({ build }: { build: MeleeBuild }) {
       {build.bonus_element && <ProgenitorBonus bonus={build.bonus_element} />}
       <Capacity forma={build.forma} />
       <div className={s.ars}>
+        {build.perks.length > 0 && (
+          <>
+            <h3>INCARNON EVOLUTIONS</h3>
+            <ul className={s.perk}>
+              {build.perks.map((p) => (
+                <li key={p.name} className={s.ar}>
+                  <span className={s.evo}>EVO {EVO[p.tier]}</span>
+                  {p.name}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <h3>CALCULATED</h3>
         <dl>
           <Row k="Kill time per enemy hit" v={`${trim(build.kill_time, 2)}s`} />

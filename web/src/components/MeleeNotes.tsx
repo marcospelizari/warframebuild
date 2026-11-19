@@ -1,10 +1,14 @@
-import type { MeleeMode } from "@/api/client";
+import type { MeleeBuild, MeleeMode } from "@/api/client";
 import s from "./ScoreStrip.module.css";
 
-type Props = { mode: MeleeMode; incarnon: boolean; polaritiesUnknown: boolean };
+type Props = {
+  mode: MeleeMode;
+  assumptions: MeleeBuild["assumptions"];
+  polaritiesUnknown: boolean;
+};
 
-/** What the melee calculation leaves out or assumes (G96, G98). */
-export function MeleeNotes({ mode, incarnon, polaritiesUnknown }: Props) {
+/** What the melee calculation leaves out or assumes (G96, G98), then the build's own (G99). */
+export function MeleeNotes({ mode, assumptions, polaritiesUnknown }: Props) {
   return (
     <section aria-labelledby="mn" className="mt-8">
       <h2 id="mn" className="m-0 mb-2 font-display text-xl font-normal">
@@ -26,7 +30,9 @@ export function MeleeNotes({ mode, incarnon, polaritiesUnknown }: Props) {
             combo. Range mods do not widen it.
           </li>
         )}
-        {incarnon && <li>Incarnon form not calculated: these builds use the normal form.</li>}
+        {assumptions.map((a) => (
+          <li key={a.id}>{a.text}.</li>
+        ))}
         {polaritiesUnknown && (
           <li>Built-in slot polarities are unknown for this weapon: forma counts assume none.</li>
         )}

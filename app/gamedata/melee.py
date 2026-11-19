@@ -7,7 +7,16 @@ from pydantic import Field
 
 from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
-from app.gamedata.models import Attack, BonusElement, Fraction, ModCategory, Model, NonNegative
+from app.gamedata.models import (
+    Attack,
+    BonusElement,
+    Effects,
+    Fraction,
+    ModCategory,
+    Model,
+    NonNegative,
+    Perk,
+)
 
 Positive = Annotated[float, Field(gt=0)]
 
@@ -29,6 +38,15 @@ class GlaiveThrow(Model):
         """Damage share at the radius (1 - the Falloff reduction)."""
         assert self.explosion.falloff is not None
         return 1 - (self.explosion.falloff.reduction or 0.0)
+
+
+class MeleeIncarnon(Model):
+    """A melee weapon's Incarnon Form and evolutions (PLAN G99): saved Incarnon_Evolutions or
+    the native weapon's page. Builds are always in the form (G99 Q3)."""
+
+    form: Effects  # EVO1 stats: the common part (+100% Melee Damage, Range, ...)
+    perks: list[Perk]  # EVO2 and up
+    met: dict[str, list[str]]  # perk name -> its conditions counted as met (G99 Q6)
 
 
 class MeleeWeapon(Model):
@@ -63,7 +81,8 @@ class MeleeWeapon(Model):
     mod_classes: list[str]  # export-plus parent chain (mod compatibility, G82)
     compatibility_tags: list[str]
     bonus_element: BonusElement | None  # Kuva / Tenet / Coda melee
-    incarnon: bool  # Incarnon form not calculated yet (G96)
+    incarnon: bool
+    evolutions: MeleeIncarnon | None  # None: not Incarnon (refresh fails on one without)
     throw: GlaiveThrow | None  # glaives (module `Class` Glaive): a throw build only
     texture_location: str | None
 

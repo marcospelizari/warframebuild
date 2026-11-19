@@ -2,6 +2,8 @@
 
 from typing import Literal
 
+from pydantic import Field
+
 from app.domain.effects import DamageType
 from app.gamedata.builds import Forma
 from app.gamedata.models import Model
@@ -16,6 +18,8 @@ class MeleeBuild(Model):
     mods: list[str]  # uniqueNames, slot order
     exilus: str | None
     arcane: str | None  # uniqueName
+    # Incarnon perk names, one per chosen EVO tier (G99)
+    perks: list[str] = Field(default_factory=list)
     score: float  # 1 / melee score (higher is better)
     status: Literal["optimal", "best_found"]
     evaluations: int

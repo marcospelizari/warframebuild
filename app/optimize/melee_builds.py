@@ -4,7 +4,8 @@ Modes: `normal` for every weapon but glaives, `slam` beside it for slam-oriented
 `throw` for glaives only. Each mode: Recommended (every enemy, no faction mods), one build
 per faction and Single-target (Recommended without Galvanized kill stacks, G100). Pool:
 fitting, fully modelled melee mods (a faction's damage mod only in that faction's build),
-exilus, melee arcanes; no Incarnon perks, no stance. Builds over capacity with any forma
+exilus, melee arcanes; Incarnon weapons always in form, one perk per EVO tier
+(`melee_incarnon`, G99); no stance. Builds over capacity with any forma
 score 0 (never chosen). Capacity = 2 x max rank; unknown slot polarities are solved as none
 and flagged.
 
@@ -21,11 +22,12 @@ from app.domain.polarity import Layout, capacity, solve
 from app.gamedata import melee_builds as stored_melee
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import MeleeWeapon
-from app.gamedata.models import Arcane, Mod
+from app.gamedata.models import Arcane, Mod, Perk
 from app.gamedata.store import GameData
 from app.optimize import forma
 from app.optimize.combat import Combat, Horizon
 from app.optimize.melee_combat import melee_combat
+from app.optimize.melee_incarnon import form_entries, perk_options
 from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
 from app.optimize.melee_slam import SlamLoadout, slam_combat, slam_loadout
 from app.optimize.melee_throw import ThrowLoadout, throw_combat, throw_loadout
@@ -90,6 +92,7 @@ def stored(found: MeleeBuilds) -> stored_melee.MeleeWeaponBuilds:
             mods=[m.unique_name for m in r.mods],
             exilus=r.exilus.unique_name if r.exilus else None,
             arcane=arcane.unique_name if arcane else None,
+            perks=[p.name for p in r.picks[1:] if isinstance(p, Perk)],
             score=rounded(r.score),
             status=r.status,
             evaluations=r.evaluations,
@@ -167,7 +170,7 @@ def run(data: GameData, weapon: MeleeWeapon, task: MeleeSearch, budget: int) -> 
         return objective(build_loadout(data, weapon, task.mode, regular, exilus, picks, task.bonus))
 
     mods = combat_mods(data, weapon, task.faction)
-    found = search(mods, score, budget, [arcane_options(data, weapon)])
+    found = search(mods, score, budget, [arcane_options(data, weapon), *perk_options(weapon)])
     return MeleeBuild(
         task, found, melee_forma(weapon, found.mods, found.exilus), weapon.polarities is None
     )
@@ -182,13 +185,14 @@ def build_loadout(
     picks: Sequence[Option],
     bonus: DamageType | None = None,
 ) -> MeleeShooter:
-    """The loadout of a searched build; the one choice slot is the arcane."""
+    """The loadout of a searched build; choice slots: the arcane, then one perk per EVO tier."""
     arcane = picks[0] if picks and isinstance(picks[0], Arcane) else None
+    form = form_entries(weapon, [p for p in picks[1:] if isinstance(p, Perk)])
     rules, sets = data.melee_rules, data.set_by_id
     if mode == "throw":
-        return throw_loadout(weapon, mods, rules, bonus, arcane, sets, exilus)
+        return throw_loadout(weapon, mods, rules, bonus, arcane, sets, exilus, form)
     if mode == "slam":
-        return slam_loadout(weapon, mods, rules, bonus, arcane, sets, exilus)
+        return slam_loadout(weapon, mods, rules, bonus, arcane, sets, exilus, form)
     return melee_loadout(
         weapon,
         mods,
@@ -198,6 +202,7 @@ def build_loadout(
         exilus,
         combo=rules.combo.max_multiplier,
         arcanes=rules.arcanes,
+        incarnon=form,
     )
 
 

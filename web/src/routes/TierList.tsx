@@ -99,7 +99,7 @@ function Bands({ list, guns, only, melee }: BandsProps) {
                   </span>
                   {g.capped && <span className={s.mark}>10 s limit</span>}
                   {g.partial && (
-                    <span className={s.mark}>{melee ? "Incarnon not calculated" : "May be stronger"}</span>
+                    <span className={s.mark}>{melee ? "Incarnon partly calculated" : "May be stronger"}</span>
                   )}
                 </GunTile>
               </li>
@@ -258,8 +258,11 @@ export function TierListPage({ category }: { category: string }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className={s.mark}>Incarnon not calculated</dt>
-                  <dd>ranked in its normal form; the Incarnon form may be stronger</dd>
+                  <dt className={s.mark}>Incarnon partly calculated</dt>
+                  <dd>
+                    ranked in Incarnon Form with its evolutions; the form's own mechanics
+                    (spectral blades, fields, finishers) are not counted yet and may make it stronger
+                  </dd>
                 </div>
               </>
             ) : (

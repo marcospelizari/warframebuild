@@ -4,7 +4,7 @@ no /calc. Fields are only added."""
 from typing import Literal
 
 from app.api.schemas.base import ApiModel
-from app.api.schemas.build import ArcaneRef, BonusElement, Combat, Slot
+from app.api.schemas.build import ArcaneRef, Assumption, BonusElement, Combat, Slot
 from app.api.schemas.lists import ArcaneItem, ModItem
 from app.api.schemas.tiers import TierBuild
 from app.gamedata.builds import Forma
@@ -16,7 +16,7 @@ class MeleeItem(ApiModel):
     name: str
     weapon_type: str  # wiki class: Sword, Polearm, Glaive, ...
     modes: list[MeleeMode]  # modes with builds, in tab order
-    incarnon: bool  # Incarnon form not calculated (G96)
+    incarnon: bool  # in Incarnon Form; its weapon-specific mechanics not calculated yet (G99)
     progenitor: bool  # Kuva/Tenet/Coda bonus element
     mastery: int
     image: str | None  # /img URL; None when the icon is not cached
@@ -41,6 +41,11 @@ class Crowd(ApiModel):
     radius: float | None  # m: the slam's or the glaive explosion's radius
 
 
+class MeleePerk(ApiModel):
+    tier: int  # EVO tier, 2 and up
+    name: str
+
+
 class MeleeBuild(ApiModel):
     """A stored melee build, re-scored by the melee code for its kills and crowd."""
 
@@ -54,10 +59,12 @@ class MeleeBuild(ApiModel):
     slots: list[Slot]
     exilus: Slot | None
     arcane: ArcaneRef | None
+    perks: list[MeleePerk]  # chosen Incarnon evolutions, EVO tier order (G99)
     bonus_element: BonusElement | None
     combo: float  # normal: combo multiplier per-combo effects count at; slam, throw: each hit's
     crowd: Crowd
     combat: Combat  # one target: kill time per enemy
+    assumptions: list[Assumption]  # what this build's numbers take for granted (G99)
 
 
 class MeleeModeBuilds(ApiModel):
@@ -75,7 +82,7 @@ class MeleeBuildsResponse(ApiModel):
     release: str
     dataset_hash: str
     weapon: MeleeRef
-    incarnon: bool  # Incarnon form not calculated
+    incarnon: bool  # in Incarnon Form; its weapon-specific mechanics not calculated yet (G99)
     polarities_unknown: bool  # built-in slot polarities unknown: forma solved as none
     modes: list[MeleeModeBuilds]  # tab order: normal, slam / throw
     mods: list[ModItem]  # every mod in these builds
@@ -86,7 +93,7 @@ class MeleeTierRow(ApiModel):
     slug: str  # name and picture come from /api/melee
     mode: MeleeMode  # the mode with the best build of the list's kind
     kill_time: float  # s per enemy hit: that build's 1 / score
-    partial: bool  # Incarnon form not calculated: may rank higher
+    partial: bool  # Incarnon form mechanics not all calculated: may rank higher
 
 
 class MeleeTier(ApiModel):

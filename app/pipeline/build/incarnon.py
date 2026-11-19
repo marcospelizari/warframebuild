@@ -11,7 +11,7 @@ from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import DataGap, RefreshError
-from app.pipeline.sources.wiki_incarnon import RawPerk
+from app.pipeline.sources.wiki_incarnon import FORM_TIER, RawPerk
 
 FILE = "main_attack.json"
 
@@ -24,7 +24,7 @@ def build(
     perks: dict[str, list[Perk]] = defaultdict(list)
     for r in raw:
         gun = by_name.get(r.weapon.casefold())
-        if gun is None:
+        if gun is None or r.tier == FORM_TIER:
             continue
         parsed, form = parse_perk(r.lines, r.notes)
         text = r.lines + r.notes

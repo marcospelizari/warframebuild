@@ -127,6 +127,7 @@ def _weapon(
             compatibility_tags=known(tags[uid], d["name"]),
             bonus_element=bonus,
             incarnon=incarnon,
+            evolutions=None,  # melee_incarnon.apply
             throw=row.throw,
             texture_location=texture,
         )

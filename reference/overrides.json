@@ -20,6 +20,31 @@
       ],
       "verified": "2026-11-17"
     },
+    "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon#Incarnon Form": {
+      "effects": [
+        {
+          "stat": "range",
+          "value": 3.0,
+          "operation": "add"
+        },
+        {
+          "stat": "fire_rate",
+          "value": 0.65,
+          "operation": "multiply"
+        }
+      ],
+      "support": "partial",
+      "unparsed": [
+        "+100% of Impact Damage converted to Puncture Damage"
+      ],
+      "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. Impact to Puncture conversion not modelled yet (PLAN G99)",
+      "text": [
+        "+3 Range",
+        "-35% Max Melee Attack Speed",
+        "+100% of Impact Damage converted to Puncture Damage"
+      ],
+      "verified": "2026-11-19"
+    },
     "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Devouring Attrition": {
       "effects": [
         {

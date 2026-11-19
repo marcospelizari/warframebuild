@@ -108,7 +108,7 @@ export function MeleePage({ slug, faction, mode, item }: Props) {
       </div>
       <MeleeNotes
         mode={current}
-        incarnon={data.incarnon}
+        assumptions={build.assumptions}
         polaritiesUnknown={data.polarities_unknown}
       />
     </main>

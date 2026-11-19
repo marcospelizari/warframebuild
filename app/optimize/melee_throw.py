@@ -150,10 +150,12 @@ def throw_loadout(
     arcane: Arcane | None = None,
     sets: Mapping[str, ModSet] | None = None,
     exilus: Mod | None = None,
+    incarnon: Sequence[tuple[str, Effects]] = (),
 ) -> ThrowLoadout:
+    """`incarnon`: Incarnon Form and perk entries (`melee_incarnon.form_entries`)."""
     g = glaive(weapon)
     assert g.throw.fire_rate is not None
-    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus)
+    entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     # Attack speed, Initial Combo and efficiency: unconditional, melee-kill stacks at max (G78).
     b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=MELEE_KILLS)
     combo = rules.combo

@@ -218,6 +218,7 @@ export const meleeBuild = (mode: MeleeBuild["mode"], faction: string | null, kil
   slots: build.slots,
   exilus: null,
   arcane: build.arcane ?? null,
+  perks: [],
   bonus_element: null,
   combo: mode === "normal" ? 12 : 3.5,
   crowd:
@@ -225,6 +226,7 @@ export const meleeBuild = (mode: MeleeBuild["mode"], faction: string | null, kil
       ? { enemies: 2.5, share: 1.8, reach: 3.2, radius: null }
       : { enemies: 6, share: 6, reach: null, radius: 6 },
   combat: build.combat,
+  assumptions: [],
 });
 
 const meleeMode = (mode: MeleeBuild["mode"], killTime: number) => ({
