@@ -295,15 +295,34 @@ def test_override_replaces_parsed_effects(paths: Paths) -> None:
                 "note": "test",
                 "text": VENDETTA_TEXT,
                 "effects": [
-                    {"stat": "multishot", "value": 1.8, "trigger": "on_kill", "duration_s": 15}
+                    {
+                        "stat": "multishot",
+                        "value": 1.8,
+                        "when": {"trigger": "on_kill", "duration_s": 15},
+                    }
                 ],
             }
         },
     )
     arcane = next(a for a in build(paths.raw, paths.reference).arcanes if a.unique_name == uid)
     assert arcane.effects.support == Support.FULL and arcane.effects.unparsed == []
-    assert arcane.effects.effects[0].trigger == Trigger.ON_KILL
+    assert arcane.effects.effects[0].when.trigger == Trigger.ON_KILL
     assert arcane.effects.note == "test"
+
+
+def test_override_turns_kill_stacks_off_in_single_target(paths: Paths) -> None:
+    """G100: `single_target: false` flags the entry's kill-triggered effects only."""
+    effects: list[dict[str, Any]] = [
+        {"stat": "multishot", "value": 1.2, "when": {"trigger": "on_kill"}},
+        {"stat": "damage", "value": 0.3},
+    ]
+    entry = {"verified": "2026-11-19", "text": VENDETTA_TEXT, "single_target": False}
+    _override(paths, {VENDETTA: {**entry, "effects": effects}})
+    arcane = next(a for a in build(paths.raw, paths.reference).arcanes if a.unique_name == VENDETTA)
+    assert [e.when.single_target for e in arcane.effects.effects] == [False, True]
+    _override(paths, {VENDETTA: {**entry, "effects": effects[1:]}})
+    with pytest.raises(RefreshError, match="no kill-triggered effect"):
+        build(paths.raw, paths.reference)
 
 
 def test_override_with_changed_text_is_switched_off(paths: Paths) -> None:
@@ -314,7 +333,7 @@ def test_override_with_changed_text_is_switched_off(paths: Paths) -> None:
             VENDETTA: {
                 "name": "Shotgun Vendetta",
                 "verified": "2026-11-08",
-                "effects": [{"stat": "multishot", "value": 1.2, "trigger": "on_kill"}],
+                "effects": [{"stat": "multishot", "value": 1.2, "when": {"trigger": "on_kill"}}],
                 "text": ["+120% Multishot on kill (old text)"],
             }
         },
@@ -576,7 +595,7 @@ def test_incarnon_perks_join_guns(paths: Paths) -> None:
 def test_laetum_non_crit_perks_carry_their_conditions(paths: Paths) -> None:
     data = build(paths.raw, paths.reference)
     laetum = next(i for i in data.incarnon if i.name == "Laetum")
-    triggers = {p.name: p.effects.effects[0].trigger for p in laetum.perks if p.tier == 5}
+    triggers = {p.name: p.effects.effects[0].when.trigger for p in laetum.perks if p.tier == 5}
     assert triggers == {
         "Devouring Attrition": Trigger.ON_NONCRIT,
         "Overwhelming Attrition": Trigger.ON_NONCRIT_NO_STATUS,

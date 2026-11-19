@@ -14,8 +14,8 @@ from app.domain.effects import Effect, Operation, Stat
 
 def value_for(effect: Effect, weapon_type: str, stacks: int = 1) -> float:
     """The effect's value on this weapon class ("x2 for Bows") at `stacks` stacks."""
-    if not 1 <= stacks <= effect.max_stacks:
-        raise ValueError(f"{effect.stat}: {stacks} stacks, max {effect.max_stacks}")
+    if not 1 <= stacks <= effect.per.max_stacks:
+        raise ValueError(f"{effect.stat}: {stacks} stacks, max {effect.per.max_stacks}")
     return effect.class_values.get(weapon_type, effect.value) * stacks
 
 

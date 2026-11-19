@@ -4,7 +4,7 @@ Recommended search and scoring run unchanged on it."""
 from dataclasses import replace
 from typing import Protocol
 
-from app.domain.conditions import single_target_drops
+from app.domain.conditions import single_target_kept
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 
@@ -12,7 +12,8 @@ _cache: dict[int, tuple[GameData, GameData]] = {}
 
 
 def single_target(data: GameData) -> GameData:
-    """`data` with every Galvanized mod's kill-triggered effects removed; kept per data."""
+    """`data` without the effects flagged off in a Single-target fight (Galvanized kill
+    stacks, `When.single_target`); kept per data."""
     hit = _cache.get(id(data))
     if hit is not None and hit[0] is data:
         return hit[1]
@@ -25,7 +26,7 @@ def single_target(data: GameData) -> GameData:
 
 
 def _stripped(m: Mod) -> Mod:
-    kept = [e for e in m.effects.effects if not single_target_drops(m.name, e)]
+    kept = [e for e in m.effects.effects if single_target_kept(e)]
     if len(kept) == len(m.effects.effects):
         return m
     return m.model_copy(update={"effects": m.effects.model_copy(update={"effects": kept})})

@@ -11,9 +11,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
 from app.domain import crit, headshot
+from app.domain.conditions import FightState, applies
 from app.domain.damage import composition, element_bonuses, scaled
 from app.domain.direct_bonus import DirectBonus, damage_factor
-from app.domain.effects import DamageType, Effect, Faction, Operation, Stat, Trigger
+from app.domain.effects import DamageType, Effect, Faction, Operation, Stat, Trigger, When
 from app.domain.elements import Part
 from app.domain.headshot import Head
 from app.domain.stats import modded
@@ -31,12 +32,12 @@ class AttackStats:
 
 
 @dataclass(frozen=True)
-class Frozen:
-    """Bonus against a target at `stacks` or more Cold stacks (Melee Careen, Melee_Careen:46-47)."""
+class TargetBonus:
+    """Bonus only against a target in the state `when` asks (Melee Careen's frozen targets)."""
 
     factor: float  # damage factor
     critical_damage: float  # added to the critical multiplier
-    stacks: float
+    when: When
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,7 @@ class ModdedHit:
     stack_cap_bonus: dict[DamageType, int] = field(default_factory=dict)  # +N max stacks
     blast_radius: float = 0.0  # summed AoE radius bonus (Firestorm +0.44)
     faction_hits: int = 1  # times the faction factor scales the hit (spread damage: 2)
-    frozen: Frozen | None = None  # bonus against frozen targets (timeline)
+    target: TargetBonus | None = None  # bonus against some targets (timeline)
     cinematic: bool = False  # no armor, no type modifier (Finisher damage, Damage:363)
 
     @property
@@ -108,12 +109,12 @@ class ModdedHit:
             damage_add=damage_add,
         )
 
-    def frozen_bonus(self, cold_stacks: float) -> tuple[float, float]:
+    def target_bonus(self, cold_stacks: float) -> tuple[float, float]:
         """(critical multiplier added, damage factor) at `cold_stacks` on the target."""
-        f = self.frozen
-        if f is None or cold_stacks < f.stacks - 1e-9:
+        b = self.target
+        if b is None or not applies(b.when, FightState(cold_stacks=cold_stacks)):
             return 0.0, 1.0
-        return f.critical_damage, f.factor
+        return b.critical_damage, b.factor
 
     def crit_chance(self, head: Head | None = None, *, flat: bool = False) -> float:
         """Weak-point crit chance counts only on a weak point hit above 1x."""
@@ -170,9 +171,14 @@ def modded_hit(
     bonuses: Sequence[Bonus],
     bonus_element: tuple[DamageType, float] | None = None,
 ) -> ModdedHit:
-    """An `on_noncrit` damage bonus (value = its expected factor) scales non-crits only."""
-    noncrit = [v for e, v in bonuses if e.trigger == Trigger.ON_NONCRIT and e.stat == Stat.DAMAGE]
-    bonuses = [(e, v) for e, v in bonuses if e.trigger != Trigger.ON_NONCRIT]
+    """An `on_noncrit` damage bonus (value = its expected factor) scales non-crits only;
+    `Effect.after_hit` bonuses are left to the caller."""
+    noncrit = [
+        v for e, v in bonuses if e.when.trigger == Trigger.ON_NONCRIT and e.stat == Stat.DAMAGE
+    ]
+    bonuses = [
+        (e, v) for e, v in bonuses if e.when.trigger != Trigger.ON_NONCRIT and not e.after_hit
+    ]
     elements: list[Part] = []
     physical: dict[DamageType, float] = {}
     for e, v in bonuses:

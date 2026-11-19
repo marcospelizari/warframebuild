@@ -1,5 +1,4 @@
-from app.domain.conditions import ANY_KILL
-from app.domain.effects import Stat, Trigger
+from app.domain.effects import KILL_TRIGGERS, Stat, Trigger
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
@@ -34,13 +33,13 @@ def test_galvanized_kill_effects_are_removed_and_nothing_else(gamedata: GameData
         if not before.name.startswith("Galvanized "):
             assert after is before
             continue
-        kept = [e for e in before.effects.effects if e.trigger not in ANY_KILL]
+        kept = [e for e in before.effects.effects if e.when.trigger not in KILL_TRIGGERS]
         assert after.effects.effects == kept
         assert after.model_copy(update={"effects": before.effects}) == before
     chamber = _mod(single, "Galvanized Chamber").effects.effects
-    assert [(e.stat, e.trigger) for e in chamber] == [(Stat.MULTISHOT, Trigger.ALWAYS)]
+    assert [(e.stat, e.when.trigger) for e in chamber] == [(Stat.MULTISHOT, Trigger.ALWAYS)]
     fury = _mod(single, "Berserker Fury")
-    assert any(e.trigger == Trigger.ON_MELEE_KILL for e in fury.effects.effects)
+    assert any(e.when.trigger == Trigger.ON_MELEE_KILL for e in fury.effects.effects)
     assert single.arcanes is gamedata.arcanes and single.incarnon is gamedata.incarnon
 
 

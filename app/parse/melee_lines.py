@@ -1,10 +1,11 @@
 """Melee stat lines (PLAN G96): counts (Range, Initial Combo), heavy-attack doubling, values
 per combo multiplier (Blood Rush, Weeping Wounds), Slam damage, Heavy Attack Efficiency and
-Condition Overload. Anchored patterns, one short line each (S5)."""
+Condition Overload. Anchored patterns, one short line each (S5). Melee Doughty and Melee
+Careen come from reference/overrides.json."""
 
 import re
 
-from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat, Trigger
+from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Per, Stat, Trigger, When
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
 _COUNTS = {"range": Stat.RANGE, "initial combo": Stat.INITIAL_COMBO}
@@ -35,12 +36,6 @@ _PER_STATUS_TYPE = re.compile(
 )
 # Melee arcanes (G97). Melee Duplicate (under "On Base Critical Hits:").
 _EXTRA_HIT = re.compile(rf"{_NUM}% chance for your attack to strike a second time\.?", re.I)
-# Melee Doughty: "+1.0x Critical Damage for every 10% Puncture Status chance".
-_PER_STATUS_CRIT = re.compile(
-    rf"Gain {_NUM}x Critical Damage for every (?P<step>\d{{1,3}})% (?P<type>[A-Za-z]{{3,12}}) "
-    r"Status chance on your Melee Weapon\.?",
-    re.IGNORECASE,
-)
 # Melee Influence (under "On Melee Electricity Status:"); "Cannot refresh while active." is
 # part of the stat (`STATUS_SPREAD`).
 _SPREAD = re.compile(
@@ -70,12 +65,12 @@ _NEXT_HEAVY = re.compile(
 _CHANCES = {"critical chance": Stat.CRITICAL_CHANCE, "status chance": Stat.STATUS_CHANCE}
 
 
-def melee_effects(
-    line: str, trigger: Trigger, trigger_damage_type: DamageType | None = None
-) -> list[Effect] | None:
-    """Effects of a melee-only line; None when the line is not one of these."""
-    if (arcane := _arcane_effects(line, trigger, trigger_damage_type)) is not None:
+def melee_effects(line: str, when: When) -> list[Effect] | None:
+    """Effects of a melee-only line under the group's condition `when`; None when the line is
+    not one of these."""
+    if (arcane := _arcane_effects(line, when)) is not None:
         return arcane
+    when = When(trigger=when.trigger)  # these lines keep no status type
     if m := _COUNT.fullmatch(line):
         stat = _COUNTS[m["stat"].lower()]
         return [
@@ -83,9 +78,8 @@ def melee_effects(
                 stat=stat,
                 value=float(m["value"]),
                 operation=Operation.ADD,
-                trigger=trigger,
-                duration_s=float(m["dur"]) if m["dur"] else None,
-                max_stacks=int(m["stacks"]) if m["stacks"] else 1,
+                when=_timed(when, duration_s=float(m["dur"]) if m["dur"] else None),
+                per=Per(max_stacks=int(m["stacks"]) if m["stacks"] else 1),
             )
         ]
     if m := _HEAVY_X2.fullmatch(line):
@@ -95,21 +89,21 @@ def melee_effects(
                 stat=Stat.CRITICAL_CHANCE,
                 value=value,
                 class_values={HEAVY_ATTACK: 2 * value},
-                trigger=trigger,
+                when=when,
             )
         ]
     if m := _PER_COMBO.fullmatch(line):
         stat = _CHANCES[m["stat"].lower()]
-        return [Effect(stat=stat, value=_pct(m["value"]), per_combo=True, trigger=trigger)]
+        return [Effect(stat=stat, value=_pct(m["value"]), per=Per(combo=True), when=when)]
     if m := _SLAM.fullmatch(line):
-        return [Effect(stat=Stat.SLAM_DAMAGE, value=_pct(m["value"]), trigger=trigger)]
+        return [Effect(stat=Stat.SLAM_DAMAGE, value=_pct(m["value"]), when=when)]
     if m := _EFFICIENCY.fullmatch(line):
         return [
             Effect(
                 stat=Stat.HEAVY_ATTACK_EFFICIENCY,
                 value=_pct(m["value"]),
                 operation=Operation.ADD,
-                trigger=trigger,
+                when=when,
             )
         ]
     if m := _PER_STATUS_TYPE.fullmatch(line):
@@ -117,41 +111,31 @@ def melee_effects(
             Effect(
                 stat=Stat.DIRECT_DAMAGE,
                 value=_pct(m["value"]),
-                per_status_type=True,
-                trigger=trigger,
+                per=Per(status_type=True),
+                when=when,
             )
         ]
     return None
 
 
-def _arcane_effects(
-    line: str, trigger: Trigger, trigger_damage_type: DamageType | None
-) -> list[Effect] | None:
+def _timed(when: When, **update: float | None) -> When:
+    """`when` with a line's own timing, validated."""
+    return When.model_validate({**when.model_dump(), **update})
+
+
+def _arcane_effects(line: str, when: When) -> list[Effect] | None:
     if _NO_REFRESH.fullmatch(line) or _OVERSHIELDS.fullmatch(line):
         return []  # riders of the spread and shield effects below
+    bare = When(trigger=when.trigger)  # Influence alone keeps the status type
     if m := _EXTRA_HIT.fullmatch(line):
-        return [Effect(stat=Stat.EXTRA_HIT, value=_pct(m["value"]), trigger=trigger)]
-    if (m := _PER_STATUS_CRIT.fullmatch(line)) and (kind := _type(m["type"])):
-        per = round(float(m["value"]) / _pct(m["step"]), 6)  # per 1.0 status chance
-        return [
-            Effect(
-                stat=Stat.CRITICAL_DAMAGE_PER_STATUS,
-                value=per,
-                operation=Operation.ADD,
-                damage_type=kind,
-                trigger=trigger,
-            )
-        ]
+        return [Effect(stat=Stat.EXTRA_HIT, value=_pct(m["value"]), when=bare)]
     if m := _SPREAD.fullmatch(line):
         return [
             Effect(
                 stat=Stat.STATUS_SPREAD,
                 value=float(m["radius"]),
                 operation=Operation.ADD,
-                chance=_pct(m["value"]),
-                duration_s=float(m["dur"]),
-                trigger=trigger,
-                trigger_damage_type=trigger_damage_type,
+                when=_timed(when, chance=_pct(m["value"]), duration_s=float(m["dur"])),
             )
         ]
     if (m := _STRIKE_ELEMENT.fullmatch(line)) and (kind := _type(m["type"])):
@@ -161,9 +145,8 @@ def _arcane_effects(
                 stat=Stat.ELEMENT,
                 value=value,
                 damage_type=kind,
-                trigger=trigger,
-                duration_s=float(m["dur"]),
-                max_stacks=max(1, round(_pct(m["cap"]) / value)),
+                when=_timed(bare, duration_s=float(m["dur"])),
+                per=Per(max_stacks=max(1, round(_pct(m["cap"]) / value))),
             )
         ]
     if m := _PER_SHIELDS.fullmatch(line):
@@ -172,8 +155,8 @@ def _arcane_effects(
             Effect(
                 stat=Stat.DAMAGE,
                 value=value,
-                trigger=Trigger.WARFRAME_SHIELDS,
-                max_stacks=max(1, round(_pct(m["cap"]) / value)),
+                when=When(trigger=Trigger.WARFRAME_SHIELDS),
+                per=Per(max_stacks=max(1, round(_pct(m["cap"]) / value))),
             )
         ]
     if m := _NEXT_HEAVY.fullmatch(line):
@@ -182,8 +165,8 @@ def _arcane_effects(
             Effect(
                 stat=Stat.CRITICAL_CHANCE,
                 value=value,
-                trigger=Trigger.NEXT_HEAVY_ATTACK,
-                max_stacks=max(1, round(_pct(m["cap"]) / value)),
+                when=When(trigger=Trigger.NEXT_HEAVY_ATTACK),
+                per=Per(max_stacks=max(1, round(_pct(m["cap"]) / value))),
             )
         ]
     return None

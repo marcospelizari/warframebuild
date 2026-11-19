@@ -31,9 +31,6 @@ class GlaiveThrowRules(Model):
 
 
 class MeleeArcaneRules(Model):
-    doughty_cap: Positive  # most critical multiplier Melee Doughty adds
-    doughty_decimals: Annotated[int, Field(ge=0)]  # its bonus is rounded to these
-    frozen_stacks: Positive  # Cold stacks of a frozen target (Melee Careen)
     spread_types: list[DamageType]  # statuses Melee Influence spreads
     spread_faction_hits: Annotated[int, Field(ge=1)]  # faction factor on spread damage
 

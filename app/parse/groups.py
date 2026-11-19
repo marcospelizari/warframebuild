@@ -92,9 +92,9 @@ def sentences(line: str) -> list[str]:
 def spread_timing(effects: list[Effect], lines: list[str]) -> list[Effect]:
     """In a triggered group, one line may carry the duration/stacks for all of them
     (Split Flights: "+100% Multishot" then "-180% Accuracy for 2s. Stacks up to 4x.")."""
-    if not effects or effects[0].trigger == Trigger.ALWAYS:
+    if not effects or effects[0].when.trigger == Trigger.ALWAYS:
         return effects
-    durations = {e.duration_s for e in effects if e.duration_s}
+    durations = {e.when.duration_s for e in effects if e.when.duration_s}
     text = " ".join(lines)
     dur_m = re.search(r" for (\d{1,3}(?:\.\d{1,2})?)s\b", text)
     stack_m = STACKS.search(text)
@@ -103,11 +103,11 @@ def spread_timing(effects: list[Effect], lines: list[str]) -> list[Effect]:
     out = []
     for e in effects:
         update: dict[str, object] = {}
-        if e.duration_s is None and duration is not None:
-            update["duration_s"] = duration
+        if e.when.duration_s is None and duration is not None:
+            update["when"] = e.when.model_copy(update={"duration_s": duration})
         # A cap in % ("Stacks up to 480%") depends on each effect's own value.
         stacks = stack_count(stack_m, e.value) if stack_m else None
-        if e.max_stacks == 1 and stacks:
-            update["max_stacks"] = stacks
+        if e.per.max_stacks == 1 and stacks:
+            update["per"] = e.per.model_copy(update={"max_stacks": stacks})
         out.append(e.model_copy(update=update) if update else e)
     return out

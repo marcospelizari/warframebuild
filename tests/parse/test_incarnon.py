@@ -17,7 +17,7 @@ def test_base_stat_lines() -> None:
 def test_known_condition_keeps_trigger_and_timing() -> None:
     parsed, _ = parse_perk(["On Kill: Increase Base Damage by +6 for 8 seconds."], [])
     (effect,) = parsed.effects
-    assert (effect.trigger, effect.duration_s) == (Trigger.ON_KILL, 8.0)
+    assert (effect.when.trigger, effect.when.duration_s) == (Trigger.ON_KILL, 8.0)
 
 
 def test_unknown_condition_is_not_modelled() -> None:
@@ -45,7 +45,7 @@ def test_melee_conditions_counted_as_met() -> None:
     lines = ["Increase Base Damage by +150.", "With Armor Over 450: +70% Heavy Attack Efficiency."]
     melee, _ = parse_perk(lines, [], melee=True)
     assert melee.support == Support.FULL
-    assert [(e.stat, e.trigger) for e in melee.effects] == [
+    assert [(e.stat, e.when.trigger) for e in melee.effects] == [
         (Stat.DAMAGE, Trigger.ALWAYS),
         (Stat.HEAVY_ATTACK_EFFICIENCY, Trigger.ALWAYS),
     ]

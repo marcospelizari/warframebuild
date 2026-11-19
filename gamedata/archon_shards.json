@@ -6,21 +6,30 @@
    {
     "at_cap": null,
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": null,
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "stacking_multiply",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "status_chance",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 0.25,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": null,
     "per_shard": null,
@@ -35,21 +44,30 @@
    {
     "at_cap": null,
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": null,
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "stacking_multiply",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "critical_chance",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 0.25,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": null,
     "per_shard": null,
@@ -66,21 +84,30 @@
    {
     "at_cap": null,
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": "toxin",
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "stacking_multiply",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "status_damage",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 0.3,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": null,
     "per_shard": null,
@@ -96,21 +123,30 @@
    {
     "at_cap": null,
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": "corrosive",
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "add",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "status_stack_cap",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 2.0,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": null,
     "per_shard": null,
@@ -128,21 +164,30 @@
    {
     "at_cap": "Topaz: +1% critical chance per kill on an enemy with Heat, counted at its cap",
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": null,
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "stacking_multiply",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "critical_chance",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 0.5,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": "heat",
     "per_shard": null,
@@ -159,21 +204,30 @@
    {
     "at_cap": null,
     "effect": {
-     "chance": 1.0,
      "class_values": {},
      "damage_type": "electricity",
-     "duration_s": null,
      "faction": null,
      "fire_rate_boost": null,
-     "max_stacks": 1,
      "operation": "stacking_multiply",
-     "per_combo": false,
-     "per_status_type": false,
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
      "stat": "element",
-     "trigger": "always",
-     "trigger_damage_type": null,
      "value": 0.3,
-     "while_aiming": false
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
     },
     "needs_status": null,
     "per_shard": {

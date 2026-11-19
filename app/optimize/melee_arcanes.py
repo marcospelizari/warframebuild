@@ -4,10 +4,9 @@
   status and crit tier, the weapon's forced procs included (Melee_Duplicate:2, :28-32); only
   tier-1 crits trigger it (the page's best crit chance formula, :34-35, holds only so).
   Expected value: hits x (1 + value x chance of a tier-1 crit).
-- Melee Doughty: + round(Puncture share of the modded damage x modded status chance x value
-  per 1.0 chance), capped, added to the critical multiplier (Melee_Doughty:33-39).
-- Melee Careen: damage factor and critical multiplier against frozen targets, from the Cold
-  stacks the timeline tracks (`ModdedHit.frozen`).
+- `Effect.after_hit` effects (overrides.json: Melee Doughty, Melee Careen): a critical
+  multiplier per the modded hit's status chance of one type (`per.status_chance`), and
+  bonuses only against some targets (`when.target_cold_stacks`), which the timeline checks.
 - Melee Influence: `spread_hits`.
 """
 
@@ -15,8 +14,8 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
-from app.domain.effects import DamageType, Effect, Stat
-from app.domain.hit import Bonus, Frozen, ModdedHit
+from app.domain.effects import DamageType, Effect, Per, Stat, When
+from app.domain.hit import Bonus, ModdedHit, TargetBonus
 from app.domain.status import chance_of_at_least_one, proc_shares
 from app.gamedata.melee_rules import MeleeArcaneRules
 from app.gamedata.models import Attack, Effects
@@ -30,46 +29,47 @@ def tier_one_chance(critical_chance: float) -> float:
     return critical_chance if critical_chance < 1 else max(0.0, 2 - critical_chance)
 
 
-def doughty_bonus(
-    per: float, share: float, status_chance: float, cap: float, decimals: int
-) -> float:
-    """Critical multiplier added: `per` x the type's status chance (share x chance), rounded."""
-    return min(cap, max(0.0, round(per * share * status_chance, decimals)))
+def status_scaled(value: float, share: float, status_chance: float, per: Per) -> float:
+    """`value` x the type's status chance (share x chance), rounded and capped as `per` says."""
+    x = value * share * status_chance
+    if per.decimals is not None:
+        x = round(x, per.decimals)
+    x = max(0.0, x)
+    return min(per.cap, x) if per.cap is not None else x
 
 
-def armed(hit: ModdedHit, b: Sequence[Bonus], rules: MeleeArcaneRules | None) -> ModdedHit:
-    """`hit` with the Duplicate, Doughty and Careen effects among `b`."""
+def armed(hit: ModdedHit, b: Sequence[Bonus]) -> ModdedHit:
+    """`hit` with the Duplicate effects and the `Effect.after_hit` effects among `b`."""
     changes: dict[str, object] = {}
     extra = math.fsum(v for e, v in b if e.stat == Stat.EXTRA_HIT)
     if extra:
         share = min(1.0, extra) * tier_one_chance(hit.critical_chance)
         changes["multishot"] = hit.multishot * (1 + share)
-    per_status = [(e, v) for e, v in b if e.stat == Stat.CRITICAL_DAMAGE_PER_STATUS]
-    frozen = [(e, v) for e, v in b if e.stat in (Stat.FROZEN_DAMAGE, Stat.FROZEN_CRITICAL_DAMAGE)]
-    if (per_status or frozen) and rules is None:
-        raise ValueError("melee arcane rules needed for this arcane")
-    if per_status and rules is not None:
+    per_status = [(e, v) for e, v in b if e.per.status_chance is not None]
+    on_target = [(e, v) for e, v in b if e.when.target_cold_stacks is not None]
+    if per_status:
         shares = proc_shares(hit.damage)
         added = math.fsum(
-            doughty_bonus(
-                v,
-                shares.get(e.damage_type, 0.0) if e.damage_type else 0.0,
-                hit.status_chance,
-                rules.doughty_cap,
-                rules.doughty_decimals,
-            )
+            status_scaled(v, shares.get(e.per.status_chance, 0.0), hit.status_chance, e.per)
             for e, v in per_status
+            if e.per.status_chance is not None
         )
         changes["critical_multiplier"] = hit.critical_multiplier + added
-    if frozen and rules is not None:
-        changes["frozen"] = Frozen(
-            factor=math.prod(v for e, v in frozen if e.stat == Stat.FROZEN_DAMAGE),
-            critical_damage=math.fsum(
-                v for e, v in frozen if e.stat == Stat.FROZEN_CRITICAL_DAMAGE
-            ),
-            stacks=rules.frozen_stacks,
-        )
+    if on_target:
+        changes["target"] = _target_bonus(on_target)
     return replace(hit, **changes) if changes else hit  # type: ignore[arg-type]
+
+
+def _target_bonus(b: Sequence[Bonus]) -> TargetBonus:
+    """One bonus per target state: the rest of each `when` was met to be in `b`."""
+    stacks = {e.when.target_cold_stacks for e, _ in b}
+    if len(stacks) != 1:
+        raise ValueError(f"bonuses against targets at different Cold stacks: {stacks}")
+    return TargetBonus(
+        factor=math.prod(v for e, v in b if e.stat == Stat.DAMAGE),
+        critical_damage=math.fsum(v for e, v in b if e.stat == Stat.CRITICAL_DAMAGE),
+        when=When(target_cold_stacks=stacks.pop()),
+    )
 
 
 def spread_effect(b: Sequence[Bonus]) -> Effect | None:
@@ -130,10 +130,10 @@ def spread_hits(
     effect = spread_effect(b)
     if effect is None or not types:
         return [replace(hit, multishot=0.0) for _ in types]
-    procs, on = own_procs(hit, attack), effect.trigger_damage_type
+    procs, on = own_procs(hit, attack), effect.when.trigger_damage_type
     per_swing = procs.get(on, 0.0) if on else math.fsum(procs.values())
-    grants = swings_per_s * crowd * per_swing * effect.chance
-    count = uptime(grants, effect.duration_s or 0.0) * max(0.0, others)
+    grants = swings_per_s * crowd * per_swing * effect.when.chance
+    count = uptime(grants, effect.when.duration_s or 0.0) * max(0.0, others)
     shares = proc_shares(hit.damage)
     out = []
     for t in types:

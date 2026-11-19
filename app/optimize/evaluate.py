@@ -68,7 +68,7 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
             head_burst(lo.shot(lo.head_bonuses(True)), lo.parts, head, lo.mark),
         )
         triggered = tuple(
-            n for n, e in lo.aimed() if any(x.trigger in HEAD_TRIGGERS for x in e.effects)
+            n for n, e in lo.aimed() if any(x.when.trigger in HEAD_TRIGGERS for x in e.effects)
         )
     if lo.mark and weapon.zoom and weapon.zoom.support != Support.FULL:
         named.append((ZOOM, weapon.zoom))  # the zoom belongs to every form aimed at heads

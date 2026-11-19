@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from app.domain import families
-from app.domain.conditions import KILL
+from app.domain.conditions import KILL, FightState, applies
 from app.domain.effects import DamageType, Trigger
 from app.domain.elements import ELEMENTS
 from app.domain.hit import AttackStats, Bonus
@@ -90,14 +90,15 @@ def bonuses(
     arsenal shows. `triggers`: conditions counted as met, their effects at max stacks (R2);
     `value_class`: the `Effect.class_values` key (the gun's WFCD type)."""
     out: list[Bonus] = []
+    state = FightState(aiming=aiming, full=triggers)
     for entry in entries:
         for e in entry.effects:
-            if e.while_aiming and not aiming:
+            if not applies(e, state):
                 continue
-            if e.trigger == Trigger.ALWAYS:
+            if e.when.trigger == Trigger.ALWAYS:
                 out.append((e, value_for(e, value_class)))
-            elif e.trigger in triggers:
-                out.append((e, value_for(e, value_class, e.max_stacks)))
+            else:
+                out.append((e, value_for(e, value_class, e.per.max_stacks)))
     return out
 
 

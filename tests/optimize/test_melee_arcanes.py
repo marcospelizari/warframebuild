@@ -10,7 +10,7 @@ from app.gamedata.models import Arcane, Mod
 from app.gamedata.store import GameData
 from app.optimize.combat import timeline
 from app.optimize.conditions import resolve
-from app.optimize.melee_arcanes import doughty_bonus, tier_one_chance, uptime
+from app.optimize.melee_arcanes import status_scaled, tier_one_chance, uptime
 from app.optimize.melee_builds import MeleeSearch, build_loadout, melee_ranked, run
 from app.optimize.melee_combat import melee_combat
 from app.optimize.melee_loadout import melee_loadout, swing
@@ -52,12 +52,15 @@ def test_duplicate_strikes_again_on_the_hit(gamedata: GameData) -> None:
     assert after.damage == before.damage
 
 
-def test_doughty_matches_the_destreza_prime_example() -> None:
+def test_doughty_matches_the_destreza_prime_example(gamedata: GameData) -> None:
     """Melee_Doughty:36-38: Auger Strike, Drifting Contact, Weeping Wounds at 12x -> +9.7x."""
+    (effect,) = _arcane(gamedata, "Melee Doughty").effects.effects
+    per, value = effect.per, effect.value
     share = 119 * (1 + 1.2) / 312.8
     status = 0.2 * (1 + 0.4 + 0.4 * 11)
-    assert doughty_bonus(10.0, share, status, cap=50, decimals=1) == pytest.approx(9.7)
-    assert doughty_bonus(10.0, 1.0, 9.0, cap=50, decimals=1) == 50  # cap (Melee_Doughty:39)
+    assert (value, per.status_chance, per.decimals, per.cap) == (10.0, DamageType.PUNCTURE, 1, 50)
+    assert status_scaled(value, share, status, per) == pytest.approx(9.7)
+    assert status_scaled(value, 1.0, 9.0, per) == 50  # cap (Melee_Doughty:39)
 
 
 def test_doughty_adds_to_the_critical_multiplier(gamedata: GameData) -> None:

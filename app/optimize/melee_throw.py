@@ -11,7 +11,8 @@ Cycle: 1 / the throw's FireRate (wiki module), sped up by attack speed; no wind-
 
 Combo at each explosion: the slam steady state (`slam_combo`) with the throw cycle.
 Crowd: the Primer's density x pi R² of the explosion radius, 1 to the cap, no follow-through.
-Score = single-target score / N enemies (lower is better).
+Score = single-target score / N enemies (lower is better). No Melee Influence on glaives
+(Melee_Influence:48).
 """
 
 from collections.abc import Mapping, Sequence
@@ -31,7 +32,7 @@ from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee import GlaiveThrow, MeleeWeapon
-from app.gamedata.melee_rules import MeleeArcaneRules, MeleeRules
+from app.gamedata.melee_rules import MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.loadout import bonuses
@@ -52,7 +53,6 @@ class ThrowLoadout:
     combo: float  # its multiplier
     cycle_s: float  # one throw + explosion per cycle, after attack speed
     falloff: float  # average damage share over the explosion's disc
-    arcanes: MeleeArcaneRules | None = None  # no Melee Influence on glaives (Melee_Influence:48)
 
     @property
     def mark(self) -> Headshot | None:
@@ -86,8 +86,8 @@ class ThrowLoadout:
         scale = self.combo * self.falloff
         scaled = with_damage(explosion, {t: v * scale for t, v in explosion.damage.items()})
         hits = [
-            armed(modded_hit(throw, normal_values(b), self.bonus_element), b, self.arcanes),
-            armed(modded_hit(scaled, b, self.bonus_element), b, self.arcanes),
+            armed(modded_hit(throw, normal_values(b), self.bonus_element), b),
+            armed(modded_hit(scaled, b, self.bonus_element), b),
         ]
         thrown = self.parts[0][1]
         assert thrown is not None and thrown.fire_rate is not None
@@ -173,7 +173,6 @@ def throw_loadout(
         combo=multiplier,
         cycle_s=cycle,
         falloff=disc_falloff_average(g.edge_damage),
-        arcanes=rules.arcanes,
     )
 
 

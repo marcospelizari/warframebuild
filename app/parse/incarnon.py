@@ -7,7 +7,7 @@ the mod parser. Notes that state a stacking rule keep the perk partial until rev
 import re
 from typing import Literal
 
-from app.domain.effects import Effect, Operation, Parsed, Stat, Trigger
+from app.domain.effects import Effect, Operation, Parsed, Per, Stat, Trigger, When
 from app.parse.effects import parse
 from app.parse.groups import header
 
@@ -90,8 +90,7 @@ def _base(line: str) -> list[Effect] | None:
             stat=stat,
             value=value,
             operation=Operation.BASE,
-            trigger=trigger,
-            duration_s=float(m["dur"]) if m["dur"] else None,
-            max_stacks=int(m["stacks"]) if m["stacks"] else 1,
+            when=When(trigger=trigger, duration_s=float(m["dur"]) if m["dur"] else None),
+            per=Per(max_stacks=int(m["stacks"]) if m["stacks"] else 1),
         )
     ]

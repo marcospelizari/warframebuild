@@ -1,13 +1,15 @@
 import pytest
 
 from app.domain.conditions import (
+    FightState,
+    applies,
     first_shot_share,
     reload_uptime,
-    single_target_drops,
+    single_target_kept,
     steady_stacks,
     value_at,
 )
-from app.domain.effects import Effect, Operation, Stat, Trigger
+from app.domain.effects import Effect, Operation, Stat, Trigger, When
 
 
 def test_stacks_hold_at_max_when_triggers_outpace_the_timeout() -> None:
@@ -46,14 +48,30 @@ def test_value_at_stacks() -> None:
     assert value_at(2.0, Operation.MULTIPLY, 0.2) == pytest.approx(1.2)
 
 
-def test_single_target_drops_only_galvanized_kill_stacks() -> None:
-    """G100: Galvanized mods' kill-triggered effects; never their always-on ones, never
-    another mod's kill stacks."""
-    on_kill = Effect(stat=Stat.MULTISHOT, value=0.3, trigger=Trigger.ON_KILL, max_stacks=5)
-    melee = Effect(stat=Stat.CRITICAL_DAMAGE, value=0.1, trigger=Trigger.ON_MELEE_KILL)
+def test_single_target_drops_only_flagged_kill_stacks() -> None:
+    """G100: effects flagged `when.single_target` false (Galvanized kill stacks, set by
+    reference/overrides.json); never always-on ones, never unflagged kill stacks."""
+    flagged = Effect(
+        stat=Stat.MULTISHOT, value=0.3, when=When(trigger=Trigger.ON_KILL, single_target=False)
+    )
+    on_kill = Effect(stat=Stat.MULTISHOT, value=0.3, when=When(trigger=Trigger.ON_KILL))
     always = Effect(stat=Stat.MULTISHOT, value=0.8)
-    assert single_target_drops("Galvanized Chamber", on_kill)
-    assert single_target_drops("Galvanized Steel", melee)
-    assert not single_target_drops("Galvanized Chamber", always)
-    assert not single_target_drops("Berserker Fury", melee)
-    assert not single_target_drops("Primary Merciless", on_kill)
+    assert not single_target_kept(flagged)
+    assert single_target_kept(on_kill)
+    assert single_target_kept(always)
+    with pytest.raises(ValueError, match="single_target false only on kill triggers"):
+        When(single_target=False)
+
+
+def test_applies_by_trigger_aiming_and_target() -> None:
+    aimed = Effect(stat=Stat.DAMAGE, value=0.3, when=When(while_aiming=True))
+    on_kill = Effect(stat=Stat.DAMAGE, value=0.3, when=When(trigger=Trigger.ON_KILL))
+    on_hit = Effect(stat=Stat.DAMAGE, value=0.3, when=When(trigger=Trigger.ON_HIT))
+    frozen = When(target_cold_stacks=10)
+    assert not applies(aimed, FightState()) and applies(aimed, FightState(aiming=True))
+    assert applies(on_kill, FightState(full=frozenset({Trigger.ON_KILL})))
+    assert not applies(on_kill, FightState(rated=frozenset({Trigger.ON_HIT})))
+    assert applies(on_hit, FightState(rated=frozenset({Trigger.ON_HIT})))
+    assert applies(frozen, FightState())  # target unknown before the timeline
+    assert not applies(frozen, FightState(cold_stacks=9.5))
+    assert applies(frozen, FightState(cold_stacks=10 - 1e-12))

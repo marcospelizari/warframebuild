@@ -1,8 +1,5 @@
 {
  "arcanes": {
-  "doughty_cap": 50.0,
-  "doughty_decimals": 1,
-  "frozen_stacks": 10.0,
   "spread_faction_hits": 2,
   "spread_types": [
    "heat",

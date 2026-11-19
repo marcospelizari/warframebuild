@@ -29,8 +29,8 @@ def test_counts_add_and_combo_lines_count_per_multiplier() -> None:
     assert count.operation == Operation.ADD
     (blood_rush,) = parse(["+40% Critical Chance stacks with Combo Multiplier"], melee=True).effects
     (weeping,) = parse(["+40% Status Chance per Combo Multiplier"], melee=True).effects
-    assert (blood_rush.stat, blood_rush.per_combo) == (Stat.CRITICAL_CHANCE, True)
-    assert (weeping.stat, weeping.per_combo) == (Stat.STATUS_CHANCE, True)
+    assert (blood_rush.stat, blood_rush.per.combo) == (Stat.CRITICAL_CHANCE, True)
+    assert (weeping.stat, weeping.per.combo) == (Stat.STATUS_CHANCE, True)
 
 
 def test_heavy_attacks_double_like_bows() -> None:
@@ -63,7 +63,7 @@ def test_condition_overload_is_direct_damage_per_status_type() -> None:
     (effect,) = parse(
         ["+80% Melee Damage per Status Type affecting the target"], melee=True
     ).effects
-    assert (effect.stat, effect.value, effect.per_status_type) == (Stat.DIRECT_DAMAGE, 0.8, True)
+    assert (effect.stat, effect.value, effect.per.status_type) == (Stat.DIRECT_DAMAGE, 0.8, True)
     assert parse(["+80% Melee Damage per Status Type affecting the target"]).effects == []
 
 
@@ -90,27 +90,23 @@ def _arcane(line: str) -> Effect:
 
 def test_duplicate_is_an_extra_hit_on_crits() -> None:
     e = _arcane(DUPLICATE)
-    assert (e.stat, e.value, e.trigger) == (Stat.EXTRA_HIT, 1.0, Trigger.ON_CRIT)
+    assert (e.stat, e.value, e.when.trigger) == (Stat.EXTRA_HIT, 1.0, Trigger.ON_CRIT)
 
 
-def test_doughty_is_crit_damage_per_puncture_status_chance() -> None:
-    e = _arcane(DOUGHTY)
-    assert (e.stat, e.damage_type, e.operation) == (
-        Stat.CRITICAL_DAMAGE_PER_STATUS,
-        DamageType.PUNCTURE,
-        Operation.ADD,
-    )
-    assert e.value == pytest.approx(10.0)  # 1.0x per 10% = 10x per 100%
+def test_doughty_is_left_to_its_override() -> None:
+    """reference/overrides.json gives Melee Doughty with its wiki rounding and cap."""
+    parsed = parse([DOUGHTY], melee=True)
+    assert (parsed.effects, parsed.unparsed) == ([], [DOUGHTY])
 
 
 def test_influence_spreads_on_electricity_procs() -> None:
     e = _arcane(INFLUENCE)
-    assert (e.stat, e.trigger, e.trigger_damage_type) == (
+    assert (e.stat, e.when.trigger, e.when.trigger_damage_type) == (
         Stat.STATUS_SPREAD,
         Trigger.ON_STATUS,
         DamageType.ELECTRICITY,
     )
-    assert (e.chance, e.duration_s, e.value) == (0.2, 18.0, 20.0)
+    assert (e.when.chance, e.when.duration_s, e.value) == (0.2, 18.0, 20.0)
 
 
 @pytest.mark.parametrize(
@@ -125,8 +121,8 @@ def test_never_active_arcanes_parse_with_a_trigger_a_fight_never_meets(
     line: str, trigger: Trigger, stacks: int
 ) -> None:
     e = _arcane(line)
-    assert (e.trigger, e.max_stacks) == (trigger, stacks)
-    assert e.trigger in NEVER
+    assert (e.when.trigger, e.per.max_stacks) == (trigger, stacks)
+    assert e.when.trigger in NEVER
 
 
 def test_galvanized_reflex_stacks_initial_combo_on_melee_kill() -> None:
@@ -140,7 +136,7 @@ def test_galvanized_reflex_stacks_initial_combo_on_melee_kill() -> None:
     )
     assert parsed.support == Support.FULL and not parsed.unparsed
     combo = next(e for e in parsed.effects if e.stat == Stat.INITIAL_COMBO)
-    assert (combo.value, combo.trigger, combo.duration_s, combo.max_stacks) == (
+    assert (combo.value, combo.when.trigger, combo.when.duration_s, combo.per.max_stacks) == (
         20.0,
         Trigger.ON_MELEE_KILL,
         20.0,

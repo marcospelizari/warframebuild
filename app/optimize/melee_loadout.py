@@ -83,7 +83,7 @@ class MeleeLoadout:
         build's (procs from direct strikes only, Melee_Influence:45)."""
         struck = self.parts[: self.spread_at().start]
         plain = [modded_hit(s, b, self.bonus_element) for s, _ in struck]
-        hits = [armed(h, b, self.arcanes) for h in plain]
+        hits = [armed(h, b) for h in plain]
         firing = Firing(
             fire_rate=self.weapon.attack_speed,
             charge_time=None,
@@ -213,11 +213,12 @@ def at_combo(entries: list[tuple[str, Effects]], combo: float) -> list[tuple[str
 
 
 def _at_combo(entry: Effects, combo: float) -> Effects:
-    if not any(e.per_combo for e in entry.effects):
+    if not any(e.per.combo for e in entry.effects):
         return entry
+    plain = {"combo": False}
     effects = [
-        e.model_copy(update={"value": e.value * (combo - 1), "per_combo": False})
-        if e.per_combo
+        e.model_copy(update={"value": e.value * (combo - 1), "per": e.per.model_copy(update=plain)})
+        if e.per.combo
         else e
         for e in entry.effects
     ]

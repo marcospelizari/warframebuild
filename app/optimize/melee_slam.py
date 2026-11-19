@@ -41,7 +41,7 @@ from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee import MeleeWeapon, SlamField
-from app.gamedata.melee_rules import MeleeArcaneRules, MeleeRules
+from app.gamedata.melee_rules import MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.head import AOE
@@ -68,7 +68,6 @@ class SlamLoadout:
     combo: float  # its multiplier
     cycle_s: float  # one slam per cycle
     falloff: float  # average damage share over the slam's disc
-    arcanes: MeleeArcaneRules | None = None
     field: SlamField | None = None  # the form's slam field: the last part
 
     @property
@@ -107,7 +106,7 @@ class SlamLoadout:
         for stats, _ in self.parts[: len(self.parts) - (self.field is not None)]:
             scaled = {t: v * scale for t, v in stats.damage.items()}
             hit = modded_hit(with_damage(stats, scaled), b, self.bonus_element)
-            hits.append(armed(hit, b, self.arcanes))
+            hits.append(armed(hit, b))
         if self.field:
             crowd = field_crowd(self.field, slam_crowd(self.weapon))
             hits.append(field_hit(self.field, self.cycle_s, crowd, b))
@@ -202,7 +201,6 @@ def slam_loadout(
         combo=multiplier,
         cycle_s=slam.cycle_s,
         falloff=disc_falloff_average(slam.edge_damage),
-        arcanes=rules.arcanes,
         field=field,
     )
 

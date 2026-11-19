@@ -17,21 +17,30 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "stacking_multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "damage",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 1.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
@@ -71,21 +80,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 10.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
@@ -105,21 +123,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 10.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
@@ -155,21 +182,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 1.2,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -203,38 +239,56 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "critical_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.1,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        },
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.12,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -254,21 +308,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.2,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -349,21 +412,30 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "stacking_multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "damage",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 1.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
@@ -397,21 +469,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 110.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -433,21 +514,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 90.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -469,21 +559,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 1.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -568,21 +667,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.24,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -751,21 +859,30 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "stacking_multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "damage",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 1.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
@@ -793,21 +910,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 20.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -829,38 +955,56 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 20.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        },
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 40.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -880,21 +1024,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 1.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -960,21 +1113,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "critical_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.25,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1056,21 +1218,30 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "stacking_multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "damage",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 1.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
@@ -1094,21 +1265,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 10.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1130,21 +1310,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 10.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1168,21 +1357,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.4,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1231,38 +1429,56 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "critical_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.02,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        },
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.04,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1282,21 +1498,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.1,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1315,21 +1540,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "critical_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.04,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1394,55 +1628,82 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "stacking_multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "damage",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 1.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      },
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "add",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "range",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 4.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      },
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "add",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "heavy_attack_efficiency",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 0.5,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
@@ -1473,21 +1734,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 34.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1509,21 +1779,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "damage",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 30.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1545,21 +1824,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.5,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1629,38 +1917,56 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "critical_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.06,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        },
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.06,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1680,21 +1986,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "base",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "status_chance",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 0.3,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1856,38 +2171,56 @@
    "form": {
     "effects": [
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "add",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "range",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 3.0,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      },
      {
-      "chance": 1.0,
       "class_values": {},
       "damage_type": null,
-      "duration_s": null,
       "faction": null,
       "fire_rate_boost": null,
-      "max_stacks": 1,
       "operation": "multiply",
-      "per_combo": false,
-      "per_status_type": false,
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
       "stat": "fire_rate",
-      "trigger": "always",
-      "trigger_damage_type": null,
       "value": 0.65,
-      "while_aiming": false
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. The Impact to Puncture conversion is counted by reference/melee_incarnon.json `converts` (PLAN G99)",
@@ -1913,21 +2246,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "range",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 1.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -1946,21 +2288,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": 15.0,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 3,
         "operation": "stacking_multiply",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 3,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "fire_rate",
-        "trigger": "on_kill",
-        "trigger_damage_type": null,
         "value": 0.15,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": 15.0,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "on_kill",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
@@ -2031,21 +2382,30 @@
      "effects": {
       "effects": [
        {
-        "chance": 1.0,
         "class_values": {},
         "damage_type": null,
-        "duration_s": null,
         "faction": null,
         "fire_rate_boost": null,
-        "max_stacks": 1,
         "operation": "add",
-        "per_combo": false,
-        "per_status_type": false,
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
         "stat": "initial_combo",
-        "trigger": "always",
-        "trigger_damage_type": null,
         "value": 20.0,
-        "while_aiming": false
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
        }
       ],
       "note": null,
