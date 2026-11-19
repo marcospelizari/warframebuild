@@ -166,8 +166,8 @@ def test_aoe_part_never_headshots(gamedata: GameData) -> None:
 
 def test_zoom_not_modelled_reported_without_a_head(gamedata: GameData) -> None:
     komorex = _weapon(gamedata, "Komorex")
-    assert "Zoom bonus" in evaluate(komorex, []).not_modelled
-    assert "Zoom bonus" in evaluate(komorex, [], head=GRINEER).not_modelled
+    assert "Zoom bonus" in dict(evaluate(komorex, []).not_modelled)
+    assert "Zoom bonus" in dict(evaluate(komorex, [], head=GRINEER).not_modelled)
 
 
 def test_cernos_prime_bonus_multiplies_on_top(gamedata: GameData) -> None:

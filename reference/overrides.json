@@ -200,6 +200,102 @@
         "With Armor over 450: +80% Finisher Damage."
       ],
       "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge": {
+      "support": "unsupported",
+      "note": "Felarx EVO4 Brutal Edge: parsed as a % of base, but the page adds them after mods as a flat value (Felarx:119-124); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+10% Critical Chance",
+        "+10% Status Chance",
+        "Bonuses are added after mods as a flat value.",
+        "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath": {
+      "support": "unsupported",
+      "note": "Felarx EVO4 Racking Wrath: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Felarx:134-140; status split per pellet); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value.",
+        "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge": {
+      "support": "unsupported",
+      "note": "Phenmor EVO4 Survivor's Edge: parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:102-107); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+10% Critical Chance",
+        "+10% Status Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess": {
+      "support": "unsupported",
+      "note": "Phenmor EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:116-121); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnSniperRifleArbitrationMod": {
+      "support": "unsupported",
+      "note": "Meticulous Aim: the -45% Bodyshot Damage is not modelled, so counting only the +105% Headshot Damage would overcount; kept out of the search (PLAN G102)",
+      "text": [
+        "+105% Headshot Damage",
+        "-45% Bodyshot Damage"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA": {
+      "support": "unsupported",
+      "note": "Sacrificial Pressure: no saved page says whether it shares a family with Pressure Point (as Sacrificial Steel does with True Steel, Sacrificial_Steel:49); counted beside Primed Pressure Point it could overcount, so kept out of the search until the page is saved (PLAN G102)",
+      "text": [
+        "+110% Melee Damage",
+        "x1.33 Damage to Sentients"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod": {
+      "support": "full",
+      "note": "Split Flights: '(Non-AOE Bows)' is the fit rule, enforced by its incompatibility tags (Split_Flights:47-56, PLAN G79); stacks refresh on hit and expire after 2 s (Split_Flights:59-62)",
+      "text": [
+        "On Hit:\n+100% Multishot\n-180% Accuracy for 2s. Stacks up to 4x.\n(Non-AOE Bows)"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod": {
+      "support": "unsupported",
+      "note": "Spring-Loaded Blade: kept out of the search (PLAN G102). Its On Status Range (Melee:1478: at most 2 stacks) would count in the Melee Influence spread crowd (optimize/melee_loadout.py, held buffs) but not in the swing crowd (optimize/melee_combat.py reach: unconditional and kill-stack Range only), so it would gain spread targets without the follow-through cost; it is the only conditional Range entry",
+      "text": [
+        "On Status Effect: +1 Range for 24s. Stacks up to 2 times."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess": {
+      "support": "unsupported",
+      "note": "Laetum EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Laetum:121-126); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess": {
+      "support": "unsupported",
+      "note": "Onos EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Onos:124-129); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-19"
     }
   }
 }

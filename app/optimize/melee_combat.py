@@ -47,10 +47,12 @@ class MeleeCombat:
     @property
     def score(self) -> float:
         """Average kill time over the follow-through-weighted crowd and the enemies the
-        spread reaches (lower is better)."""
+        spread reaches (lower is better). Struck enemies also take the spread, so the part of
+        them follow-through leaves out (enemies - share) counts at the spread-only rate."""
         if self.spread is None:
             return self.single.score / self.share
-        return 1 / (self.share / self.single.score + self.reached / self.spread.score)
+        rest = self.reached + max(0.0, self.enemies - self.share)
+        return 1 / (self.share / self.single.score + rest / self.spread.score)
 
 
 def reach(lo: MeleeLoadout) -> float:

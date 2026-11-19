@@ -212,6 +212,23 @@ def test_influence_reaches_unstruck_enemies_up_to_the_cap(gamedata: GameData) ->
     assert only[1].multishot == pytest.approx(struck[1].multishot * c.share / (c.share - 1))
 
 
+def test_more_range_never_scores_worse_with_influence(gamedata: GameData) -> None:
+    """A struck enemy takes the spread too (Melee_Influence:39), so it never counts below an
+    enemy only the spread reaches: more Range cannot lower the score."""
+    w = _weapon(gamedata, "Skana Prime")
+    rules = gamedata.melee_rules.arcanes
+    arcane = _arcane(gamedata, "Melee Influence")
+    base = ("Pressure Point", "Voltaic Strike")
+
+    def score(*extra: str) -> float:
+        lo = melee_loadout(
+            w, _mods(gamedata, *base, *extra), arcane=arcane, combo=TOP, arcanes=rules
+        )
+        return melee_combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules).score
+
+    assert score("Primed Reach") <= score("Reach") <= score()
+
+
 def test_influence_adds_nothing_without_an_electricity_proc(gamedata: GameData) -> None:
     """Without Influence the score is the struck crowd's; Influence needs a melee Electricity
     proc to grant its buff (Melee_Influence:2), so with no Electricity it adds nothing."""

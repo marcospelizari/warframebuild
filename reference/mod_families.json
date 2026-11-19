@@ -126,6 +126,34 @@
       "reason": "cannot be equipped together: Galvanized Elementalist is the Galvanized variant of Melee Elementalist; DE names differ",
       "source": "in-game arsenal check; saved Galvanized_Elementalist:2, Galvanized_Mods:34",
       "verified": "2026-11-19"
+    },
+    {
+      "id": "sacrificial-steel-true-steel",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod",
+        "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB"
+      ],
+      "names": [
+        "True Steel",
+        "Sacrificial Steel"
+      ],
+      "reason": "cannot be equipped together: Sacrificial Steel is considered the same mod as True Steel",
+      "source": "saved Sacrificial_Steel:49",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "split-flights-split-chamber",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsMod",
+        "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod"
+      ],
+      "names": [
+        "Split Chamber",
+        "Split Flights"
+      ],
+      "reason": "cannot be used with Split Chamber or Galvanized Chamber (Galvanized Chamber already shares Split Chamber's family)",
+      "source": "saved Split_Flights:46",
+      "verified": "2026-11-19"
     }
   ],
   "split": []

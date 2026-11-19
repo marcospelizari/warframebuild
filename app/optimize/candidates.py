@@ -17,6 +17,12 @@ class Pool:
 
 
 PRIMER_ONLY = frozenset({Stat.BLAST_RADIUS})
+COUNTED = frozenset({Support.FULL, Support.PARTIAL})  # partial: parsed effects only (G102)
+
+
+def counted(e: Effects) -> bool:
+    """The search may pick the entry: fully or partly modelled, with effects (R6, G102)."""
+    return e.support in COUNTED and bool(e.effects)
 
 
 def _primer_only(m: Mod) -> bool:
@@ -80,6 +86,11 @@ def unmodelled(data: GameData, weapon: Weapon) -> list[Unmodelled]:
     ]
 
 
+def _set_only(m: Mod, set_damage: set[str]) -> bool:
+    """A full mod without effects of its own whose set bonus counts."""
+    return m.effects.support == Support.FULL and m.mod_set in set_damage
+
+
 def arcane_fits(weapon: Slotted, a: Arcane) -> bool:
     return a.category == weapon.mod_category and a.weapon_type in (None, weapon.weapon_type)
 
@@ -87,10 +98,11 @@ def arcane_fits(weapon: Slotted, a: Arcane) -> bool:
 def pool(
     weapon: Slotted, mods: Iterable[Mod], sets: Iterable[ModSet], primer: bool = False
 ) -> Pool:
-    """Fitting mods with fully modelled damage effects, their own or their set's bonus (R6;
-    e.g. Vigilante Supplies). Mods with identical effects, tags and polarity and no family
-    or set collapse into the lowest drain (G47). Mods that only change what the primer
-    score counts (blast radius) join the primer's pool only."""
+    """Fitting mods with modelled damage effects (full, or the parsed part of a partial mod),
+    their own or their fully modelled set's bonus (R6, G102; e.g. Vigilante Supplies). Mods
+    with identical effects, tags and polarity and no family or set collapse into the lowest
+    drain (G47). Mods that only change what the primer score counts (blast radius) join the
+    primer's pool only."""
     set_damage = {
         s.unique_name
         for s in sets
@@ -100,8 +112,7 @@ def pool(
         (
             m
             for m in mods
-            if m.effects.support == Support.FULL
-            and (m.effects.effects or m.mod_set in set_damage)
+            if (counted(m.effects) or _set_only(m, set_damage))
             and (primer or not _primer_only(m))
             and fits(weapon, m)
         ),

@@ -2,8 +2,10 @@
 
 import pytest
 
+from app.gamedata.store import load
 from app.pipeline.build.families import derive, stem
 from app.pipeline.errors import RefreshError
+from tests.conftest import ROOT
 
 R = "/Lotus/Upgrades/Mods/Rifle/"
 MODS = [
@@ -159,3 +161,13 @@ def test_mods_the_data_does_not_link_clash(paths) -> None:  # type: ignore[no-un
     ]:
         pair = [(mods[n].unique_name, mods[n].family) for n in (base, dual)]
         assert clashes(pair) == [(mods[base].unique_name, mods[dual].unique_name)]
+
+
+def test_committed_joins_of_the_partial_mods() -> None:
+    """G102: Sacrificial Steel is the same mod as True Steel (Sacrificial_Steel:49); Split
+    Flights cannot go with Split Chamber or Galvanized Chamber (Split_Flights:46)."""
+    family = {m.name: m.family for m in load(ROOT / "gamedata").mods.mods}
+    assert family["True Steel"] is not None
+    assert family["Sacrificial Steel"] == family["True Steel"]
+    assert family["Split Chamber"] is not None
+    assert family["Split Flights"] == family["Split Chamber"] == family["Galvanized Chamber"]

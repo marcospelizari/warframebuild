@@ -7,14 +7,14 @@ from collections.abc import Callable, Sequence
 from itertools import combinations
 
 from app.domain.combat import neutral_dps
-from app.domain.effects import DamageType, Faction, Stat, Support
+from app.domain.effects import DamageType, Faction, Stat
 from app.domain.headshot import Head
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import forma
-from app.optimize.candidates import Slotted, arcane_fits, pool
+from app.optimize.candidates import Slotted, arcane_fits, counted, pool
 from app.optimize.combat import Horizon, combat
 from app.optimize.conditions import resolve
 from app.optimize.loadout import Loadout, loadout
@@ -155,28 +155,24 @@ def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mo
 
 
 def choices(data: GameData, weapon: Weapon) -> list[list[Option]]:
-    """Choice slots: the arcane, then one per Incarnon EVO tier; only fully modelled entries
-    with effects (R6); None = empty or a perk without damage effects."""
+    """Choice slots: the arcane, then one per Incarnon EVO tier; only entries `counted` (R6,
+    G102); None = empty or a perk without damage effects."""
     out = [arcane_options(data, weapon)]
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
     all_perks = incarnon.perks if incarnon else []
     for tier in sorted({p.tier for p in all_perks}):
-        perks = [
-            p
-            for p in all_perks
-            if p.tier == tier and _modelled(p.effects.support, p.effects.effects)
-        ]
+        perks = [p for p in all_perks if p.tier == tier and counted(p.effects)]
         out.append([None, *perks])
     return out
 
 
 def arcane_options(data: GameData, weapon: Slotted) -> list[Option]:
-    """The arcane slot: empty, or a fitting, fully modelled arcane with effects (R6)."""
+    """The arcane slot: empty, or a fitting arcane that is `counted` (R6, G102)."""
     arcanes: list[Option] = [None]
     arcanes += [
         a
         for a in sorted(data.arcanes, key=lambda a: a.unique_name)
-        if arcane_fits(weapon, a) and _modelled(a.effects.support, a.effects.effects)
+        if arcane_fits(weapon, a) and counted(a.effects)
     ]
     return arcanes
 
@@ -243,7 +239,3 @@ def _allowed(m: Mod, banes: set[Faction | None]) -> bool:
     return not _bane(m) or all(
         e.faction in banes for e in m.effects.effects if e.stat == Stat.FACTION_DAMAGE
     )
-
-
-def _modelled(support: Support, effects: Sequence[object]) -> bool:
-    return support == Support.FULL and bool(effects)

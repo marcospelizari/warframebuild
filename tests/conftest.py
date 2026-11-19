@@ -193,6 +193,14 @@ def _family_page(gun: str) -> str:
 NATIVE_STUB = "===Evolutions===\n{|\n|}\n"
 LAETUM_STUB = """===Evolutions===
 {| class="wikitable"
+! rowspan="2" | EVO4
+| '''Elemental Excess'''
+|
+* '''+20%''' [[Status Chance]]
+* '''-10%''' [[Critical Chance]]
+|
+* Bonuses are added after mods as a flat value.
+|-
 ! rowspan="3" | EVO5
 | '''Devouring Attrition'''
 |

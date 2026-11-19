@@ -40,6 +40,7 @@ WEAPONS = (
 MOD_NAMES = (
     "Serration",  # normal + beginner + intermediate
     "Split Chamber",  # normal + non-Primed Expert copy
+    "Split Flights",  # joined to Split Chamber (Split_Flights:46)
     "Primed Cryo Rounds",  # Primed under /Expert/
     "Point Strike",
     "Vital Sense",
@@ -73,6 +74,7 @@ MOD_NAMES = (
     "Pressure Point",  # two DE entries: one denied (mod_filter.json)
     "Quick Return",  # glaive-only
     "Sacrificial Steel",  # Umbra polarity, set
+    "True Steel",  # joined to Sacrificial Steel (Sacrificial_Steel:49)
     "Sacrificial Pressure",
     "Enduring Strike",  # Zenurik polarity (DE AP_POWER)
     "Fury",  # incompatibility tag NO_ATTACK_SPEED

@@ -27,6 +27,21 @@
   "tradable": true,
   "type": "AURA"
  },
+ "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 3,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeCritChanceMod.png",
+  "introducedAt": 1405676692,
+  "isStarter": true,
+  "name": "/Lotus/Language/Items/MeleeModCritChance",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner": {
   "baseDrain": 4,
   "codexSecret": false,
@@ -134,6 +149,20 @@
   "tradable": true,
   "type": "MELEE"
  },
+ "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceModExpert": {
+  "baseDrain": 4,
+  "codexSecret": true,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 10,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeCritChanceMod.png",
+  "isFrivolous": true,
+  "name": "/Lotus/Language/Items/MeleeModCritChance",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
+  "tradable": false,
+  "type": "MELEE"
+ },
  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert": {
   "baseDrain": 4,
   "codexSecret": true,
@@ -231,6 +260,20 @@
   "name": "/Lotus/Language/Upgrades/MeleeStatusDamageDuoModName",
   "polarity": "AP_DEFENSE",
   "rarity": "UNCOMMON",
+  "tradable": true,
+  "type": "MELEE"
+ },
+ "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod": {
+  "baseDrain": 4,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+  "compatName": "Melee",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Melee/MeleeCritChanceMod.png",
+  "introducedAt": 1351177200,
+  "name": "/Lotus/Language/Items/MeleeModCritChance",
+  "polarity": "AP_ATTACK",
+  "rarity": "COMMON",
   "tradable": true,
   "type": "MELEE"
  },
@@ -1833,6 +1876,28 @@
   ],
   "introducedAt": 1367634536,
   "name": "/Lotus/Language/Items/ParisModExplosionChance",
+  "polarity": "AP_ATTACK",
+  "rarity": "RARE",
+  "tradable": true,
+  "type": "PRIMARY"
+ },
+ "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod": {
+  "baseDrain": 10,
+  "codexSecret": false,
+  "compat": "/Lotus/Weapons/Tenno/Bows/LotusBow",
+  "compatName": "Bow",
+  "fusionLimit": 5,
+  "icon": "/Lotus/Interface/Cards/Images/Rifle/BowMultiShotOnHitMod.png",
+  "incompatibilityTags": [
+   "CRPBOW",
+   "CROSSBOW",
+   "GRNBOW",
+   "POWER_WEAPON",
+   "INFBOW",
+   "OMICRUS"
+  ],
+  "introducedAt": 1571413436,
+  "name": "/Lotus/Language/Mods/BowMultoShotOnHitModName",
   "polarity": "AP_ATTACK",
   "rarity": "RARE",
   "tradable": true,

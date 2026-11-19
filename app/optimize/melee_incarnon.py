@@ -10,11 +10,12 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
 from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType, Support
+from app.domain.effects import DamageType
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.melee import disc_area, enemies_hit
 from app.gamedata.melee import FinisherLoop, FormMechanic, MeleeWeapon, SlamField
 from app.gamedata.models import Attack, Effects, Perk
+from app.optimize.candidates import counted
 from app.optimize.head import AOE
 from app.optimize.loadout import BuildError
 from app.optimize.primer import DENSITY, MAX_PRIMED
@@ -24,7 +25,7 @@ FORM = "Incarnon Form"  # entry name of the form's own stats
 
 
 def perk_options(weapon: MeleeWeapon) -> list[list[Option]]:
-    """One choice slot per EVO tier: none, or a fully modelled perk with effects (R6)."""
+    """One choice slot per EVO tier: none, or a `counted` perk (R6, G102)."""
     ev = weapon.evolutions
     if ev is None:
         return []
@@ -57,7 +58,7 @@ def form_entries(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[tuple[str, 
 
 
 def _counted(p: Perk) -> bool:
-    return p.form != "normal" and p.effects.support == Support.FULL and bool(p.effects.effects)
+    return p.form != "normal" and counted(p.effects)
 
 
 def mechanic(weapon: MeleeWeapon) -> FormMechanic | None:

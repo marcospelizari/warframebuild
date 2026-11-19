@@ -2887,9 +2887,9 @@
        "while_aiming": false
       }
      ],
-     "note": null,
+     "note": "Laetum EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Laetum:121-126); kept out of the search until the flat bonus is modelled (PLAN G102)",
      "requires_trigger": null,
-     "support": "partial",
+     "support": "unsupported",
      "unparsed": [
       "Bonuses are added after mods as a flat value."
      ]
@@ -3210,9 +3210,9 @@
        "while_aiming": false
       }
      ],
-     "note": null,
+     "note": "Onos EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Onos:124-129); kept out of the search until the flat bonus is modelled (PLAN G102)",
      "requires_trigger": null,
-     "support": "partial",
+     "support": "unsupported",
      "unparsed": [
       "Bonuses are added after mods as a flat value."
      ]

@@ -16,17 +16,17 @@
   "melee_weapons": 221,
   "mod_sets": 18,
   "mods": 473,
-  "mods_full": 321,
-  "mods_partial": 40,
-  "mods_unsupported": 112,
+  "mods_full": 322,
+  "mods_partial": 36,
+  "mods_unsupported": 115,
   "perks_full": 316,
-  "perks_partial": 106,
-  "perks_unsupported": 146,
+  "perks_partial": 100,
+  "perks_unsupported": 152,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "c521c9de740ed2c5",
+ "dataset_hash": "33bfe2824459d155",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -254,6 +254,12 @@
    "url": "https://wiki.warframe.com/w/Damage/Calculation"
   },
   {
+   "path": "wiki/Cascadia_Empowered.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "0ffaf3bc59bf4210",
+   "url": "https://wiki.warframe.com/w/Cascadia_Empowered"
+  },
+  {
    "path": "wiki/Cascadia_Flare.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "20261dc0efbdee41",
@@ -470,6 +476,12 @@
    "url": "https://wiki.warframe.com/w/Finisher"
   },
   {
+   "path": "wiki/Finishing_Touch.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "4349934b230bade2",
+   "url": "https://wiki.warframe.com/w/Finishing_Touch"
+  },
+  {
    "path": "wiki/Fire_Rate.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "80e2b859aed5a0ca",
@@ -528,6 +540,12 @@
    "retrieved": "2026-11-09",
    "sha256_16": "205d92fca58c0cc0",
    "url": "https://wiki.warframe.com/w/Gas_Damage"
+  },
+  {
+   "path": "wiki/Gladiator_Set.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "6dab7a44e7922a7d",
+   "url": "https://wiki.warframe.com/w/Gladiator_Set"
   },
   {
    "path": "wiki/Glaive_(Weapon_Type).wikitext",
@@ -608,6 +626,12 @@
    "url": "https://wiki.warframe.com/w/Internal_Bleeding"
   },
   {
+   "path": "wiki/Killing_Blow.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "768b2111bc9f1d16",
+   "url": "https://wiki.warframe.com/w/Killing_Blow"
+  },
+  {
    "path": "wiki/Komorex.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "cdc2be7e3617b153",
@@ -684,6 +708,12 @@
    "retrieved": "2026-11-16",
    "sha256_16": "0bff358fea22d748",
    "url": "https://wiki.warframe.com/w/Melee_Combo"
+  },
+  {
+   "path": "wiki/Melee_Crescendo.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "dfb420c5db1c8691",
+   "url": "https://wiki.warframe.com/w/Melee_Crescendo"
   },
   {
    "path": "wiki/Melee_Doughty.wikitext",
@@ -896,6 +926,12 @@
    "url": "https://wiki.warframe.com/w/Primary_Mods"
   },
   {
+   "path": "wiki/Primary_Plated_Round.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "2e3b35a52218a503",
+   "url": "https://wiki.warframe.com/w/Primary_Plated_Round"
+  },
+  {
    "path": "wiki/Primed_Fury.wikitext",
    "retrieved": "2026-11-17",
    "sha256_16": "0893aa0f48fe2891",
@@ -950,6 +986,12 @@
    "url": "https://wiki.warframe.com/w/Ruvox"
   },
   {
+   "path": "wiki/Sacrificial_Steel.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "05b062f81a213191",
+   "url": "https://wiki.warframe.com/w/Sacrificial_Steel"
+  },
+  {
    "path": "wiki/Scaldra.wikitext",
    "retrieved": "2026-11-07",
    "sha256_16": "1c652d5e34076ad3",
@@ -968,10 +1010,34 @@
    "url": "https://wiki.warframe.com/w/Scaldra_Jaeger"
   },
   {
+   "path": "wiki/Secondary_Encumber.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "7741854841a3adc0",
+   "url": "https://wiki.warframe.com/w/Secondary_Encumber"
+  },
+  {
+   "path": "wiki/Secondary_Enervate.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "58a5f2d7ded5700a",
+   "url": "https://wiki.warframe.com/w/Secondary_Enervate"
+  },
+  {
+   "path": "wiki/Secondary_Irradiate.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "f354139897f044c2",
+   "url": "https://wiki.warframe.com/w/Secondary_Irradiate"
+  },
+  {
    "path": "wiki/Secondary_Merciless.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "c8445a2dccf86964",
    "url": "https://wiki.warframe.com/w/Secondary_Merciless"
+  },
+  {
+   "path": "wiki/Secondary_Shiver.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "a8dab1d0f1eada22",
+   "url": "https://wiki.warframe.com/w/Secondary_Shiver"
   },
   {
    "path": "wiki/Sentient.wikitext",
@@ -1020,6 +1086,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "e44af9336ec9a19e",
    "url": "https://wiki.warframe.com/w/Split_Flights"
+  },
+  {
+   "path": "wiki/Stance.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "9cc6ce5e131febd4",
+   "url": "https://wiki.warframe.com/w/Stance"
   },
   {
    "path": "wiki/Status_Effect.wikitext",

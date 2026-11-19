@@ -13,7 +13,7 @@ from app.domain.effects import DamageType, Support
 from app.domain.fire_rate import shooting_share
 from app.domain.headshot import Head
 from app.domain.hit import ModdedHit
-from app.gamedata.models import Headshot, Incarnon, Mod, Weapon
+from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
 from app.optimize.head import AOE, HEAD_TRIGGERS, head_burst
 from app.optimize.loadout import ZOOM, Loadout, loadout
 from app.optimize.shot import Form
@@ -31,7 +31,7 @@ class Evaluation:
     direct_sustained_dps: float | None  # None: one shot costs more ammo than the magazine
     bonus_element: tuple[DamageType, float] | None
     ammo_cost_assumed: bool  # attack lists none -> 1
-    not_modelled: list[str]  # mods with partial/unsupported effects (R6)
+    not_modelled: list[tuple[str, Effects]]  # entries partly or not modelled (R6, G102)
     sets: list[str]  # mod set bonuses applied (gun pieces only)
     inactive_perks: list[str]  # chosen perks that do nothing in this form
     aoe_parts: bool  # AoE parts counted at full damage on the target
@@ -86,7 +86,7 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         else burst * shooting_share(body.firing, body.rate),
         bonus_element=lo.bonus_element,
         ammo_cost_assumed=body.ammo_cost_assumed,
-        not_modelled=[n for n, e in named if e.support != Support.FULL],
+        not_modelled=[(n, e) for n, e in named if e.support != Support.FULL],
         sets=lo.sets,
         inactive_perks=[p.name for p in picked if p not in lo.active],
         aoe_parts=any(a is not None and a.shot_type == AOE for _, a in parts[1:]),

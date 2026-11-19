@@ -5329,7 +5329,7 @@
     "compat_name: Bow",
     "compatibility_tags: -",
     "exilus: False",
-    "family: -",
+    "family: WeaponFireIterationsMod",
     "fusion_limit: 5",
     "incompatibility_tags: CROSSBOW, CRPBOW, GRNBOW, INFBOW, OMICRUS, POWER_WEAPON",
     "is_utility: False",
@@ -5338,10 +5338,8 @@
     "rarity: RARE"
    ],
    "name": "Split Flights",
-   "support": "partial",
-   "unparsed": [
-    "(Non-AOE Bows)"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedCritRateFireRateRifle": {
    "kind": "mod",
@@ -5848,7 +5846,7 @@
     "rarity: RARE"
    ],
    "name": "Meticulous Aim",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "-45% Bodyshot Damage"
    ]
@@ -8914,7 +8912,7 @@
     "rarity: LEGENDARY"
    ],
    "name": "Sacrificial Pressure",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "x1.33 Damage to Sentients"
    ]
@@ -8930,7 +8928,7 @@
     "compat_name: Melee",
     "compatibility_tags: -",
     "exilus: False",
-    "family: -",
+    "family: melee:WeaponCritChanceMod",
     "fusion_limit: 10",
     "incompatibility_tags: HOUND_WEAPON",
     "is_utility: False",
@@ -11184,7 +11182,7 @@
     "rarity: RARE"
    ],
    "name": "Spring-Loaded Blade",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Stacks up to 2 times."
    ]
@@ -44787,7 +44785,7 @@
     "tier: 4"
    ],
    "name": "Felarx: Brutal Edge",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]
@@ -44908,7 +44906,7 @@
     "tier: 4"
    ],
    "name": "Felarx: Racking Wrath",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]
@@ -45035,7 +45033,7 @@
     "tier: 4"
    ],
    "name": "Phenmor: Elemental Excess",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]
@@ -45143,7 +45141,7 @@
     "tier: 4"
    ],
    "name": "Phenmor: Survivor's Edge",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]
@@ -45323,7 +45321,7 @@
     "tier: 4"
    ],
    "name": "Laetum: Elemental Excess",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]
@@ -45578,7 +45576,7 @@
     "tier: 4"
    ],
    "name": "Onos: Elemental Excess",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "Bonuses are added after mods as a flat value."
    ]

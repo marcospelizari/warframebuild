@@ -13243,15 +13243,13 @@
       "while_aiming": false
      }
     ],
-    "note": null,
+    "note": "Split Flights: '(Non-AOE Bows)' is the fit rule, enforced by its incompatibility tags (Split_Flights:47-56, PLAN G79); stacks refresh on hit and expire after 2 s (Split_Flights:59-62)",
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "(Non-AOE Bows)"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
-   "family": null,
+   "family": "WeaponFireIterationsMod",
    "fusion_limit": 5,
    "incompatibility_tags": [
     "CROSSBOW",
@@ -14900,9 +14898,9 @@
       "while_aiming": false
      }
     ],
-    "note": null,
+    "note": "Meticulous Aim: the -45% Bodyshot Damage is not modelled, so counting only the +105% Headshot Damage would overcount; kept out of the search (PLAN G102)",
     "requires_trigger": null,
-    "support": "partial",
+    "support": "unsupported",
     "unparsed": [
      "-45% Bodyshot Damage"
     ]
@@ -23779,9 +23777,9 @@
       "while_aiming": false
      }
     ],
-    "note": null,
+    "note": "Sacrificial Pressure: no saved page says whether it shares a family with Pressure Point (as Sacrificial Steel does with True Steel, Sacrificial_Steel:49); counted beside Primed Pressure Point it could overcount, so kept out of the search until the page is saved (PLAN G102)",
     "requires_trigger": null,
-    "support": "partial",
+    "support": "unsupported",
     "unparsed": [
      "x1.33 Damage to Sentients"
     ]
@@ -23883,7 +23881,7 @@
     ]
    },
    "exilus": false,
-   "family": null,
+   "family": "melee:WeaponCritChanceMod",
    "fusion_limit": 10,
    "incompatibility_tags": [
     "HOUND_WEAPON"
@@ -30364,9 +30362,9 @@
       "while_aiming": false
      }
     ],
-    "note": null,
+    "note": "Spring-Loaded Blade: kept out of the search (PLAN G102). Its On Status Range (Melee:1478: at most 2 stacks) would count in the Melee Influence spread crowd (optimize/melee_loadout.py, held buffs) but not in the swing crowd (optimize/melee_combat.py reach: unconditional and kill-stack Range only), so it would gain spread targets without the follow-through cost; it is the only conditional Range entry",
     "requires_trigger": null,
-    "support": "partial",
+    "support": "unsupported",
     "unparsed": [
      "Stacks up to 2 times."
     ]

@@ -6,9 +6,11 @@ import pytest
 
 from app.domain.effects import DamageType, Stat, Support, Trigger
 from app.gamedata.models import ModCategory, Weapon
+from app.gamedata.store import load
 from app.pipeline.build import build
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
+from tests.conftest import ROOT
 
 
 def test_weapons_join_and_exclusions(paths: Paths) -> None:
@@ -574,7 +576,7 @@ def test_incarnon_perks_join_guns(paths: Paths) -> None:
 def test_laetum_non_crit_perks_carry_their_conditions(paths: Paths) -> None:
     data = build(paths.raw, paths.reference)
     laetum = next(i for i in data.incarnon if i.name == "Laetum")
-    triggers = {p.name: p.effects.effects[0].trigger for p in laetum.perks}
+    triggers = {p.name: p.effects.effects[0].trigger for p in laetum.perks if p.tier == 5}
     assert triggers == {
         "Devouring Attrition": Trigger.ON_NONCRIT,
         "Overwhelming Attrition": Trigger.ON_NONCRIT_NO_STATUS,
@@ -627,3 +629,25 @@ def test_expert_rule_keeps_primed_and_galvanized() -> None:
         )
         == "expert"
     )
+
+
+def test_committed_overrides_of_partial_items() -> None:
+    """G102: partial items whose parsed part would overcount stay out (unsupported); Split
+    Flights' "(Non-AOE Bows)" is its fit rule (Split_Flights:47-56)."""
+    data = load(ROOT / "gamedata")
+    mods = {m.name: m.effects for m in data.mods.mods}
+    assert mods["Split Flights"].support == Support.FULL
+    for name in ("Meticulous Aim", "Sacrificial Pressure", "Spring-Loaded Blade"):
+        assert mods[name].support == Support.UNSUPPORTED, name
+    perks = {
+        (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects.support
+        for i in data.incarnon
+        for p in i.perks
+    }
+    flat = [
+        ("ZarimanPumpShotgun", "Brutal Edge"),
+        ("ZarimanPumpShotgun", "Racking Wrath"),
+        ("ZarimanSemiAutoRifle", "Survivor's Edge"),
+        ("ZarimanSemiAutoRifle", "Elemental Excess"),
+    ]
+    assert all(perks[k] == Support.UNSUPPORTED for k in flat)

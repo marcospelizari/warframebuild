@@ -865,6 +865,49 @@
    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/EventSniperReloadDamageMod"
   },
   {
+   "baseDrain": 10,
+   "codexSecret": false,
+   "compatName": "Bow",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
+      "On Hit:\r\n+16.7% Multishot\r\n-30% Accuracy for 0.333s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    },
+    {
+     "stats": [
+      "On Hit:\r\n+33.3% Multishot\r\n-60% Accuracy for 0.666s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    },
+    {
+     "stats": [
+      "On Hit:\r\n+50% Multishot\r\n-90% Accuracy for 0.999s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    },
+    {
+     "stats": [
+      "On Hit:\r\n+66.7% Multishot\r\n-120% Accuracy for 1s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    },
+    {
+     "stats": [
+      "On Hit:\r\n+83.3% Multishot\r\n-150% Accuracy for 2s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    },
+    {
+     "stats": [
+      "On Hit:\r\n+100% Multishot\r\n-180% Accuracy for 2s. Stacks up to 4x.\r\n(Non-AOE Bows)"
+     ]
+    }
+   ],
+   "name": "Split Flights",
+   "polarity": "AP_ATTACK",
+   "rarity": "RARE",
+   "type": "PRIMARY",
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod"
+  },
+  {
    "baseDrain": 6,
    "codexSecret": false,
    "compatName": "Bow",
@@ -1641,6 +1684,49 @@
    "levelStats": [
     {
      "stats": [
+      "+20% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+80% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+100% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+120% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    }
+   ],
+   "name": "True Steel",
+   "polarity": "AP_ATTACK",
+   "rarity": "COMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 5,
+   "levelStats": [
+    {
+     "stats": [
       "+15% Status Damage",
       "+10% Heavy Attack Wind Up Speed"
      ]
@@ -2035,6 +2121,39 @@
    "levelStats": [
     {
      "stats": [
+      "+20% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+80% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    }
+   ],
+   "name": "True Steel",
+   "polarity": "AP_ATTACK",
+   "rarity": "COMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": false,
+   "compatName": "Melee",
+   "fusionLimit": 3,
+   "levelStats": [
+    {
+     "stats": [
       "On Melee Kill:\r\n+5.8% Attack Speed for 10s. Stacks up to 2x."
      ]
     },
@@ -2158,6 +2277,74 @@
    "rarity": "COMMON",
    "type": "MELEE",
    "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner"
+  },
+  {
+   "baseDrain": 4,
+   "codexSecret": true,
+   "compatName": "Melee",
+   "fusionLimit": 10,
+   "levelStats": [
+    {
+     "stats": [
+      "+20% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+40% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+60% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+80% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+100% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+120% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+140% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+160% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+180% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+200% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    },
+    {
+     "stats": [
+      "+220% Critical Chance (x2 for Heavy Attacks)"
+     ]
+    }
+   ],
+   "name": "True Steel",
+   "polarity": "AP_ATTACK",
+   "rarity": "COMMON",
+   "type": "MELEE",
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceModExpert"
   },
   {
    "baseDrain": 4,

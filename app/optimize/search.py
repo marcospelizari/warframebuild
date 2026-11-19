@@ -4,9 +4,12 @@ A build = a mod set plus one option per choice slot (the arcane, each Incarnon E
 Every legal build is scored when they all fit the evaluation budget (`optimal`); otherwise,
 from the empty build, the best-improving move (add / remove / swap a mod, change one choice)
 is taken until none helps or the budget ends (`best_found`): adds fill the slots greedily,
-swaps then refine. `starts` adds climbs from given mod sets first, for objectives only a
-pair of mods raises (the primer's Viral = Toxin + Cold). A mod set is scored at its best
-element pairing (`layout.orders`).
+swaps then refine. Where no such move helps, joint moves are tried: one choice change with
+one of the `JOINT_MOVES` best mod moves of that step, so an option that pays only beside a
+mod it triggers on (Melee Influence and an Electricity mod) is reached in one step (G102).
+`starts` adds climbs from given mod sets first, for objectives only a pair of mods raises
+(the primer's Viral = Toxin + Cold). A mod set is scored at its best element pairing
+(`layout.orders`).
 """
 
 from collections.abc import Callable, Iterator, Sequence
@@ -22,6 +25,7 @@ from app.optimize.layout import orders
 MAX_EVALUATIONS = 20_000  # per build (E3, G64)
 REGULAR_SLOTS = 8
 MAX_ORDERS = 3  # distinct pairings of up to four primary elements
+JOINT_MOVES = 24  # best-scoring mod moves a joint move pairs with a choice change
 
 
 class Named(Protocol):
@@ -170,22 +174,40 @@ class _Search:
                 if k != picks[slot]:
                     yield chosen, (*picks[:slot], k, *picks[slot + 1 :])
 
+    def joint_moves(self, state: State) -> Iterator[State]:
+        """A choice change with one of the `JOINT_MOVES` best mod moves (already scored)."""
+        picks = state[1]
+        mod_moves = [s for s in self.moves(state) if s[1] == picks and self.legal(s[0])]
+        best = sorted(mod_moves, key=lambda s: _order(self.key(s)))[:JOINT_MOVES]
+        for slot, options in enumerate(self.choices):
+            for k in range(len(options)):
+                if k != picks[slot]:
+                    changed = (*picks[:slot], k, *picks[slot + 1 :])
+                    yield from ((mods, changed) for mods, _ in best)
+
     def improve(self, start: frozenset[int]) -> None:
         current: State = (start, tuple(0 for _ in self.choices))
         self.consider(current)
         while True:
             here = self.key(current)
-            step = here
-            for state in self.moves(current):
-                if not self.legal(state[0]):
-                    continue
-                self.consider(state)
-                key = self.key(state)
-                if _better(key, step):
-                    step = key
+            step = self.step(here, self.moves(current))
+            if step is here:
+                step = self.step(here, self.joint_moves(current))
             if step is here:
                 return
             current = step[2]
+
+    def step(self, here: Key, states: Iterator[State]) -> Key:
+        """The best of `states` if it beats `here`, else `here` itself."""
+        step = here
+        for state in states:
+            if not self.legal(state[0]):
+                continue
+            self.consider(state)
+            key = self.key(state)
+            if _better(key, step):
+                step = key
+        return step
 
     def result(self, status: Literal["optimal", "best_found"]) -> Result:
         assert self.best is not None
@@ -206,6 +228,12 @@ class _Search:
 
 def _rank(value: tuple[float, float]) -> tuple[float, float]:
     return rounded(value[0]), rounded(value[1])
+
+
+def _order(key: Key) -> tuple[tuple[float, float], tuple[str, ...]]:
+    """Sort key: best first, in `_better`'s order."""
+    (score, tie), names, _ = key
+    return (-score, -tie), names
 
 
 def _better(a: Key, b: Key) -> bool:

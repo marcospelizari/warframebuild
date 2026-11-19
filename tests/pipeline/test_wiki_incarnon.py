@@ -24,8 +24,9 @@ def test_genesis_fills_values_per_variant() -> None:
 
 def test_native_page_has_one_weapon() -> None:
     perks = native("Laetum", LAETUM_STUB)
-    assert [p.name for p in perks] == ["Devouring Attrition", "Overwhelming Attrition"]
-    assert perks[0].notes[0].startswith("Damage bonus is multiplicative")
+    names = ["Elemental Excess", "Devouring Attrition", "Overwhelming Attrition"]
+    assert [p.name for p in perks] == names
+    assert perks[1].notes[0].startswith("Damage bonus is multiplicative")
 
 
 def test_value_cells_must_cover_every_variant() -> None:

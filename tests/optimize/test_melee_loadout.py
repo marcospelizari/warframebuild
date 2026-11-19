@@ -126,3 +126,12 @@ def test_melee_kill_stacks_count_at_max(gamedata: GameData) -> None:
     res = resolve(melee_loadout(w, _mods(gamedata, "Berserker Fury"), combo=TOP), False)
     assert res.needs_kills == ("Berserker Fury",)
     assert res.shot.rate == pytest.approx(w.attack_speed * 1.7)
+
+
+def test_partial_sacrificial_steel_counts_its_parsed_critical_chance(gamedata: GameData) -> None:
+    """G102: +220% Critical Chance counts (Sacrificial_Steel:2); x1.33 vs Sentients does not."""
+    w = _weapon(gamedata, "Skana Prime")
+    steel = _mods(gamedata, "Sacrificial Steel")
+    lo = melee_loadout(w, steel, sets=gamedata.set_by_id, combo=TOP)
+    hit = lo.shot(lo.body_bonuses()).hits[0]
+    assert hit.critical_chance == pytest.approx(w.critical_chance * (1 + 2.2))

@@ -81,9 +81,10 @@ def test_startup_loads_committed_gamedata(tmp_path: Path) -> None:
 
 
 def test_unmodelled_effects_are_listed(client: TestClient, gamedata: GameData) -> None:
+    """G102: the page states what a partial mod leaves out, from the data."""
     body = {"weapon": "vulkar-wraith", "mods": [_id(gamedata, "Lasting Purity")]}
-    ids = {a["id"] for a in client.post("/api/calc", json=body).json()["assumptions"]}
-    assert "not_modelled" in ids
+    shown = {a["id"]: a["text"] for a in client.post("/api/calc", json=body).json()["assumptions"]}
+    assert "Lasting Purity: +1 'Purity'" in shown["not_modelled"]
 
 
 def test_invalid_json_has_no_field(client: TestClient) -> None:
