@@ -34,10 +34,14 @@ from app.optimize.evaluate import Evaluation, evaluate_loadout
 from app.optimize.forma import forma_layout, stored_forma
 from app.optimize.loadout import MAX_SLOTS, BuildError, loadout
 from app.optimize.scoring import max_score
+from app.optimize.single_target import single_target
 
 
 def build_response(data: GameData, body: CalcRequest) -> Build:
-    """Score `body`'s choices (no search); ApiFailure on an unknown or illegal choice."""
+    """Score `body`'s choices (no search); ApiFailure on an unknown or illegal choice.
+    `single_target`: on the data the Single-target search used (G100)."""
+    if body.single_target:
+        data = single_target(data)
     weapon = data.weapon_by_slug.get(body.weapon)
     if weapon is None:
         raise ApiFailure(404, "unknown_weapon", "no such weapon", "weapon")

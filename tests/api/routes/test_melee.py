@@ -164,6 +164,8 @@ def test_melee_pages_carry_their_meta_tags(client: TestClient) -> None:
     faction = client.get("/w/glaive-prime/the-murmur").text
     assert "<title>Glaive Prime build against The Murmur | warframeBuild</title>" in faction
     assert client.get("/w/glaive-prime/primer").status_code == 404  # no Primer on melee
+    single = client.get("/w/glaive-prime/single-target").text
+    assert "<title>Glaive Prime single-target build | warframeBuild</title>" in single
     tiers = client.get("/tier-list/melee")
     assert tiers.status_code == 200
     assert "<title>Melee tier list | warframeBuild</title>" in tiers.text
@@ -177,3 +179,30 @@ def test_melee_icons_are_served_by_slug(tmp_path: Path, gamedata: GameData) -> N
     assert client.get("/img/weapons/skana-prime.png").status_code == 200
     listed = {w["slug"]: w["image"] for w in client.get("/api/melee").json()["weapons"]}
     assert listed["skana-prime"] == "/img/weapons/skana-prime.png"
+
+
+def test_single_target_build_per_mode(client: TestClient) -> None:
+    """G100: every mode has a Single-target build, re-scored without Galvanized stacks."""
+    for slug in ("skana-prime", "tenet-exec", "glaive-prime"):
+        for mode in client.get(f"/api/melee/{slug}/builds").json()["modes"]:
+            single = mode["single_target"]
+            assert single["faction"] is None and single["mode"] == mode["mode"]
+            assert single["kill_time"] == pytest.approx(1 / single["score"])
+            share = single["crowd"]["share"]
+            assert single["combat"]["score"] / share == pytest.approx(single["kill_time"], rel=1e-4)
+            rec, st = mode["recommended"], single
+            same = sorted(map(str, rec["slots"])) == sorted(map(str, st["slots"])) and (
+                rec["exilus"],
+                rec["arcane"],
+            ) == (st["exilus"], st["arcane"])
+            assert mode["single_target_same"] == same
+        assert len(mode["factions"]) == 8
+
+
+def test_melee_single_target_tier_list(client: TestClient) -> None:
+    body = client.get("/api/melee/tiers?build=single_target").json()
+    assert body["build"] == "single_target"
+    rows = {r["slug"]: r for t in body["tiers"] for r in t["weapons"]}
+    modes = client.get("/api/melee/skana-prime/builds").json()["modes"]
+    best = max(modes, key=lambda m: m["single_target"]["score"])
+    assert rows["skana-prime"]["kill_time"] == pytest.approx(best["single_target"]["kill_time"])

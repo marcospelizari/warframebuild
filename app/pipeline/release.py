@@ -111,8 +111,8 @@ def publish(
             n, rec = first.primer_numbers, first.recommended.score
             primers[b.slug] = (first.primer.score, n.status_types, rec)
         for v in b.variants:
-            primer = [v.primer] if v.primer else []
-            for build in (v.max, v.recommended, *v.factions.values(), *primer):
+            extra = [b for b in (v.primer, v.single_target) if b]
+            for build in (v.max, v.recommended, *v.factions.values(), *extra):
                 statuses[build.status] += 1
                 unplaced += build.forma is None
     _validate(temp / "builds", expected, WeaponBuilds)

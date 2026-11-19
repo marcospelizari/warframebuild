@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ApiFailure, getBuilds, getMods, getWeapons } from "@/api/client";
 import { BuildView } from "@/components/BuildView";
-import { factionSlug, PRIMER } from "@/lib/faction";
+import { factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 
 const BUSY = new Set(["no_release", "release_mismatch", "release_gone"]);
 
@@ -44,18 +44,23 @@ export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
   const variant = builds.data?.variants[0];
   const factions = variant ? Object.keys(variant.factions) : [];
   const isPrimer = faction === PRIMER;
+  const isSingle = faction === SINGLE_TARGET;
   const name =
-    faction === null || isPrimer ? null : factions.find((f) => factionSlug(f) === faction);
+    faction === null || isPrimer || isSingle
+      ? null
+      : factions.find((f) => factionSlug(f) === faction);
   const gun = builds.data?.weapon.name;
 
   useEffect(() => {
     if (!gun) return;
     document.title = isPrimer
       ? `${gun} primer build: status mods | ${SITE}`
-      : name
+      : isSingle
+        ? `${gun} single-target build | ${SITE}`
+        : name
         ? `${gun} build against ${name} | ${SITE}`
         : `${gun} build: mods, forma, arcane | ${SITE}`;
-  }, [gun, name, isPrimer]);
+  }, [gun, name, isPrimer, isSingle]);
 
   const error = builds.error ?? mods.error;
   const maybeMelee = waiting && error instanceof ApiFailure && error.status === 404;
@@ -75,7 +80,10 @@ export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
       />
     );
   }
-  if (faction !== null && !isPrimer && !name) {
+  if (isSingle && !variant.single_target) {
+    return <NotShown text={`${builds.data.weapon.name} has no Single-target build yet.`} />;
+  }
+  if (faction !== null && !isPrimer && !isSingle && !name) {
     return <NotShown text="There is no such faction build for this gun." />;
   }
   return (
@@ -85,7 +93,7 @@ export function WeaponPage({ slug, faction, code, waiting = false }: Props) {
       data={builds.data}
       items={mods.data}
       item={list.data?.weapons.find((w) => w.slug === slug)}
-      faction={isPrimer ? PRIMER : (name ?? null)}
+      faction={isPrimer ? PRIMER : isSingle ? SINGLE_TARGET : (name ?? null)}
       code={code}
     />
   );

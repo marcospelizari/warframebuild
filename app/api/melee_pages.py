@@ -1,6 +1,6 @@
 """Page meta tags of melee pages and the melee tier list (PLAN G98, G88)."""
 
-from app.api.page_meta import SITE, Meta, faction_slug
+from app.api.page_meta import SINGLE_TARGET, SITE, Meta, faction_slug
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_builds import MeleeBuild
 from app.gamedata.release import Release
@@ -43,13 +43,25 @@ def melee_meta(
     image = f"/img/weapons/{weapon.slug}.png"
     builds = _builds(release, weapon.slug)
     if faction is None:
-        recs = [b for b in builds if b.faction is None]
+        recs = [b for b in builds if b.faction is None and not b.single_target]
         best = max(recs, key=lambda b: b.score) if recs else None
         line = f"Recommended {weapon.name} build: {_summary(data, best)} " if best else ""
         return Meta(
             f"{weapon.name} build: mods, forma, arcane | {SITE}",
             f"{line}{_scored(data)}",
             f"/w/{weapon.slug}",
+            image,
+        )
+    if faction == SINGLE_TARGET:
+        single = [b for b in builds if b.single_target]
+        if builds and not single:
+            return None  # a release made before G100
+        best = max(single, key=lambda b: b.score) if single else None
+        line = f": {_summary(data, best)}" if best else "."
+        return Meta(
+            f"{weapon.name} single-target build | {SITE}",
+            f"{weapon.name} build without Galvanized kill stacks{line} {_scored(data)}",
+            f"/w/{weapon.slug}/{faction}",
             image,
         )
     name = next((e.faction for e in data.enemies if faction_slug(e.faction) == faction), None)

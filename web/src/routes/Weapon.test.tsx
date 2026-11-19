@@ -30,9 +30,10 @@ function renderAt(path: string, answer: (url: string, init?: RequestInit) => Res
   const faction = createRoute({
     getParentRoute: () => root,
     path: "/w/$slug/$faction",
+    validateSearch: search,
     component: function F() {
       const p = faction.useParams();
-      return <WeaponPage slug={p.slug} faction={p.faction} />;
+      return <WeaponPage slug={p.slug} faction={p.faction} code={faction.useSearch().b} />;
     },
   });
   const home = createRoute({ getParentRoute: () => root, path: "/", component: () => <p>home</p> });
@@ -267,4 +268,63 @@ test("a link from older game data says it is re-scored with today's", async () =
   const code = encode({ ...fromBuild(build), mods: ["/GalvanizedChamber"] }, "old");
   renderAt(`/w/soma-prime?b=${code}`);
   expect(await screen.findByText(/made with older game data/)).toBeInTheDocument();
+});
+
+const singleBuild = { ...build, combat: { ...build.combat, score: 2 } };
+const withSingle = (same: boolean) => ({
+  ...builds,
+  variants: builds.variants.map((v) => ({
+    ...v,
+    single_target: { ...v.recommended, score: 0.5, build: singleBuild },
+    single_target_same: same,
+  })),
+});
+const serving = (body: object) => (url: string) =>
+  url.endsWith("/builds") ? new Response(JSON.stringify(body)) : ok(url);
+
+test("the Single-target tab shows its build when it differs from Recommended", async () => {
+  const { router } = renderAt("/w/soma-prime", serving(withSingle(false)));
+  const tabs = await screen.findByRole("navigation", { name: "Build type" });
+  expect(within(tabs).getAllByRole("link").map((t) => t.textContent)).toEqual([
+    "Recommended",
+    "Single-target",
+    "Faction builds",
+    "Primer",
+  ]);
+  expect(screen.queryByText(/Also the best Single-target build/)).toBeNull();
+  fireEvent.click(within(tabs).getByRole("link", { name: "Single-target" }));
+  expect(await screen.findByRole("heading", { name: "Single-target" })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe("/w/soma-prime/single-target");
+  expect(screen.getByRole("link", { name: "Single-target" })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByText(/Galvanized mods get no kill stacks/)).toBeInTheDocument();
+  expect(screen.getByText("2 s")).toBeInTheDocument(); // the Single-target build's kill time
+  expect(screen.queryByRole("navigation", { name: "Faction" })).toBeNull();
+  expect(document.title).toBe("Soma Prime single-target build | warframeBuild");
+});
+
+test("no Single-target tab when Recommended is also the Single-target build", async () => {
+  renderAt("/w/soma-prime", serving(withSingle(true)));
+  expect(await screen.findByText(/Also the best Single-target build/)).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Single-target" })).toBeNull();
+});
+
+test("no Single-target tab nor note in a release made before it", async () => {
+  renderAt("/w/soma-prime");
+  expect(await screen.findByRole("link", { name: "Recommended" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Single-target" })).toBeNull();
+  expect(screen.queryByText(/Single-target/)).toBeNull();
+});
+
+test("an edit from the Single-target tab is scored as Single-target", async () => {
+  const { router, fetch } = renderAt("/w/soma-prime/single-target", serving(withSingle(false)));
+  fireEvent.click(await screen.findByRole("button", { name: "Edit build" }));
+  await waitFor(() => expect(router.state.location.search).toHaveProperty("b"));
+  fireEvent.click(screen.getByRole("button", { name: /^Serration.*Change mod\.$/ }));
+  const dialog = await screen.findByRole("dialog", { name: "Choose a mod for slot 1" });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Leave empty" }));
+  await waitFor(() =>
+    expect(fetch.mock.calls.filter(([url]) => url === "/api/calc")).toHaveLength(1),
+  );
+  const [call] = fetch.mock.calls.filter(([url]) => url === "/api/calc");
+  expect(JSON.parse(String(call![1]!.body)).single_target).toBe(true);
 });

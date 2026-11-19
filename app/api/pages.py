@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse
 
 from app.api.melee_pages import MELEE_TIERS, melee_meta
 from app.api.melee_response import melee_by_slug
-from app.api.page_meta import SITE, Meta, faction_slug
+from app.api.page_meta import SINGLE_TARGET, SITE, Meta, faction_slug
 from app.api.serving import served
 from app.gamedata.builds import Build, Variant, WeaponBuilds
 from app.gamedata.models import Category, Weapon
@@ -97,6 +97,8 @@ def weapon_meta(
     if faction == PRIMER:
         good = release is not None and gun.slug in release.good_primers
         return _primer_meta(data, gun, variant, image, good)
+    if faction == SINGLE_TARGET:
+        return _single_meta(data, gun, variant, image)
     if faction is None:
         line = (
             f"Recommended {gun.name} build: {_summary(data, variant.recommended)} "
@@ -121,6 +123,18 @@ def weapon_meta(
         f"/w/{gun.slug}/{faction}",
         image,
     )
+
+
+def _single_meta(data: GameData, gun: Weapon, variant: Variant | None, image: str) -> Meta | None:
+    """None (a 404): a release made before G100 has no Single-target build."""
+    path = f"/w/{gun.slug}/{SINGLE_TARGET}"
+    title = f"{gun.name} single-target build | {SITE}"
+    if variant is None:
+        return Meta(title, _scored(data), path, image)
+    if variant.single_target is None:
+        return None
+    summary = _summary(data, variant.single_target)
+    return Meta(title, f"{gun.name} build without Galvanized kill stacks: {summary}", path, image)
 
 
 def _primer_meta(

@@ -1,8 +1,9 @@
-"""Every precomputed build of one gun (PLAN G15, G85, G35, C6, G84).
+"""Every precomputed build of one gun (PLAN G15, G85, G35, C6, G84, G100).
 
-Guns without a progenitor bonus get one variant: Max, Recommended and one build per faction.
-Kuva/Tenet/Coda guns: element 1 gets all of them, element 2 Max + Recommended, and its
-faction builds are element 1's with the element swapped (`what_if`, not optimized).
+Guns without a progenitor bonus get one variant: Max, Recommended, Single-target and one build
+per faction. Kuva/Tenet/Coda guns: element 1 gets all of them, element 2 Max, Recommended and
+Single-target, and its faction builds are element 1's with the element swapped (`what_if`,
+not optimized). Single-target: Recommended searched without Galvanized kill stacks.
 """
 
 from collections.abc import Generator
@@ -33,17 +34,20 @@ from app.optimize.scoring import (
     primer_objective,
 )
 from app.optimize.search import MAX_EVALUATIONS, Result, rounded
+from app.optimize.single_target import single_target
 from app.optimize.stored_build import stored_build
 from app.optimize.variants import OPTIMIZED, Ranked, elements, ranked, what_if
 
 
 @dataclass(frozen=True)
 class Search:
-    """One search and its stored build. faction None: Recommended (every enemy)."""
+    """One search and its stored build. faction None: Recommended (every enemy);
+    `single_target`: on the data without Galvanized kill stacks (G100)."""
 
     kind: Literal["combat", "max", "primer"]
     bonus: DamageType | None
     faction: str | None = None
+    single_target: bool = False
 
 
 @dataclass(frozen=True)
@@ -58,10 +62,12 @@ class Swap:
 
 @dataclass(frozen=True)
 class RivenTask:
-    """Riven advice beside `base`, element 1's Recommended (G95; build-all --rivens)."""
+    """Riven advice beside `base`, element 1's Recommended or Single-target (G95; build-all
+    --rivens)."""
 
     base: Result
     bonus: DamageType | None
+    single_target: bool = False
 
 
 @dataclass(frozen=True)
@@ -108,15 +114,23 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
     factions = _factions(data)
     rolls = elements(weapon)
     if not rolls:
-        rec, plain_max, primer, *per_faction = yield [
+        rec, plain_max, primer, single, *per_faction = yield [
             Search("combat", None),
             Search("max", None),
             Search("primer", None),
+            Search("combat", None, single_target=True),
             *(Search("combat", None, f) for f in factions),
         ]
         by = dict(zip(factions, per_faction, strict=True))
-        riven = (yield [RivenTask(_result(rec), None)])[0].riven if rivens else None
-        return _stored(weapon, [_variant(None, plain_max, rec, by, primer, riven)])
+        advice: list[RivenAdvice | None] = [None, None]
+        if rivens:
+            found = yield [
+                RivenTask(_result(rec), None),
+                RivenTask(_result(single), None, single_target=True),
+            ]
+            advice = [f.riven for f in found]
+        variant = _variant(None, plain_max, rec, by, primer, advice[0])
+        return _stored(weapon, [_single(variant, single, advice[1])])
 
     found = yield [Search("combat", e) for e in rolls]
     recs = {e: f for e, f in zip(rolls, found, strict=True)}
@@ -127,18 +141,25 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
         Search("max", top),
         Search("primer", top),
         *(Search("combat", top, f) for f in factions),
+        Search("combat", top, single_target=True),
+        *([Search("combat", second, single_target=True)] if second else []),
         *([Search("max", second), Search("primer", second)] if second else []),
         *([RivenTask(_result(recs[top]), top)] if rivens else []),
     ]
     riven = done.pop().riven if rivens else None
     top_max, top_primer = done[0], done[1]
-    by = dict(zip(factions, done[2 : 2 + len(factions)], strict=True))
+    n = len(factions)
+    by = dict(zip(factions, done[2 : 2 + n], strict=True))
+    single = done[2 + n]
     base = _result(recs[top])
     swaps = [Swap(_result(by[f]), top, second, f) for f in factions] if second else []
-    last = yield [*(WhatIf(base, r.element) for r in order), *swaps]
-    variants = [_variant(top, top_max, recs[top], by, top_primer, riven)]
+    single_riven = [RivenTask(_result(single), top, single_target=True)] if rivens else []
+    last = yield [*(WhatIf(base, r.element) for r in order), *swaps, *single_riven]
+    variant = _variant(top, top_max, recs[top], by, top_primer, riven)
+    variants = [_single(variant, single, last[-1].riven if rivens else None)]
     if second:
-        swapped = {f: _build_of(x) for f, x in zip(factions, last[len(order) :], strict=True)}
+        cut = len(order)
+        swapped = {f: _build_of(x) for f, x in zip(factions, last[cut : cut + n], strict=True)}
         variants.append(
             Variant(
                 element=second,
@@ -148,6 +169,7 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
                 denominators=_denominators(swapped),
                 primer=_build_of(done[-1]),
                 primer_numbers=done[-1].primer,
+                single_target=_build_of(done[3 + n]),
             )
         )
     rows = [
@@ -166,6 +188,8 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
 def run(data: GameData, weapon: Weapon, task: Task, budget: int) -> Found:
     """One task: a search plus its stored build, a swapped faction build, or a what-if."""
     scope = _scope(weapon)
+    if isinstance(task, Search | RivenTask) and task.single_target:
+        data = single_target(data)
     if isinstance(task, RivenTask):
         advice = rivens.advise(data, weapon, task.base, task.bonus)
         return Found(None, None, riven=rivens.stored(advice) if advice else None)
@@ -234,6 +258,10 @@ def _variant(
         primer_numbers=primer.primer,
         riven=riven,
     )
+
+
+def _single(v: Variant, single: Found, riven: RivenAdvice | None) -> Variant:
+    return v.model_copy(update={"single_target": _build_of(single), "single_target_riven": riven})
 
 
 def _stored(

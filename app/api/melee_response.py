@@ -22,6 +22,7 @@ from app.optimize.melee_builds import build_loadout, melee_score, modes
 from app.optimize.melee_combat import MeleeCombat
 from app.optimize.melee_slam import SlamCombat
 from app.optimize.melee_throw import ThrowCombat, glaive
+from app.optimize.single_target import same_picks, single_target
 
 
 def melee_by_slug(data: GameData) -> dict[str, MeleeWeapon]:
@@ -53,12 +54,15 @@ def expand(data: GameData, release: Release, slug: str, img_dir: Path) -> bytes:
 
 
 def _mode(data: GameData, weapon: MeleeWeapon, builds: list[Stored]) -> MeleeModeBuilds:
-    """`builds`: one mode's, Recommended first, then the factions."""
+    """`builds`: one mode's, Recommended first, then the factions and Single-target."""
     rec = builds[0]
+    single = next((b for b in builds if b.single_target), None)
     return MeleeModeBuilds(
         mode=rec.mode,
         recommended=_build(data, weapon, rec),
         factions={b.faction: _build(data, weapon, b) for b in builds[1:] if b.faction},
+        single_target=_build(single_target(data), weapon, single) if single else None,
+        single_target_same=single is not None and same_picks(single, rec),
     )
 
 

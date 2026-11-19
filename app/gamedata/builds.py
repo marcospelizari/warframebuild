@@ -103,6 +103,9 @@ class Variant(Model):
     primer: Build | None = None  # G49; None in releases made before it
     primer_numbers: PrimerNumbers | None = None
     riven: RivenAdvice | None = None  # element 1 only, with --rivens (G95)
+    # G100: Recommended searched without Galvanized kill stacks; None before it.
+    single_target: Build | None = None
+    single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
 
 
 class ElementRow(Model):

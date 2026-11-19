@@ -140,3 +140,12 @@ def test_enemy_level_comes_from_the_enemy_data(gamedata: GameData) -> None:
     assert (
         meta is not None and meta.description == "Calculated against level 130 Steel Path enemies."
     )
+
+
+def test_single_target_page_has_its_own_title(client: TestClient) -> None:
+    """G100: /w/<slug>/single-target, as the app's Single-target tab."""
+    page = client.get("/w/soma-prime/single-target")
+    assert page.status_code == 200
+    assert "<title>Soma Prime single-target build | warframeBuild</title>" in page.text
+    assert "without Galvanized kill stacks" in page.text
+    assert 'href="http://testserver/w/soma-prime/single-target"' in page.text

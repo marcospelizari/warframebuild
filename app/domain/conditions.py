@@ -9,7 +9,7 @@ Arcane_Enhancement:1392, 1452, 1731; Cascadia_Flare:55; Split_Flights:61-62). In
 perks: the rule is assumed.
 """
 
-from app.domain.effects import Operation, Trigger
+from app.domain.effects import Effect, Operation, Trigger
 
 # Triggers a fight never produces: no melee, no abilities (checklist, step 4); no Warframe
 # shields, no build mixing normal hits and heavy attacks (G97).
@@ -22,8 +22,17 @@ NEVER = frozenset(
     }
 )
 KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+# Single-target (G100): nothing dies, so Galvanized mods lose their kill stacks; every other
+# kill-triggered bonus keeps them.
+GALVANIZED = "Galvanized "
+ANY_KILL = KILL | {Trigger.ON_MELEE_KILL}
 HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 HEAD_HIT = frozenset({Trigger.ON_HEADSHOT, Trigger.ON_WEAK_POINT_HIT})
+
+
+def single_target_drops(mod_name: str, e: Effect) -> bool:
+    """The effect is off in a Single-target fight: a Galvanized mod's kill stacks."""
+    return mod_name.startswith(GALVANIZED) and e.trigger in ANY_KILL
 
 
 def steady_stacks(

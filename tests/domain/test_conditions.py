@@ -1,7 +1,13 @@
 import pytest
 
-from app.domain.conditions import first_shot_share, reload_uptime, steady_stacks, value_at
-from app.domain.effects import Operation
+from app.domain.conditions import (
+    first_shot_share,
+    reload_uptime,
+    single_target_drops,
+    steady_stacks,
+    value_at,
+)
+from app.domain.effects import Effect, Operation, Stat, Trigger
 
 
 def test_stacks_hold_at_max_when_triggers_outpace_the_timeout() -> None:
@@ -38,3 +44,16 @@ def test_value_at_stacks() -> None:
     assert value_at(0.3, Operation.STACKING_MULTIPLY, 12) == pytest.approx(3.6)
     # Primed Chamber x2 on one shot in five = x1.2 on average.
     assert value_at(2.0, Operation.MULTIPLY, 0.2) == pytest.approx(1.2)
+
+
+def test_single_target_drops_only_galvanized_kill_stacks() -> None:
+    """G100: Galvanized mods' kill-triggered effects; never their always-on ones, never
+    another mod's kill stacks."""
+    on_kill = Effect(stat=Stat.MULTISHOT, value=0.3, trigger=Trigger.ON_KILL, max_stacks=5)
+    melee = Effect(stat=Stat.CRITICAL_DAMAGE, value=0.1, trigger=Trigger.ON_MELEE_KILL)
+    always = Effect(stat=Stat.MULTISHOT, value=0.8)
+    assert single_target_drops("Galvanized Chamber", on_kill)
+    assert single_target_drops("Galvanized Steel", melee)
+    assert not single_target_drops("Galvanized Chamber", always)
+    assert not single_target_drops("Berserker Fury", melee)
+    assert not single_target_drops("Primary Merciless", on_kill)

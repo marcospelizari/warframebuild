@@ -16,6 +16,7 @@ from app.optimize.melee_builds import (
     modes,
     plan,
     run,
+    stored,
 )
 from app.optimize.melee_slam import SlamLoadout
 from app.optimize.melee_throw import ThrowLoadout
@@ -53,17 +54,22 @@ def _fake(task: MeleeSearch, score: float = 1.0) -> MeleeBuild:
     return MeleeBuild(task, Result([], None, (None,), score, "optimal", 0), None, False)
 
 
-def test_plan_is_recommended_plus_each_faction_per_mode(gamedata: GameData) -> None:
+def test_plan_is_recommended_each_faction_and_single_target_per_mode(
+    gamedata: GameData,
+) -> None:
     factions = sorted({e.faction for e in gamedata.enemies})
     steps = plan(gamedata, _weapon(gamedata, "Skana Prime"))
     first = next(steps)
     assert first == [MeleeSearch("normal", None)]
     second = steps.send([_fake(t) for t in first])
-    assert second == [MeleeSearch("normal", None, f) for f in factions]
+    single = MeleeSearch("normal", None, single_target=True)
+    assert second == [*(MeleeSearch("normal", None, f) for f in factions), single]
     with pytest.raises(StopIteration) as stop:
         steps.send([_fake(t) for t in second])
     done = stop.value.value
-    assert [b.search.faction for b in done.builds] == [None, *factions]
+    assert [b.search.faction for b in done.builds] == [None, *factions, None]
+    assert [b.search.single_target for b in done.builds] == [False] * 9 + [True]
+    assert stored(done).builds[-1].single_target
     assert len(factions) == 8
 
 
@@ -82,7 +88,8 @@ def test_tenet_melee_take_the_best_elements_faction_builds(gamedata: GameData) -
         steps.send([_fake(t) for t in second])
     done = stop.value.value
     assert done.elements["slam"][:2] == [(DamageType.TOXIN, 3.0), (DamageType.HEAT, 2.0)]
-    assert len(done.builds) == 2 * 9
+    assert len(done.builds) == 2 * 10
+    assert {t.bonus for t in second if t.single_target} == {DamageType.TOXIN}
 
 
 def test_faction_mods_only_in_their_factions_build(gamedata: GameData) -> None:

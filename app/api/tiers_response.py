@@ -1,10 +1,11 @@
-"""A weapon class's stored Recommended builds -> its tier list (PLAN G92); no search."""
+"""A weapon class's stored Recommended or Single-target builds -> its tier list (PLAN G92,
+G100); no search."""
 
 import math
 
-from app.api.schemas.tiers import Tier, TierGun, TierList
+from app.api.schemas.tiers import Tier, TierBuild, TierGun, TierList
 from app.domain.combat import CAP_S
-from app.gamedata.builds import Build
+from app.gamedata.builds import Build, Variant
 from app.gamedata.models import Category
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
@@ -12,10 +13,12 @@ from app.optimize.candidates import unmodelled
 from app.optimize.tiers import TIERS, tier
 
 
-def tier_list(data: GameData, release: Release, category: Category) -> bytes:
+def tier_list(
+    data: GameData, release: Release, category: Category, build: TierBuild = "recommended"
+) -> bytes:
     guns = sorted(
         (
-            _gun(data, release.builds(w.slug).variants[0].recommended, w.slug)
+            _gun(data, _ranked(release.builds(w.slug).variants[0], build), w.slug)
             for w in data.weapons
             if w.category == category
         ),
@@ -28,6 +31,7 @@ def tier_list(data: GameData, release: Release, category: Category) -> bytes:
     out = TierList(
         release=release.id,
         category=category,
+        build=build,
         fastest=fastest,
         level=data.enemy_level,
         factions=len({e.faction for e in data.enemies}),
@@ -37,6 +41,13 @@ def tier_list(data: GameData, release: Release, category: Category) -> bytes:
         ],
     )
     return out.model_dump_json().encode()
+
+
+def _ranked(v: Variant, build: TierBuild) -> Build:
+    """Releases made before G100 have no Single-target build: Recommended stands in."""
+    if build == "single_target" and v.single_target is not None:
+        return v.single_target
+    return v.recommended
 
 
 def _gun(data: GameData, rec: Build, slug: str) -> TierGun:

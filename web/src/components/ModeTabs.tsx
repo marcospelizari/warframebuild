@@ -5,7 +5,7 @@ import u from "./ui.module.css";
 
 type Props = {
   slug: string;
-  faction: string | null; // URL segment of the faction build shown, or null
+  faction: string | null; // URL segment of the faction or Single-target build shown, or null
   modes: MeleeMode[];
   mode: MeleeMode;
 };

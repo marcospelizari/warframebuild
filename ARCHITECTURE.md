@@ -10,6 +10,9 @@ For each weapon:
 - **Max damage**: highest burst DPS (average shot damage × effective fire rate) against a neutral target,
   with sustained DPS (including reloads) shown next to it.
 - **Recommended**: one build to keep equipped for general play, without swapping mods per faction.
+- **Single-target**: the Recommended search with Galvanized mods' kill stacks at 0, for boss
+  fights where nothing dies to feed them; other kill stacks and the crowd stay as in
+  Recommended. Shown only when it picks other mods, exilus, arcane or evolutions.
 - **Faction builds**: one build for each main faction (Grineer, Corpus, Infested, Corrupted,
   Sentient, The Murmur, Scaldra, Techrot).
 

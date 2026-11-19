@@ -23,6 +23,7 @@ from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.candidates import unmodelled
 from app.optimize.primer import assumptions
+from app.optimize.single_target import same_picks
 
 
 def expand(data: GameData, release: Release, slug: str) -> bytes:
@@ -31,7 +32,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
     weapon = data.weapon_by_slug[slug]
     aura_names = {a.unique_name: a.name for a in data.auras.auras}
 
-    def scored(b: Stored, element: DamageType | None) -> StoredBuild:
+    def scored(b: Stored, element: DamageType | None, single: bool = False) -> StoredBuild:
         choices = CalcRequest(
             weapon=slug,
             mods=b.mods,
@@ -39,6 +40,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
             arcane=b.arcane,
             perks=b.perks,
             bonus_element=element,
+            single_target=single,
         )
         return StoredBuild(
             status=b.status,
@@ -74,6 +76,15 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
                 if good and v.primer and v.primer_numbers
                 else None,  # the Primer tab is shown for good primers only
                 riven=_riven(data, v.riven) if v.riven else None,
+                single_target=scored(v.single_target, v.element, single=True)
+                if v.single_target
+                else None,
+                single_target_same=v.single_target is not None
+                and same_picks(v.single_target, v.recommended)
+                and sorted(v.single_target.perks) == sorted(v.recommended.perks),
+                single_target_riven=_riven(data, v.single_target_riven)
+                if v.single_target_riven
+                else None,
             )
             for v in stored.variants
         ],

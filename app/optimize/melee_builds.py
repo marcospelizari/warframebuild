@@ -1,14 +1,15 @@
 """Every searched build of one melee weapon (PLAN G96): the melee search entry point.
 
 Modes: `normal` for every weapon but glaives, `slam` beside it for slam-oriented weapons,
-`throw` for glaives only. Each mode: Recommended (every enemy, no faction mods) and one build
-per faction. Pool: fitting, fully modelled melee mods (a faction's damage mod only in that
-faction's build), exilus, melee arcanes; no Incarnon perks, no stance. Builds over capacity
-with any forma score 0 (never chosen). Capacity = 2 x max rank; unknown slot polarities are
-solved as none and flagged.
+`throw` for glaives only. Each mode: Recommended (every enemy, no faction mods), one build
+per faction and Single-target (Recommended without Galvanized kill stacks, G100). Pool:
+fitting, fully modelled melee mods (a faction's damage mod only in that faction's build),
+exilus, melee arcanes; no Incarnon perks, no stance. Builds over capacity with any forma
+score 0 (never chosen). Capacity = 2 x max rank; unknown slot polarities are solved as none
+and flagged.
 
 Kuva/Tenet/Coda melee: every element's Recommended is searched per mode; the best one's
-element (ties in the listed order, as guns) gets the faction builds.
+element (ties in the listed order, as guns) gets the faction and Single-target builds.
 """
 
 from collections.abc import Callable, Generator, Sequence
@@ -30,6 +31,7 @@ from app.optimize.melee_slam import SlamLoadout, slam_combat, slam_loadout
 from app.optimize.melee_throw import ThrowLoadout, throw_combat, throw_loadout
 from app.optimize.scoring import arcane_options, combat_mods
 from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded, search
+from app.optimize.single_target import single_target
 from app.optimize.variants import Ranked, elements, ranked
 
 Mode = stored_melee.MeleeMode
@@ -44,11 +46,13 @@ def modes(weapon: MeleeWeapon) -> list[Mode]:
 
 @dataclass(frozen=True)
 class MeleeSearch:
-    """One search. faction None: Recommended (every enemy)."""
+    """One search. faction None: Recommended (every enemy); `single_target`: on the data
+    without Galvanized kill stacks (G100)."""
 
     mode: Mode
     bonus: DamageType | None
     faction: str | None = None
+    single_target: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,7 +67,7 @@ class MeleeBuild:
 class MeleeBuilds:
     weapon: str  # uniqueName
     slug: str
-    builds: list[MeleeBuild]  # per mode: Recommended, then the factions in order
+    builds: list[MeleeBuild]  # per mode: Recommended, the factions in order, Single-target
     elements: dict[
         Mode, list[tuple[DamageType, float]]
     ]  # Recommended score per element, best first
@@ -81,6 +85,7 @@ def stored(found: MeleeBuilds) -> stored_melee.MeleeWeaponBuilds:
         return stored_melee.MeleeBuild(
             mode=b.search.mode,
             faction=b.search.faction,
+            single_target=b.search.single_target,
             element=b.search.bonus,
             mods=[m.unique_name for m in r.mods],
             exilus=r.exilus.unique_name if r.exilus else None,
@@ -136,7 +141,11 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
         order = ranked(weapon, [Ranked(e, b.result) for e, b in by.items() if e is not None])
         tops[mode] = by[order[0].element]
         rows[mode] = [(r.element, r.recommended.score) for r in order]
-    rest = yield [MeleeSearch(m, tops[m].search.bonus, f) for m in modes(weapon) for f in factions]
+    rest = yield [
+        MeleeSearch(m, tops[m].search.bonus, f, single_target=f is None)
+        for m in modes(weapon)
+        for f in [*factions, None]
+    ]
     builds: list[MeleeBuild] = []
     for mode in modes(weapon):
         builds += [tops[mode], *(b for b in rest if b.search.mode == mode)]
@@ -145,6 +154,8 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
 
 def run(data: GameData, weapon: MeleeWeapon, task: MeleeSearch, budget: int) -> MeleeBuild:
     """One search and its forma layout."""
+    if task.single_target:
+        data = single_target(data)
     enemies = [e for e in data.enemies if task.faction is None or e.faction == task.faction]
     if not enemies:
         raise ValueError(f"no representative enemies for {task.faction!r}")

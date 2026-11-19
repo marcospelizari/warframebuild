@@ -70,6 +70,12 @@ class VariantBuilds(ApiModel):
     denominators: dict[str, float]  # per enemy uniqueName: its faction build's cost (G35)
     primer: Primer | None = None  # None in releases made before it
     riven: RivenAdvice | None = None  # None: release built without --rivens (G95)
+    # G100: the Recommended search without Galvanized kill stacks, scored that way (/calc
+    # with single_target); None in releases made before it.
+    single_target: StoredBuild | None = None
+    # Same mods, exilus, arcane and perks as `recommended`: the page shows no Single-target tab.
+    single_target_same: bool = False
+    single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
 
 
 class ElementChoice(ApiModel):

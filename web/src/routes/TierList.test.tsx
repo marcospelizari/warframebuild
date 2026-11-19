@@ -10,6 +10,7 @@ const tiers = (
 ): TierList => ({
   release: "r1",
   category: "primary",
+  build: "recommended",
   fastest: 0.4,
   level: 120,
   factions: 8,
@@ -133,6 +134,7 @@ test("weapon type chips hide the other types, tiers unchanged", async () => {
 
 const meleeTiers: MeleeTierList = {
   release: "r1",
+  build: "recommended",
   fastest: 0.2,
   level: 120,
   factions: 8,
@@ -190,4 +192,32 @@ test("melee being rebuilt says so", async () => {
   );
   renderPage(() => <TierListPage category="melee" />);
   expect(await screen.findByRole("alert")).toHaveTextContent("Melee builds are being rebuilt");
+});
+
+test("the build switch ranks by the Single-target builds", async () => {
+  const single = { ...list, build: "single_target" as const };
+  const fetch = vi.fn(async (url: string) =>
+    new Response(
+      JSON.stringify(
+        url === "/api/tiers/primary?build=single_target"
+          ? single
+          : url.startsWith("/api/tiers")
+            ? list
+            : weaponList,
+      ),
+    ),
+  );
+  vi.stubGlobal("fetch", fetch);
+  renderPage(() => <TierListPage category="primary" />);
+  const group = await screen.findByRole("group", { name: "Ranked build" });
+  const recommended = within(group).getByRole("button", { name: "Recommended" });
+  expect(recommended).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(within(group).getByRole("button", { name: "Single-target" }));
+  expect(within(group).getByRole("button", { name: "Single-target" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(await screen.findByText(/how fast its Single-target build kills/)).toBeInTheDocument();
+  expect(screen.getByText(/Galvanized mods get no kill stacks/)).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith("/api/tiers/primary?build=single_target");
 });

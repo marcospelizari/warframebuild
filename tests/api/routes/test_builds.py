@@ -10,11 +10,13 @@ from fastapi.testclient import TestClient
 from app.api import jobs
 from app.api.app import SERVED_CODE, create_app
 from app.api.rate_limit import RateLimit
+from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import APP, Release, calculator_version, current
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
 from app.optimize.search import rounded
 from app.pipeline import release
+from tests.conftest import Built
 from tests.test_layers import ALLOWED
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -243,3 +245,65 @@ def test_riven_advice_is_served_only_from_a_riven_release(
     assert best["score"] > riven["slot_free"]
     assert "|val|" not in best["name"] and best["name"] in best["text"]
     assert all(n["value"] < 0 for n in riven["negatives"])
+
+
+def test_single_target_build_is_scored_without_galvanized_stacks(client: TestClient) -> None:
+    """G100: stored score = its re-scored build (E8); /calc with single_target agrees."""
+    for slug in ("soma-prime", "kuva-hind"):
+        for variant in client.get(f"/api/weapons/{slug}/builds").json()["variants"]:
+            single = variant["single_target"]
+            assert rounded(1 / single["build"]["combat"]["score"]) == single["score"]
+            b = single["build"]
+            body = {
+                "weapon": slug,
+                "mods": [s["mod"] for s in b["slots"] if s["mod"]],
+                "exilus": b["exilus"]["mod"] if b["exilus"] else None,
+                "arcane": b["arcane"]["unique_name"] if b["arcane"] else None,
+                "perks": b["perks"],
+                "bonus_element": variant["element"],
+                "single_target": True,
+            }
+            calc = client.post("/api/calc", json=body).json()
+            assert rounded(1 / calc["combat"]["score"]) == single["score"]
+
+
+def _published(tmp_path: Path, gamedata: GameData, stored: WeaponBuilds) -> TestClient:
+    folder = tmp_path / "st-releases"
+    key = release.Key(gamedata.meta.dataset_hash, "ref", calculator_version(APP), 20)
+    weapon = gamedata.weapon_by_slug[stored.slug]
+    release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug})
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
+    app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
+    return TestClient(app)
+
+
+@pytest.mark.parametrize("differs", [False, True])
+def test_single_target_same_marks_a_build_equal_to_recommended(
+    tmp_path: Path, gamedata: GameData, built: Built, differs: bool
+) -> None:
+    """The page hides the Single-target tab when it picks the Recommended build's mods,
+    exilus, arcane and perks (in any slot order)."""
+    stored = built("Soma Prime", 20)
+    v = stored.variants[0]
+    rec = v.recommended
+    assert rec.mods
+    mods = rec.mods[1:] if differs else list(reversed(rec.mods))
+    single = rec.model_copy(update={"mods": mods, "score": rec.score / 2})
+    variant = v.model_copy(update={"single_target": single})
+    edited = stored.model_copy(update={"variants": [variant]})
+    body = _published(tmp_path, gamedata, edited).get("/api/weapons/soma-prime/builds").json()
+    shown = body["variants"][0]
+    assert shown["single_target_same"] is not differs
+    assert shown["single_target"]["score"] == single.score
+
+
+def test_old_release_has_no_single_target(tmp_path: Path, gamedata: GameData, built: Built) -> None:
+    stored = built("Soma Prime", 20)
+    old = stored.variants[0].model_copy(update={"single_target": None})
+    body = (
+        _published(tmp_path, gamedata, stored.model_copy(update={"variants": [old]}))
+        .get("/api/weapons/soma-prime/builds")
+        .json()
+    )
+    assert body["variants"][0]["single_target"] is None
+    assert body["variants"][0]["single_target_same"] is False

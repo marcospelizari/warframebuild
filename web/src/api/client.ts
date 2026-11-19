@@ -91,8 +91,11 @@ export function getUpdates(): Promise<UpdatesResponse> {
   return getJson("/api/updates");
 }
 
-export function getTiers(category: Category): Promise<TierList> {
-  return getJson(`/api/tiers/${category}`);
+/** Which builds a tier list ranks (G100). */
+export type TierBuild = TierList["build"];
+
+export function getTiers(category: Category, build: TierBuild = "recommended"): Promise<TierList> {
+  return getJson(`/api/tiers/${category}${build === "recommended" ? "" : `?build=${build}`}`);
 }
 
 export function getBuilds(slug: string): Promise<BuildsResponse> {
@@ -108,8 +111,8 @@ export function getMeleeBuilds(slug: string): Promise<MeleeBuildsResponse> {
   return getJson(`/api/melee/${encodeURIComponent(slug)}/builds`);
 }
 
-export function getMeleeTiers(): Promise<MeleeTierList> {
-  return getJson("/api/melee/tiers");
+export function getMeleeTiers(build: TierBuild = "recommended"): Promise<MeleeTierList> {
+  return getJson(`/api/melee/tiers${build === "recommended" ? "" : `?build=${build}`}`);
 }
 
 export function getMods(slug: string): Promise<ModList> {

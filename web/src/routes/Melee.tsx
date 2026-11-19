@@ -9,7 +9,7 @@ import { MeleeStats } from "@/components/MeleeStats";
 import { ModeTabs } from "@/components/ModeTabs";
 import { ModGrid } from "@/components/ModGrid";
 import { WeaponHeader } from "@/components/WeaponHeader";
-import { factionSlug } from "@/lib/faction";
+import { factionSlug, SINGLE_TARGET } from "@/lib/faction";
 import { bestMode, MODE_LABEL } from "@/lib/melee";
 import { SITE } from "@/lib/usePageTitle";
 import { NotShown, Problem } from "./Weapon";
@@ -34,13 +34,17 @@ export function MeleePage({ slug, faction, mode, item }: Props) {
   // No or unknown ?mode=: the best mode, as the tier list ranks it.
   const shown = modes.find((m) => m.mode === mode) ?? bestMode(modes);
   const factions = shown ? Object.keys(shown.factions) : [];
-  const name = faction === null ? null : factions.find((f) => factionSlug(f) === faction);
+  const isSingle = faction === SINGLE_TARGET;
+  const name =
+    faction === null || isSingle ? null : factions.find((f) => factionSlug(f) === faction);
 
   useEffect(() => {
-    document.title = name
-      ? `${item.name} build against ${name} | ${SITE}`
-      : `${item.name} build: mods, forma, arcane | ${SITE}`;
-  }, [item.name, name]);
+    document.title = isSingle
+      ? `${item.name} single-target build | ${SITE}`
+      : name
+        ? `${item.name} build against ${name} | ${SITE}`
+        : `${item.name} build: mods, forma, arcane | ${SITE}`;
+  }, [item.name, name, isSingle]);
 
   if (builds.error) {
     const failure = builds.error instanceof ApiFailure ? builds.error : null;
@@ -58,10 +62,17 @@ export function MeleePage({ slug, faction, mode, item }: Props) {
     );
   }
   if (!shown) return <NotShown text={`No builds for ${item.name} yet.`} />;
-  if (faction !== null && !name) {
+  if (isSingle && !shown.single_target) {
+    return <NotShown text={`${item.name} has no Single-target build yet.`} />;
+  }
+  if (faction !== null && !isSingle && !name) {
     return <NotShown text="There is no such faction build for this weapon." />;
   }
-  const build = name ? shown.factions[name]! : shown.recommended;
+  const build = name
+    ? shown.factions[name]!
+    : isSingle
+      ? shown.single_target!
+      : shown.recommended;
   const data = builds.data;
   const current: MeleeMode = shown.mode;
   return (
@@ -69,23 +80,24 @@ export function MeleePage({ slug, faction, mode, item }: Props) {
       <WeaponHeader weapon={data.weapon} item={item} />
       <ModeTabs
         slug={slug}
-        faction={name ? factionSlug(name) : null}
+        faction={name ? factionSlug(name) : isSingle ? SINGLE_TARGET : null}
         modes={modes.map((m) => m.mode)}
         mode={current}
       />
       <BuildTabs
         slug={slug}
         factions={factions}
-        faction={name ?? null}
+        faction={isSingle ? SINGLE_TARGET : (name ?? null)}
         level={build.combat.level}
         primer={false}
+        single={shown.single_target ? (shown.single_target_same ? "same" : "tab") : null}
         mode={current}
       />
       <MeleeScore build={build} />
       <div className="mt-7 flex flex-wrap items-start gap-9">
         <div className="min-w-0 flex-[999_1_760px]">
           <BuildFrame
-            title={`${MODE_LABEL[current]}: ${name ? `against ${name}` : "Recommended"}`}
+            title={`${MODE_LABEL[current]}: ${name ? `against ${name}` : isSingle ? "Single-target" : "Recommended"}`}
             note={STATUS[build.status](build.evaluations)}
             forma={build.forma}
           >

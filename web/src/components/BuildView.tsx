@@ -17,7 +17,7 @@ import {
   type Target,
   toRequest,
 } from "@/lib/editor";
-import { PRIMER } from "@/lib/faction";
+import { PRIMER, SINGLE_TARGET } from "@/lib/faction";
 import { trim } from "@/lib/format";
 import { useDebounced } from "@/lib/useDebounced";
 import { BesideBuild } from "./BesideBuild";
@@ -64,7 +64,7 @@ type Props = {
   data: BuildsResponse;
   items: ModList;
   item: WeaponItem | undefined;
-  faction: string | null; // faction name, PRIMER, or null = Recommended
+  faction: string | null; // faction name, PRIMER, SINGLE_TARGET, or null = Recommended
   code: string | undefined; // ?b= edited build
 };
 
@@ -83,10 +83,14 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
   const older = !!choices && (codeData(code!) !== data.dataset_hash || missing);
   const variant = data.variants[index] ?? data.variants[0]!;
   const primer = faction === PRIMER ? (variant.primer ?? null) : null;
-  const versus = faction === PRIMER ? null : faction; // a faction build's faction
+  // G100: the Single-target build, scored without Galvanized kill stacks (also by /calc).
+  const single = faction === SINGLE_TARGET ? (variant.single_target ?? null) : null;
+  const versus = faction === PRIMER || faction === SINGLE_TARGET ? null : faction; // a faction build's faction
   const base = primer
     ? primer.build
-    : ((versus ? variant.factions[versus] : variant.recommended) ?? variant.recommended);
+    : (single ??
+      (versus ? variant.factions[versus] : variant.recommended) ??
+      variant.recommended);
   const factions = Object.keys(variant.factions);
 
   const edit = (next: Choices | null) =>
@@ -101,8 +105,8 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
   const settled = settledCode && choices ? decode(settledCode) : null;
   const changed = !!settled && !sameChoices(settled, fromBuild(base.build));
   const calc = useQuery({
-    queryKey: ["calc", slug, settledCode],
-    queryFn: ({ signal }) => postCalc(toRequest(slug, settled!), signal),
+    queryKey: ["calc", slug, settledCode, !!single],
+    queryFn: ({ signal }) => postCalc(toRequest(slug, settled!, !!single), signal),
     enabled: changed,
     placeholderData: keepPreviousData,
     retry: false,
@@ -145,9 +149,10 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
       <BuildTabs
         slug={slug}
         factions={factions}
-        faction={primer ? PRIMER : versus}
+        faction={primer ? PRIMER : single ? SINGLE_TARGET : versus}
         level={build.combat.level}
         primer={!!data.variants[0]?.primer}
+        single={variant.single_target ? (variant.single_target_same ? "same" : "tab") : null}
       />
       <div className="mt-3">
         <ElementSwitch
@@ -179,7 +184,15 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
         <div className="min-w-0 flex-[999_1_760px]">
           <BuildFrame
             title={
-              editing ? "Your build" : primer ? "Primer" : versus ? `Against ${versus}` : "Recommended"
+              editing
+                ? "Your build"
+                : primer
+                  ? "Primer"
+                  : single
+                    ? "Single-target"
+                    : versus
+                      ? `Against ${versus}`
+                      : "Recommended"
             }
             note={
               editing
@@ -214,7 +227,7 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
         <BesideBuild
           stored={base}
           metric={primer ? "priming" : "kill speed"}
-          riven={primer || versus ? null : variant.riven}
+          riven={primer || versus ? null : single ? variant.single_target_riven : variant.riven}
         />
       )}
       {choices && target && target.kind === "arcane" && (

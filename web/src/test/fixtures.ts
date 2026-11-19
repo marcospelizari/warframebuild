@@ -141,6 +141,7 @@ export const builds: BuildsResponse = {
       recommended: stored,
       factions: { Grineer: stored, "The Murmur": stored },
       denominators: {},
+      single_target_same: false,
       primer: {
         build: { ...stored, score: 2, without: { "/Serration": 1.5, "/Merciless": 2 } },
         boost: 4.63,
@@ -230,6 +231,7 @@ const meleeMode = (mode: MeleeBuild["mode"], killTime: number) => ({
   mode,
   recommended: meleeBuild(mode, null, killTime),
   factions: { Grineer: meleeBuild(mode, "Grineer", killTime), "The Murmur": meleeBuild(mode, "The Murmur", killTime) },
+  single_target_same: false,
 });
 
 export const meleeBuilds: MeleeBuildsResponse = {

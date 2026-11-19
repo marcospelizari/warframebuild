@@ -12,6 +12,7 @@ from app.api.errors import ApiFailure
 from app.api.melee_response import melee_by_slug
 from app.api.schemas.base import ApiError
 from app.api.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
+from app.api.schemas.tiers import TierBuild
 from app.api.serving import LISTS_KEPT, Served, remember, served
 from app.gamedata.images import image_path
 from app.gamedata.release import Release
@@ -75,14 +76,15 @@ def _list(data: GameData, img_dir: Path) -> MeleeList:
 
 
 @router.get("/api/melee/tiers", response_model=MeleeTierList, responses=ERRORS)
-async def melee_tiers(request: Request) -> Response:
+async def melee_tiers(request: Request, build: TierBuild = "recommended") -> Response:
     now = served(request)  # one release for the whole request (U11)
     release = _fresh(now)
-    body = now.lists_cache.pop("tiers:melee", None)
+    key = f"tiers:melee:{build}"
+    body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = await jobs.run(now.runner, jobs.melee_tiers, release)
-    remember(now.lists_cache, "tiers:melee", body, LISTS_KEPT)
+        body = await jobs.run(now.runner, jobs.melee_tiers, release, build)
+    remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")
 
 

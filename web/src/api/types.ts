@@ -382,6 +382,12 @@ export interface components {
              */
             perks?: string[];
             /**
+             * Single Target
+             * @description score as the Single-target build: Galvanized kill stacks at 0
+             * @default false
+             */
+            single_target: boolean;
+            /**
              * Weapon
              * @description weapon slug
              */
@@ -678,6 +684,12 @@ export interface components {
              */
             mode: "normal" | "slam" | "throw";
             recommended: components["schemas"]["MeleeBuild"];
+            single_target?: components["schemas"]["MeleeBuild"] | null;
+            /**
+             * Single Target Same
+             * @default false
+             */
+            single_target_same: boolean;
         };
         /** MeleeRef */
         MeleeRef: {
@@ -699,6 +711,12 @@ export interface components {
         };
         /** MeleeTierList */
         MeleeTierList: {
+            /**
+             * Build
+             * @default recommended
+             * @enum {string}
+             */
+            build: "recommended" | "single_target";
             /** Factions */
             factions: number;
             /** Fastest */
@@ -961,6 +979,12 @@ export interface components {
         };
         /** TierList */
         TierList: {
+            /**
+             * Build
+             * @default recommended
+             * @enum {string}
+             */
+            build: "recommended" | "single_target";
             category: components["schemas"]["Category"];
             /** Factions */
             factions: number;
@@ -1029,6 +1053,13 @@ export interface components {
             primer?: components["schemas"]["Primer"] | null;
             recommended: components["schemas"]["StoredBuild"];
             riven?: components["schemas"]["RivenAdvice"] | null;
+            single_target?: components["schemas"]["StoredBuild"] | null;
+            single_target_riven?: components["schemas"]["RivenAdvice"] | null;
+            /**
+             * Single Target Same
+             * @default false
+             */
+            single_target_same: boolean;
         };
         /** WeaponItem */
         WeaponItem: {
@@ -1232,7 +1263,9 @@ export interface operations {
     };
     melee_tiers_api_melee_tiers_get: {
         parameters: {
-            query?: never;
+            query?: {
+                build?: "recommended" | "single_target";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1255,6 +1288,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
             /** @description Too Many Requests */
@@ -1386,7 +1428,9 @@ export interface operations {
     };
     tiers_api_tiers__category__get: {
         parameters: {
-            query?: never;
+            query?: {
+                build?: "recommended" | "single_target";
+            };
             header?: never;
             path: {
                 category: components["schemas"]["Category"];

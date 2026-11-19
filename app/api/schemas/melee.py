@@ -6,6 +6,7 @@ from typing import Literal
 from app.api.schemas.base import ApiModel
 from app.api.schemas.build import ArcaneRef, BonusElement, Combat, Slot
 from app.api.schemas.lists import ArcaneItem, ModItem
+from app.api.schemas.tiers import TierBuild
 from app.gamedata.builds import Forma
 from app.gamedata.melee_builds import MeleeMode
 
@@ -44,7 +45,7 @@ class MeleeBuild(ApiModel):
     """A stored melee build, re-scored by the melee code for its kills and crowd."""
 
     mode: MeleeMode
-    faction: str | None  # None: Recommended (every enemy)
+    faction: str | None  # None: Recommended (every enemy) or Single-target
     status: Literal["optimal", "best_found"]
     evaluations: int
     score: float  # stored: 1 / kill time per enemy hit
@@ -63,6 +64,11 @@ class MeleeModeBuilds(ApiModel):
     mode: MeleeMode
     recommended: MeleeBuild
     factions: dict[str, MeleeBuild]
+    # G100: Recommended searched without Galvanized kill stacks, scored that way; None in
+    # releases made before it.
+    single_target: MeleeBuild | None = None
+    # Same mods, exilus and arcane as `recommended`: the page shows no Single-target tab.
+    single_target_same: bool = False
 
 
 class MeleeBuildsResponse(ApiModel):
@@ -78,7 +84,7 @@ class MeleeBuildsResponse(ApiModel):
 
 class MeleeTierRow(ApiModel):
     slug: str  # name and picture come from /api/melee
-    mode: MeleeMode  # the mode with the best Recommended build
+    mode: MeleeMode  # the mode with the best build of the list's kind
     kill_time: float  # s per enemy hit: that build's 1 / score
     partial: bool  # Incarnon form not calculated: may rank higher
 
@@ -91,6 +97,7 @@ class MeleeTier(ApiModel):
 
 class MeleeTierList(ApiModel):
     release: str
+    build: TierBuild = "recommended"
     fastest: float  # s per enemy hit
     level: int
     factions: int

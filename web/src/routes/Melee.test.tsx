@@ -137,3 +137,35 @@ test("melee builds being rebuilt: says so", async () => {
     "Melee builds are being rebuilt for a new version of the calculator. Gun builds are not affected.",
   );
 });
+
+const withSingle = (same: boolean): MeleeBuildsResponse => ({
+  ...meleeBuilds,
+  modes: meleeBuilds.modes.map((m) => ({
+    ...m,
+    single_target: { ...m.recommended, score: 1, kill_time: 1 },
+    single_target_same: same,
+  })),
+});
+
+test("melee: the Single-target tab only when it differs, and keeps the mode", async () => {
+  const reply = (body: MeleeBuildsResponse) => (url: string) =>
+    url === "/api/melee/tenet-exec/builds" ? new Response(JSON.stringify(body)) : answer(url);
+  const { router } = renderAt("/w/tenet-exec?mode=normal", reply(withSingle(false)));
+  const tabs = await screen.findByRole("navigation", { name: "Build type" });
+  const single = within(tabs).getByRole("link", { name: "Single-target" });
+  expect(single).toHaveAttribute("href", "/w/tenet-exec/single-target?mode=normal");
+  fireEvent.click(single);
+  expect(await screen.findByRole("heading", { name: "Normal: Single-target" })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe("/w/tenet-exec/single-target");
+  expect(document.title).toBe("Tenet Exec single-target build | warframeBuild");
+});
+
+test("melee: Recommended notes it is also the Single-target build", async () => {
+  renderAt("/w/tenet-exec", (url) =>
+    url === "/api/melee/tenet-exec/builds"
+      ? new Response(JSON.stringify(withSingle(true)))
+      : answer(url),
+  );
+  expect(await screen.findByText(/Also the best Single-target build/)).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Single-target" })).toBeNull();
+});

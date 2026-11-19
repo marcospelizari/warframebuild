@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { Category, MeleeMode, MeleeTierList, TierList } from "@/api/client";
+import type { Category, MeleeMode, MeleeTierList, TierBuild, TierList } from "@/api/client";
 import { ApiFailure, getMelee, getMeleeTiers, getTiers, getWeapons } from "@/api/client";
 import { GunTile, type Tileable } from "@/components/GunTile";
 import u from "@/components/ui.module.css";
@@ -11,6 +11,11 @@ import { SITE, usePageTitle } from "@/lib/usePageTitle";
 import s from "./TierList.module.css";
 
 type Kind = Category | "melee";
+
+const BUILDS: Record<TierBuild, string> = {
+  recommended: "Recommended",
+  single_target: "Single-target",
+};
 
 const CLASSES: Record<Kind, { label: string; plural: string }> = {
   primary: { label: "Primary", plural: "primaries" },
@@ -107,16 +112,22 @@ function Bands({ list, guns, only, melee }: BandsProps) {
   return <div className="mt-8 grid gap-4">{bands}</div>;
 }
 
-/** G92: one weapon class ranked S to F by its Recommended builds' kill times. */
+/** G92: one weapon class ranked S to F by its Recommended (or Single-target, G100) builds'
+ * kill times. */
 export function TierListPage({ category }: { category: string }) {
   const known = Object.hasOwn(CLASSES, category) ? (category as Kind) : null;
   const melee = known === "melee";
+  const [build, setBuild] = useState<TierBuild>("recommended"); // kept across classes
   const gunTiers = useQuery({
-    queryKey: ["tiers", known],
-    queryFn: () => getTiers(known as Category),
+    queryKey: ["tiers", known, build],
+    queryFn: () => getTiers(known as Category, build),
     enabled: known !== null && !melee,
   });
-  const meleeTiers = useQuery({ queryKey: ["melee-tiers"], queryFn: getMeleeTiers, enabled: melee });
+  const meleeTiers = useQuery({
+    queryKey: ["melee-tiers", build],
+    queryFn: () => getMeleeTiers(build),
+    enabled: melee,
+  });
   const gunList = useQuery({ queryKey: ["weapons"], queryFn: getWeapons, enabled: !melee });
   const meleeList = useQuery({ queryKey: ["melee"], queryFn: getMelee, enabled: melee });
   const tiers = {
@@ -157,7 +168,7 @@ export function TierListPage({ category }: { category: string }) {
         <span className={u.orn} aria-hidden="true" />
       </div>
       <p className="mx-auto mt-3 mb-6 max-w-[64ch] text-center text-base leading-relaxed text-soft">
-        Every weapon ranked by how fast its Recommended build kills Steel Path
+        Every weapon ranked by how fast its {BUILDS[build]} build kills Steel Path
         enemies, against the fastest of its class. Calculated, not voted.
       </p>
       <nav
@@ -176,6 +187,26 @@ export function TierListPage({ category }: { category: string }) {
           </Link>
         ))}
       </nav>
+      {known && (
+        <div role="group" aria-label="Ranked build" className="mt-4 flex flex-wrap justify-center gap-1.5">
+          {(Object.keys(BUILDS) as TierBuild[]).map((b) => (
+            <button
+              key={b}
+              type="button"
+              className={u.chip}
+              aria-pressed={build === b}
+              onClick={() => setBuild(b)}
+            >
+              {BUILDS[b]}
+            </button>
+          ))}
+        </div>
+      )}
+      {build === "single_target" && known && (
+        <p className="mx-auto mt-3 mb-0 max-w-[64ch] text-center text-sm text-soft">
+          For boss fights, where nothing dies: Galvanized mods get no kill stacks.
+        </p>
+      )}
       {!known ? (
         <p role="alert" className="mt-8 text-center text-soft">
           There is no tier list for “{category}”. Pick a class above.

@@ -11,7 +11,7 @@ MeleeMode = Literal["normal", "slam", "throw"]
 
 class MeleeBuild(Model):
     mode: MeleeMode
-    faction: str | None  # None: Recommended (every enemy)
+    faction: str | None  # None: Recommended (every enemy) or Single-target
     element: DamageType | None  # Kuva/Tenet/Coda bonus; None: the weapon has none
     mods: list[str]  # uniqueNames, slot order
     exilus: str | None
@@ -20,6 +20,8 @@ class MeleeBuild(Model):
     status: Literal["optimal", "best_found"]
     evaluations: int
     forma: Forma | None  # None: no layout fits
+    # G100: Recommended searched without Galvanized kill stacks; False before it.
+    single_target: bool = False
 
 
 class MeleeElementRow(Model):
@@ -33,5 +35,5 @@ class MeleeWeaponBuilds(Model):
     weapon: str  # uniqueName
     slug: str
     polarities_unknown: bool  # the module lists no slot polarities: forma solved as none
-    builds: list[MeleeBuild]  # per mode: Recommended, then the factions in order
+    builds: list[MeleeBuild]  # per mode: Recommended, the factions in order, Single-target
     elements: list[MeleeElementRow]  # empty without a bonus element

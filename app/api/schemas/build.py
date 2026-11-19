@@ -19,6 +19,9 @@ class CalcRequest(ApiModel):
     perks: list[str] = Field(default_factory=list, max_length=4, description="perk names")
     exilus: str | None = Field(None, max_length=200, description="exilus mod uniqueName")
     arcane: str | None = Field(None, max_length=200, description="arcane uniqueName")
+    single_target: bool = Field(
+        False, description="score as the Single-target build: Galvanized kill stacks at 0"
+    )
 
 
 class Source(ApiModel):

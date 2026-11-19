@@ -297,3 +297,22 @@ def test_combined_elements_carry_their_parts(client: TestClient, gamedata: GameD
     assert "viral" in arsenal["damage"]
     assert arsenal["combined"] == {"viral": ["cold", "toxin"]}
     assert build["forma"] is not None and build["forma"]["used"] <= build["forma"]["capacity"]
+
+
+def test_single_target_scores_galvanized_mods_without_kill_stacks(
+    client: TestClient, gamedata: GameData
+) -> None:
+    """G100: the flag scores as the Single-target build; other kill stacks are kept."""
+    mods = [_id(gamedata, "Galvanized Aptitude"), _id(gamedata, "Serration")]
+
+    def cost(names: list[str], single: bool) -> float:
+        body = {"weapon": "soma-prime", "mods": names, "single_target": single}
+        response = client.post("/api/calc", json=body)
+        assert response.status_code == 200
+        return float(response.json()["combat"]["score"])
+
+    assert cost(mods, True) > cost(mods, False)
+    plain = [_id(gamedata, "Serration")]
+    assert cost(plain, True) == cost(plain, False)
+    response = client.post("/api/calc", json={"weapon": "soma-prime", "single_target": [1]})
+    assert (response.status_code, response.json()["field"]) == (422, "single_target")
