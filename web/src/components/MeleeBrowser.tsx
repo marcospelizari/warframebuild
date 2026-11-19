@@ -1,20 +1,15 @@
-import { useState } from "react";
 import type { MeleeItem } from "@/api/client";
 import { kept as keep, NO_FILTERS, typesOf } from "@/lib/gun-filter";
-import { type BrowseFilters, FilterRow, Tiles } from "./BrowseParts";
+import { type BrowseFilters, type BrowserProps, FilterRow, Tiles } from "./BrowseParts";
 
 const LIMIT = 30;
 
 /** "All melee weapons": class chips (Sword, Polearm, Glaive, ...), kind filters, tiles (G98). */
-export function MeleeBrowser({ weapons }: { weapons: MeleeItem[] | undefined }) {
-  const [filters, setFilters] = useState(NO_FILTERS);
-  const [all, setAll] = useState(false);
+export function MeleeBrowser({ weapons, view, onView }: BrowserProps<MeleeItem>) {
+  const { filters, all } = view;
   const list = weapons ?? [];
   const kept = keep(list, filters);
-  const set = (change: Partial<BrowseFilters>) => {
-    setFilters({ ...filters, ...change });
-    setAll(false);
-  };
+  const set = (change: Partial<BrowseFilters>) => onView({ filters: { ...filters, ...change }, all: false });
   return (
     <section id="browse" aria-labelledby="hb" className="pt-10">
       <h2 id="hb" className="m-0 font-display text-[34px] leading-tight font-normal">
@@ -31,7 +26,7 @@ export function MeleeBrowser({ weapons }: { weapons: MeleeItem[] | undefined }) 
         kept={kept}
         limit={LIMIT}
         all={all}
-        onAll={() => setAll(true)}
+        onAll={() => onView({ all: true })}
         onClear={() => set(NO_FILTERS)}
         noun={{ one: "melee weapon", many: "melee weapons" }}
       />

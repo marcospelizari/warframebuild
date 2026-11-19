@@ -9,3 +9,9 @@
 .sg{display:flex;align-items:center;gap:14px;padding:6px 10px;min-height:48px;color:var(--color-cream);text-decoration:none}
 .sg:hover,.sg:focus-visible,.sgOn{background:rgba(207,164,72,.1);color:var(--color-cream)}
 .sgOut{color:var(--color-muted)}
+/* Header variant: small box, list under it (not over the page width). */
+.bar{position:relative;width:100%}
+.fieldSm{gap:8px;border-bottom-color:var(--color-line-strong)}
+.findSm{font:400 16px/1.2 var(--font-sans);padding:6px 0;min-height:40px}
+.suggSm{left:0;right:auto;margin-top:6px;width:min(460px,calc(100vw - 32px))}
+.none{padding:12px 14px;color:var(--color-soft);text-align:left}

@@ -1,7 +1,6 @@
-import { useState } from "react";
 import type { Category, WeaponItem } from "@/api/client";
 import { browse, NO_FILTERS, typesIn } from "@/lib/gun-filter";
-import { type BrowseFilters, FilterRow, Tiles } from "./BrowseParts";
+import { type BrowseFilters, type BrowserProps, FilterRow, Tiles } from "./BrowseParts";
 import u from "./ui.module.css";
 
 const LIMIT = 30;
@@ -11,18 +10,13 @@ const TABS: [Category, string, string][] = [
 ];
 
 /** "All guns": Primary / Secondary tabs, type and kind filters, picture tiles. */
-export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
-  const [tab, setTab] = useState<Category>("primary");
-  const [filters, setFilters] = useState(NO_FILTERS);
-  const [all, setAll] = useState(false);
+export function GunBrowser({ weapons, view, onView }: BrowserProps<WeaponItem>) {
+  const { slot: tab, filters, all } = view;
   const list = weapons ?? [];
   const kept = browse(list, { tab, ...filters });
   const inTab = list.filter((w) => w.category === tab).length;
   const plural = TABS.find(([id]) => id === tab)?.[2];
-  const set = (change: Partial<BrowseFilters>) => {
-    setFilters({ ...filters, ...change });
-    setAll(false);
-  };
+  const set = (change: Partial<BrowseFilters>) => onView({ filters: { ...filters, ...change }, all: false });
   return (
     <section id="browse" aria-labelledby="hb" className="pt-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -36,11 +30,7 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
               className={u.tab}
               type="button"
               aria-pressed={tab === id}
-              onClick={() => {
-                setTab(id);
-                setFilters({ ...filters, type: "all" });
-                setAll(false);
-              }}
+              onClick={() => onView({ slot: id, filters: { ...filters, type: "all" }, all: false })}
             >
               {label}{" "}
               <span className="font-sans text-sm text-muted">
@@ -61,7 +51,7 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
         kept={kept}
         limit={LIMIT}
         all={all}
-        onAll={() => setAll(true)}
+        onAll={() => onView({ all: true })}
         onClear={() => set(NO_FILTERS)}
         noun={{ one: "gun", many: "guns" }}
       />

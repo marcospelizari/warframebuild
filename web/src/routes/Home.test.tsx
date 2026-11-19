@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { meleeList, weaponList } from "@/test/fixtures";
 import { renderPage } from "@/test/render";
@@ -63,20 +63,20 @@ test("tiles: 30 first, filters, show all, empty result", async () => {
   const grid = () => screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("/w/"));
   expect(grid()).toHaveLength(30);
   fireEvent.click(screen.getByRole("button", { name: "Show all 35 guns" }));
-  expect(grid()).toHaveLength(35);
+  await waitFor(() => expect(grid()).toHaveLength(35));
   fireEvent.click(screen.getByRole("button", { name: "Shotgun" }));
-  expect(grid().map((l) => l.textContent)).toEqual([expect.stringContaining("Tigris Prime")]);
+  await waitFor(() => expect(grid().map((l) => l.textContent)).toEqual([expect.stringContaining("Tigris Prime")]));
   fireEvent.click(screen.getByRole("button", { name: "Incarnon" }));
-  expect(screen.getByText("No gun matches these filters.")).toBeInTheDocument();
+  expect(await screen.findByText("No gun matches these filters.")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-  expect(screen.getByText("35 of 35 primaries")).toBeInTheDocument();
+  expect(await screen.findByText("35 of 35 primaries")).toBeInTheDocument();
 });
 
 test("secondary tab and tile text", async () => {
   renderPage(Home);
   await screen.findByText("35 of 35 primaries");
   fireEvent.click(screen.getByRole("button", { name: /^Secondary/ }));
-  expect(screen.getByText("1 of 1 secondaries")).toBeInTheDocument();
+  expect(await screen.findByText("1 of 1 secondaries")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Lex Prime/ })).toHaveTextContent("Pistol, MR 8");
 });
 
@@ -146,7 +146,9 @@ test("the Guns / Melee switch shows melee tiles with class chips", async () => {
   await screen.findByText("35 of 35 primaries");
   const kinds = screen.getByRole("group", { name: "Weapons" });
   fireEvent.click(within(kinds).getByRole("button", { name: "Melee" }));
-  expect(within(kinds).getByRole("button", { name: "Melee" })).toHaveAttribute("aria-pressed", "true");
+  await waitFor(() =>
+    expect(within(kinds).getByRole("button", { name: "Melee" })).toHaveAttribute("aria-pressed", "true"),
+  );
   expect(screen.getByRole("heading", { name: "All melee weapons" })).toBeInTheDocument();
   expect(await screen.findByText("4 of 4 melee weapons")).toBeInTheDocument();
   const types = screen.getByRole("group", { name: "Weapon type" });
@@ -157,6 +159,20 @@ test("the Guns / Melee switch shows melee tiles with class chips", async () => {
     "Sword",
   ]);
   fireEvent.click(within(types).getByRole("button", { name: "Glaive" }));
+  expect(await screen.findByText("1 of 4 melee weapons")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Glaive Prime/ })).toHaveTextContent("Glaive, MR 10");
-  expect(screen.getByText("1 of 4 melee weapons")).toBeInTheDocument();
+});
+
+test("the view is kept in the URL, so Back from a weapon returns to it", async () => {
+  const router = renderPage(Home);
+  await screen.findByText("35 of 35 primaries");
+  fireEvent.click(within(screen.getByRole("group", { name: "Weapons" })).getByRole("button", { name: "Melee" }));
+  await screen.findByText("4 of 4 melee weapons");
+  fireEvent.click(within(screen.getByRole("group", { name: "Weapon type" })).getByRole("button", { name: "Glaive" }));
+  await waitFor(() => expect(router.state.location.search).toEqual({ kind: "melee", type: "Glaive" }));
+  fireEvent.click(screen.getByRole("link", { name: /Glaive Prime/ }));
+  expect(await screen.findByText("weapon page")).toBeInTheDocument();
+  router.history.back();
+  expect(await screen.findByText("1 of 4 melee weapons")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "All melee weapons" })).toBeInTheDocument();
 });

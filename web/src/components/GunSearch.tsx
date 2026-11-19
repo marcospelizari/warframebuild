@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { MeleeItem, WeaponList } from "@/api/client";
 import { type Suggestion, suggest, tagOf } from "@/lib/gun-filter";
 import { GunPicture } from "./GunPicture";
@@ -9,18 +9,26 @@ import u from "./ui.module.css";
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 type Pick = Exclude<Suggestion, { kind: "excluded" }>;
-const optionId = (p: Pick) => `sugg-${p.weapon.slug}`;
+
+type Props = {
+  list: WeaponList | undefined;
+  melee?: MeleeItem[];
+  compact?: boolean; // the header's small box (every page but home)
+};
 
 /** Name search over guns and melee with suggestions (WAI-ARIA combobox): arrows move through
  * the results with builds, Enter opens the active one (or the first), Escape clears. */
-export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee?: MeleeItem[] }) {
+export function GunSearch({ list, melee, compact = false }: Props) {
   const [text, setText] = useState("");
   const [active, setActive] = useState<string | null>(null); // option id
+  const [shut, setShut] = useState(false); // focus left the box
   const navigate = useNavigate();
+  const id = useId();
+  const optionId = (p: Pick) => `${id}sugg-${p.weapon.slug}`;
   const found = list ? suggest(list.weapons, list.excluded, text, melee ?? []) : [];
   const picks = found.filter((s): s is Pick => s.kind !== "excluded");
   const current = picks.find((p) => optionId(p) === active);
-  const open = found.length > 0;
+  const open = found.length > 0 && !shut;
 
   useEffect(() => {
     if (active) document.getElementById(active)?.scrollIntoView?.({ block: "nearest" });
@@ -34,32 +42,39 @@ export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee
   const type = (value: string) => {
     setText(value);
     setActive(null);
+    setShut(false);
   };
   return (
     <form
       role="search"
-      className={u.gilt}
-      style={{ width: "min(760px, 100% - 12px)", boxSizing: "border-box", padding: "8px 18px 10px" }}
+      className={compact ? h.bar : u.gilt}
+      style={compact ? undefined : { width: "min(760px, 100% - 12px)", boxSizing: "border-box", padding: "8px 18px 10px" }}
       onSubmit={(e) => {
         e.preventDefault();
         const go = current ?? picks[0];
-        if (go) void navigate({ to: "/w/$slug", params: { slug: go.weapon.slug } });
+        if (!go) return;
+        type(""); // the header box stays on the next page
+        void navigate({ to: "/w/$slug", params: { slug: go.weapon.slug } });
+      }}
+      onFocus={() => setShut(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setShut(true);
       }}
     >
-      <span className={`${u.dia} ${u.diaTop}`} aria-hidden="true" />
-      <span className={`${u.dia} ${u.diaBottom}`} aria-hidden="true" />
-      <label htmlFor="q" className={u.srOnly}>
+      {!compact && <span className={`${u.dia} ${u.diaTop}`} aria-hidden="true" />}
+      {!compact && <span className={`${u.dia} ${u.diaBottom}`} aria-hidden="true" />}
+      <label htmlFor={`${id}q`} className={u.srOnly}>
         Weapon name
       </label>
       <div className="relative text-left">
-        <div className={h.field}>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#cfa448" strokeWidth="1.6" strokeLinecap="round">
+        <div className={compact ? `${h.field} ${h.fieldSm}` : h.field}>
+          <svg aria-hidden="true" width={compact ? 15 : 18} height={compact ? 15 : 18} viewBox="0 0 22 22" fill="none" stroke="#cfa448" strokeWidth="1.6" strokeLinecap="round">
             <circle cx="9.5" cy="9.5" r="6.5" />
             <path d="M14.5 14.5 L20 20" />
           </svg>
           <input
-            id="q"
-            className={h.find}
+            id={`${id}q`}
+            className={compact ? `${h.find} ${h.findSm}` : h.find}
             type="search"
             autoComplete="off"
             value={text}
@@ -71,10 +86,10 @@ export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee
                 move(e.key === "ArrowDown" ? 1 : -1);
               }
             }}
-            placeholder="Soma Prime, Lex, Glaive Prime…"
+            placeholder={compact ? "Find a weapon" : "Soma Prime, Lex, Glaive Prime…"}
             role="combobox"
             aria-expanded={open}
-            aria-controls="sugg"
+            aria-controls={`${id}sugg`}
             aria-autocomplete="list"
             aria-activedescendant={current ? active! : undefined}
           />
@@ -87,7 +102,13 @@ export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee
           )}
         </div>
         {open && (
-          <ul id="sugg" role="listbox" aria-label="Matching weapons" className={h.sugg}>
+          <ul
+            id={`${id}sugg`}
+            role="listbox"
+            aria-label="Matching weapons"
+            className={compact ? `${h.sugg} ${h.suggSm}` : h.sugg}
+            onMouseDown={(e) => e.preventDefault()} // keep focus in the box until the click
+          >
             {found.map((s) =>
               s.kind === "excluded" ? (
                 <li
@@ -114,6 +135,7 @@ export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee
                     to="/w/$slug"
                     params={{ slug: s.weapon.slug }}
                     tabIndex={-1}
+                    onClick={() => type("")}
                   >
                     <GunPicture src={s.weapon.image} small />
                     <span className="flex-1 text-lg">{s.weapon.name}</span>
@@ -131,9 +153,9 @@ export function GunSearch({ list, melee }: { list: WeaponList | undefined; melee
           </ul>
         )}
       </div>
-      {list && text.trim() && !open && (
-        <p className="mt-3 mb-0 text-left text-soft">
-          No weapon by that name. Check the spelling, or browse all weapons below.
+      {list && text.trim() && !found.length && !shut && (
+        <p className={compact ? `${h.sugg} ${h.suggSm} ${h.none}` : "mt-3 mb-0 text-left text-soft"}>
+          {compact ? "No weapon by that name." : "No weapon by that name. Check the spelling, or browse all weapons below."}
         </p>
       )}
     </form>

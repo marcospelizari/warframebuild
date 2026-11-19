@@ -1,4 +1,5 @@
 import type { NO_FILTERS } from "@/lib/gun-filter";
+import type { HomeView } from "@/lib/home-view";
 import b from "./GunBrowser.module.css";
 import { GunTile, type Tileable } from "./GunTile";
 import u from "./ui.module.css";
@@ -6,6 +7,13 @@ import u from "./ui.module.css";
 /** Pieces of the home browser shared by guns and melee: filters, then picture tiles. */
 
 export type BrowseFilters = typeof NO_FILTERS;
+
+/** A browser shows part of the home view and asks the page to change it. */
+export type BrowserProps<T> = {
+  weapons: T[] | undefined;
+  view: HomeView;
+  onView: (change: Partial<HomeView>) => void;
+};
 
 type FilterProps = {
   types: string[];

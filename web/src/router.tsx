@@ -5,9 +5,16 @@ import { Home } from "./routes/Home";
 import { TierListPage } from "./routes/TierList";
 import { UpdatesPage } from "./routes/Updates";
 import { AnyWeaponPage } from "./routes/AnyWeapon";
+import { readHome } from "./lib/home-view";
 
 const rootRoute = createRootRoute({ component: SiteLayout });
-const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Home });
+// The home query keeps the Guns / Melee switch, gun tab, filters and "Show all" (Back returns to them).
+const homeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  validateSearch: readHome,
+  component: Home,
+});
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/about",
@@ -58,6 +65,7 @@ const factionRoute = createRoute({
 
 export const router = createRouter({
   routeTree: rootRoute.addChildren([homeRoute, aboutRoute, updatesRoute, tierRoute, weaponRoute, factionRoute]),
+  scrollRestoration: true,
 });
 
 declare module "@tanstack/react-router" {

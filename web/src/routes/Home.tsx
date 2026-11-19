@@ -1,17 +1,29 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { getMelee, getWeapons } from "@/api/client";
 import { GunBrowser } from "@/components/GunBrowser";
 import { GunSearch } from "@/components/GunSearch";
 import { MeleeBrowser } from "@/components/MeleeBrowser";
 import u from "@/components/ui.module.css";
+import { NO_FILTERS } from "@/lib/gun-filter";
+import { type HomeView, readHome, toSearch, toView } from "@/lib/home-view";
 import { usePageTitle } from "@/lib/usePageTitle";
 import h from "./Home.module.css";
 
 export function Home() {
   const list = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
   const melee = useQuery({ queryKey: ["melee"], queryFn: getMelee });
-  const [kind, setKind] = useState<"guns" | "melee">("guns");
+  const view = toView(readHome(useSearch({ strict: false })));
+  const navigate = useNavigate();
+  // Replace, not push: Back from a weapon page returns here as it was (scroll restored by the router).
+  const onView = (change: Partial<HomeView>) =>
+    void navigate({
+      to: "/",
+      search: (prev) => toSearch({ ...toView(readHome(prev)), ...change }), // latest URL, not this render's
+      replace: true,
+      resetScroll: false,
+    });
+  const kind = view.kind;
   usePageTitle("warframeBuild: gun and melee builds for Warframe");
   return (
     <>
@@ -38,7 +50,7 @@ export function Home() {
               className={u.tab}
               type="button"
               aria-pressed={kind === k}
-              onClick={() => setKind(k)}
+              onClick={() => k !== kind && onView({ kind: k, slot: "primary", filters: NO_FILTERS, all: false })}
             >
               {k === "guns" ? "Guns" : "Melee"}
             </button>
@@ -50,14 +62,14 @@ export function Home() {
               Could not load the melee list: {melee.error.message}
             </p>
           ) : (
-            <MeleeBrowser weapons={melee.data?.weapons} />
+            <MeleeBrowser weapons={melee.data?.weapons} view={view} onView={onView} />
           )
         ) : list.isError ? (
           <p role="alert" className="pt-10 text-soft">
             Could not load the gun list: {list.error.message}
           </p>
         ) : (
-          <GunBrowser weapons={list.data?.weapons} />
+          <GunBrowser weapons={list.data?.weapons} view={view} onView={onView} />
         )}
       </main>
     </>
