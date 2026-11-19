@@ -1,6 +1,7 @@
 """GET /api/melee, /api/melee/tiers, /api/melee/{slug}/builds (PLAN G98): melee weapons,
 their tier list and stored builds, read-only. Builds of another melee calculator answer 503
-`melee_rebuilding` while gun routes keep serving. Answers are kept per release; building one
+`melee_rebuilding` while gun routes keep serving. A weapon's builds answer is the one
+`wfb build-all` stored (G101 R6); the tier list is made once per release on the runner and
 counts against the per-address rate limit."""
 
 from pathlib import Path
@@ -12,13 +13,12 @@ from app.api.errors import ApiFailure
 from app.api.schemas.base import ApiError
 from app.api.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
 from app.api.schemas.tiers import TierBuild
-from app.api.serving import LISTS_KEPT, Served, remember, served
+from app.api.serving import LISTS_KEPT, Served, remember, served, stored_answer
 from app.gamedata.images import image_path
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.melee_builds import modes
 
-CACHED_MELEE = 64  # melee builds responses kept beside the guns'
 ERRORS: dict[int | str, dict[str, object]] = {
     404: {"model": ApiError},
     429: {"model": ApiError},
@@ -92,16 +92,4 @@ async def melee_builds(slug: str, request: Request) -> Response:
     now = served(request)
     if slug not in now.data.melee_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such melee weapon", "slug")
-    release = _fresh(now)
-    etag = f'"{release.id}-{request.app.state.api_version}"'
-    headers = {"ETag": etag, "Cache-Control": "no-cache"}
-    if request.headers.get("if-none-match") == etag:
-        return Response(status_code=304, headers=headers)
-    key = f"melee:{slug}"
-    body = now.builds_cache.pop(key, None)
-    if body is None:
-        request.app.state.rate_limit.check(request)
-        img = request.app.state.img_dir
-        body = await jobs.run(now.runner, jobs.melee_builds, release, slug, img)
-    remember(now.builds_cache, key, body, CACHED_MELEE)
-    return Response(body, media_type="application/json", headers=headers)
+    return stored_answer(request, now, _fresh(now), "melee", slug)

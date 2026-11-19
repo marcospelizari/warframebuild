@@ -1,22 +1,20 @@
 import json
 import shutil
-import time
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api import jobs
 from app.api.app import SERVED_CODE, create_app
 from app.api.rate_limit import RateLimit
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.release import APP, Release, calculator_version, current
+from app.gamedata.release import current
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
 from app.optimize.search import rounded
 from app.pipeline import release
-from tests.conftest import Built
+from tests.conftest import ANSWER, Built, running_key
 from tests.test_layers import ALLOWED
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -151,7 +149,7 @@ def test_pruned_release_answers_503(tmp_path: Path, gamedata: GameData, releases
     client = TestClient(create_app(web_dist=tmp_path, data=gamedata, releases=moved))
     folder = current(moved)
     assert folder is not None
-    shutil.rmtree(folder / "builds")  # what pruning does to a running server's release
+    shutil.rmtree(folder)  # what pruning does to a running server's release
     response = client.get("/api/weapons/soma-prime/builds")
     assert (response.status_code, response.json()["code"]) == (503, "release_gone")
 
@@ -202,30 +200,6 @@ def test_builds_carry_shard_and_aura_advice(client: TestClient) -> None:
     assert [a["score"] for a in auras] == sorted((a["score"] for a in auras), reverse=True)
 
 
-def test_a_slow_fill_is_kept_for_the_retry(
-    tmp_path: Path, gamedata: GameData, releases: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """R8: the request gives up at the runner's timeout; the fill goes on and the retry
-    gets its answer instead of starting the work again."""
-    calls: list[str] = []
-    real = jobs.builds
-
-    def slow(release: Release, slug: str) -> jobs.Outcome:
-        calls.append(slug)
-        time.sleep(0.5)
-        return real(release, slug)
-
-    monkeypatch.setattr(jobs, "builds", slow)
-    app = create_app(web_dist=tmp_path, data=gamedata, releases=releases)
-    with TestClient(app) as client:
-        app.state.served.runner.timeout = 0.1
-        first = client.get("/api/weapons/soma-prime/builds")
-        assert (first.status_code, first.json()["code"]) == (503, "timeout")
-        time.sleep(1.0)
-        assert client.get("/api/weapons/soma-prime/builds").status_code == 200
-    assert calls == ["soma-prime"]
-
-
 def test_riven_advice_is_served_only_from_a_riven_release(
     tmp_path: Path, gamedata: GameData, client: TestClient
 ) -> None:
@@ -235,8 +209,10 @@ def test_riven_advice_is_served_only_from_a_riven_release(
     weapon = gamedata.weapon_by_slug["lex-prime"]
     stored = weapon_builds(gamedata, weapon, 20, rivens=True)
     folder = tmp_path / "riven-releases"
-    key = release.Key(gamedata.meta.dataset_hash, "ref", calculator_version(APP), 20, True)
-    release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug})
+    key = running_key(gamedata.meta.dataset_hash, 20, rivens=True)
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
+    )
     app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
     app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
     riven = TestClient(app).get("/api/weapons/lex-prime/builds").json()["variants"][0]["riven"]
@@ -269,9 +245,11 @@ def test_single_target_build_is_scored_without_galvanized_stacks(client: TestCli
 
 def _published(tmp_path: Path, gamedata: GameData, stored: WeaponBuilds) -> TestClient:
     folder = tmp_path / "st-releases"
-    key = release.Key(gamedata.meta.dataset_hash, "ref", calculator_version(APP), 20)
+    key = running_key(gamedata.meta.dataset_hash, 20)
     weapon = gamedata.weapon_by_slug[stored.slug]
-    release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug})
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
+    )
     app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
     app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
     return TestClient(app)

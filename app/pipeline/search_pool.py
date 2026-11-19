@@ -3,8 +3,6 @@ for guns, `optimize.melee_builds.plan` for melee) is split into single searches,
 weapon can use many workers and no long one runs alone at the end. A weapon already started
 gets its next tasks before a new one starts. Slugs are unique across guns and melee."""
 
-import multiprocessing
-import os
 import time
 from collections import deque
 from collections.abc import Callable, Generator, Iterator, Sequence
@@ -20,6 +18,7 @@ from app.optimize import builds, melee_builds
 from app.optimize.builds import Found, Task
 from app.optimize.melee_builds import MeleeBuild, MeleeSearch
 from app.pipeline import release
+from app.pipeline.workers import spawned, stop
 
 Stored = WeaponBuilds | MeleeWeaponBuilds
 Job = Task | MeleeSearch
@@ -46,29 +45,14 @@ def search[T](
     seconds. `rivens`: each gun plan adds the riven advice (G95)."""
     if not slugs:
         return consume(iter(()))
-    seed = os.environ.get("PYTHONHASHSEED")
-    os.environ["PYTHONHASHSEED"] = "0"  # inherited by the spawned workers only (G16)
-    try:
-        with ProcessPoolExecutor(
-            workers,
-            mp_context=multiprocessing.get_context("spawn"),
-            initializer=_load,
-            initargs=(gamedata, data.meta.dataset_hash),
-        ) as pool:
-            try:
-                return consume(
-                    _scheduled(
-                        pool, data, slugs, workers, budget, {} if busy is None else busy, rivens
-                    )
-                )
-            except BaseException:
-                _stop(pool)
-                raise
-    finally:
-        if seed is None:
-            del os.environ["PYTHONHASHSEED"]
-        else:
-            os.environ["PYTHONHASHSEED"] = seed
+    with spawned(workers, _load, (gamedata, data.meta.dataset_hash)) as pool:
+        try:
+            return consume(
+                _scheduled(pool, data, slugs, workers, budget, {} if busy is None else busy, rivens)
+            )
+        except BaseException:
+            stop(pool)
+            raise
 
 
 def _scheduled(
@@ -125,14 +109,6 @@ def _scheduled(
 
 def _melee_plan(data: GameData, weapon: MeleeWeapon) -> Plan:
     return melee_builds.stored((yield from melee_builds.plan(data, weapon)))
-
-
-def _stop(pool: ProcessPoolExecutor) -> None:
-    """End now: a running search can take minutes and Ctrl+C would otherwise wait for it.
-    ProcessPoolExecutor has no public kill before Python 3.14 (terminate_workers)."""
-    for process in list(pool._processes.values()):
-        process.kill()
-    pool.shutdown(wait=False, cancel_futures=True)
 
 
 def _load(gamedata: Path, dataset: str) -> None:

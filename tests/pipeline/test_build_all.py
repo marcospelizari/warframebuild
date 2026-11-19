@@ -1,5 +1,6 @@
 import dataclasses
 import filecmp
+import gzip
 import hashlib
 import json
 import multiprocessing
@@ -12,15 +13,24 @@ from pathlib import Path
 
 import pytest
 
-from app.gamedata.release import current
+from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
 from app.optimize.builds import Search
 from app.optimize.candidates import fits
-from app.pipeline import build_all, frozen_data, melee_inputs, refresh, release, search_pool
+from app.pipeline import (
+    build_all,
+    frozen_data,
+    melee_inputs,
+    refresh,
+    release,
+    search_pool,
+    workers,
+)
 from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
 from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths as RefreshPaths
+from tests.conftest import ANSWER
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_GAMEDATA = ROOT / "tests/fixtures/gamedata"
@@ -46,8 +56,8 @@ def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
     one, two = _paths(tmp_path, "one", FIXTURE_GAMEDATA), _paths(tmp_path, "two", FIXTURE_GAMEDATA)
     seed = os.environ.get("PYTHONHASHSEED")
     lines: list[str] = []
-    build_all.run(one, workers=2, budget=1, progress=lines.append)
-    build_all.run(two, workers=3, budget=1)
+    build_all.run(one, workers=2, budget=1, progress=lines.append, answer=ANSWER)
+    build_all.run(two, workers=3, budget=1, answer=ANSWER)
     a, b = current(one.releases), current(two.releases)
     assert a is not None and b is not None
     assert a.name == b.name
@@ -56,6 +66,12 @@ def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
     guns, melee = {w.slug for w in data.weapons}, {w.slug for w in data.melee}
     assert {p.stem for p in (a / "builds").glob("*.json")} == guns
     assert {p.stem for p in (a / "melee").glob("*.json")} == melee
+    served = open_current(one.releases)  # answers made on the workers = made here (R6)
+    assert served is not None
+    for kind, slugs in (("guns", guns), ("melee", melee)):
+        for slug in slugs:
+            stored = gzip.decompress(served.answer(kind, slug))  # type: ignore[arg-type]
+            assert stored == ANSWER(data, served, kind, slug)  # type: ignore[arg-type]
     assert os.environ.get("PYTHONHASHSEED") == seed  # set for the workers only
     assert lines[0].startswith("build-all: ") and "2 workers" in lines[0]  # before any gun
     assert len(lines) == 1 + len(guns) + len(melee)
@@ -71,7 +87,7 @@ def test_a_held_lock_fails_before_any_work(tmp_path: Path, monkeypatch: pytest.M
 
     monkeypatch.setattr(build_all, "load", no_work)
     with pytest.raises(StoreError, match="another build-all"):
-        build_all.run(paths, workers=1, budget=1)
+        build_all.run(paths, workers=1, budget=1, answer=ANSWER)
 
 
 def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -91,7 +107,7 @@ def test_stop_kills_running_guns_at_once() -> None:
         assert time.monotonic() < deadline, "worker never started"
         time.sleep(0.05)
     started = time.monotonic()
-    search_pool._stop(pool)
+    workers.stop(pool)
     with pytest.raises(BrokenProcessPool):
         job.result(timeout=10)
     assert time.monotonic() - started < 10
@@ -103,7 +119,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied."""
     refresh.run(paths, offline=True, fetch_images=False)
     inc = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "inc", ROOT / "app")
-    build_all.run(inc, workers=2, budget=1)
+    build_all.run(inc, workers=2, budget=1, answer=ANSWER)
 
     upgrades = paths.raw / "de/ExportUpgrades_en.json"
     data = json.loads(upgrades.read_text())
@@ -113,7 +129,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     refresh.run(paths, offline=True, fetch_images=False)
 
     lines: list[str] = []
-    summary = build_all.run(inc, workers=2, budget=1, progress=lines.append)
+    summary = build_all.run(inc, workers=2, budget=1, progress=lines.append, answer=ANSWER)
     searched = {line.split()[1] for line in lines[1:]}
     gamedata = load(paths.gamedata)
     mod = next(m for m in gamedata.mods.mods if m.unique_name == HORNET)
@@ -125,7 +141,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     )
 
     full = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "full", ROOT / "app")
-    build_all.run(full, workers=2, budget=1)
+    build_all.run(full, workers=2, budget=1, answer=ANSWER)
     a, b = current(inc.releases), current(full.releases)
     assert a is not None and b is not None and a.name == b.name
     assert _same_tree(a / "builds", b / "builds")
@@ -182,7 +198,7 @@ def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> 
 
     def searched() -> set[str]:
         lines: list[str] = []
-        build_all.run(paths, workers=2, budget=1, progress=lines.append)
+        build_all.run(paths, workers=2, budget=1, progress=lines.append, answer=ANSWER)
         return {line.split()[1] for line in lines[1:]}
 
     assert searched() == {"lex-prime", "skana-prime"}
@@ -233,7 +249,7 @@ def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:
     gamedata = tmp_path / "gamedata"
     frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime", "Hek"))
     paths = _paths(tmp_path, "releases", gamedata)
-    build_all.run(paths, workers=2, budget=4, rivens=True)
+    build_all.run(paths, workers=2, budget=4, rivens=True, answer=ANSWER)
     folder = current(paths.releases)
     assert folder is not None
     assert json.loads((folder / "manifest.json").read_text())["rivens"] is True

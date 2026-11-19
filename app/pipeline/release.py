@@ -1,9 +1,10 @@
 """Releases of precomputed builds (PLAN C4, E10).
 
 `cache/releases/<id>/` holds copies of `gamedata/` and `reference/`, `builds/<slug>.json`
-(guns), `melee/<slug>.json` (G96) and `manifest.json`. The id is the cache key: dataset hash,
-reference hash, the gun and melee calculator versions (hash of each search's import closure)
-and the search budget.
+(guns), `melee/<slug>.json` (G96), `answers/` (each weapon's finished /builds answer, G101
+R6) and `manifest.json`. The id is the cache key: dataset hash, reference hash, the gun and
+melee calculator and answer code versions (hash of each entry point's import closure) and
+the search budget.
 A release is written into a hidden temp folder, validated, renamed, and only then does the `current`
 pointer file switch to it; an interrupted run leaves `current` unchanged. The last
 `KEEP` releases stay.
@@ -21,10 +22,10 @@ from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeWeaponBuilds
-from app.gamedata.release import MELEE, POINTER, PRIMERS, current
+from app.gamedata.release import MELEE, POINTER, PRIMERS, Release, current
 from app.gamedata.store import load
 from app.optimize.primer import good_primers
-from app.pipeline import melee_inputs, updates
+from app.pipeline import answers, melee_inputs, updates
 from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump, exclusive
 
@@ -43,12 +44,16 @@ class Key:
     budget: int
     rivens: bool = False  # riven advice searched (G95, build-all --rivens)
     melee: str = ""  # melee calculator version (G96); "": no melee builds
+    answers: str = ""  # gun answer code version (G101 R6)
+    melee_answers: str = ""
 
     @property
     def id(self) -> str:
         text = f"{self.dataset}\0{self.reference}\0{self.calculator}\0{self.budget}"
         text += "\0rivens" if self.rivens else ""  # without it, ids stay as before
         text += f"\0melee:{self.melee}" if self.melee else ""
+        if self.answers or self.melee_answers:
+            text += f"\0answers:{self.answers}:{self.melee_answers}"
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -67,6 +72,9 @@ def publish(
     reference: Path,
     builds: Iterable[WeaponBuilds | MeleeWeaponBuilds],
     expected: set[str],
+    *,
+    answer: answers.Answer,
+    workers: int = 1,
     today: str | None = None,
     inputs: dict[str, str] | None = None,
     melee: set[str] | None = None,
@@ -74,7 +82,8 @@ def publish(
 ) -> Path:
     """Write the release from `builds` (guns and melee, consumed as they come), validate,
     switch `current`. `expected`: the slug of every gun that must have builds; `melee`: of
-    every melee weapon (None: the release has no melee builds). The caller holds `lock`.
+    every melee weapon (None: the release has no melee builds). `answer` makes each weapon's
+    stored /builds answer, on up to `workers` processes. The caller holds `lock`.
     `updates.json` compares it with the current release (U10); `inputs` and `melee_keys`
     (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
     incremental run."""
@@ -90,7 +99,8 @@ def publish(
     final = releases / key.id
     temp = releases / f".{key.id}.tmp"
     shutil.copytree(gamedata, temp / "gamedata")
-    copied = load(temp / "gamedata").meta.dataset_hash
+    data = load(temp / "gamedata")
+    copied = data.meta.dataset_hash
     if copied != key.dataset:
         raise ReleaseError(f"gamedata/ changed during the run ({key.dataset} -> {copied})")
     shutil.copytree(reference, temp / "reference")
@@ -117,11 +127,18 @@ def publish(
                 unplaced += build.forma is None
     _validate(temp / "builds", expected, WeaponBuilds)
     _validate(temp / MELEE, melee or set(), MeleeWeaponBuilds)
+    (temp / PRIMERS).write_bytes(dump({"good": good_primers(primers)}))
+    weapons: list[answers.Weapon] = [("guns", s) for s in sorted(expected)]
+    weapons += [("melee", s) for s in sorted(melee or ())]
+    served = Release(temp, key.id, key.dataset, melee is not None)
+    answers.write(served, data, weapons, answer, workers)
+    answers.validate(temp, key.id, weapons)
     manifest: dict[str, object] = {
         "id": key.id,
         "dataset_hash": key.dataset,
         "reference_hash": key.reference,
         "calculator_version": key.calculator,
+        "answers_version": key.answers,
         "budget": key.budget,
         "rivens": key.rivens,
         "weapons": len(expected),
@@ -131,11 +148,11 @@ def publish(
     if melee is not None:
         manifest |= {
             "melee_calculator_version": key.melee,
+            "melee_answers_version": key.melee_answers,
             "melee_weapons": len(melee),
             "melee_builds": dict(sorted(melee_statuses.items())),
         }
     (temp / "manifest.json").write_bytes(dump(manifest))
-    (temp / PRIMERS).write_bytes(dump({"good": good_primers(primers)}))
     if inputs is not None:
         (temp / INPUTS).write_bytes(dump(dict(sorted(inputs.items()))))
     if melee_keys is not None:

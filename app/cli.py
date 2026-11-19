@@ -10,7 +10,8 @@ from pathlib import Path
 
 import uvicorn
 
-from app.api.app import RELEASES, create_app
+from app.api.answers import Answers
+from app.api.app import IMG, RELEASES, create_app
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import (
     build_all,
@@ -147,6 +148,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.workers,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
+                answer=Answers(IMG),
             ),
             "sample failed",
         )
@@ -158,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.budget,
                 lambda line: print(line, file=sys.stderr, flush=True),
                 args.rivens,
+                answer=Answers(IMG),
             ),
             "build-all failed, current release unchanged",
         )
@@ -171,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
                 budget=args.budget,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
+                answer=Answers(IMG),
             ),
             "update failed",
         )

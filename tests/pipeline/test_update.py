@@ -5,6 +5,7 @@ import pytest
 
 from app.pipeline import build_all, update
 from app.pipeline.refresh import Paths, run
+from tests.conftest import ANSWER
 
 ROOT = Path(__file__).resolve().parents[2]
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
@@ -15,7 +16,9 @@ def _build_paths(paths: Paths, tmp_path: Path) -> build_all.Paths:
 
 
 def _update(paths: Paths, tmp_path: Path) -> list[str]:
-    return update.run(paths, _build_paths(paths, tmp_path), offline=True, workers=2, budget=1)
+    return update.run(
+        paths, _build_paths(paths, tmp_path), offline=True, workers=2, budget=1, answer=ANSWER
+    )
 
 
 def test_update_refreshes_builds_and_lists_what_needs_you(paths: Paths, tmp_path: Path) -> None:
@@ -54,7 +57,7 @@ def test_update_with_nothing_new_searches_no_gun(paths: Paths, tmp_path: Path) -
 def test_failed_build_all_says_what_state_is_left(
     paths: Paths, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def broken(*_: object) -> list[str]:
+    def broken(*_: object, **__: object) -> list[str]:
         raise RuntimeError("boom")
 
     monkeypatch.setattr(build_all, "run", broken)

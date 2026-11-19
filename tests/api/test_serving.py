@@ -60,9 +60,9 @@ def test_a_new_release_is_served_without_a_restart(
     assert _swap(app)
     assert app.state.served.release.id == "f" * 16
     response = client.get("/api/weapons/soma-prime/builds")
-    assert (response.status_code, response.json()["release"]) == (200, "f" * 16)
+    assert response.status_code == 200
     assert response.headers["etag"].startswith(f'"{"f" * 16}-')
-    assert app.state.served.builds_cache.keys() == {"soma-prime"}  # old cache left behind
+    assert app.state.served.builds_cache.keys() == {"guns:soma-prime"}  # old cache left behind
     assert not _swap(app)
 
     async def on_old_runner() -> None:
@@ -102,6 +102,10 @@ def test_the_running_app_picks_up_a_new_release(
     with TestClient(_app(tmp_path, gamedata, copy)) as client:
         _new_release(copy, "c" * 16, original)
         deadline = time.monotonic() + 10
-        while client.get("/api/weapons/soma-prime/builds").json()["release"] != "c" * 16:
+        while (
+            not client.get("/api/weapons/soma-prime/builds")
+            .headers["etag"]
+            .startswith(f'"{"c" * 16}-')
+        ):
             assert time.monotonic() < deadline, "new release never served"
             time.sleep(0.05)

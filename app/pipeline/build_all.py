@@ -20,11 +20,12 @@ from pathlib import Path
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeWeaponBuilds
-from app.gamedata.release import MELEE, MELEE_SEARCH, current
+from app.gamedata.release import GUN_ANSWERS, MELEE, MELEE_ANSWERS, MELEE_SEARCH, current
 from app.gamedata.store import GameData, load
 from app.optimize.melee_builds import modes
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import melee_inputs, release, search_pool
+from app.pipeline.answers import Answer
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.search_pool import Stored
@@ -48,8 +49,11 @@ def run(
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
+    *,
+    answer: Answer,
 ) -> list[str]:
-    """`rivens`: also the riven advice beside each Recommended build (G95; slower)."""
+    """`rivens`: also the riven advice beside each Recommended build (G95; slower).
+    `answer`: makes each weapon's stored /builds answer (the API's `Answers`)."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -60,6 +64,8 @@ def run(
             budget,
             rivens,
             gamedata_release.calculator_version(paths.app, MELEE_SEARCH),
+            gamedata_release.calculator_version(paths.app, GUN_ANSWERS),
+            gamedata_release.calculator_version(paths.app, MELEE_ANSWERS),
         )
         keys = gun_keys(data, key.calculator, budget, rivens)
         mkeys = melee_keys(data, key.melee, budget)
@@ -86,7 +92,7 @@ def run(
             else iter(())
         )
         folder = _publish(
-            paths, data, key, (keys, mkeys), todo, kept, workers, budget, started, progress
+            paths, data, key, (keys, mkeys), todo, kept, workers, budget, started, progress, answer
         )
     minutes = (time.monotonic() - started) / 60
     return [
@@ -149,6 +155,7 @@ def _publish(
     budget: int,
     started: float,
     progress: Callable[[str], None],
+    answer: Answer,
 ) -> Path:
     guns, melee = keys
 
@@ -164,6 +171,8 @@ def _publish(
             inputs=guns,
             melee=set(melee),
             melee_keys=melee,
+            answer=answer,
+            workers=workers,
         )
 
     return search_pool.search(

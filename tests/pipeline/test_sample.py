@@ -8,7 +8,7 @@ from app.gamedata.release import current
 from app.gamedata.store import load
 from app.optimize.melee_builds import modes
 from app.pipeline import build_all, sample
-from tests.conftest import ROOT
+from tests.conftest import ANSWER, ROOT
 
 
 def test_sample_publishes_its_own_release_of_its_guns(
@@ -21,7 +21,7 @@ def test_sample_publishes_its_own_release_of_its_guns(
     paths = build_all.Paths(
         tmp_path / "sample/gamedata", ROOT / "reference", tmp_path / "sample/releases", ROOT / "app"
     )
-    lines = sample.run(gamedata, paths, workers=2, budget=1)
+    lines = sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER)
     assert lines[-1].endswith("now current")
     folder = current(paths.releases)
     assert folder is not None

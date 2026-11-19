@@ -5,10 +5,15 @@ from pathlib import Path
 
 import pytest
 
+from app.api.answers import Answers
+from app.api.app import IMG
 from app.domain.status_rules import StatusRules
+from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
+from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData, load
 from app.optimize.builds import weapon_builds
+from app.pipeline import release
 from app.pipeline.refresh import Paths
 from app.pipeline.sources import wiki_incarnon, wiki_local
 
@@ -339,6 +344,30 @@ def _keep_fixture_guns(raw: Path, table: Path) -> None:
 
 
 Built = Callable[[str, int], WeaponBuilds]
+ANSWER = Answers(IMG)  # stored /builds answers as `wfb build-all` makes them (G101 R6)
+
+
+def stub_answer(data: GameData, served: Release, kind: AnswerKind, slug: str) -> bytes:
+    """For made-up weapons: only what release validation reads."""
+    return json.dumps({"release": served.id, "weapon": {"slug": slug}}).encode()
+
+
+def running_key(
+    dataset: str, budget: int, rivens: bool = False, melee: bool = False
+) -> release.Key:
+    """A release key of this checkout's code, so the app serves the release."""
+    app = gamedata_release.APP
+    version = gamedata_release.calculator_version
+    return release.Key(
+        dataset,
+        "ref",
+        version(app),
+        budget,
+        rivens,
+        version(app, gamedata_release.MELEE_SEARCH) if melee else "",
+        version(app, gamedata_release.GUN_ANSWERS),
+        version(app, gamedata_release.MELEE_ANSWERS),
+    )
 
 
 @pytest.fixture(scope="session")

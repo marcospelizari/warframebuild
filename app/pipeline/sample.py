@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import build_all, frozen_data
+from app.pipeline.answers import Answer
 
 # The 5 primary and 5 secondary guns with the fastest Recommended kills in release
 # db2e44fbdacf44d0 (the top of the G92 tier list).
@@ -44,8 +45,10 @@ def run(
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
+    *,
+    answer: Answer,
 ) -> list[str]:
     """Copy `gamedata` with only GUNS and MELEE into `sample.gamedata`, then build-all on it;
     weapons whose inputs did not change are copied from the previous sample release."""
     frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE)
-    return build_all.run(sample, workers, budget, progress, rivens)
+    return build_all.run(sample, workers, budget, progress, rivens, answer=answer)

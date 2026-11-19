@@ -1,24 +1,29 @@
 """What the app serves, swapped as a whole when `wfb build-all` makes a new release (G90 U11).
 
 A request reads `Served` once, so it never mixes the data of one release with the builds or
-workers of another. The watcher loads a new release beside the old one and swaps it in;
-the old workers finish their running jobs and stop. A release that fails to load is logged
-once and the old one keeps serving.
+workers of another; `stored_answer` serves a weapon's stored /builds answer. The watcher
+loads a new release beside the old one and swaps it in; the old workers finish their
+running jobs and stop. A release that fails to load is logged once and the old one keeps
+serving.
 """
 
 import asyncio
+import gzip
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 
 from app.api import jobs
+from app.api.errors import ApiFailure
 from app.api.runner import Runner
-from app.gamedata.release import Release, current, open_current
+from app.gamedata.release import AnswerKind, Release, current, open_current
 from app.gamedata.store import GameData, load
 
 LISTS_KEPT = 72  # answers in Served.lists_cache: 64 guns' mod lists, weapon and tier lists
+ANSWERS_KEPT = 128  # stored /builds answers (gzip, ~10 KB each) in Served.builds_cache
+GZIP = {"Content-Encoding": "gzip"}
 INTERVAL_S = 5.0  # how often the `current` pointer is read (one small file)
 
 log = logging.getLogger(__name__)
@@ -29,9 +34,8 @@ class Served:
     data: GameData
     release: Release | None  # None: no usable release, /builds answers 503
     runner: Runner
-    builds_cache: dict[str, bytes] = field(default_factory=dict)  # this release's responses
+    builds_cache: dict[str, bytes] = field(default_factory=dict)  # this release's answers
     lists_cache: dict[str, bytes] = field(default_factory=dict)  # /api/mods, /api/weapons
-    fills: dict[str, "asyncio.Task[bytes]"] = field(default_factory=dict)  # slug -> running fill
 
 
 def remember(cache: dict[str, bytes], key: str, body: bytes, limit: int) -> None:
@@ -40,6 +44,29 @@ def remember(cache: dict[str, bytes], key: str, body: bytes, limit: int) -> None
     cache[key] = body
     while len(cache) > limit:
         cache.pop(next(iter(cache)))
+
+
+def stored_answer(
+    request: Request, now: Served, release: Release, kind: AnswerKind, slug: str
+) -> Response:
+    """A weapon's stored /builds answer (G101 R6), gzip as stored when the client takes it.
+    `slug` must be a known slug of `kind` (it names a file)."""
+    etag = f'"{release.id}-{request.app.state.api_version}"'
+    headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    key = f"{kind}:{slug}"
+    body = now.builds_cache.pop(key, None)
+    if body is None:
+        request.app.state.rate_limit.check(request)
+        try:
+            body = release.answer(kind, slug)
+        except FileNotFoundError:  # a later build-all pruned this server's release
+            raise ApiFailure(503, "release_gone", "builds were replaced, try again") from None
+    remember(now.builds_cache, key, body, ANSWERS_KEPT)
+    if "gzip" in request.headers.get("accept-encoding", ""):
+        return Response(body, media_type="application/json", headers=headers | GZIP)
+    return Response(gzip.decompress(body), media_type="application/json", headers=headers)
 
 
 @dataclass
