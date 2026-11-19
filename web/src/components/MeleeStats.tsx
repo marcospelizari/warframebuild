@@ -52,6 +52,9 @@ export function MeleeStats({ build }: { build: MeleeBuild }) {
           {build.mode === "normal" ? (
             <>
               <Row k="Damage over them" v={`${trim(crowd.share, 2)}x`} />
+              {crowd.reached > 0 && (
+                <Row k="Enemies reached by Melee Influence" v={trim(crowd.reached, 1)} />
+              )}
               <Row k="Combo counter" v={`${trim(build.combo, 1)}x`} />
             </>
           ) : (

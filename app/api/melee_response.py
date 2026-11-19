@@ -83,11 +83,19 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
     enemies = [e for e in data.enemies if b.faction is None or e.faction == b.faction]
     scored = melee_score(data, lo, enemies)
     if isinstance(scored, MeleeCombat):
-        crowd = Crowd(enemies=scored.enemies, share=scored.share, reach=scored.reach, radius=None)
+        crowd = Crowd(
+            enemies=scored.enemies,
+            share=scored.share,
+            reach=scored.reach,
+            radius=None,
+            reached=scored.reached,
+        )
     else:
         assert isinstance(scored, SlamCombat | ThrowCombat)
         radius = glaive(weapon).radius if b.mode == "throw" else weapon.heavy_slam_radius
-        crowd = Crowd(enemies=scored.enemies, share=scored.enemies, reach=None, radius=radius)
+        crowd = Crowd(
+            enemies=scored.enemies, share=scored.enemies, reach=None, radius=radius, reached=0.0
+        )
     bonus = lo.bonus_element
     padded = [*mods, *[None] * (MAX_SLOTS - len(mods))]
     return MeleeBuild(

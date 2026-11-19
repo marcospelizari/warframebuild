@@ -40,6 +40,7 @@ class Crowd(ApiModel):
     share: float  # damage over them in first-enemy units (follow-through on normal swings)
     reach: float | None  # m: a normal swing's reach after Range mods
     radius: float | None  # m: the slam's or the glaive explosion's radius
+    reached: float  # enemies not struck that Melee Influence's spread reaches (0 without)
 
 
 class MeleeArsenal(ApiModel):

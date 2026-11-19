@@ -12,6 +12,7 @@ from app.optimize.combat import timeline
 from app.optimize.conditions import resolve
 from app.optimize.melee_arcanes import doughty_bonus, tier_one_chance, uptime
 from app.optimize.melee_builds import MeleeSearch, build_loadout, melee_ranked, run
+from app.optimize.melee_combat import melee_combat
 from app.optimize.melee_loadout import melee_loadout, swing
 from app.optimize.scoring import arcane_options
 
@@ -190,3 +191,43 @@ def test_careen_leaves_damage_over_time_unscaled(gamedata: GameData) -> None:
     after = [e.unarmored[slash] for e in timeline(careen, enemy, gamedata.status_rules)]
     last = max(i for i, v in enumerate(before) if v)  # the last bleed tick
     assert 1 < after[last] / before[last] < 1.5  # frozen bleed: +1.0x critical damage only
+
+
+def test_influence_reaches_unstruck_enemies_up_to_the_cap(gamedata: GameData) -> None:
+    """The spread reaches every enemy within 20 m of the enemy hit (Melee_Influence:21, :39,
+    :44): density x pi 20² enemies, the crowd cap of 12 included. The unstruck ones take only
+    the spread, from every struck enemy's hit, and add to the crowd's throughput."""
+    w = _weapon(gamedata, "Skana Prime")
+    mods = _mods(gamedata, "Pressure Point", "Voltaic Strike")
+    rules = gamedata.melee_rules.arcanes
+    arcane = _arcane(gamedata, "Melee Influence")
+    lo = melee_loadout(w, mods, arcane=arcane, combo=TOP, arcanes=rules)
+    c = melee_combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules)
+    assert c.enemies + c.reached == pytest.approx(12.0)
+    assert c.spread is not None
+    assert c.score < c.single.score / c.share
+    struck = resolve(lo, False).shot.hits
+    only = resolve(replace(lo, spread_only=True), False).shot.hits
+    assert only[0].multishot == 0.0  # no direct strike on an enemy only in range
+    assert only[1].multishot == pytest.approx(struck[1].multishot * c.share / (c.share - 1))
+
+
+def test_influence_adds_nothing_without_an_electricity_proc(gamedata: GameData) -> None:
+    """Without Influence the score is the struck crowd's; Influence needs a melee Electricity
+    proc to grant its buff (Melee_Influence:2), so with no Electricity it adds nothing."""
+    w = _weapon(gamedata, "Skana Prime")
+    args = (gamedata.enemies, gamedata.factions, gamedata.status_rules)
+    for names in [("Pressure Point", "Voltaic Strike"), ("Pressure Point",)]:
+        plain = melee_combat(melee_loadout(w, _mods(gamedata, *names), combo=TOP), *args)
+        assert plain.reached == 0.0 and plain.spread is None
+        assert plain.score == plain.single.score / plain.share
+    lo = melee_loadout(
+        w,
+        _mods(gamedata, "Pressure Point"),
+        arcane=_arcane(gamedata, "Melee Influence"),
+        combo=TOP,
+        arcanes=gamedata.melee_rules.arcanes,
+    )
+    spread = melee_combat(lo, *args)
+    assert spread.reached == 0.0 and spread.spread is None
+    assert spread.score == plain.score

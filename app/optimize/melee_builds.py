@@ -219,25 +219,30 @@ class Scored(Protocol):
 
 def melee_ranked(data: GameData, enemies: Sequence[Enemy]) -> Callable[[MeleeShooter], Rank]:
     """1 / melee score over `enemies`; ties go to more damage at the killing events (G32)."""
-    fought, horizon = list(enemies), Horizon()
+    fought, horizon, spread = list(enemies), Horizon(), Horizon()
 
     def ranked_(lo: MeleeShooter) -> Rank:
-        c = melee_score(data, lo, fought, horizon)
+        c = melee_score(data, lo, fought, horizon, spread)
         return 1 / c.score, c.single.overkill
 
     return ranked_
 
 
 def melee_score(
-    data: GameData, lo: MeleeShooter, enemies: list[Enemy], horizon: Horizon | None = None
+    data: GameData,
+    lo: MeleeShooter,
+    enemies: list[Enemy],
+    horizon: Horizon | None = None,
+    spread: Horizon | None = None,
 ) -> Scored:
-    """The mode's combat: crowd and per-enemy score of a normal, slam or throw loadout."""
+    """The mode's combat: crowd and per-enemy score of a normal, slam or throw loadout;
+    `spread`: the early-stop state of the Melee Influence spread-only fights."""
     args = (enemies, data.factions, data.status_rules, horizon)
     if isinstance(lo, ThrowLoadout):
         return throw_combat(lo, *args)
     if isinstance(lo, SlamLoadout):
         return slam_combat(lo, *args)
-    return melee_combat(lo, *args)
+    return melee_combat(lo, *args, spread)
 
 
 def melee_forma(weapon: MeleeWeapon, mods: Sequence[Mod], exilus: Mod | None) -> Layout | None:

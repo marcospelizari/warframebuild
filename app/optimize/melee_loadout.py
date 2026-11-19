@@ -20,7 +20,13 @@ from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_rules import MeleeArcaneRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.loadout import bonuses, check, set_entries
-from app.optimize.melee_arcanes import armed, spread_hits, spread_types, spreads
+from app.optimize.melee_arcanes import (
+    armed,
+    spread_effect,
+    spread_hits,
+    spread_types,
+    spreads,
+)
 from app.optimize.melee_incarnon import FINISHER_ATTACK, Finisher, converted, finisher, finisher_hit
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.shot import Shot
@@ -39,6 +45,7 @@ class MeleeLoadout:
     arcanes: MeleeArcaneRules | None = None
     spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
     finisher: Finisher | None = None  # the Obex finisher loop: the last part
+    spread_only: bool = False  # scored target is in Influence range, not struck
 
     @property
     def mark(self) -> Headshot | None:
@@ -70,8 +77,11 @@ class MeleeLoadout:
     def shot(self, b: list[Bonus]) -> Shot:
         """One normal hit (melee arcanes applied), then the Melee Influence spread parts and
         the finishers; attack speed mods scale the weapon's attacks per second, finisher
-        animations slow the swings."""
-        struck = self.parts[: len(self.parts) - len(self.spread) - (self.finisher is not None)]
+        animations slow the swings. `spread_only` with Influence active in `b`: the direct
+        hits and finishers deal nothing, the spread comes from every struck enemy; without
+        it (the first resolve pass) the struck swing, so trigger rates are the struck
+        build's (procs from direct strikes only, Melee_Influence:45)."""
+        struck = self.parts[: self.spread_at().start]
         plain = [modded_hit(s, b, self.bonus_element) for s, _ in struck]
         hits = [armed(h, b, self.arcanes) for h in plain]
         firing = Firing(
@@ -96,10 +106,20 @@ class MeleeLoadout:
             last.append(part)
         elif self.finisher:
             last.append(replace(plain[0], damage={}, multishot=0.0))
+        only, spread = self.spread_only and spread_effect(b) is not None, []
         if self.spread and self.arcanes:
             n, share = crowd
-            hits += spread_hits(hits[0], None, b, self.spread, self.arcanes, rate, n, share - 1)
-        return Shot(hits + last, rate, factor, None, firing, False)
+            others = share if only else share - 1
+            spread = spread_hits(hits[0], None, b, self.spread, self.arcanes, rate, n, others)
+        if only:
+            hits = [replace(h, multishot=0.0) for h in hits]
+            last = [replace(h, multishot=0.0) for h in last]
+        return Shot(hits + spread + last, rate, factor, None, firing, False)
+
+    def spread_at(self) -> slice:
+        """Positions of the Melee Influence spread parts in `parts` and in a shot's hits."""
+        end = len(self.parts) - (self.finisher is not None)
+        return slice(end - len(self.spread), end)
 
 
 def swing(weapon: MeleeWeapon, reach: float) -> tuple[float, float]:

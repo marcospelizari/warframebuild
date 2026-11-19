@@ -189,3 +189,28 @@ test("a cold melee link asks no gun endpoints", async () => {
   const asked = fetch.mock.calls.map(([url]) => url);
   expect(asked.filter((u) => u.startsWith("/api/weapons/") || u.startsWith("/api/mods"))).toEqual([]);
 });
+
+test("melee: enemies reached by Melee Influence show only when there are some", async () => {
+  const normal = meleeBuilds.modes[0]!;
+  const reached: MeleeBuildsResponse = {
+    ...meleeBuilds,
+    modes: [
+      {
+        ...normal,
+        recommended: { ...normal.recommended, crowd: { ...normal.recommended.crowd, reached: 5.4 } },
+      },
+      meleeBuilds.modes[1]!,
+    ],
+  };
+  renderAt("/w/tenet-exec?mode=normal", (url) =>
+    url === "/api/melee/tenet-exec/builds" ? new Response(JSON.stringify(reached)) : answer(url),
+  );
+  expect(await screen.findByText("Enemies reached by Melee Influence")).toBeInTheDocument();
+  expect(screen.getByText("5.4")).toBeInTheDocument();
+});
+
+test("melee: no Melee Influence row without reached enemies", async () => {
+  renderAt("/w/tenet-exec?mode=normal");
+  expect(await screen.findByText("Enemies hit per attack")).toBeInTheDocument();
+  expect(screen.queryByText("Enemies reached by Melee Influence")).toBeNull();
+});

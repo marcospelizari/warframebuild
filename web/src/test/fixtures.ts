@@ -234,8 +234,8 @@ export const meleeBuild = (mode: MeleeBuild["mode"], faction: string | null, kil
   },
   crowd:
     mode === "normal"
-      ? { enemies: 2.5, share: 1.8, reach: 3.2, radius: null }
-      : { enemies: 6, share: 6, reach: null, radius: 6 },
+      ? { enemies: 2.5, share: 1.8, reach: 3.2, radius: null, reached: 0 }
+      : { enemies: 6, share: 6, reach: null, radius: 6, reached: 0 },
   combat: build.combat,
   assumptions: [],
 });

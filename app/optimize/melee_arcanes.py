@@ -81,6 +81,15 @@ def spreads(entries: Sequence[tuple[str, Effects]]) -> bool:
     return any(e.stat == Stat.STATUS_SPREAD for _, x in entries for e in x.effects)
 
 
+def spread_radius(entries: Sequence[tuple[str, Effects]]) -> float:
+    """Melee Influence's range in m (0 without it): the spread reaches every enemy within it
+    of the enemy hit (Melee_Influence:13-23, :44)."""
+    return max(
+        (e.value for _, x in entries for e in x.effects if e.stat == Stat.STATUS_SPREAD),
+        default=0.0,
+    )
+
+
 def spread_types(hit: ModdedHit, rules: MeleeArcaneRules | None) -> tuple[DamageType, ...]:
     """The hit's damage types Melee Influence spreads, in the rules' order."""
     if rules is None:
@@ -106,12 +115,12 @@ def spread_hits(
     others: float,
 ) -> list[ModdedHit]:
     """One hit per spread type `types` that the scored target takes from the swings on the
-    other enemies (Melee Influence), as an expected value:
+    other struck enemies (Melee Influence), as an expected value:
 
     - uptime u from the grants per second: swings/s x `crowd` enemies x the struck hit's procs
       of the trigger type x the effect's chance (`uptime`);
-    - `others`: the other struck enemies' damage in first-enemy units (follow-through total
-      - 1; the crowd does not grow, PLAN G97);
+    - `others`: the struck enemies' damage in first-enemy units, the scored one left out
+      when it is struck (follow-through total - 1) and counted when it is only in range;
     - per type t, P_t = chance the struck hit procs t: the scored target takes t's damage of
       that hit (after quantization, its crit and Condition Overload, Melee_Influence:39-42)
       and a t proc seeded like the struck hit's, u x others x P_t times per swing;

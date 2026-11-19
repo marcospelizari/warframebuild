@@ -425,6 +425,8 @@ export interface components {
             radius: number | null;
             /** Reach */
             reach: number | null;
+            /** Reached */
+            reached: number;
             /** Share */
             share: number;
         };
