@@ -593,11 +593,40 @@ export interface components {
          */
         Kind: "weapon" | "mod" | "arcane" | "perk";
         /**
+         * MeleeArsenal
+         * @description The arsenal's stat screen for the build's mods: normal attack, combo 1x.
+         */
+        MeleeArsenal: {
+            /** Attack Speed */
+            attack_speed: number;
+            /** Combined */
+            combined: {
+                [key: string]: components["schemas"]["DamageType"][];
+            };
+            /** Critical Chance */
+            critical_chance: number;
+            /** Critical Multiplier */
+            critical_multiplier: number;
+            /** Damage */
+            damage: {
+                [key: string]: number;
+            };
+            /** Form */
+            form: boolean;
+            /** Range */
+            range: number;
+            /** Status Chance */
+            status_chance: number;
+            /** Total Damage */
+            total_damage: number;
+        };
+        /**
          * MeleeBuild
          * @description A stored melee build, re-scored by the melee code for its kills and crowd.
          */
         MeleeBuild: {
             arcane: components["schemas"]["ArcaneRef"] | null;
+            arsenal: components["schemas"]["MeleeArsenal"];
             /** Assumptions */
             assumptions: components["schemas"]["Assumption"][];
             bonus_element: components["schemas"]["BonusElement"] | null;

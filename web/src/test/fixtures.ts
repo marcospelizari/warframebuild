@@ -221,6 +221,17 @@ export const meleeBuild = (mode: MeleeBuild["mode"], faction: string | null, kil
   perks: [],
   bonus_element: null,
   combo: mode === "normal" ? 12 : 3.5,
+  arsenal: {
+    form: false,
+    damage: { slash: 210.5, heat: 96.2 },
+    combined: {},
+    total_damage: 306.7,
+    critical_chance: 0.62,
+    critical_multiplier: 3.4,
+    status_chance: 0.38,
+    attack_speed: 1.29,
+    range: 2.5,
+  },
   crowd:
     mode === "normal"
       ? { enemies: 2.5, share: 1.8, reach: 3.2, radius: null }

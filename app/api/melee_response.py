@@ -1,6 +1,7 @@
 """A melee weapon's stored builds -> the melee /builds response (PLAN G98): each build is
 re-scored by the melee code for its kill times and crowd; no search."""
 
+import math
 from pathlib import Path
 
 from app.api.assumptions import incarnon_melee
@@ -9,20 +10,26 @@ from app.api.mod_items import arcane_item, mod_item
 from app.api.schemas.build import ArcaneRef, BonusElement
 from app.api.schemas.melee import (
     Crowd,
+    MeleeArsenal,
     MeleeBuild,
     MeleeBuildsResponse,
     MeleeModeBuilds,
     MeleePerk,
     MeleeRef,
 )
+from app.domain.effects import DamageType, Stat
+from app.domain.elements import PARTS
+from app.domain.stats import modded
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_builds import MeleeBuild as Stored
+from app.gamedata.models import Mod, Perk
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.loadout import MAX_SLOTS
 from app.optimize.melee_builds import build_loadout, melee_score, modes
 from app.optimize.melee_combat import MeleeCombat
-from app.optimize.melee_incarnon import chosen
+from app.optimize.melee_incarnon import chosen, form_entries
+from app.optimize.melee_loadout import melee_loadout
 from app.optimize.melee_slam import SlamCombat
 from app.optimize.melee_throw import ThrowCombat, glaive
 from app.optimize.single_target import same_picks, single_target
@@ -98,6 +105,37 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         bonus_element=BonusElement(damage_type=bonus[0], share=bonus[1]) if bonus else None,
         combo=lo.combo,
         crowd=crowd,
+        arsenal=arsenal(data, weapon, b.element, mods, exilus, perks),
         combat=combat_ref(scored.single, aimed=False),
         assumptions=incarnon_melee(weapon, perks),
+    )
+
+
+def arsenal(
+    data: GameData,
+    weapon: MeleeWeapon,
+    element: DamageType | None,
+    mods: list[Mod],
+    exilus: Mod | None,
+    perks: list[Perk],
+) -> MeleeArsenal:
+    """The normal attack with unconditional bonuses at combo 1x, no arcane (its effects are
+    triggered), in form when the weapon has one."""
+    form = form_entries(weapon, perks)
+    lo = melee_loadout(
+        weapon, mods, element, None, data.set_by_id, exilus, combo=1.0, incarnon=form
+    )
+    bonus = lo.body_bonuses()
+    shot = lo.shot(bonus)
+    hit = shot.hits[0]
+    return MeleeArsenal(
+        form=bool(form),
+        damage=hit.arsenal_damage,
+        combined={t: list(PARTS[t]) for t in hit.arsenal_damage if t in PARTS},
+        total_damage=math.fsum(hit.arsenal_damage.values()),
+        critical_chance=hit.critical_chance,
+        critical_multiplier=hit.critical_multiplier,
+        status_chance=hit.status_chance,
+        attack_speed=weapon.attack_speed * shot.rate_factor,
+        range=modded(weapon.range, Stat.RANGE, bonus),
     )

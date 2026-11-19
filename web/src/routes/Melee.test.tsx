@@ -119,7 +119,13 @@ test("notes say what melee leaves out", async () => {
   expect(notes).not.toHaveTextContent("Incarnon");
   const stats = screen.getByRole("complementary", { name: "Calculated numbers of this build" });
   expect(stats).toHaveTextContent("Enemies hit per attack6");
-  expect(stats).toHaveTextContent("Arsenal stats (damage, critical, status, attack speed) are not shown");
+  expect(stats).toHaveTextContent("Critical Chance62%");
+  expect(stats).toHaveTextContent("Critical Damage3.4x");
+  expect(stats).toHaveTextContent("Status38%");
+  expect(stats).toHaveTextContent("Heat96.2");
+  expect(stats).toHaveTextContent("Total306.7");
+  expect(stats).toHaveTextContent("Attack Speed1.29");
+  expect(stats).not.toHaveTextContent("INCARNON FORM");
 });
 
 test("a glaive has only the Throw tab and explains it", async () => {

@@ -7,6 +7,7 @@ from app.api.schemas.base import ApiModel
 from app.api.schemas.build import ArcaneRef, Assumption, BonusElement, Combat, Slot
 from app.api.schemas.lists import ArcaneItem, ModItem
 from app.api.schemas.tiers import TierBuild
+from app.domain.effects import DamageType
 from app.gamedata.builds import Forma
 from app.gamedata.melee_builds import MeleeMode
 
@@ -41,6 +42,20 @@ class Crowd(ApiModel):
     radius: float | None  # m: the slam's or the glaive explosion's radius
 
 
+class MeleeArsenal(ApiModel):
+    """The arsenal's stat screen for the build's mods: normal attack, combo 1x."""
+
+    form: bool  # in Incarnon Form (form stats included)
+    damage: dict[DamageType, float]  # not quantized (as in the arsenal)
+    combined: dict[DamageType, list[DamageType]]  # combined element in `damage` -> its 2 parts
+    total_damage: float
+    critical_chance: float
+    critical_multiplier: float
+    status_chance: float
+    attack_speed: float
+    range: float  # m
+
+
 class MeleePerk(ApiModel):
     tier: int  # EVO tier, 2 and up
     name: str
@@ -63,6 +78,7 @@ class MeleeBuild(ApiModel):
     bonus_element: BonusElement | None
     combo: float  # normal: combo multiplier per-combo effects count at; slam, throw: each hit's
     crowd: Crowd
+    arsenal: MeleeArsenal
     combat: Combat  # one target: kill time per enemy
     assumptions: list[Assumption]  # what this build's numbers take for granted (G99)
 

@@ -4,9 +4,17 @@ import { Capacity, cap, Icon, ProgenitorBonus, Row } from "./ArsenalParts";
 import s from "./StatsPanel.module.css";
 
 const PHYSICAL: DamageType[] = ["puncture", "slash", "impact"];
+
+/** Arsenal order: physical first, then the rest by value. */
+export function arsenalOrder(damage: Partial<Record<DamageType, number>>): [DamageType, number][] {
+  const rank = (t: DamageType) => PHYSICAL.indexOf(t) + 1 || 9;
+  return (Object.entries(damage) as [DamageType, number][]).sort(
+    ([x, vx], [y, vy]) => rank(x) - rank(y) || vy - vx,
+  );
+}
 const EVO = ["", "I", "II", "III", "IV", "V"]; // game names of the Incarnon tiers
 
-function DamageName({ type, parts }: { type: DamageType; parts: DamageType[] | undefined }) {
+export function DamageName({ type, parts }: { type: DamageType; parts: DamageType[] | undefined }) {
   const [first, second] = parts ?? [];
   return (
     <>
@@ -41,10 +49,7 @@ export function StatsPanel({ build, forma, baseline = null, pending = false, tie
   const a = build.arsenal;
   const tierOf = (perk: string) =>
     tiers.find((t) => t.options.some((o) => o.name === perk))?.tier;
-  const rank = (t: DamageType) => PHYSICAL.indexOf(t) + 1 || 9;
-  const damage = (Object.entries(a.damage) as [DamageType, number][]).sort(
-    ([x, vx], [y, vy]) => rank(x) - rank(y) || vy - vx,
-  );
+  const damage = arsenalOrder(a.damage);
   const bonus = build.bonus_element;
   return (
     <aside
