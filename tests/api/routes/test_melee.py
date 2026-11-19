@@ -7,9 +7,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
+from app.api.assumptions import incarnon_melee
 from app.api.rate_limit import RateLimit
 from app.gamedata import release as gamedata_release
 from app.gamedata.store import GameData
+from app.optimize.melee_incarnon import chosen
 from tests.api.conftest import GUNS, MELEE
 
 INDEX = """<!doctype html><html><head>
@@ -213,8 +215,18 @@ def test_incarnon_builds_state_the_form_and_list_their_evolutions(client: TestCl
     body = client.get("/api/melee/skana-prime/builds").json()
     for mode in body["modes"]:
         for b in [mode["recommended"], *mode["factions"].values()]:
-            assert "incarnon_form" in [a["id"] for a in b["assumptions"]]
+            ids = [a["id"] for a in b["assumptions"]]
+            assert "incarnon_form" in ids and "incarnon_mechanic" in ids
             tiers = [p["tier"] for p in b["perks"]]
             assert tiers == sorted(set(tiers)) and len(tiers) <= 3
     glaive = client.get("/api/melee/glaive-prime/builds").json()["modes"][0]["recommended"]
     assert glaive["assumptions"] == [] and glaive["perks"] == []
+
+
+def test_obex_page_states_its_finisher_loop_and_abilities(gamedata: GameData) -> None:
+    """G99 Q5: Obex is strong with finisher abilities, not counted (stated)."""
+    obex = next(w for w in gamedata.melee if w.name == "Prisma Obex")
+    found = {a.id: a.text for a in incarnon_melee(obex, chosen(obex, ["Balanced Stagger"]))}
+    assert "Finisher loop" in found["incarnon_mechanic"]
+    assert "Ash Blade Storm" in found["incarnon_mechanic_note"]
+    assert "Balanced Stagger" not in found.get("incarnon_met", "")

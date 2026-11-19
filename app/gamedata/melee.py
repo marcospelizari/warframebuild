@@ -40,6 +40,46 @@ class GlaiveThrow(Model):
         return 1 - (self.explosion.falloff.reduction or 0.0)
 
 
+class FinisherLoop(Model):
+    """Stuns from a perk's Neutral Combo hits, each taking a finisher spread over a radius
+    (Obex, PLAN G99 Q4/Q7/Q8; reference/melee_incarnon.json)."""
+
+    stun_perk: str  # the perk whose hits stun
+    stun_chance: Fraction  # per enemy hit
+    radius: Positive  # m, no falloff
+    multiplier: Positive  # x modded weapon damage
+    stealth_per_rank: NonNegative  # stealth damage bonus per weapon rank
+    element_share: Fraction  # share of elemental and physical mod bonus kept
+    attack_speed_cap: Positive  # most attack speed factor the animation takes
+    time_s: Positive  # animation time (placeholder until timed)
+    damage_perks: dict[str, NonNegative]  # perk -> finisher damage bonus
+
+
+class SlamField(Model):
+    """A damage field left by each heavy slam (Furax): 0% crit, fixed status chance; melee
+    damage, elemental and faction mods apply, combo and Slam Damage do not."""
+
+    damage_type: DamageType
+    damage_per_s: Positive
+    duration_s: Positive
+    radius: Positive  # m, range mods do not change it
+    status_chance: Fraction
+
+
+class FormMechanic(Model):
+    """The weapon's own Incarnon Form mechanic (reference/melee_incarnon.json): what the
+    builds count of it, and the page text saying so."""
+
+    counted: bool  # the mechanic changes the score
+    text: str  # shown on the weapon page
+    note: str | None  # extra page note (Obex: finisher abilities)
+    slam: bool  # a slam weapon through its form
+    slam_efficiency: Fraction  # Heavy Attack Efficiency on heavy slams
+    slam_field: SlamField | None
+    finisher: FinisherLoop | None
+    converts: dict[DamageType, DamageType]  # weapon damage converted in form (Ruvox)
+
+
 class MeleeIncarnon(Model):
     """A melee weapon's Incarnon Form and evolutions (PLAN G99): saved Incarnon_Evolutions or
     the native weapon's page. Builds are always in the form (G99 Q3)."""
@@ -47,6 +87,7 @@ class MeleeIncarnon(Model):
     form: Effects  # EVO1 stats: the common part (+100% Melee Damage, Range, ...)
     perks: list[Perk]  # EVO2 and up
     met: dict[str, list[str]]  # perk name -> its conditions counted as met (G99 Q6)
+    mechanic: FormMechanic
 
 
 class MeleeWeapon(Model):

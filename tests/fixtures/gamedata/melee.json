@@ -1,5 +1,632 @@
 [
  {
+  "attack_speed": 1.3333334,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "SPARRING_STANCE"
+  ],
+  "critical_chance": 0.25,
+  "critical_multiplier": 2.0,
+  "damage": {
+   "impact": 105.0,
+   "puncture": 22.5,
+   "slash": 22.499996
+  },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": {
+     "attack_speed_cap": 1.5,
+     "damage_perks": {
+      "Armored Finisher": 0.8
+     },
+     "element_share": 0.5,
+     "multiplier": 8.0,
+     "radius": 12.0,
+     "stealth_per_rank": 0.2,
+     "stun_chance": 0.2,
+     "stun_perk": "Balanced Stagger",
+     "time_s": 2.0
+    },
+    "note": "Strong with finisher abilities (e.g. Ash Blade Storm), not counted: builds use the weapon alone.",
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Finisher loop counted in the Normal build when Balanced Stagger is chosen: normal attacks are the Neutral Combo, each enemy hit is stunned at 20% and takes one finisher (8x modded weapon damage, elemental mods at half, with the stealth damage bonus, Finisher damage: no armor), dealt to every enemy within 12 m; each finisher costs its animation time (2 s, placeholder until timed in game). Combo multiplier, Bane mods and melee arcanes not counted on the finisher."
+   },
+   "met": {
+    "Armored Finisher": [
+     "With Armor over 450"
+    ]
+   },
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 10.0,
+        "while_aiming": false
+       }
+      ],
+      "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Balanced Stagger",
+     "text": [
+      "Increase Base Damage by +10",
+      "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 10.0,
+        "while_aiming": false
+       }
+      ],
+      "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Armored Finisher",
+     "text": [
+      "Increase Base Damage by +10",
+      "With Armor over 450: +80% Finisher Damage."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Rapid Conclusion",
+     "text": [
+      "On Finisher Kill: +2.5% Parkour Velocity. Stacks up to 16x.",
+      "Bonus lasts until death."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 1.2,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Orokin Reach",
+     "text": [
+      "+1.2 Range"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Standoff",
+     "text": [
+      "Combo Timer pauses when weapon is holstered."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "critical_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.1,
+        "while_aiming": false
+       },
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.12,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Subtle Force",
+     "text": [
+      "Increase Base Critical Chance by +10%",
+      "Increase Base Status Chance by +12%"
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.2,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Absolute Dominion",
+     "text": [
+      "Increase Base Status Chance by +20%"
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Increase Base Critical Damage Multiplier by +0.6x.",
+       "Effect doubles in Incarnon Form"
+      ]
+     },
+     "form": "both",
+     "name": "Critical Coefficient",
+     "text": [
+      "Increase Base Critical Damage Multiplier by +0.6x. Effect doubles in Incarnon Form."
+     ],
+     "tier": 4
+    }
+   ]
+  },
+  "exilus_polarity": null,
+  "follow_through": 0.89999998,
+  "heavy_slam_attack": 600.0,
+  "heavy_slam_radial_damage": 450.0,
+  "heavy_slam_radius": 8.0,
+  "incarnon": true,
+  "mastery_req": 10,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
+   "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex",
+   "/Lotus/Weapons/Tenno/Melee/LotusPunchKick",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Prisma Obex",
+  "polarities": null,
+  "range": 1.25,
+  "riven_disposition": 1.2,
+  "slam": false,
+  "slug": "prisma-obex",
+  "stance_polarity": "naramon",
+  "status_chance": 0.30000001,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/PrismaObex.png!00_FtjObXPRzUO2bb0F8Qyf1Q",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex",
+  "weapon_class": "Sparring"
+ },
+ {
+  "attack_speed": 1.0,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "FIST_STANCE"
+  ],
+  "critical_chance": 0.25,
+  "critical_multiplier": 2.3,
+  "damage": {
+   "impact": 94.5,
+   "puncture": 20.25,
+   "slash": 20.249996
+  },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.9,
+    "slam_field": {
+     "damage_per_s": 50.0,
+     "damage_type": "heat",
+     "duration_s": 7.0,
+     "radius": 5.0,
+     "status_chance": 0.5
+    },
+    "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted."
+   },
+   "met": {
+    "Swordsman's Flourish": [
+     "With Melee Weapon Equipped"
+    ]
+   },
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 110.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Swordsman's Flourish",
+     "text": [
+      "Increase Base Damage by +110.",
+      "With Melee Weapon Equipped: +100% Combo Count Chance",
+      "Combo Count Chance bonus requires manually equipping the melee, either by holding the weapon swap key (default F) or going into a mission with only the melee weapon equipped.",
+      "Combo Count Chance bonus does not affect quickswap melee attacks."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 90.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "partial",
+      "unparsed": [
+       "+10% Attack Speed per enemy within 6m, stacks up to 5x"
+      ]
+     },
+     "form": "both",
+     "name": "Kill Joy",
+     "text": [
+      "Increase Base Damage by +90.",
+      "+10% Attack Speed per enemy within 6m, stacks up to 5x."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 1.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Moonrise Velocity",
+     "text": [
+      "+1 Range"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Heavy Attack Efficiency set at 20%"
+      ]
+     },
+     "form": "both",
+     "name": "Overhand",
+     "text": [
+      "Heavy Attack Efficiency set at 20%"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Standoff",
+     "text": [
+      "Combo Timer pauses when weapon is holstered."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "+40% chance of Bleed on Impact Status Effect"
+      ]
+     },
+     "form": "both",
+     "name": "Flashing Bleed",
+     "text": [
+      "+40% chance of Bleed on Impact Status Effect."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Increase Base Critical Damage Multiplier to 4x on Slide Attacks"
+      ]
+     },
+     "form": "both",
+     "name": "Kinetic Killer",
+     "text": [
+      "Increase Base Critical Damage Multiplier to 4x on Slide Attacks."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "status_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.24,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Absolute Dominion",
+     "text": [
+      "Increase Base Status Chance by +24%."
+     ],
+     "tier": 4
+    }
+   ]
+  },
+  "exilus_polarity": null,
+  "follow_through": 0.89999998,
+  "heavy_slam_attack": 540.0,
+  "heavy_slam_radial_damage": 405.0,
+  "heavy_slam_radius": 9.0,
+  "incarnon": true,
+  "mastery_req": 5,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
+   "/Lotus/Weapons/Tenno/Melee/LotusFist",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Furax",
+  "polarities": null,
+  "range": 1.25,
+  "riven_disposition": 1.2,
+  "slam": true,
+  "slug": "furax",
+  "stance_polarity": "vazarin",
+  "status_chance": 0.11000001,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Furax.png!00_cFEY2FfimpWZXd6qvKsU8g",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
+  "weapon_class": "Fist"
+ },
+ {
   "attack_speed": 1.2500001,
   "bonus_element": null,
   "combo_duration": 5.0,
@@ -110,6 +737,312 @@
   "bonus_element": null,
   "combo_duration": 5.0,
   "compatibility_tags": [
+   "HAMMERS_STANCE"
+  ],
+  "critical_chance": 0.15000001,
+  "critical_multiplier": 2.0,
+  "damage": {
+   "cold": 130.0,
+   "impact": 70.0,
+   "puncture": 20.0,
+   "slash": 50.0
+  },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "stacking_multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "damage",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 1.0,
+      "while_aiming": false
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Slam weapon through its form (slam build). The Cold blast and the 4 s slowing field are not counted: the page gives no damage; heavy slams have no wind-up, so the wind-up bonus changes nothing."
+   },
+   "met": {
+    "Thane's Wrath": [
+     "With Armor Over 450"
+    ]
+   },
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 20.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "partial",
+      "unparsed": [
+       "10 additional Combo on targets affected by Cold Status"
+      ]
+     },
+     "form": "both",
+     "name": "Master's Shatter",
+     "text": [
+      "Increase Base Damage by +20.",
+      "10 additional Combo on targets affected by Cold Status."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 20.0,
+        "while_aiming": false
+       },
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "damage",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 40.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Thane's Wrath",
+     "text": [
+      "Increase Base Damage by +20.",
+      "With Armor Over 450: Increase Base Damage by +40."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 1.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Orokin Reach",
+     "text": [
+      "+1 Range"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Kinetic Harmony",
+     "text": [
+      "+60% Heavy Attack Wind Up Speed"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Resolute Force",
+     "text": [
+      "+6s Combo Duration"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "On Killing Enemy With 3+ Cold Stacks: +15 Initial Combo for 10s. Stacks up to 4x"
+      ]
+     },
+     "form": "both",
+     "name": "Mounting Avalanche",
+     "text": [
+      "On Killing Enemy With 3+ Cold Stacks: +15 Initial Combo for 10s. Stacks up to 4x."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "base",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "critical_chance",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 0.25,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Absolute Valor",
+     "text": [
+      "Increase Base Critical Chance by +25%."
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x"
+      ]
+     },
+     "form": "both",
+     "name": "Red Right Hand",
+     "text": [
+      "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x.",
+      "First attack from quickswap melee deals bonus critical damage."
+     ],
+     "tier": 4
+    }
+   ]
+  },
+  "exilus_polarity": null,
+  "follow_through": 0.40000001,
+  "heavy_slam_attack": 1350.0,
+  "heavy_slam_radial_damage": 810.0,
+  "heavy_slam_radius": 10.0,
+  "incarnon": true,
+  "mastery_req": 6,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
+   "/Lotus/Weapons/Tenno/Melee/LotusHeavyHammer",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Sibear",
+  "polarities": [
+   "vazarin"
+  ],
+  "range": 2.5999999,
+  "riven_disposition": 1.2,
+  "slam": true,
+  "slug": "sibear",
+  "stance_polarity": "madurai",
+  "status_chance": 0.30000001,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Sibear.png!00_hhXvJ+XHZjHZgQdTUAC1UQ",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
+  "weapon_class": "Hammer"
+ },
+ {
+  "attack_speed": 1.0,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
    "SWORDS_STANCE"
   ],
   "critical_chance": 0.25999999,
@@ -144,6 +1077,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form)."
    },
    "met": {},
    "perks": [
@@ -506,6 +1449,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted."
    },
    "met": {
     "Stalwart Oak": [
@@ -886,5 +1839,361 @@
   "throw": null,
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
   "weapon_class": "Nikana"
+ },
+ {
+  "attack_speed": 1.0,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "FIST_STANCE"
+  ],
+  "critical_chance": 0.25999999,
+  "critical_multiplier": 2.2,
+  "damage": {
+   "impact": 170.0
+  },
+  "evolutions": {
+   "form": {
+    "effects": [
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "add",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "range",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 3.0,
+      "while_aiming": false
+     },
+     {
+      "chance": 1.0,
+      "class_values": {},
+      "damage_type": null,
+      "duration_s": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "max_stacks": 1,
+      "operation": "multiply",
+      "per_combo": false,
+      "per_status_type": false,
+      "stat": "fire_rate",
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "value": 0.65,
+      "while_aiming": false
+     }
+    ],
+    "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. The Impact to Puncture conversion is counted by reference/melee_incarnon.json `converts` (PLAN G99)",
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "mechanic": {
+    "converts": {
+     "impact": "puncture"
+    },
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Counted: Impact damage converted to Puncture on normal attacks. Not counted: the Void spike impale (a crowd-control hold, no damage stated)."
+   },
+   "met": {},
+   "perks": [
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "range",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 1.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Orokin Reach",
+     "text": [
+      "+1 Range"
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": 15.0,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 3,
+        "operation": "stacking_multiply",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "fire_rate",
+        "trigger": "on_kill",
+        "trigger_damage_type": null,
+        "value": 0.15,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Lethal Impetus",
+     "text": [
+      "On Kill: +15% Attack Speed for 15s. Stacks up to 3x."
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Gain +5% Movement Speed per Melee Combo Multiplier"
+      ]
+     },
+     "form": "both",
+     "name": "Gathering Momentum",
+     "text": [
+      "Gain +5% Movement Speed per Melee Combo Multiplier"
+     ],
+     "tier": 2
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "For each enemy hit by Slam radius, gain 4 Combo Count"
+      ]
+     },
+     "form": "both",
+     "name": "Shockwave Synergy",
+     "text": [
+      "For each enemy hit by Slam radius, gain 4 Combo Count."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "+60% Slam Radius"
+      ]
+     },
+     "form": "both",
+     "name": "Seismic Slam",
+     "text": [
+      "+60% Slam Radius",
+      "Does not affect the impale radius from Heavy Slam attacks."
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [
+       {
+        "chance": 1.0,
+        "class_values": {},
+        "damage_type": null,
+        "duration_s": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "max_stacks": 1,
+        "operation": "add",
+        "per_combo": false,
+        "per_status_type": false,
+        "stat": "initial_combo",
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "value": 20.0,
+        "while_aiming": false
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "form": "both",
+     "name": "Adept Reflexes",
+     "text": [
+      "+20 Initial Combo"
+     ],
+     "tier": 3
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
+      ]
+     },
+     "form": "both",
+     "name": "Swift Transmute",
+     "text": [
+      "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Gain +1 mid-air jumps"
+      ]
+     },
+     "form": "both",
+     "name": "Ternary Vault",
+     "text": [
+      "Gain +1 mid-air jumps"
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "+30% Combo Count Chance on Finishers for 20s"
+      ]
+     },
+     "form": "both",
+     "name": "Inspiring Execution",
+     "text": [
+      "+30% Combo Count Chance on Finishers for 20s"
+     ],
+     "tier": 4
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Gain +40% Heavy Attack Efficiency for 20s when impaling 5 or more enemies"
+      ]
+     },
+     "form": "both",
+     "name": "Brutal Efficiency",
+     "text": [
+      "Gain +40% Heavy Attack Efficiency for 20s when impaling 5 or more enemies."
+     ],
+     "tier": 5
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Impaled enemies are +35% more vulnerable to Status Chance"
+      ]
+     },
+     "form": "both",
+     "name": "Vulnerability Serum",
+     "text": [
+      "Impaled enemies are +35% more vulnerable to Status Chance",
+      "The status chance boost is a flat 35%, allowing damage sources with 0% status chance to inflict status procs.",
+      "Any source of damage can benefit from status chance vulnerability, not just Ruvox. This includes abilities.",
+      "AoE Status Effects from other enemies such as Electricity can trigger new status effects on vulnerable enemies, allowing exponential damage growth with prolonged chaining."
+     ],
+     "tier": 5
+    },
+    {
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "unsupported",
+      "unparsed": [
+       "Enemies suffer 5 Puncture Status while impaled"
+      ]
+     },
+     "form": "both",
+     "name": "Permanent Perforation",
+     "text": [
+      "Enemies suffer 5 Puncture Status while impaled"
+     ],
+     "tier": 5
+    }
+   ]
+  },
+  "exilus_polarity": "madurai",
+  "follow_through": 0.89999998,
+  "heavy_slam_attack": 680.0,
+  "heavy_slam_radial_damage": 510.0,
+  "heavy_slam_radius": 9.0,
+  "incarnon": true,
+  "mastery_req": 14,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Melee/LotusFist",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+   "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon"
+  ],
+  "name": "Ruvox",
+  "polarities": [
+   "naramon"
+  ],
+  "range": 1.25,
+  "riven_disposition": 1.2,
+  "slam": true,
+  "slug": "ruvox",
+  "stance_polarity": "vazarin",
+  "status_chance": 0.19999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/EntFistIncarnon.png!00_A+hHMQHca0jzzYbp59ZSRg",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
+  "weapon_class": "Fist"
  }
 ]

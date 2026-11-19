@@ -12,6 +12,9 @@ Combo at each slam: Initial Combo regenerates at 40 points/s after a heavy attac
 state c = min(IC, 40 x cycle / (1 - e)) points, as a multiplier by the combo table (1x below
 the first tier, Melee_Combo:59-92); per-combo effects count at that multiplier.
 
+Incarnon Form slam mechanics (`melee_incarnon`, G99): the form's Heavy Attack Efficiency on
+slams joins the mods'; a slam field (Furax) is one more part per slam, over its own disc.
+
 Crowd: the full circle of the base heavy slam radius (small jump: no height bonus, Melee:688)
 x the Primer's density, 1 to its cap; damage falls linearly to 70% at the edge (Melee:688),
 0.8 on average over the disc (`domain.melee.disc_falloff_average`), applied to every hit;
@@ -37,13 +40,14 @@ from app.domain.melee import (
 from app.domain.stats import modded
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee import MeleeWeapon, SlamField
 from app.gamedata.melee_rules import MeleeArcaneRules, MeleeRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.head import AOE
 from app.optimize.loadout import bonuses
 from app.optimize.melee_arcanes import armed
+from app.optimize.melee_incarnon import FIELD_ATTACK, field_crowd, field_hit, mechanic
 from app.optimize.melee_loadout import (
     MELEE_KILLS,
     at_combo,
@@ -65,6 +69,7 @@ class SlamLoadout:
     cycle_s: float  # one slam per cycle
     falloff: float  # average damage share over the slam's disc
     arcanes: MeleeArcaneRules | None = None
+    field: SlamField | None = None  # the form's slam field: the last part
 
     @property
     def mark(self) -> Headshot | None:
@@ -99,10 +104,13 @@ class SlamLoadout:
         b, base = weapon_base(self.weapon, b)
         scale = modded(1.0, Stat.SLAM_DAMAGE, b) * self.combo * self.falloff * base
         hits = []
-        for stats, _ in self.parts:
+        for stats, _ in self.parts[: len(self.parts) - (self.field is not None)]:
             scaled = {t: v * scale for t, v in stats.damage.items()}
             hit = modded_hit(with_damage(stats, scaled), b, self.bonus_element)
             hits.append(armed(hit, b, self.arcanes))
+        if self.field:
+            crowd = field_crowd(self.field, slam_crowd(self.weapon))
+            hits.append(field_hit(self.field, self.cycle_s, crowd, b))
         firing = Firing(
             fire_rate=1 / self.cycle_s,
             charge_time=None,
@@ -158,7 +166,9 @@ def slam_loadout(
     # Initial Combo and efficiency: unconditional, melee-kill stacks at max (G78).
     b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=MELEE_KILLS)
     combo, slam = rules.combo, rules.heavy_slam
-    efficiency = min(combo.efficiency_cap, modded(0.0, Stat.HEAVY_ATTACK_EFFICIENCY, b))
+    form = mechanic(weapon)
+    own = form.slam_efficiency if form else 0.0
+    efficiency = min(combo.efficiency_cap, modded(0.0, Stat.HEAVY_ATTACK_EFFICIENCY, b) + own)
     points = slam_combo(
         modded(0.0, Stat.INITIAL_COMBO, b), efficiency, combo.regen_per_s, slam.cycle_s
     )
@@ -182,16 +192,18 @@ def slam_loadout(
         direct_bonus=DirectBonus.NONE,
     )
     named, element = at_combo(entries, multiplier), bonus_element(weapon, bonus)
+    field = form.slam_field if form else None
     return SlamLoadout(
         weapon=weapon,
         named=named,
-        parts=[(stats, radial)],
+        parts=[(stats, radial), *([(stats, FIELD_ATTACK)] if field else [])],
         bonus_element=element,
         combo_points=points,
         combo=multiplier,
         cycle_s=slam.cycle_s,
         falloff=disc_falloff_average(slam.edge_damage),
         arcanes=rules.arcanes,
+        field=field,
     )
 
 

@@ -185,7 +185,13 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         {w.slug for w in gun_list},
         melee_numbers.heavy_slam,
     )
-    melee_list = melee_incarnon.apply(raw_perks, melee_list, overrides)
+    melee_list = melee_incarnon.apply(
+        raw_perks,
+        melee_list,
+        overrides,
+        reference(reference_dir / melee_incarnon.FILE),
+        titles,
+    )
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
         reference(reference_dir / rivens.FILE), records(upgrades, "ExportUpgrades"), plus, titles

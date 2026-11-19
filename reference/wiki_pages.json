@@ -303,6 +303,13 @@
         "native Incarnon perks (step 6)"
       ]
     },
+    "Finisher": {
+      "title": "Finisher",
+      "impact": "medium",
+      "feeds": [
+        "Obex finisher loop: multiplier, stealth bonus, animation speed (melee_incarnon.json, G99)"
+      ]
+    },
     "Fire_Rate": {
       "title": "Fire_Rate",
       "impact": "high",

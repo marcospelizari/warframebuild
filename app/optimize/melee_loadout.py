@@ -8,7 +8,7 @@ Melee arcanes (G97) act on the modded hit (`melee_arcanes`).
 """
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.domain.conditions import KILL
 from app.domain.effects import DamageType, Stat, Trigger
@@ -21,6 +21,7 @@ from app.gamedata.melee_rules import MeleeArcaneRules
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.loadout import bonuses, check, set_entries
 from app.optimize.melee_arcanes import armed, spread_hits, spread_types, spreads
+from app.optimize.melee_incarnon import FINISHER_ATTACK, Finisher, converted, finisher, finisher_hit
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.shot import Shot
 
@@ -37,6 +38,7 @@ class MeleeLoadout:
     combo: float  # combo multiplier the per-combo effects count at
     arcanes: MeleeArcaneRules | None = None
     spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
+    finisher: Finisher | None = None  # the Obex finisher loop: the last part
 
     @property
     def mark(self) -> Headshot | None:
@@ -66,10 +68,12 @@ class MeleeLoadout:
         return bonuses(self.value_class, [e for _, e in self.named])
 
     def shot(self, b: list[Bonus]) -> Shot:
-        """One normal hit (melee arcanes applied), then the Melee Influence spread parts;
-        attack speed mods scale the weapon's attacks per second."""
-        struck = self.parts[: len(self.parts) - len(self.spread)]
-        hits = [armed(modded_hit(s, b, self.bonus_element), b, self.arcanes) for s, _ in struck]
+        """One normal hit (melee arcanes applied), then the Melee Influence spread parts and
+        the finishers; attack speed mods scale the weapon's attacks per second, finisher
+        animations slow the swings."""
+        struck = self.parts[: len(self.parts) - len(self.spread) - (self.finisher is not None)]
+        plain = [modded_hit(s, b, self.bonus_element) for s, _ in struck]
+        hits = [armed(h, b, self.arcanes) for h in plain]
         firing = Firing(
             fire_rate=self.weapon.attack_speed,
             charge_time=None,
@@ -84,10 +88,18 @@ class MeleeLoadout:
         )
         factor = modded(1.0, Stat.FIRE_RATE, b)
         rate = effective_fire_rate(firing, factor)
+        crowd = swing(self.weapon, modded(self.weapon.range, Stat.RANGE, b))
+        last = []
+        if self.finisher and rate > 0:
+            part, rate = finisher_hit(self.finisher, self.weapon, plain[0], crowd, rate, factor)
+            firing = replace(firing, fire_rate=rate / factor)
+            last.append(part)
+        elif self.finisher:
+            last.append(replace(plain[0], damage={}, multishot=0.0))
         if self.spread and self.arcanes:
-            n, share = swing(self.weapon, modded(self.weapon.range, Stat.RANGE, b))
+            n, share = crowd
             hits += spread_hits(hits[0], None, b, self.spread, self.arcanes, rate, n, share - 1)
-        return Shot(hits, rate, factor, None, firing, False)
+        return Shot(hits + last, rate, factor, None, firing, False)
 
 
 def swing(weapon: MeleeWeapon, reach: float) -> tuple[float, float]:
@@ -114,7 +126,7 @@ def melee_loadout(
     `incarnon`: Incarnon Form and perk entries (`melee_incarnon.form_entries`)."""
     entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     stats = AttackStats(
-        damage=weapon.damage,
+        damage=converted(weapon),
         critical_chance=weapon.critical_chance,
         critical_multiplier=weapon.critical_multiplier,
         status_chance=weapon.status_chance,
@@ -122,14 +134,16 @@ def melee_loadout(
     )
     named, element = at_combo(entries, combo), bonus_element(weapon, bonus)
     spread = spread_parts(named, stats, NORMAL_ATTACK, element, arcanes)
+    loop = finisher(weapon, [n for n, _ in incarnon])
     return MeleeLoadout(
         weapon=weapon,
         named=named,
-        parts=[(stats, None)] * (1 + len(spread)),
+        parts=[(stats, None)] * (1 + len(spread)) + ([(stats, FINISHER_ATTACK)] if loop else []),
         bonus_element=element,
         combo=combo,
         arcanes=arcanes,
         spread=spread,
+        finisher=loop,
     )
 
 

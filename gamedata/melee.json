@@ -871,6 +871,28 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": {
+     "attack_speed_cap": 1.5,
+     "damage_perks": {
+      "Armored Finisher": 0.8
+     },
+     "element_share": 0.5,
+     "multiplier": 8.0,
+     "radius": 12.0,
+     "stealth_per_rank": 0.2,
+     "stun_chance": 0.2,
+     "stun_perk": "Balanced Stagger",
+     "time_s": 2.0
+    },
+    "note": "Strong with finisher abilities (e.g. Ash Blade Storm), not counted: builds use the weapon alone.",
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Finisher loop counted in the Normal build when Balanced Stagger is chosen: normal attacks are the Neutral Combo, each enemy hit is stunned at 20% and takes one finisher (8x modded weapon damage, elemental mods at half, with the stealth damage bonus, Finisher damage: no armor), dealt to every enemy within 12 m; each finisher costs its animation time (2 s, placeholder until timed in game). Combo multiplier, Bane mods and melee arcanes not counted on the finisher."
+   },
    "met": {
     "Armored Finisher": [
      "With Armor over 450"
@@ -898,12 +920,10 @@
         "while_aiming": false
        }
       ],
-      "note": null,
+      "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
       "requires_trigger": null,
-      "support": "partial",
-      "unparsed": [
-       "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Balanced Stagger",
@@ -934,12 +954,10 @@
         "while_aiming": false
        }
       ],
-      "note": null,
+      "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
       "requires_trigger": null,
-      "support": "partial",
-      "unparsed": [
-       "+80% Finisher Damage"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Armored Finisher",
@@ -1184,6 +1202,28 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": {
+     "attack_speed_cap": 1.5,
+     "damage_perks": {
+      "Armored Finisher": 0.8
+     },
+     "element_share": 0.5,
+     "multiplier": 8.0,
+     "radius": 12.0,
+     "stealth_per_rank": 0.2,
+     "stun_chance": 0.2,
+     "stun_perk": "Balanced Stagger",
+     "time_s": 2.0
+    },
+    "note": "Strong with finisher abilities (e.g. Ash Blade Storm), not counted: builds use the weapon alone.",
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Finisher loop counted in the Normal build when Balanced Stagger is chosen: normal attacks are the Neutral Combo, each enemy hit is stunned at 20% and takes one finisher (8x modded weapon damage, elemental mods at half, with the stealth damage bonus, Finisher damage: no armor), dealt to every enemy within 12 m; each finisher costs its animation time (2 s, placeholder until timed in game). Combo multiplier, Bane mods and melee arcanes not counted on the finisher."
+   },
    "met": {
     "Armored Finisher": [
      "With Armor over 450"
@@ -1211,12 +1251,10 @@
         "while_aiming": false
        }
       ],
-      "note": null,
+      "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
       "requires_trigger": null,
-      "support": "partial",
-      "unparsed": [
-       "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Balanced Stagger",
@@ -1247,12 +1285,10 @@
         "while_aiming": false
        }
       ],
-      "note": null,
+      "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
       "requires_trigger": null,
-      "support": "partial",
-      "unparsed": [
-       "+80% Finisher Damage"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Armored Finisher",
@@ -2075,6 +2111,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: aerial and slide attacks are not modelled (builds swing normal attacks and slam)."
    },
    "met": {
     "Templar's Wrath": [
@@ -4297,6 +4343,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted."
+   },
    "met": {
     "Stalwart Oak": [
      "With Armor over 450"
@@ -4618,6 +4674,22 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.9,
+    "slam_field": {
+     "damage_per_s": 50.0,
+     "damage_type": "heat",
+     "duration_s": 7.0,
+     "radius": 5.0,
+     "status_chance": 0.5
+    },
+    "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted."
+   },
    "met": {
     "Swordsman's Flourish": [
      "With Melee Weapon Equipped"
@@ -4849,7 +4921,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
-  "slam": false,
+  "slam": true,
   "slug": "mk1-furax",
   "stance_polarity": "vazarin",
   "status_chance": 0.10000002,
@@ -5127,6 +5199,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Initial Combo is counted; wind-up changes no counted attack (heavy slams have none)."
    },
    "met": {
     "Edge Of Justice": [
@@ -5740,6 +5822,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: fields start from kills, and a fight ends at its kill (no kill chain over a crowd is modelled)."
    },
    "met": {},
    "perks": [
@@ -6370,6 +6462,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: the page gives no dagger damage, and heavy attacks other than slams are not modelled."
    },
    "met": {},
    "perks": [
@@ -7120,6 +7222,22 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.9,
+    "slam_field": {
+     "damage_per_s": 50.0,
+     "damage_type": "heat",
+     "duration_s": 7.0,
+     "radius": 5.0,
+     "status_chance": 0.5
+    },
+    "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted."
+   },
    "met": {
     "Swordsman's Flourish": [
      "With Melee Weapon Equipped"
@@ -7350,7 +7468,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
-  "slam": false,
+  "slam": true,
   "slug": "furax",
   "stance_polarity": "vazarin",
   "status_chance": 0.11000001,
@@ -7398,6 +7516,22 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.9,
+    "slam_field": {
+     "damage_per_s": 50.0,
+     "damage_type": "heat",
+     "duration_s": 7.0,
+     "radius": 5.0,
+     "status_chance": 0.5
+    },
+    "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted."
    },
    "met": {
     "Swordsman's Flourish": [
@@ -7630,7 +7764,7 @@
   "polarities": null,
   "range": 1.25,
   "riven_disposition": 1.2,
-  "slam": false,
+  "slam": true,
   "slug": "furax-wraith",
   "stance_polarity": "vazarin",
   "status_chance": 0.14999998,
@@ -8633,6 +8767,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": true,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Slam weapon through its form (slam build). The Cold blast and the 4 s slowing field are not counted: the page gives no damage; heavy slams have no wind-up, so the wind-up bonus changes nothing."
+   },
    "met": {
     "Thane's Wrath": [
      "With Armor Over 450"
@@ -8879,7 +9023,7 @@
   ],
   "range": 2.5999999,
   "riven_disposition": 1.2,
-  "slam": false,
+  "slam": true,
   "slug": "sibear",
   "stance_polarity": "madurai",
   "status_chance": 0.30000001,
@@ -9141,6 +9285,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form)."
    },
    "met": {},
    "perks": [
@@ -9466,6 +9620,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form)."
    },
    "met": {},
    "perks": [
@@ -9812,6 +9976,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Initial Combo is counted; wind-up changes no counted attack (heavy slams have none)."
    },
    "met": {
     "Edge Of Justice": [
@@ -11050,6 +11224,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: slide attacks are not modelled, so the buff is never started."
+   },
    "met": {
     "Edge of Justice": [
      "With Melee Weapon Equipped"
@@ -11465,6 +11649,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: the page gives no blade damage."
    },
    "met": {
     "Swordsman's Flourish": [
@@ -12000,6 +12194,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted."
+   },
    "met": {
     "Stalwart Oak": [
      "With Armor over 450"
@@ -12397,6 +12601,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted."
    },
    "met": {
     "Stalwart Oak": [
@@ -12919,6 +13133,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range is counted."
    },
    "met": {
     "Lone Blade": [
@@ -13772,6 +13996,16 @@
      "+10% Puncture Damage per Heavy Attack kill, up to 300% while transformed"
     ]
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: the page gives no rapier damage, and heavy attacks other than slams are not modelled (no heavy-attack kills)."
+   },
    "met": {},
    "perks": [
     {
@@ -14477,6 +14711,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: daggers start from kills and the page gives no damage."
    },
    "met": {},
    "perks": [
@@ -15199,6 +15443,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: daggers start from kills and the page gives no damage."
+   },
    "met": {},
    "perks": [
     {
@@ -15771,6 +16025,16 @@
     "unparsed": [
      "+10% Puncture Damage per Heavy Attack kill, up to 300% while transformed"
     ]
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: the page gives no rapier damage, and heavy attacks other than slams are not modelled (no heavy-attack kills)."
    },
    "met": {},
    "perks": [
@@ -16734,6 +16998,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "The form's Range and Attack Speed are counted. Not counted: aim glide attacks are not modelled, and damage reduction is defence."
+   },
    "met": {},
    "perks": [
     {
@@ -17061,6 +17335,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "The form's Range and Attack Speed are counted. Not counted: shard damage depends on how many other enemies carry shards over time (no crowd sequence is modelled)."
    },
    "met": {},
    "perks": [
@@ -17414,6 +17698,16 @@
     "support": "full",
     "unparsed": []
    },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "No mechanic of its own: the form's Range and Attack Speed are counted."
+   },
    "met": {},
    "perks": [
     {
@@ -17731,12 +18025,22 @@
       "while_aiming": false
      }
     ],
-    "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. Impact to Puncture conversion not modelled yet (PLAN G99)",
+    "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. The Impact to Puncture conversion is counted by reference/melee_incarnon.json `converts` (PLAN G99)",
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "+100% of Impact Damage converted to Puncture Damage"
-    ]
+    "support": "full",
+    "unparsed": []
+   },
+   "mechanic": {
+    "converts": {
+     "impact": "puncture"
+    },
+    "counted": true,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Counted: Impact damage converted to Puncture on normal attacks. Not counted: the Void spike impale (a crowd-control hold, no damage stated)."
    },
    "met": {},
    "perks": [
@@ -18108,6 +18412,16 @@
     "requires_trigger": null,
     "support": "full",
     "unparsed": []
+   },
+   "mechanic": {
+    "converts": {},
+    "counted": false,
+    "finisher": null,
+    "note": null,
+    "slam": false,
+    "slam_efficiency": 0.0,
+    "slam_field": null,
+    "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form)."
    },
    "met": {},
    "perks": [

@@ -145,10 +145,12 @@ def incarnon_melee(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[Assumptio
         return []
     text = (
         "Always in Incarnon Form, as mid-mission: entering it (combo, then a heavy attack) "
-        "is not counted. Counted: the form's own stats and the chosen evolutions; "
-        "not counted yet: the form's weapon-specific mechanics"
+        "is not counted. Counted: the form's own stats and the chosen evolutions"
     )
     out = [Assumption(id="incarnon_form", text=text, source=source("Incarnon"))]
+    out.append(Assumption(id="incarnon_mechanic", text=ev.mechanic.text))
+    if ev.mechanic.note:
+        out.append(Assumption(id="incarnon_mechanic_note", text=ev.mechanic.note))
     met = [f"{p.name} ({', '.join(ev.met[p.name])})" for p in perks if p.name in ev.met]
     if met:
         text = "Evolution conditions counted as met: " + ", ".join(met)

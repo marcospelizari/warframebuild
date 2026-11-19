@@ -262,6 +262,7 @@ def paths(tmp_path: Path) -> Paths:
     _keep_fixture_guns(raw, reference / "weapon_tags.json")
     _keep_fixture_guns(raw, reference / "blasts.json")
     _keep_rows(reference / "main_attack.json", {"Lex Prime", "Laetum"})
+    _keep_rows(reference / "melee_incarnon.json", set())  # no Incarnon melee in the fixtures
     _keep_overrides(raw, reference / "overrides.json", {"ZarimanHeavyPistol", "PrimeLex"})
     _keep_enemies(reference / "enemies.json")
     _keep_auras(raw, reference / "aura_buffs.json")

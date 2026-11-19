@@ -67,6 +67,7 @@ class ModdedHit:
     blast_radius: float = 0.0  # summed AoE radius bonus (Firestorm +0.44)
     faction_hits: int = 1  # times the faction factor scales the hit (spread damage: 2)
     frozen: Frozen | None = None  # bonus against frozen targets (timeline)
+    cinematic: bool = False  # no armor, no type modifier (Finisher damage, Damage:363)
 
     @property
     def projectile_damage(self) -> float:

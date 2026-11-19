@@ -126,7 +126,7 @@ class Timeline:
                 if ramp is not None:
                     factor *= level  # one target from the first tick (V10)
                 for dt, v in hit.damage.items():  # the frozen factor scales the hit, not DoT
-                    self._add(t, dt, v * hit.multishot * factor * frozen)
+                    self._add(t, dt, v * hit.multishot * factor * frozen, cinematic=hit.cinematic)
                 seed = dot_seed(hit.modded_base, factor)  # Bane already in `factor`
                 bane = hit.faction_multiplier.get(self.bane, 1.0) if self.bane else 1.0
                 for dt, p, ratio in own.seeded():
@@ -210,10 +210,12 @@ class Timeline:
             for dt, miss in self.missed.items()
         )
 
-    def _add(self, t: float, dt: DamageType, v: float, *, slash: bool = False) -> None:
+    def _add(
+        self, t: float, dt: DamageType, v: float, *, slash: bool = False, cinematic: bool = False
+    ) -> None:
         if t > CAP_S or not v:
             return
-        unarmored = slash and dt == DamageType.SLASH  # bleed: Cinematic damage
+        unarmored = cinematic or (slash and dt == DamageType.SLASH)  # bleed: Cinematic damage
         table = self.unarmored if unarmored else self.armored
         key = round(t / TIME_EPS)  # events this close are one (float drift in sums)
         self.exact.setdefault(key, t)

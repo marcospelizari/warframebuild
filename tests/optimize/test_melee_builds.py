@@ -39,7 +39,7 @@ def test_modes_per_weapon(gamedata: GameData) -> None:
     assert modes(_weapon(gamedata, "Glaive Prime")) == ["throw"]
     melee = load(Path(__file__).resolve().parents[2] / "gamedata").melee  # every melee weapon
     counts = {m: sum(m in modes(w) for w in melee) for m in ("normal", "slam", "throw")}
-    assert (counts["slam"], counts["throw"]) == (15, 12)
+    assert (counts["slam"], counts["throw"]) == (19, 12)  # + Furax x3, Sibear (G99)
     assert counts["normal"] == len(melee) - 12
 
 
