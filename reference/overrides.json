@@ -264,36 +264,69 @@
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge": {
-      "support": "unsupported",
-      "note": "Felarx EVO4 Brutal Edge: parsed as a % of base, but the page adds them after mods as a flat value (Felarx:119-124); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.1,
+          "operation": "add"
+        },
+        {
+          "stat": "status_chance",
+          "value": 0.025,
+          "operation": "add"
+        }
+      ],
+      "note": "Felarx EVO4 Brutal Edge: flat after mods (Felarx:124); status +10% divided by the base multishot of 4 = +2.5% per pellet (Felarx:125), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
       "text": [
         "+10% Critical Chance",
         "+10% Status Chance",
         "Bonuses are added after mods as a flat value.",
         "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     },
     "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath": {
-      "support": "unsupported",
-      "note": "Felarx EVO4 Racking Wrath: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Felarx:134-140; status split per pellet); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.05,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Felarx EVO4 Racking Wrath: flat after mods (Felarx:139); status +20% divided by the base multishot of 4 = +5% per pellet (Felarx:140), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
       "text": [
         "+20% Status Chance",
         "-10% Critical Chance",
         "Bonuses are added after mods as a flat value.",
         "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     },
     "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess": {
-      "support": "unsupported",
-      "note": "Phenmor EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:116-121); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Phenmor EVO4 Elemental Excess: flat after mods (Phenmor:121) (PLAN G105)",
       "text": [
         "+20% Status Chance",
         "-10% Critical Chance",
         "Bonuses are added after mods as a flat value."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     },
     "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Lingering Judgement": {
       "effects": [
@@ -315,14 +348,25 @@
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge": {
-      "support": "unsupported",
-      "note": "Phenmor EVO4 Survivor's Edge: parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:102-107); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.1,
+          "operation": "add"
+        },
+        {
+          "stat": "status_chance",
+          "value": 0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Phenmor EVO4 Survivor's Edge: flat after mods (Phenmor:107) (PLAN G105)",
       "text": [
         "+10% Critical Chance",
         "+10% Status Chance",
         "Bonuses are added after mods as a flat value."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     },
     "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Devouring Attrition": {
       "effects": [
@@ -345,14 +389,25 @@
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess": {
-      "support": "unsupported",
-      "note": "Laetum EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Laetum:121-126); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Laetum EVO4 Elemental Excess: flat after mods (Laetum:126) (PLAN G105)",
       "text": [
         "+20% Status Chance",
         "-10% Critical Chance",
         "Bonuses are added after mods as a flat value."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     },
     "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Overwhelming Attrition": {
       "effects": [
@@ -399,14 +454,25 @@
       "verified": "2026-11-19"
     },
     "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess": {
-      "support": "unsupported",
-      "note": "Onos EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Onos:124-129); kept out of the search until the flat bonus is modelled (PLAN G102)",
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Onos EVO4 Elemental Excess: flat after mods (Onos:129) (PLAN G105)",
       "text": [
         "+20% Status Chance",
         "-10% Critical Chance",
         "Bonuses are added after mods as a flat value."
       ],
-      "verified": "2026-11-19"
+      "verified": "2026-11-20"
     }
   }
 }

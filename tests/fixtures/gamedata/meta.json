@@ -19,14 +19,14 @@
   "mods_full": 323,
   "mods_partial": 36,
   "mods_unsupported": 114,
-  "perks_full": 316,
+  "perks_full": 322,
   "perks_partial": 100,
-  "perks_unsupported": 152,
+  "perks_unsupported": 146,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "113c6daf74f3f89e",
+ "dataset_hash": "a71fa998a233915a",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,

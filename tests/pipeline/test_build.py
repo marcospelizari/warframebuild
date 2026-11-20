@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType, Stat, Support, Trigger
+from app.domain.effects import DamageType, Operation, Stat, Support, Trigger
 from app.gamedata.models import ModCategory, Weapon
 from app.gamedata.store import load
 from app.pipeline.build import build
@@ -651,7 +651,8 @@ def test_expert_rule_keeps_primed_and_galvanized() -> None:
 
 
 def test_committed_overrides_of_partial_items() -> None:
-    """G102: partial items whose parsed part would overcount stay out (unsupported); Split
+    """G102: partial items whose parsed part would overcount stay out (unsupported); the
+    flat-after-mods EVO4 perks are flat `add` effects (G105); Split
     Flights' "(Non-AOE Bows)" is its fit rule (Split_Flights:47-56); Spring-Loaded Blade is
     full since its Range counts in the swing too (G104)."""
     data = load(ROOT / "gamedata")
@@ -661,14 +662,28 @@ def test_committed_overrides_of_partial_items() -> None:
     for name in ("Meticulous Aim", "Sacrificial Pressure"):
         assert mods[name].support == Support.UNSUPPORTED, name
     perks = {
-        (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects.support
+        (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects
         for i in data.incarnon
         for p in i.perks
     }
-    flat = [
-        ("ZarimanPumpShotgun", "Brutal Edge"),
-        ("ZarimanPumpShotgun", "Racking Wrath"),
-        ("ZarimanSemiAutoRifle", "Survivor's Edge"),
-        ("ZarimanSemiAutoRifle", "Elemental Excess"),
-    ]
-    assert all(perks[k] == Support.UNSUPPORTED for k in flat)
+    # G105: flat after mods (Felarx:124, :139; Phenmor:107, :121; Laetum:126; Onos:129);
+    # Felarx status divided by its base multishot of 4 (Felarx:125, :140).
+    flat = {
+        ("ZarimanPumpShotgun", "Brutal Edge"): {"critical_chance": 0.1, "status_chance": 0.025},
+        ("ZarimanPumpShotgun", "Racking Wrath"): {"critical_chance": -0.1, "status_chance": 0.05},
+        ("ZarimanSemiAutoRifle", "Survivor's Edge"): {"critical_chance": 0.1, "status_chance": 0.1},
+        ("ZarimanSemiAutoRifle", "Elemental Excess"): {
+            "critical_chance": -0.1,
+            "status_chance": 0.2,
+        },
+        ("ZarimanHeavyPistol", "Elemental Excess"): {"critical_chance": -0.1, "status_chance": 0.2},
+        ("EntratiWristGunWeapon", "Elemental Excess"): {
+            "critical_chance": -0.1,
+            "status_chance": 0.2,
+        },
+    }
+    for key, values in flat.items():
+        effects = perks[key]
+        assert effects.support == Support.FULL, key
+        assert all(e.operation == Operation.ADD for e in effects.effects), key
+        assert {e.stat.value: e.value for e in effects.effects} == values, key

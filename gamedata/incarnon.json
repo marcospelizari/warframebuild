@@ -20599,7 +20599,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -20625,7 +20625,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -20635,7 +20635,7 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.1,
+       "value": 0.025,
        "when": {
         "chance": 1.0,
         "duration_s": null,
@@ -20647,12 +20647,10 @@
        }
       }
      ],
-     "note": "Felarx EVO4 Brutal Edge: parsed as a % of base, but the page adds them after mods as a flat value (Felarx:119-124); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Felarx EVO4 Brutal Edge: flat after mods (Felarx:124); status +10% divided by the base multishot of 4 = +2.5% per pellet (Felarx:125), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Brutal Edge",
@@ -20691,7 +20689,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -20701,7 +20699,7 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.2,
+       "value": 0.05,
        "when": {
         "chance": 1.0,
         "duration_s": null,
@@ -20717,7 +20715,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -20739,12 +20737,10 @@
        }
       }
      ],
-     "note": "Felarx EVO4 Racking Wrath: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Felarx:134-140; status split per pellet); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Felarx EVO4 Racking Wrath: flat after mods (Felarx:139); status +20% divided by the base multishot of 4 = +5% per pellet (Felarx:140), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Racking Wrath",
@@ -20982,7 +20978,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21008,7 +21004,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21030,12 +21026,10 @@
        }
       }
      ],
-     "note": "Phenmor EVO4 Survivor's Edge: parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:102-107); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Phenmor EVO4 Survivor's Edge: flat after mods (Phenmor:107) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -21073,7 +21067,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21099,7 +21093,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21121,12 +21115,10 @@
        }
       }
      ],
-     "note": "Phenmor EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Phenmor:116-121); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Phenmor EVO4 Elemental Excess: flat after mods (Phenmor:121) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Excess",
@@ -21428,7 +21420,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21454,7 +21446,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21476,12 +21468,10 @@
        }
       }
      ],
-     "note": "Laetum EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Laetum:121-126); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Laetum EVO4 Elemental Excess: flat after mods (Laetum:126) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Excess",
@@ -21805,7 +21795,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21831,7 +21821,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -21853,12 +21843,10 @@
        }
       }
      ],
-     "note": "Onos EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Onos:124-129); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Onos EVO4 Elemental Excess: flat after mods (Onos:129) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Excess",

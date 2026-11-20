@@ -3396,7 +3396,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -3422,7 +3422,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -3444,12 +3444,10 @@
        }
       }
      ],
-     "note": "Laetum EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Laetum:121-126); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Laetum EVO4 Elemental Excess: flat after mods (Laetum:126) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Excess",
@@ -3773,7 +3771,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -3799,7 +3797,7 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
-       "operation": "stacking_multiply",
+       "operation": "add",
        "per": {
         "cap": null,
         "combo": false,
@@ -3821,12 +3819,10 @@
        }
       }
      ],
-     "note": "Onos EVO4 Elemental Excess: the -10% Critical Chance is parsed as a % of base, but the page adds them after mods as a flat value (Onos:124-129); kept out of the search until the flat bonus is modelled (PLAN G102)",
+     "note": "Onos EVO4 Elemental Excess: flat after mods (Onos:129) (PLAN G105)",
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Bonuses are added after mods as a flat value."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Excess",

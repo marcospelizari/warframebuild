@@ -44864,10 +44864,8 @@
     "tier: 4"
    ],
    "name": "Felarx: Brutal Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Devastating Attrition": {
    "kind": "perk",
@@ -44985,10 +44983,8 @@
     "tier: 4"
    ],
    "name": "Felarx: Racking Wrath",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Ruptured Plentitude": {
    "kind": "perk",
@@ -45112,10 +45108,8 @@
     "tier: 4"
    ],
    "name": "Phenmor: Elemental Excess",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Executioner's Fortune": {
    "kind": "perk",
@@ -45220,10 +45214,8 @@
     "tier: 4"
    ],
    "name": "Phenmor: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Swift Deliverance": {
    "kind": "perk",
@@ -45400,10 +45392,8 @@
     "tier: 4"
    ],
    "name": "Laetum: Elemental Excess",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Feather of Justice": {
    "kind": "perk",
@@ -45653,10 +45643,8 @@
     "tier: 4"
    ],
    "name": "Onos: Elemental Excess",
-   "support": "unsupported",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Extended Volley": {
    "kind": "perk",
