@@ -659,8 +659,12 @@ def test_committed_overrides_of_partial_items() -> None:
     mods = {m.name: m.effects for m in data.mods.mods}
     assert mods["Split Flights"].support == Support.FULL
     assert mods["Spring-Loaded Blade"].support == Support.FULL
-    for name in ("Meticulous Aim", "Sacrificial Pressure"):
-        assert mods[name].support == Support.UNSUPPORTED, name
+    assert mods["Meticulous Aim"].support == Support.UNSUPPORTED
+    # One family with Pressure Point and Primed Pressure Point (Sacrificial_Pressure:47).
+    family = {m.name: m.family for m in data.mods.mods}
+    assert mods["Sacrificial Pressure"].support == Support.PARTIAL
+    assert family["Sacrificial Pressure"] == family["Pressure Point"]
+    assert family["Sacrificial Pressure"] == family["Primed Pressure Point"]
     perks = {
         (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects
         for i in data.incarnon

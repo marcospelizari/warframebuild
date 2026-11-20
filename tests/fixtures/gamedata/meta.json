@@ -17,8 +17,8 @@
   "mod_sets": 18,
   "mods": 473,
   "mods_full": 323,
-  "mods_partial": 36,
-  "mods_unsupported": 114,
+  "mods_partial": 37,
+  "mods_unsupported": 113,
   "perks_full": 322,
   "perks_partial": 100,
   "perks_unsupported": 146,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "a71fa998a233915a",
+ "dataset_hash": "5a461ca89f5c83ad",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -984,6 +984,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "599c88517a226870",
    "url": "https://wiki.warframe.com/w/Ruvox"
+  },
+  {
+   "path": "wiki/Sacrificial_Pressure.wikitext",
+   "retrieved": "2026-11-20",
+   "sha256_16": "5cc109fe8bbb82fd",
+   "url": "https://wiki.warframe.com/w/Sacrificial_Pressure"
   },
   {
    "path": "wiki/Sacrificial_Steel.wikitext",

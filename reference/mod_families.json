@@ -142,6 +142,20 @@
       "verified": "2026-11-19"
     },
     {
+      "id": "sacrificial-pressure-pressure-point",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod",
+        "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA"
+      ],
+      "names": [
+        "Pressure Point",
+        "Sacrificial Pressure"
+      ],
+      "reason": "cannot be equipped together: Sacrificial Pressure is considered the same mod as Pressure Point, and Primed Pressure Point",
+      "source": "saved Sacrificial_Pressure:47",
+      "verified": "2026-11-20"
+    },
+    {
       "id": "split-flights-split-chamber",
       "mods": [
         "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsMod",

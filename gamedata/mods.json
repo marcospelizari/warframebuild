@@ -3858,7 +3858,7 @@
     "unparsed": []
    },
    "exilus": false,
-   "family": "melee:WeaponMeleeDamageMod",
+   "family": "melee:MeleeSacrificeModA",
    "fusion_limit": 10,
    "incompatibility_tags": [],
    "is_utility": false,
@@ -6530,7 +6530,7 @@
     "unparsed": []
    },
    "exilus": false,
-   "family": "melee:WeaponMeleeDamageMod",
+   "family": "melee:MeleeSacrificeModA",
    "fusion_limit": 5,
    "incompatibility_tags": [],
    "is_utility": false,
@@ -26536,15 +26536,15 @@
       }
      }
     ],
-    "note": "Sacrificial Pressure: no saved page says whether it shares a family with Pressure Point (as Sacrificial Steel does with True Steel, Sacrificial_Steel:49); counted beside Primed Pressure Point it could overcount, so kept out of the search until the page is saved (PLAN G102)",
+    "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
+    "support": "partial",
     "unparsed": [
      "x1.33 Damage to Sentients"
     ]
    },
    "exilus": false,
-   "family": null,
+   "family": "melee:MeleeSacrificeModA",
    "fusion_limit": 10,
    "incompatibility_tags": [
     "HOUND_WEAPON"

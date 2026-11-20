@@ -11,6 +11,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.domain.conditions import (
+    CAST,
     HEAD_HIT,
     HEAD_KILL,
     NEVER,
@@ -65,6 +66,7 @@ class Resolved:
     direct: float  # Galvanized-style bonus per status type on the target
     forced: tuple[Effect, ...]  # forced procs of mods (Hunter Munitions, Internal Bleeding)
     needs_kills: tuple[str, ...]  # entries counted at max kill stacks
+    needs_casts: tuple[str, ...]  # entries counted at max ability-cast stacks
     held: tuple[tuple[str, float, int], ...]  # entry, expected stacks, max stacks
     inactive: tuple[str, ...]  # entries with an effect whose condition a fight never meets
 
@@ -81,6 +83,7 @@ def resolve(lo: Shooter, on_head: bool) -> Resolved:
         direct=math.fsum(full.direct),
         forced=tuple(full.forced),
         needs_kills=tuple(full.needs_kills),
+        needs_casts=tuple(full.needs_casts),
         held=tuple(full.held),
         inactive=tuple(full.inactive),
     )
@@ -101,6 +104,7 @@ class _Pass:
         self.direct: list[float] = []
         self.forced: list[Effect] = []
         self.needs_kills: list[str] = []
+        self.needs_casts: list[str] = []
         self.held: list[tuple[str, float, int]] = []
         self.inactive: list[str] = []
         for name, entry in entries:
@@ -149,6 +153,8 @@ class _Pass:
             return
         if t in self.kills and stacks > 0:
             _once(self.needs_kills, name)
+        elif t in CAST and stacks > 0:
+            _once(self.needs_casts, name)
         elif not applies(e, self.state):
             _once(self.inactive, name)
         elif (
@@ -161,11 +167,11 @@ class _Pass:
 
 def fight_state(kills: frozenset[Trigger], aiming: bool, on_head: bool, rated: bool) -> FightState:
     """Kill triggers the shooter's kills meet are held at max (head kills only when aimed at
-    heads), head-hit triggers only on a head; every other trigger but `NEVER` follows the
-    trigger rates once they are known (`rated`)."""
-    full = frozenset(t for t in kills if t not in HEAD_KILL or aiming)
+    heads), ability casts always (G106), head-hit triggers only on a head; every other
+    trigger but `NEVER` follows the trigger rates once they are known (`rated`)."""
+    full = frozenset(t for t in kills if t not in HEAD_KILL or aiming) | CAST
     full |= HEAD_HIT if on_head else frozenset()
-    off = {Trigger.ALWAYS} | NEVER | HEAD_HIT | kills
+    off = {Trigger.ALWAYS} | NEVER | HEAD_HIT | kills | CAST
     return FightState(
         aiming=aiming,
         full=full,

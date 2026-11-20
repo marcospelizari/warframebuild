@@ -2,167 +2,139 @@
  "entries": [
   {
    "after": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
-    "form: both",
-    "tier: 4"
+    "+120% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:MeleeSacrificeModA",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
    ],
    "before": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
-    "form: both",
-    "tier: 4"
+    "+120% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge",
-   "kind": "perk",
-   "name": "Felarx: Brutal Edge",
+   "key": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod",
+   "kind": "mod",
+   "name": "Pressure Point",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "full",
    "unparsed": [],
-   "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "unparsed_before": []
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
-    "form: both",
-    "tier: 4"
+    "+165% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:MeleeSacrificeModA",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
-    "form: both",
-    "tier: 4"
+    "+165% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeDamageMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath",
-   "kind": "perk",
-   "name": "Felarx: Racking Wrath",
+   "key": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeDamageModExpert",
+   "kind": "mod",
+   "name": "Primed Pressure Point",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "full",
    "unparsed": [],
-   "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "unparsed_before": []
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
+    "+110% Melee Damage",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:MeleeSacrificeModA",
+    "fusion_limit: 10",
+    "incompatibility_tags: HOUND_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
+    "+110% Melee Damage",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: HOUND_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess",
-   "kind": "perk",
-   "name": "Laetum: Elemental Excess",
-   "support_after": "full",
+   "key": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA",
+   "kind": "mod",
+   "name": "Sacrificial Pressure",
+   "support_after": "partial",
    "support_before": "unsupported",
-   "unparsed": [],
+   "unparsed": [
+    "x1.33 Damage to Sentients"
+   ],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
-   ]
-  },
-  {
-   "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess",
-   "kind": "perk",
-   "name": "Onos: Elemental Excess",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
-   ]
-  },
-  {
-   "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess",
-   "kind": "perk",
-   "name": "Phenmor: Elemental Excess",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
-   ]
-  },
-  {
-   "after": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge",
-   "kind": "perk",
-   "name": "Phenmor: Survivor's Edge",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "x1.33 Damage to Sentients"
    ]
   }
  ],
- "from_hash": "1030af3a9beb34af",
- "sources_changed": false,
- "to_hash": "ef9010444d4f9e76",
+ "from_hash": "ef9010444d4f9e76",
+ "sources_changed": true,
+ "to_hash": "43c13be72c836036",
  "unavailable": null
 }
