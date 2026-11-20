@@ -8,8 +8,13 @@ swaps then refine. Where no such move helps, joint moves are tried: one choice c
 one of the `JOINT_MOVES` best mod moves of that step, so an option that pays only beside a
 mod it triggers on (Melee Influence and an Electricity mod) is reached in one step (G102).
 `starts` adds climbs from given mod sets first, for objectives only a pair of mods raises
-(the primer's Viral = Toxin + Cold). A mod set is scored at its best element pairing
-(`layout.orders`).
+(the primer's Viral = Toxin + Cold). Where joint moves fail too, pair moves apply two of
+those best mod moves at once (Melee Influence: raw Electricity beside a Viral pair).
+Option climbs follow (G107), so an option that wins early cannot hide a better one: each
+other option of the first choice slot (the arcane), fixed, fills the empty build (adds
+and other choices only) and climbs on, best fill first; a free climb then starts from the
+best build. They use the budget the first climbs leave. A mod set is scored at its best
+element pairing (`layout.orders`).
 """
 
 from collections.abc import Callable, Iterator, Sequence
@@ -25,7 +30,7 @@ from app.optimize.layout import orders
 MAX_EVALUATIONS = 20_000  # per build (E3, G64)
 REGULAR_SLOTS = 8
 MAX_ORDERS = 3  # distinct pairings of up to four primary elements
-JOINT_MOVES = 24  # best-scoring mod moves a joint move pairs with a choice change
+JOINT_MOVES = 24  # best-scoring mod moves a joint or pair move is built from
 
 
 class Named(Protocol):
@@ -72,13 +77,15 @@ def search(
             for state in s.all_states():
                 s.consider(state)
         else:
-            s.consider((frozenset(), tuple(0 for _ in s.choices)))  # a result at any budget
+            empty = tuple(0 for _ in s.choices)
+            s.consider((frozenset(), empty))  # a result at any budget
             index = {m.unique_name: i for i, m in enumerate(s.pool)}
             for start in starts:
                 chosen = frozenset(index[m.unique_name] for m in start)
                 if s.legal(chosen):
-                    s.improve(chosen)
-            s.improve(frozenset())
+                    s.improve((chosen, empty))
+            s.improve((frozenset(), empty))
+            s.option_climbs()
     except _Budget:
         exhaustive = False
     return s.result("optimal" if exhaustive else "best_found")
@@ -159,43 +166,73 @@ class _Search:
         self.cache[state] = (best[0], best[1], exilus)
         return best[0]
 
-    def moves(self, state: State) -> Iterator[State]:
+    def moves(self, state: State, fixed: int = 0, swaps: bool = True) -> Iterator[State]:
+        """`fixed`: leading choice slots kept; `swaps`: False yields adds and choices only."""
         chosen, picks = state
         others = [j for j in range(len(self.pool)) if j not in chosen]
         for j in others:
             yield chosen | {j}, picks
-        for i in sorted(chosen):
-            yield chosen - {i}, picks
-        for i in sorted(chosen):
-            for j in others:
-                yield (chosen - {i}) | {j}, picks
-        for slot, options in enumerate(self.choices):
-            for k in range(len(options)):
-                if k != picks[slot]:
-                    yield chosen, (*picks[:slot], k, *picks[slot + 1 :])
+        if swaps:
+            for i in sorted(chosen):
+                yield chosen - {i}, picks
+            for i in sorted(chosen):
+                for j in others:
+                    yield (chosen - {i}) | {j}, picks
+        yield from ((chosen, p) for p in self.changes(picks, fixed))
 
-    def joint_moves(self, state: State) -> Iterator[State]:
-        """A choice change with one of the `JOINT_MOVES` best mod moves (already scored)."""
-        picks = state[1]
-        mod_moves = [s for s in self.moves(state) if s[1] == picks and self.legal(s[0])]
-        best = sorted(mod_moves, key=lambda s: _order(self.key(s)))[:JOINT_MOVES]
-        for slot, options in enumerate(self.choices):
-            for k in range(len(options)):
+    def changes(self, picks: tuple[int, ...], fixed: int) -> Iterator[tuple[int, ...]]:
+        """`picks` with one choice slot past the first `fixed` changed."""
+        for slot in range(fixed, len(self.choices)):
+            for k in range(len(self.choices[slot])):
                 if k != picks[slot]:
-                    changed = (*picks[:slot], k, *picks[slot + 1 :])
-                    yield from ((mods, changed) for mods, _ in best)
+                    yield (*picks[:slot], k, *picks[slot + 1 :])
 
-    def improve(self, start: frozenset[int]) -> None:
-        current: State = (start, tuple(0 for _ in self.choices))
+    def best_mod_moves(self, state: State) -> list[frozenset[int]]:
+        """The `JOINT_MOVES` best mod moves from `state` (already scored)."""
+        moves = [s for s in self.moves(state, len(self.choices)) if self.legal(s[0])]
+        return [m for m, _ in sorted(moves, key=lambda s: _order(self.key(s)))[:JOINT_MOVES]]
+
+    def joint_moves(self, state: State, fixed: int) -> Iterator[State]:
+        """A choice change with one of the best mod moves."""
+        best = self.best_mod_moves(state)
+        for changed in self.changes(state[1], fixed):
+            yield from ((mods, changed) for mods in best)
+
+    def pair_moves(self, state: State) -> Iterator[State]:
+        """Two of the best mod moves at once (an element mod that pays only beside another)."""
+        chosen, picks = state
+        for a, b in combinations(self.best_mod_moves(state), 2):
+            if not (chosen - a) & (chosen - b) and not (a - chosen) & (b - chosen):
+                yield (a & b) | (a - chosen) | (b - chosen), picks
+
+    def improve(self, current: State, fixed: int = 0, swaps: bool = True) -> State:
+        """Climbs from `current` to where no move helps; returns that state."""
         self.consider(current)
         while True:
             here = self.key(current)
-            step = self.step(here, self.moves(current))
+            step = self.step(here, self.moves(current, fixed, swaps))
+            if step is here and swaps:
+                step = self.step(here, self.joint_moves(current, fixed))
+            if step is here and swaps:
+                step = self.step(here, self.pair_moves(current))
             if step is here:
-                step = self.step(here, self.joint_moves(current))
-            if step is here:
-                return
+                return current
             current = step[2]
+
+    def option_climbs(self) -> None:
+        """G107: each other option of the first choice slot, fixed: a fill from the empty
+        build, then a climb, best fill first; last, a free climb from the best build."""
+        assert self.best is not None
+        free = self.best[2]
+        fills = [
+            self.key(self.improve((frozenset(), (k, *free[1][1:])), fixed=1, swaps=False))
+            for k in range(len(self.choices[0]) if self.choices else 0)
+            if k != free[1][0]
+        ]
+        for key in sorted(fills, key=_order):
+            self.improve(key[2], fixed=1)
+        if self.best[2] != free:
+            self.improve(self.best[2])
 
     def step(self, here: Key, states: Iterator[State]) -> Key:
         """The best of `states` if it beats `here`, else `here` itself."""

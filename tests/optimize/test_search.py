@@ -114,9 +114,10 @@ def test_choice_slots_are_searched() -> None:
     assert heuristic.status == "best_found"
 
 
-def test_starts_reach_a_pair_that_one_mod_moves_cannot() -> None:
+def test_starts_reach_a_pair_that_one_mod_moves_cannot(monkeypatch: pytest.MonkeyPatch) -> None:
     """The primer's Viral needs Toxin and Cold together: either alone scores less than the
     plain build, so the climb from empty never adds them (G49)."""
+    monkeypatch.setattr(search_module, "JOINT_MOVES", 0)  # no pair moves
     mods = [
         Mod.model_construct(unique_name=n, name=n, family=None, exilus=False, effects=NONE)
         for n in ("toxin", "cold", "status")
@@ -133,6 +134,9 @@ def test_starts_reach_a_pair_that_one_mod_moves_cannot() -> None:
     assert plain.status == "best_found" and {m.name for m in plain.mods} == {"status"}
     seeded = search(mods, score, budget=20, starts=[mods[:2]])
     assert {m.name for m in seeded.mods} == {"toxin", "cold", "status"}
+    monkeypatch.undo()
+    paired = search(mods, score, budget=20)  # a pair move: both adds in one step
+    assert {m.name for m in paired.mods} == {"toxin", "cold", "status"}
 
 
 def test_equal_scores_go_to_the_higher_tie_break() -> None:
@@ -182,5 +186,65 @@ def test_joint_move_reaches_an_option_that_pays_only_beside_a_mod(
     assert found.picks == (influence,) and "shock" in {m.name for m in found.mods}
     assert rounded(found.score) == rounded(best.score)
     monkeypatch.setattr(search_module, "JOINT_MOVES", 0)  # one-move steps only
+    monkeypatch.setattr(search_module._Search, "option_climbs", lambda self: None)
     plain = search(mods, score, 3_000, slots)
     assert plain.picks == (doughty,) and plain.score < found.score
+
+
+def test_option_climbs_escape_an_option_that_wins_early(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """G107: Exposure wins the first step, so the climb fills for it; Influence pays only
+    with two Shock mods, and one mod move beside the arcane change scores less."""
+
+    class Pick:
+        def __init__(self, name: str) -> None:
+            self.name = name
+
+    exposure, influence = Pick("exposure"), Pick("influence")
+    mods = [
+        Mod.model_construct(unique_name=n, name=n, family=None, exilus=False, effects=NONE)
+        for n in ("s1", "s2", *(f"f{i}" for i in range(9)))
+    ]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        names = {m.name for m in regular}
+        fillers = sum(1 + int(n[1:]) / 100 for n in names if n.startswith("f"))
+        shocks = len(names & {"s1", "s2"}) * (3.0 if picks[0] is influence else -0.5)
+        return fillers + shocks + 3.0 * (picks[0] is exposure), 0.0
+
+    slots = [[None, exposure, influence]]
+    best = search(mods, score, 20_000, slots)
+    assert best.status == "optimal" and best.picks == (influence,)
+    found = search(mods, score, 3_000, slots)
+    assert found.status == "best_found" and found.evaluations <= 3_000
+    assert found.picks == (influence,) and rounded(found.score) == rounded(best.score)
+    monkeypatch.setattr(search_module._Search, "option_climbs", lambda self: None)
+    plain = search(mods, score, 3_000, slots)
+    assert plain.picks == (exposure,) and plain.score < found.score
+
+
+def test_option_climbs_keep_to_the_budget() -> None:
+    class Pick:
+        def __init__(self, name: str) -> None:
+            self.name = name
+
+    mods = [
+        Mod.model_construct(
+            unique_name=f"m{i}", name=f"m{i}", family=None, exilus=False, effects=NONE
+        )
+        for i in range(12)
+    ]
+    slots = [[None, *(Pick(f"a{i}") for i in range(6))]]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        return len(regular) + (picks[0] is not None), 0.0
+
+    for budget in (50, 400, 2_000):
+        found = search(mods, score, budget, slots)
+        assert found.status == "best_found" and found.evaluations <= budget
+    assert found.score == 9
