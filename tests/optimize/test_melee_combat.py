@@ -92,6 +92,19 @@ def test_primed_reach_raises_enemies_hit(gamedata: GameData) -> None:
     assert n > plain
 
 
+def test_status_range_counts_in_the_swing_at_its_held_stacks(gamedata: GameData) -> None:
+    """Spring-Loaded Blade: +1 m per status proc for 24 s, 2 stacks (Melee:1478); a weapon
+    that procs often holds both, so the swing reaches 2 m further (G104)."""
+    w = _weapon(gamedata, "Skana Prime")
+    base = _mods(gamedata, "Condition Overload")
+    r0, n0, _ = swing_crowd(melee_loadout(w, base, combo=TOP))
+    r, n, _ = swing_crowd(
+        melee_loadout(w, [*base, *_mods(gamedata, "Spring-Loaded Blade")], combo=TOP)
+    )
+    assert r - r0 == pytest.approx(2.0)
+    assert n > n0
+
+
 def test_condition_overload_raises_damage_with_statuses_on_target(gamedata: GameData) -> None:
     """+80% per status type on the target, adding to base damage mods like Galvanized
     (Condition_Overload_(Mechanic):12-23): no status, no bonus; with Heat on, more damage."""

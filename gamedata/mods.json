@@ -511,8 +511,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit.",
-     "Stacks up to 15 times."
+     "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times."
     ]
    },
    "exilus": false,
@@ -554,8 +553,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit.",
-     "Stacks up to 15 times."
+     "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times."
     ]
    },
    "exilus": false,
@@ -597,8 +595,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit.",
-     "Stacks up to 15 times."
+     "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times."
     ]
    },
    "exilus": false,
@@ -640,8 +637,7 @@
     "requires_trigger": null,
     "support": "unsupported",
     "unparsed": [
-     "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit.",
-     "Stacks up to 10 times."
+     "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
     ]
    },
    "exilus": false,
@@ -33927,7 +33923,7 @@
        "cap": null,
        "combo": false,
        "decimals": null,
-       "max_stacks": 1,
+       "max_stacks": 2,
        "status_chance": null,
        "status_type": false
       },
@@ -33944,12 +33940,10 @@
       }
      }
     ],
-    "note": "Spring-Loaded Blade: kept out of the search (PLAN G102). Its On Status Range (Melee:1478: at most 2 stacks) would count in the Melee Influence spread crowd (optimize/melee_loadout.py, held buffs) but not in the swing crowd (optimize/melee_combat.py reach: unconditional and kill-stack Range only), so it would gain spread targets without the follow-through cost; it is the only conditional Range entry",
+    "note": null,
     "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "Stacks up to 2 times."
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,

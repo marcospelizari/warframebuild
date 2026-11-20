@@ -61,6 +61,7 @@ class Rates:
 @dataclass(frozen=True)
 class Resolved:
     shot: Shot
+    bonuses: tuple[Bonus, ...]  # the second pass's, conditional ones at their stacks
     direct: float  # Galvanized-style bonus per status type on the target
     forced: tuple[Effect, ...]  # forced procs of mods (Hunter Munitions, Internal Bleeding)
     needs_kills: tuple[str, ...]  # entries counted at max kill stacks
@@ -76,6 +77,7 @@ def resolve(lo: Shooter, on_head: bool) -> Resolved:
     full = _Pass(lo, on_head, rates, entries)
     return Resolved(
         shot=lo.shot(full.bonuses),
+        bonuses=tuple(full.bonuses),
         direct=math.fsum(full.direct),
         forced=tuple(full.forced),
         needs_kills=tuple(full.needs_kills),

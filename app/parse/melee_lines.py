@@ -8,11 +8,12 @@ import re
 from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Per, Stat, Trigger, When
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
+STACK_UNIT = r"(?:x| times)"  # "Stacks up to 4x." or "Stacks up to 2 times." (Spring-Loaded Blade)
 _COUNTS = {"range": Stat.RANGE, "initial combo": Stat.INITIAL_COMBO}
 # "+20 Initial Combo for 20s. Stacks up to 4x." (Galvanized Reflex, under "On Melee Kill:")
 _COUNT = re.compile(
     rf"{_NUM} (?P<stat>Range|Initial Combo)"
-    r"(?: for (?P<dur>\d{1,3})s\.?(?: Stacks up to (?P<stacks>\d{1,3})x\.?)?)?",
+    rf"(?: for (?P<dur>\d{{1,3}})s\.?(?: Stacks up to (?P<stacks>\d{{1,3}}){STACK_UNIT}\.?)?)?",
     re.IGNORECASE,
 )
 # "+60% Critical Chance (x2 for Heavy Attacks)" (Sacrificial Steel)

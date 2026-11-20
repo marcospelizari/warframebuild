@@ -652,11 +652,13 @@ def test_expert_rule_keeps_primed_and_galvanized() -> None:
 
 def test_committed_overrides_of_partial_items() -> None:
     """G102: partial items whose parsed part would overcount stay out (unsupported); Split
-    Flights' "(Non-AOE Bows)" is its fit rule (Split_Flights:47-56)."""
+    Flights' "(Non-AOE Bows)" is its fit rule (Split_Flights:47-56); Spring-Loaded Blade is
+    full since its Range counts in the swing too (G104)."""
     data = load(ROOT / "gamedata")
     mods = {m.name: m.effects for m in data.mods.mods}
     assert mods["Split Flights"].support == Support.FULL
-    for name in ("Meticulous Aim", "Sacrificial Pressure", "Spring-Loaded Blade"):
+    assert mods["Spring-Loaded Blade"].support == Support.FULL
+    for name in ("Meticulous Aim", "Sacrificial Pressure"):
         assert mods[name].support == Support.UNSUPPORTED, name
     perks = {
         (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects.support

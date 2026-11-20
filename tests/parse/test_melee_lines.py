@@ -142,3 +142,10 @@ def test_galvanized_reflex_stacks_initial_combo_on_melee_kill() -> None:
         20.0,
         4,
     )
+
+
+def test_stacks_up_to_n_times() -> None:
+    """Spring-Loaded Blade: "Stacks up to 2 times." is the 2-stack cap (Melee:1478)."""
+    (e,) = parse(["On Status Effect: +1 Range for 24s. Stacks up to 2 times."], melee=True).effects
+    assert (e.stat, e.value, e.operation) == (Stat.RANGE, 1.0, Operation.ADD)
+    assert (e.when.trigger, e.when.duration_s, e.per.max_stacks) == (Trigger.ON_STATUS, 24.0, 2)

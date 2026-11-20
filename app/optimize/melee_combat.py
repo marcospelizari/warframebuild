@@ -29,7 +29,6 @@ from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.conditions import resolve
-from app.optimize.loadout import bonuses
 from app.optimize.melee_arcanes import spread_radius
 from app.optimize.melee_loadout import MeleeLoadout, swing
 from app.optimize.primer import DENSITY, MAX_PRIMED
@@ -56,9 +55,9 @@ class MeleeCombat:
 
 
 def reach(lo: MeleeLoadout) -> float:
-    """Weapon range + flat Range bonuses (unconditional and melee-kill stacks at max, G78)."""
-    b = bonuses(lo.value_class, [e for _, e in lo.named], triggers=lo.kill_triggers)
-    return modded(lo.weapon.range, Stat.RANGE, b)
+    """Weapon range + flat Range bonuses as resolved: unconditional, melee-kill stacks at max
+    (G78), status-triggered ones at their steady stacks (Spring-Loaded Blade, G104)."""
+    return modded(lo.weapon.range, Stat.RANGE, list(resolve(lo, False).bonuses))
 
 
 def swing_crowd(lo: MeleeLoadout) -> tuple[float, float, float]:

@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-19",
+ "changed_on": "2026-11-20",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -16,9 +16,9 @@
   "melee_weapons": 221,
   "mod_sets": 18,
   "mods": 473,
-  "mods_full": 322,
+  "mods_full": 323,
   "mods_partial": 36,
-  "mods_unsupported": 115,
+  "mods_unsupported": 114,
   "perks_full": 316,
   "perks_partial": 100,
   "perks_unsupported": 152,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "becbe2442d852657",
+ "dataset_hash": "1030af3a9beb34af",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,

@@ -1,7 +1,300 @@
 {
- "entries": [],
- "from_hash": "6dc191e2e6a8251e",
+ "entries": [
+  {
+   "after": [
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "before": [
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Grimoire/NetraStrikeMod",
+   "kind": "mod",
+   "name": "Netra Invocation",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times."
+   ],
+   "unparsed_before": [
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit.",
+    "Stacks up to 15 times."
+   ]
+  },
+  {
+   "after": [
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "before": [
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Grimoire/RisStrikeMod",
+   "kind": "mod",
+   "name": "Ris Invocation",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times."
+   ],
+   "unparsed_before": [
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit.",
+    "Stacks up to 15 times."
+   ]
+  },
+  {
+   "after": [
+    "On Status Effect: +1 Range for 24s. Stacks up to 2 times.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "before": [
+    "On Status Effect: +1 Range for 24s. Stacks up to 2 times.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod",
+   "kind": "mod",
+   "name": "Spring-Loaded Blade",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Stacks up to 2 times."
+   ]
+  },
+  {
+   "after": [
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "before": [
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Grimoire/VomeStrikeMod",
+   "kind": "mod",
+   "name": "Vome Invocation",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times."
+   ],
+   "unparsed_before": [
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit.",
+    "Stacks up to 15 times."
+   ]
+  },
+  {
+   "after": [
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "before": [
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times.",
+    "base_drain: 10",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusGrimoire",
+    "compat_name: Tome",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Grimoire/XataStrikeMod",
+   "kind": "mod",
+   "name": "Xata Invocation",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
+   ],
+   "unparsed_before": [
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit.",
+    "Stacks up to 10 times."
+   ]
+  },
+  {
+   "after": [
+    "On Headshot: +30% Reload Speed for 12 seconds. Stacks up to 3 times.",
+    "Affects untransformed Laetum and Incarnon Form mode switching.",
+    "Stacks decay incrementally; when the buff times out, one stack is lost and the buff duration resets.",
+    "form: both",
+    "tier: 3"
+   ],
+   "before": [
+    "On Headshot: +30% Reload Speed for 12 seconds. Stacks up to 3 times.",
+    "Affects untransformed Laetum and Incarnon Form mode switching.",
+    "Stacks decay incrementally; when the buff times out, one stack is lost and the buff duration resets.",
+    "form: both",
+    "tier: 3"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Lethal Rearmament",
+   "kind": "perk",
+   "name": "Laetum: Lethal Rearmament",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "+30% Reload Speed for 12 seconds. Stacks up to 3 times."
+   ],
+   "unparsed_before": [
+    "+30% Reload Speed for 12 seconds.",
+    "Stacks up to 3 times."
+   ]
+  },
+  {
+   "after": [
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
+    "Bonuses are additive to mods.",
+    "Also triggers on DoT Status Effects applied by the charge-up beam, including damage caused to enemies caught in Gas clouds.",
+    "form: both",
+    "tier: 5"
+   ],
+   "before": [
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
+    "Bonuses are additive to mods.",
+    "Also triggers on DoT Status Effects applied by the charge-up beam, including damage caused to enemies caught in Gas clouds.",
+    "form: both",
+    "tier: 5"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Devastation Cascade",
+   "kind": "perk",
+   "name": "Onos: Devastation Cascade",
+   "support_after": "unsupported",
+   "support_before": "unsupported",
+   "unparsed": [
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
+    "Bonuses are additive to mods."
+   ],
+   "unparsed_before": [
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%.",
+    "Stacks up to 50 times.",
+    "Bonuses are additive to mods."
+   ]
+  }
+ ],
+ "from_hash": "becbe2442d852657",
  "sources_changed": false,
- "to_hash": "becbe2442d852657",
+ "to_hash": "1030af3a9beb34af",
  "unavailable": null
 }

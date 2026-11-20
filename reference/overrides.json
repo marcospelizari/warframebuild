@@ -157,14 +157,6 @@
       ],
       "verified": "2026-11-19"
     },
-    "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod": {
-      "support": "unsupported",
-      "note": "Spring-Loaded Blade: kept out of the search (PLAN G102). Its On Status Range (Melee:1478: at most 2 stacks) would count in the Melee Influence spread crowd (optimize/melee_loadout.py, held buffs) but not in the swing crowd (optimize/melee_combat.py reach: unconditional and kill-stack Range only), so it would gain spread targets without the follow-through cost; it is the only conditional Range entry",
-      "text": [
-        "On Status Effect: +1 Range for 24s. Stacks up to 2 times."
-      ],
-      "verified": "2026-11-19"
-    },
     "/Lotus/Weapons/ClanTech/Energy/Railgun#zoom": {
       "effects": [
         {

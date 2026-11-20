@@ -911,8 +911,7 @@
    "name": "Netra Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/RisStrikeMod": {
@@ -936,8 +935,7 @@
    "name": "Ris Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/VomeStrikeMod": {
@@ -961,8 +959,7 @@
    "name": "Vome Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/XataStrikeMod": {
@@ -986,8 +983,7 @@
    "name": "Xata Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit.",
-    "Stacks up to 10 times."
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
    ]
   },
   "/Lotus/Upgrades/Mods/Bows/Event/Nightwave/NightwaveStalkerBowAugmentMod": {
@@ -11182,10 +11178,8 @@
     "rarity: RARE"
    ],
    "name": "Spring-Loaded Blade",
-   "support": "unsupported",
-   "unparsed": [
-    "Stacks up to 2 times."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Syndicate/MireMod": {
    "kind": "mod",
@@ -45452,8 +45446,7 @@
    "name": "Laetum: Lethal Rearmament",
    "support": "unsupported",
    "unparsed": [
-    "+30% Reload Speed for 12 seconds.",
-    "Stacks up to 3 times."
+    "+30% Reload Speed for 12 seconds. Stacks up to 3 times."
    ]
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Marksman's Hand": {
@@ -45646,8 +45639,7 @@
    "name": "Onos: Devastation Cascade",
    "support": "unsupported",
    "unparsed": [
-    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%.",
-    "Stacks up to 50 times.",
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
     "Bonuses are additive to mods."
    ]
   },

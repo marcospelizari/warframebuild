@@ -3278,8 +3278,7 @@
      "requires_trigger": null,
      "support": "unsupported",
      "unparsed": [
-      "+30% Reload Speed for 12 seconds.",
-      "Stacks up to 3 times."
+      "+30% Reload Speed for 12 seconds. Stacks up to 3 times."
      ]
     },
     "form": "both",
@@ -3906,8 +3905,7 @@
      "requires_trigger": null,
      "support": "unsupported",
      "unparsed": [
-      "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%.",
-      "Stacks up to 50 times.",
+      "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
       "Bonuses are additive to mods."
      ]
     },
