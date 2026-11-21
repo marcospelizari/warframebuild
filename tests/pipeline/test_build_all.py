@@ -24,6 +24,7 @@ from app.pipeline import (
     refresh,
     release,
     search_pool,
+    triage,
     workers,
 )
 from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
@@ -116,7 +117,9 @@ def test_stop_kills_running_guns_at_once() -> None:
 def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     paths: RefreshPaths, tmp_path: Path
 ) -> None:
-    """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied."""
+    """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied. A data
+    change uses no release history, so the result equals a full run exactly (after a code
+    change it equals one or is better per build: `test_triage`, G108)."""
     refresh.run(paths, offline=True, fetch_images=False)
     inc = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "inc", ROOT / "app")
     build_all.run(inc, workers=2, budget=1, answer=ANSWER)
@@ -135,9 +138,10 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     mod = next(m for m in gamedata.mods.mods if m.unique_name == HORNET)
     assert searched == {w.slug for w in gamedata.weapons if fits(w, mod)}
     assert 0 < len(searched) < len(gamedata.weapons)
+    copied = len(gamedata.weapons) - len(searched)
+    assert f"({len(searched)} searched, 0 gated, {copied} copied)" in summary[0]
     assert (
-        f"({len(searched)} searched, {len(gamedata.weapons) - len(searched)} copied)"
-        in (summary[0])
+        f"game data changed: {len(searched)}; copied: {copied + len(gamedata.melee)};" in lines[0]
     )
 
     full = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "full", ROOT / "app")
@@ -151,10 +155,15 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
 def test_release_without_input_keys_searches_every_gun(tmp_path: Path) -> None:
     (tmp_path / "builds").mkdir()
     (tmp_path / "builds/lex-prime.json").write_text("{}")
-    assert build_all._unchanged(tmp_path, {"lex-prime": "k"}) == set()  # made before U3
+
+    def sorted_(keys: dict[str, str], before: dict[str, str] | None = None) -> triage.Triage:
+        return triage.triage(tmp_path, keys, before, INPUTS, "builds", True, "game data changed")
+
+    assert sorted_({"lex-prime": "k"}).searched == {"lex-prime": "new"}  # made before U3
     (tmp_path / INPUTS).write_text('{"lex-prime": "k"}')
-    assert build_all._unchanged(tmp_path, {"lex-prime": "k"}) == {"lex-prime"}
-    assert build_all._unchanged(tmp_path, {"lex-prime": "other"}) == set()
+    assert sorted_({"lex-prime": "k"}).copied == {"lex-prime"}
+    assert sorted_({"lex-prime": "other"}).searched == {"lex-prime": "game data changed"}
+    assert sorted_({"lex-prime": "other"}, {"lex-prime": "k"}).gated == {"lex-prime"}
 
 
 def test_every_gamedata_field_is_hashed_or_never_read() -> None:

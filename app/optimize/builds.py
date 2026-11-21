@@ -17,6 +17,7 @@ from app.gamedata.builds import (
     ElementRow,
     PrimerNumbers,
     RivenAdvice,
+    SearchedBuild,
     Variant,
     WeaponBuilds,
 )
@@ -24,6 +25,7 @@ from app.gamedata.enemies import Enemy
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize import rivens
+from app.optimize.gate import searched
 from app.optimize.primer import numbers, primed
 from app.optimize.scoring import (
     best_combat,
@@ -179,14 +181,18 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
             searched=rounded(r.recommended.score),
             what_if=_value(x),
             optimized=i < OPTIMIZED,
+            recommended=searched(r.recommended),
         )
         for i, (r, x) in enumerate(zip(order, last[: len(order)], strict=True))
     ]
     return _stored(weapon, variants, rows)
 
 
-def run(data: GameData, weapon: Weapon, task: Task, budget: int) -> Found:
-    """One task: a search plus its stored build, a swapped faction build, or a what-if."""
+def run(
+    data: GameData, weapon: Weapon, task: Task, budget: int, kept: SearchedBuild | None = None
+) -> Found:
+    """One task: a search plus its stored build, a swapped faction build, or a what-if.
+    `kept`: a Search's stored build for the result gate (G108)."""
     scope = _scope(weapon)
     if isinstance(task, Search | RivenTask) and task.single_target:
         data = single_target(data)
@@ -206,15 +212,15 @@ def run(data: GameData, weapon: Weapon, task: Task, budget: int) -> Found:
             None, stored_build(data, weapon, swapped, task.second, enemies, swap, "what_if")
         )
     if task.kind == "max":
-        found = best_max(data, weapon, task.bonus, budget)
+        found = best_max(data, weapon, task.bonus, budget, kept)
         return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
     if task.kind == "primer":
-        found = best_primer(data, weapon, task.bonus, budget)
+        found = best_primer(data, weapon, task.bonus, budget, kept)
         primer = partial(primer_objective, data)
         build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
         lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
         return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
-    found = best_combat(data, weapon, task.faction, task.bonus, budget)
+    found = best_combat(data, weapon, task.faction, task.bonus, budget, kept)
     enemies = data.enemies if task.faction is None else _enemies_of(data, task.faction)
     return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
 

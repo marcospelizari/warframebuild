@@ -1,0 +1,189 @@
+from collections.abc import Callable
+
+import pytest
+
+from app.domain.effects import DamageType, Effect, Stat, Support
+from app.gamedata.builds import SearchedBuild
+from app.gamedata.models import Effects, Mod
+from app.optimize import gate
+from app.optimize.gate import searched, settle
+from app.optimize.search import Option, Result, rounded, search
+
+NONE = Effects(support=Support.FULL, effects=[], unparsed=[])
+
+
+class Pick:
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+
+def _mod(name: str, element: DamageType | None = None) -> Mod:
+    effects = NONE
+    if element is not None:
+        effect = Effect(stat=Stat.ELEMENT, value=0.9, damage_type=element)
+        effects = Effects(support=Support.FULL, effects=[effect], unparsed=[])
+    return Mod.model_construct(
+        unique_name=name, name=name, family=None, exilus=False, effects=effects
+    )
+
+
+Scorer = Callable[[list[Mod], Mod | None, tuple[Option, ...]], tuple[float, float]]
+
+
+def _fillers(scale: float = 1.0) -> tuple[list[Mod], Scorer]:
+    """Twelve fillers, each worth a little less than the one before."""
+    mods = [_mod(f"f{i:02}") for i in range(12)]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        return scale * sum(2 - int(m.name[1:]) / 100 for m in regular), 0.0
+
+    return mods, score
+
+
+def _kept(r: Result, **update: object) -> SearchedBuild:
+    return searched(r).model_copy(update=update)
+
+
+def test_a_build_no_probe_beats_is_kept_with_the_new_score() -> None:
+    mods, score = _fillers()
+    first = search(mods, score, 3_000)
+    assert first.status == "best_found" and not first.budget_capped
+    _, doubled = _fillers(2.0)  # a code change that moves every score, not the best build
+    kept = settle(mods, doubled, 3_000, (), (), _kept(first))
+    assert kept.kept and kept.probes > 0
+    assert [m.name for m in kept.mods] == [m.name for m in first.mods]
+    assert rounded(kept.score) == rounded(2 * first.score)
+    assert kept.evaluations == first.evaluations  # the stored search's, not the gate's
+
+
+def test_a_tie_after_rounding_keeps_the_build() -> None:
+    """g07 scores as f07 up to float noise: the search takes f07 (names first), a stored
+    build with g07 is kept, not searched again."""
+    mods, base = _fillers()
+    twin = _mod("g07")
+
+    def tied(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        value, tie = base([m for m in regular if m is not twin], exilus, picks)
+        return value + (1.93 + 1e-13 if twin in regular else 0.0), tie
+
+    pool = [*mods, twin]
+    best = search(pool, tied, 3_000)
+    assert "f07" in [m.name for m in best.mods]
+    other = _kept(best, mods=[("g07" if m.name == "f07" else m.name) for m in best.mods])
+    held = settle(pool, tied, 3_000, (), (), other)
+    assert held.kept and "g07" in [m.name for m in held.mods]
+
+
+def test_a_better_neighbour_searches_again_from_the_kept_build() -> None:
+    mods, score = _fillers()
+    first = search(mods, score, 3_000)
+    worse = _kept(first, mods=[m.name for m in first.mods[:-1]] + ["f11"])
+    again = settle(mods, score, 3_000, (), (), worse)
+    assert not again.kept and again.probes > 0
+    assert rounded(again.score) == rounded(first.score)
+
+
+def test_optimal_and_unknown_builds_are_searched_without_probes() -> None:
+    mods, score = _fillers()
+    first = search(mods, score, 3_000)
+    for kept in (
+        _kept(first, status="optimal"),
+        _kept(first, mods=[*(m.name for m in first.mods[:-1]), "gone"]),
+        _kept(first, arcane="/Lotus/Gone"),
+    ):
+        again = settle(mods, score, 3_000, (), (), kept)
+        assert not again.kept and again.probes == 0
+
+
+def test_probes_that_run_out_of_budget_search() -> None:
+    mods, score = _fillers()
+    first = search(mods, score, 3_000)
+    again = settle(mods, score, 50, (), (), _kept(first))
+    assert not again.kept and again.budget_capped
+
+
+def _elements() -> tuple[list[Mod], Scorer, list[Mod]]:
+    """Heat + Electricity is good; Toxin + Cold (Viral) is better, but either alone costs
+    more than any filler swap, so no single, joint or pair move of the climb reaches it."""
+    heat, elec = _mod("heat", DamageType.HEAT), _mod("elec", DamageType.ELECTRICITY)
+    toxin, cold = _mod("toxin", DamageType.TOXIN), _mod("cold", DamageType.COLD)
+    fillers = [_mod(f"f{i:02}") for i in range(40)]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        names = {m.name for m in regular}
+        value = sum(1 - int(n[1:]) / 1000 for n in names if n.startswith("f"))
+        value += 3.0 * ({"heat", "elec"} <= names)
+        value += 5.0 * ({"toxin", "cold"} <= names) - 4.0 * (len(names & {"toxin", "cold"}) == 1)
+        return value, 0.0
+
+    stored = [*fillers[:6], heat, elec]
+    return [heat, elec, toxin, cold, *fillers], score, stored
+
+
+def test_an_element_pair_probe_finds_a_combined_element(monkeypatch: pytest.MonkeyPatch) -> None:
+    pool, score, stored = _elements()
+    kept = SearchedBuild(
+        mods=[m.name for m in stored],
+        exilus=None,
+        arcane=None,
+        perks=[],
+        status="best_found",
+        evaluations=1,
+    )
+    again = settle(pool, score, 20_000, (), (), kept)
+    assert not again.kept
+    assert {"toxin", "cold"} <= {m.name for m in again.mods}
+    monkeypatch.setattr(gate, "element_probes", lambda c, state: iter(()))
+    assert settle(pool, score, 20_000, (), (), kept).kept  # the climb's own moves miss it
+
+
+def test_an_arcane_with_an_element_mod_probe(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Influence pays only beside Electricity; Electricity alone costs more than any filler
+    swap."""
+    influence = Pick("influence")
+    elec = _mod("elec", DamageType.ELECTRICITY)
+    fillers = [_mod(f"f{i:02}") for i in range(40)]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        names = {m.name for m in regular}
+        value = sum(1 - int(n[1:]) / 1000 for n in names if n.startswith("f"))
+        shock = "elec" in names
+        return value - 2.0 * shock + 4.0 * (shock and picks[0] is influence), 0.0
+
+    kept = SearchedBuild(
+        mods=[f"f{i:02}" for i in range(8)],
+        exilus=None,
+        arcane=None,
+        perks=[],
+        status="best_found",
+        evaluations=1,
+    )
+    pool, slots = [elec, *fillers], [[None, influence]]
+    found = settle(pool, score, 20_000, slots, (), kept)
+    assert not found.kept and found.picks == (influence,)
+    monkeypatch.setattr(gate, "element_probes", lambda c, state: iter(()))
+    assert settle(pool, score, 20_000, slots, (), kept).kept
+
+
+def test_the_gate_is_deterministic() -> None:
+    pool, score, stored = _elements()
+    kept = SearchedBuild(
+        mods=[m.name for m in stored[:-1]] + ["f39"],
+        exilus=None,
+        arcane=None,
+        perks=[],
+        status="best_found",
+        evaluations=1,
+    )
+    runs = [gate.gate(pool, score, 20_000, (), kept) for _ in range(2)]
+    assert runs[0][2] == runs[1][2] > 0
+    a, b = (settle(pool, score, 20_000, (), (), kept) for _ in range(2))
+    assert a == b

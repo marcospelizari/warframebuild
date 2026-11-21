@@ -10,6 +10,7 @@ from app.domain.combat import neutral_dps
 from app.domain.effects import DamageType, Faction, Stat
 from app.domain.headshot import Head
 from app.domain.status_rules import StatusRules
+from app.gamedata.builds import SearchedBuild
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
@@ -17,9 +18,10 @@ from app.optimize import forma
 from app.optimize.candidates import Slotted, arcane_fits, counted, pool
 from app.optimize.combat import Horizon, combat
 from app.optimize.conditions import resolve
+from app.optimize.gate import settle
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.primer import primed
-from app.optimize.search import MAX_EVALUATIONS, Option, Result, search
+from app.optimize.search import MAX_EVALUATIONS, Option, Result
 from app.optimize.timeline import Timeline
 
 
@@ -90,12 +92,14 @@ def best_primer(
     weapon: Weapon,
     bonus: DamageType | None = None,
     budget: int = MAX_EVALUATIONS,
+    kept: SearchedBuild | None = None,
 ) -> Result:
-    """The primer pool (radius mods too), no faction mods: the follow-up does the damage."""
+    """The primer pool (radius mods too), no faction mods: the follow-up does the damage.
+    `kept`: a stored build for the result gate (G108), in every search here."""
     found = pool(weapon, data.mods.mods, data.mods.sets, primer=True).mods
     mods = [m for m in found if not _bane(m)]
     objective = untied(primer_objective(data))
-    return _search(data, weapon, mods, objective, bonus, budget, element_starts(mods))
+    return _search(data, weapon, mods, objective, bonus, budget, element_starts(mods), kept)
 
 
 PRIMARY = (DamageType.HEAT, DamageType.COLD, DamageType.TOXIN, DamageType.ELECTRICITY)
@@ -128,12 +132,13 @@ def best_max(
     weapon: Weapon,
     bonus: DamageType | None = None,
     budget: int = MAX_EVALUATIONS,
+    kept: SearchedBuild | None = None,
 ) -> Result:
     """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15)."""
     mods = [
         m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if not _bane(m)
     ]  # no faction: no use
-    return _search(data, weapon, mods, untied(max_objective(data)), bonus, budget)
+    return _search(data, weapon, mods, untied(max_objective(data)), bonus, budget, (), kept)
 
 
 def best_combat(
@@ -142,10 +147,12 @@ def best_combat(
     faction: str | None = None,
     bonus: DamageType | None = None,
     budget: int = MAX_EVALUATIONS,
+    kept: SearchedBuild | None = None,
 ) -> Result:
     """`faction`: that faction's build; None: Recommended (every faction, no faction mods)."""
     objective = combat_ranked(data, faction)
-    return _search(data, weapon, combat_mods(data, weapon, faction), objective, bonus, budget)
+    mods = combat_mods(data, weapon, faction)
+    return _search(data, weapon, mods, objective, bonus, budget, (), kept)
 
 
 def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mod]:
@@ -207,13 +214,14 @@ def _search(
     bonus: DamageType | None,
     budget: int,
     starts: Sequence[Sequence[Mod]] = (),
+    kept: SearchedBuild | None = None,
 ) -> Result:
     def score(
         regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
     ) -> tuple[float, float]:
         return scored(data, weapon, objective, regular, exilus, picks, bonus)
 
-    return search(mods, score, budget, choices(data, weapon), starts)
+    return settle(mods, score, budget, choices(data, weapon), starts, kept)
 
 
 def scored(

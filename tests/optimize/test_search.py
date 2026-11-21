@@ -4,10 +4,9 @@ from app.domain.effects import Support
 from app.domain.headshot import Head
 from app.gamedata.models import Effects, Mod
 from app.gamedata.store import GameData
-from app.optimize import search as search_module
 from app.optimize.loadout import loadout
 from app.optimize.scoring import max_score
-from app.optimize.search import Option, Result, rounded, search
+from app.optimize.search import Option, Result, climb, rounded, search
 
 NONE = Effects(support=Support.FULL, effects=[], unparsed=[])
 LEX = (
@@ -117,7 +116,7 @@ def test_choice_slots_are_searched() -> None:
 def test_starts_reach_a_pair_that_one_mod_moves_cannot(monkeypatch: pytest.MonkeyPatch) -> None:
     """The primer's Viral needs Toxin and Cold together: either alone scores less than the
     plain build, so the climb from empty never adds them (G49)."""
-    monkeypatch.setattr(search_module, "JOINT_MOVES", 0)  # no pair moves
+    monkeypatch.setattr(climb, "JOINT_MOVES", 0)  # no pair moves
     mods = [
         Mod.model_construct(unique_name=n, name=n, family=None, exilus=False, effects=NONE)
         for n in ("toxin", "cold", "status")
@@ -185,8 +184,8 @@ def test_joint_move_reaches_an_option_that_pays_only_beside_a_mod(
     assert found.status == "best_found"
     assert found.picks == (influence,) and "shock" in {m.name for m in found.mods}
     assert rounded(found.score) == rounded(best.score)
-    monkeypatch.setattr(search_module, "JOINT_MOVES", 0)  # one-move steps only
-    monkeypatch.setattr(search_module._Search, "option_climbs", lambda self: None)
+    monkeypatch.setattr(climb, "JOINT_MOVES", 0)  # one-move steps only
+    monkeypatch.setattr(climb.Climb, "option_climbs", lambda self: None)
     plain = search(mods, score, 3_000, slots)
     assert plain.picks == (doughty,) and plain.score < found.score
 
@@ -221,7 +220,7 @@ def test_option_climbs_escape_an_option_that_wins_early(
     found = search(mods, score, 3_000, slots)
     assert found.status == "best_found" and found.evaluations <= 3_000
     assert found.picks == (influence,) and rounded(found.score) == rounded(best.score)
-    monkeypatch.setattr(search_module._Search, "option_climbs", lambda self: None)
+    monkeypatch.setattr(climb.Climb, "option_climbs", lambda self: None)
     plain = search(mods, score, 3_000, slots)
     assert plain.picks == (exposure,) and plain.score < found.score
 
@@ -247,4 +246,6 @@ def test_option_climbs_keep_to_the_budget() -> None:
     for budget in (50, 400, 2_000):
         found = search(mods, score, budget, slots)
         assert found.status == "best_found" and found.evaluations <= budget
-    assert found.score == 9
+        assert found.budget_capped == (found.evaluations == budget)  # G108
+    assert found.score == 9 and not found.budget_capped
+    assert search(mods, score, 50, slots).budget_capped

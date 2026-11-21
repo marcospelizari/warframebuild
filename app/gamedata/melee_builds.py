@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from app.domain.effects import DamageType
-from app.gamedata.builds import Forma
+from app.gamedata.builds import Forma, SearchedBuild
 from app.gamedata.models import Model
 
 MeleeMode = Literal["normal", "slam", "throw"]
@@ -26,6 +26,8 @@ class MeleeBuild(Model):
     forma: Forma | None  # None: no layout fits
     # G100: Recommended searched without Galvanized kill stacks; False before it.
     single_target: bool = False
+    # G108: its search ended at the evaluation budget; False before G108 (unknown).
+    budget_capped: bool = False
 
 
 class MeleeElementRow(Model):
@@ -33,6 +35,7 @@ class MeleeElementRow(Model):
     element: DamageType
     rank: int  # 1 = best Recommended search of the mode
     searched: float  # Recommended score with this element
+    recommended: SearchedBuild | None = None  # that search's build (G108); None before G108
 
 
 class MeleeWeaponBuilds(Model):

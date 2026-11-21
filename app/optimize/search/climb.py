@@ -1,116 +1,31 @@
-"""Build search for one objective (PLAN G81, E3).
+"""The local climb over builds and the moves it stops on (PLAN G81, G102, G107, G108)."""
 
-A build = a mod set plus one option per choice slot (the arcane, each Incarnon EVO tier).
-Every legal build is scored when they all fit the evaluation budget (`optimal`); otherwise,
-from the empty build, the best-improving move (add / remove / swap a mod, change one choice)
-is taken until none helps or the budget ends (`best_found`): adds fill the slots greedily,
-swaps then refine. Where no such move helps, joint moves are tried: one choice change with
-one of the `JOINT_MOVES` best mod moves of that step, so an option that pays only beside a
-mod it triggers on (Melee Influence and an Electricity mod) is reached in one step (G102).
-`starts` adds climbs from given mod sets first, for objectives only a pair of mods raises
-(the primer's Viral = Toxin + Cold). Where joint moves fail too, pair moves apply two of
-those best mod moves at once (Melee Influence: raw Electricity beside a Viral pair).
-Option climbs follow (G107), so an option that wins early cannot hide a better one: each
-other option of the first choice slot (the arcane), fixed, fills the empty build (adds
-and other choices only) and climbs on, best fill first; a free climb then starts from the
-best build. They use the budget the first climbs leave. A mod set is scored at its best
-element pairing (`layout.orders`).
-"""
-
-from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Iterator
 from itertools import combinations, product
-from math import comb, prod
-from typing import Literal, Protocol
+from typing import Literal
 
 from app.domain import families
 from app.gamedata.models import Mod
 from app.optimize.layout import orders
-
-MAX_EVALUATIONS = 20_000  # per build (E3, G64)
-REGULAR_SLOTS = 8
-MAX_ORDERS = 3  # distinct pairings of up to four primary elements
-JOINT_MOVES = 24  # best-scoring mod moves a joint or pair move is built from
-
-
-class Named(Protocol):
-    @property
-    def name(self) -> str: ...
-
-
-Option = Named | None  # None: nothing chosen in that slot
-# Regular mods in slot order, the exilus mod, one option per choice slot.
-# Returns (score, tie-break): both higher is better.
-Score = Callable[[list[Mod], Mod | None, tuple[Option, ...]], tuple[float, float]]
-State = tuple[frozenset[int], tuple[int, ...]]  # pool indices, option index per slot
-
-
-@dataclass(frozen=True)
-class Result:
-    mods: list[Mod]  # regular slots, slot order
-    exilus: Mod | None
-    picks: tuple[Option, ...]  # one per choice slot
-    score: float
-    status: Literal["optimal", "best_found"]
-    evaluations: int
-
-
-class _Budget(Exception):
-    pass
-
-
-def search(
-    pool: Sequence[Mod],
-    score: Score,
-    budget: int = MAX_EVALUATIONS,
-    choices: Sequence[Sequence[Option]] = (),
-    starts: Sequence[Sequence[Mod]] = (),
-) -> Result:
-    """`pool`: candidate mods (`candidates.pool`), each fitting the gun; `choices`: the
-    options of each choice slot (include None when the slot may stay empty); `starts`: mod
-    sets (from `pool`) the local search also climbs from, in order, before the empty build."""
-    s = _Search(list(pool), score, budget, [list(c) for c in choices])
-    total = _legal_upper(s.pool) * prod(len(c) for c in s.choices) * MAX_ORDERS
-    exhaustive = total <= budget
-    try:
-        if exhaustive:
-            for state in s.all_states():
-                s.consider(state)
-        else:
-            empty = tuple(0 for _ in s.choices)
-            s.consider((frozenset(), empty))  # a result at any budget
-            index = {m.unique_name: i for i, m in enumerate(s.pool)}
-            for start in starts:
-                chosen = frozenset(index[m.unique_name] for m in start)
-                if s.legal(chosen):
-                    s.improve((chosen, empty))
-            s.improve((frozenset(), empty))
-            s.option_climbs()
-    except _Budget:
-        exhaustive = False
-    return s.result("optimal" if exhaustive else "best_found")
-
-
-def rounded(score: float) -> float:
-    """Scores compare after rounding to 9 significant digits (G16)."""
-    return float(f"{score:.9g}")
-
-
-def _legal_upper(pool: Sequence[Mod]) -> int:
-    """Mod sets within the slots, families ignored (an upper bound on the legal ones)."""
-    regular = sum(1 for m in pool if not m.exilus)
-    exilus = len(pool) - regular
-    return sum(
-        comb(regular, a) * comb(exilus, b)
-        for a in range(REGULAR_SLOTS + 1)
-        for b in range(REGULAR_SLOTS + 2 - a)
-    )
-
+from app.optimize.search.model import (
+    JOINT_MOVES,
+    REGULAR_SLOTS,
+    Option,
+    Result,
+    Score,
+    State,
+    rounded,
+)
 
 Key = tuple[tuple[float, float], tuple[str, ...], State]
+Moves = Callable[[], Iterator[State]]
 
 
-class _Search:
+class Budget(Exception):
+    """The evaluation budget is spent."""
+
+
+class Climb:
     def __init__(
         self, pool: list[Mod], score: Score, budget: int, choices: list[list[Option]]
     ) -> None:
@@ -138,11 +53,11 @@ class _Search:
 
     def consider(self, state: State) -> None:
         key = self.key(state)
-        if self.best is None or _better(key, self.best):
+        if self.best is None or better(key, self.best):
             self.best = key
 
     def key(self, state: State) -> Key:
-        return (_rank(self.value(state)), self._names(state), state)
+        return (rank(self.value(state)), self._names(state), state)
 
     def value(self, state: State) -> tuple[float, float]:
         if state in self.cache:
@@ -155,13 +70,13 @@ class _Search:
             mods = [m for m in mods if m is not exilus]
         options = tuple(c[i] for c, i in zip(self.choices, picks, strict=True))
         best: tuple[tuple[float, float], list[Mod]] | None = None
-        for order in orders(mods):
+        for slots in orders(mods):
             if self.evaluations >= self.budget:
-                raise _Budget
+                raise Budget
             self.evaluations += 1
-            v = self.score(order, exilus, options)
-            if best is None or _rank(v) > _rank(best[0]):
-                best = (v, order)
+            v = self.score(slots, exilus, options)
+            if best is None or rank(v) > rank(best[0]):
+                best = (v, slots)
         assert best is not None
         self.cache[state] = (best[0], best[1], exilus)
         return best[0]
@@ -190,7 +105,7 @@ class _Search:
     def best_mod_moves(self, state: State) -> list[frozenset[int]]:
         """The `JOINT_MOVES` best mod moves from `state` (already scored)."""
         moves = [s for s in self.moves(state, len(self.choices)) if self.legal(s[0])]
-        return [m for m, _ in sorted(moves, key=lambda s: _order(self.key(s)))[:JOINT_MOVES]]
+        return [m for m, _ in sorted(moves, key=lambda s: order(self.key(s)))[:JOINT_MOVES]]
 
     def joint_moves(self, state: State, fixed: int) -> Iterator[State]:
         """A choice change with one of the best mod moves."""
@@ -205,16 +120,23 @@ class _Search:
             if not (chosen - a) & (chosen - b) and not (a - chosen) & (b - chosen):
                 yield (a & b) | (a - chosen) | (b - chosen), picks
 
+    def stages(self, state: State, fixed: int = 0, swaps: bool = True) -> list[Moves]:
+        """The moves a climb stops on, in the order tried: single moves, then (with `swaps`)
+        joint moves, then pair moves. A state none of them beats ends the climb."""
+        out: list[Moves] = [lambda: self.moves(state, fixed, swaps)]
+        if swaps:
+            out += [lambda: self.joint_moves(state, fixed), lambda: self.pair_moves(state)]
+        return out
+
     def improve(self, current: State, fixed: int = 0, swaps: bool = True) -> State:
         """Climbs from `current` to where no move helps; returns that state."""
         self.consider(current)
         while True:
-            here = self.key(current)
-            step = self.step(here, self.moves(current, fixed, swaps))
-            if step is here and swaps:
-                step = self.step(here, self.joint_moves(current, fixed))
-            if step is here and swaps:
-                step = self.step(here, self.pair_moves(current))
+            here = step = self.key(current)
+            for stage in self.stages(current, fixed, swaps):
+                step = self.step(here, stage())
+                if step is not here:
+                    break
             if step is here:
                 return current
             current = step[2]
@@ -229,7 +151,7 @@ class _Search:
             for k in range(len(self.choices[0]) if self.choices else 0)
             if k != free[1][0]
         ]
-        for key in sorted(fills, key=_order):
+        for key in sorted(fills, key=order):
             self.improve(key[2], fixed=1)
         if self.best[2] != free:
             self.improve(self.best[2])
@@ -242,16 +164,20 @@ class _Search:
                 continue
             self.consider(state)
             key = self.key(state)
-            if _better(key, step):
+            if better(key, step):
                 step = key
         return step
 
-    def result(self, status: Literal["optimal", "best_found"]) -> Result:
-        assert self.best is not None
-        state = self.best[2]
-        value, order, exilus = self.cache[state]
+    def result(
+        self, status: Literal["optimal", "best_found"], state: State | None = None
+    ) -> Result:
+        """The best build, or `state` (already scored)."""
+        if state is None:
+            assert self.best is not None
+            state = self.best[2]
+        value, slots, exilus = self.cache[state]
         picks = tuple(c[i] for c, i in zip(self.choices, state[1], strict=True))
-        return Result(order, exilus, picks, value[0], status, self.evaluations)
+        return Result(slots, exilus, picks, value[0], status, self.evaluations)
 
     def _names(self, state: State) -> tuple[str, ...]:
         chosen, picks = state
@@ -263,17 +189,17 @@ class _Search:
         return (*mods, "|", *options)
 
 
-def _rank(value: tuple[float, float]) -> tuple[float, float]:
+def rank(value: tuple[float, float]) -> tuple[float, float]:
     return rounded(value[0]), rounded(value[1])
 
 
-def _order(key: Key) -> tuple[tuple[float, float], tuple[str, ...]]:
-    """Sort key: best first, in `_better`'s order."""
+def order(key: Key) -> tuple[tuple[float, float], tuple[str, ...]]:
+    """Sort key: best first, in `better`'s order."""
     (score, tie), names, _ = key
     return (-score, -tie), names
 
 
-def _better(a: Key, b: Key) -> bool:
+def better(a: Key, b: Key) -> bool:
     """Higher rounded score, then higher tie-break (G32); then the sorted uniqueNames, then
     the choices (G16)."""
     return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1])

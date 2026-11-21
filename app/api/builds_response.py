@@ -64,7 +64,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
         release=release.id,
         dataset_hash=release.dataset_hash,
         weapon=weapon_ref(weapon),
-        elements=[ElementChoice(**r.model_dump()) for r in stored.elements],
+        elements=[ElementChoice(**r.model_dump(exclude={"recommended"})) for r in stored.elements],
         variants=[
             VariantBuilds(
                 element=v.element,

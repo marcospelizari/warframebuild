@@ -46,6 +46,7 @@ class Key:
     melee: str = ""  # melee calculator version (G96); "": no melee builds
     answers: str = ""  # gun answer code version (G101 R6)
     melee_answers: str = ""
+    search: str = ""  # search package version (G108); not part of the id
 
     @property
     def id(self) -> str:
@@ -139,6 +140,7 @@ def publish(
         "reference_hash": key.reference,
         "calculator_version": key.calculator,
         "answers_version": key.answers,
+        "search_version": key.search,
         "budget": key.budget,
         "rivens": key.rivens,
         "weapons": len(expected),

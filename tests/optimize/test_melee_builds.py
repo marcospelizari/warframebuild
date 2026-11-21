@@ -87,7 +87,8 @@ def test_tenet_melee_take_the_best_elements_faction_builds(gamedata: GameData) -
     with pytest.raises(StopIteration) as stop:
         steps.send([_fake(t) for t in second])
     done = stop.value.value
-    assert done.elements["slam"][:2] == [(DamageType.TOXIN, 3.0), (DamageType.HEAT, 2.0)]
+    top = [(e, r.score) for e, r in done.elements["slam"][:2]]
+    assert top == [(DamageType.TOXIN, 3.0), (DamageType.HEAT, 2.0)]
     assert len(done.builds) == 2 * 10
     assert {t.bonus for t in second if t.single_target} == {DamageType.TOXIN}
 

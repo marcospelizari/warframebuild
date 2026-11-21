@@ -58,6 +58,7 @@ def stored_build(
         without=_without(data, weapon, r, bonus, objective),
         shards=shards.advice(lo, data.archon_shards, data.status_rules, objective),
         auras=auras.advice(lo, data.auras, scored, against) if aura else [],
+        budget_capped=r.budget_capped,
     )
 
 
