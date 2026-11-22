@@ -1,0 +1,140 @@
+"""In-game test prediction (wiki TESTS.md): one build's arsenal numbers and its Start / Stacked
+time to kill one enemy at a chosen level, to compare with a recorded clip."""
+
+import math
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from app.domain.effects import DamageType
+from app.gamedata.models import Arcane, Mod, Weapon
+from app.gamedata.store import GameData
+from app.optimize import combat
+from app.optimize.evaluate import evaluate_loadout
+from app.optimize.loadout import BuildError, Loadout, check, loadout
+from app.optimize.shot import Form
+from app.pipeline.build import build_enemies
+from app.pipeline.sources import wiki_local
+
+
+@dataclass(frozen=True)
+class Request:
+    weapon: str  # display name
+    mods: Sequence[str]  # names, slot order
+    exilus: str | None = None
+    arcane: str | None = None
+    perks: Sequence[str] = ()
+    bonus: DamageType | None = None
+    share: float | None = None  # bonus element share, e.g. 0.57 (default: the max)
+    level: int | None = None  # default: the dataset's level
+    enemy: str = "Heavy Gunner"
+
+
+@dataclass(frozen=True)
+class Phase:
+    name: str
+    form: str
+    ttk: float | None  # None: alive at the 10 s cap
+    removed: float  # share of shield + health removed by the kill or the cap
+
+
+@dataclass(frozen=True)
+class Prediction:
+    weapon: str
+    level: int
+    enemy: str
+    arsenal: list[str]
+    phases: list[Phase]
+
+
+def at_level(data: GameData, raw_dir: Path, reference_dir: Path, level: int) -> GameData:
+    titles = {p.stem: p.title for p in wiki_local.pages(reference_dir)}
+    enemies, factions = build_enemies(raw_dir, reference_dir, titles, level)
+    return replace(data, enemies=enemies, factions=factions)
+
+
+def predict(data: GameData, req: Request) -> Prediction:
+    """`data` already at the wanted level (`at_level`)."""
+    weapon = _one([w for w in data.weapons if w.name == req.weapon], "weapon", req.weapon)
+    mods = [_mod(data, weapon, n) for n in req.mods]
+    exilus = _mod(data, weapon, req.exilus) if req.exilus else None
+    arcane = _arcane(data, weapon, req.arcane) if req.arcane else None
+    incarnon = data.incarnon_by_id.get(weapon.unique_name)
+
+    def build(form: Form | None) -> Loadout:
+        return loadout(
+            weapon,
+            mods,
+            req.bonus,
+            incarnon,
+            req.perks,
+            form,
+            arcane,
+            data.set_by_id,
+            exilus,
+            req.share,
+        )
+
+    stacked = build(None)
+    start = replace(build("normal"), kills_held=False)
+    enemy = _one([e for e in data.enemies if e.name == req.enemy], "enemy", req.enemy)
+    phases = [
+        Phase(name, lo.form, *_ttk(lo, data, enemy.unique_name))
+        for name, lo in (("Start (0 kill stacks, normal form)", start), ("Stacked", stacked))
+    ]
+    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build("normal")), phases)
+
+
+def _ttk(lo: Loadout, data: GameData, enemy_id: str) -> tuple[float | None, float]:
+    enemies = [e for e in data.enemies if e.unique_name == enemy_id]
+    o = combat.combat(lo, enemies, data.factions, data.status_rules).enemies[0].outcome
+    return o.ttk, o.removed
+
+
+def _arsenal(lo: Loadout) -> list[str]:
+    """Normal-form arsenal lines, as on the clip's first frame."""
+    ev = evaluate_loadout(lo)
+    h = ev.hit
+    lines = [f"{t.value}: {v:,.1f}" for t, v in h.arsenal_damage.items()]
+    lines.append(f"total: {math.fsum(h.arsenal_damage.values()):,.1f}")
+    lines += [
+        f"critical chance: {h.critical_chance:.1%}",
+        f"critical damage: {h.critical_multiplier:.1f}x",
+        f"status: {h.status_chance:.1%}",
+        f"multishot: {h.multishot:.1f}",
+        f"fire rate: {ev.fire_rate:.2f}",
+        f"magazine: {ev.magazine:g}" if ev.magazine is not None else "magazine: -",
+        f"reload: {ev.reload_time:.2f} s",
+    ]
+    if ev.bonus_element:
+        lines.insert(0, f"bonus {ev.bonus_element[0].value}: {ev.bonus_element[1]:.1%}")
+    return lines
+
+
+def _mod(data: GameData, weapon: Weapon, name: str) -> Mod:
+    """The mod of that name that fits `weapon` (names repeat across categories)."""
+    fitting = []
+    for m in (m for m in data.mods.mods if m.name == name):
+        try:
+            check(weapon, [] if m.exilus else [m], None, None, m if m.exilus else None)
+        except BuildError:
+            continue
+        fitting.append(m)
+    return _one(fitting, "mod", name)
+
+
+def _arcane(data: GameData, weapon: Weapon, name: str) -> Arcane:
+    fitting = []
+    for a in (a for a in data.arcanes if a.name == name):
+        try:
+            check(weapon, [], None, a)
+        except BuildError:
+            continue
+        fitting.append(a)
+    return _one(fitting, "arcane", name)
+
+
+def _one[T](found: list[T], kind: str, name: str) -> T:
+    if len(found) != 1:
+        raise BuildError(f"unknown_{kind}", f"{kind} {name!r}: {len(found)} matches", kind)
+    return found[0]

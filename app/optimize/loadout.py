@@ -175,6 +175,7 @@ class Loadout:
     mark: Headshot | None  # this form is aimed at heads
     sets: list[str]  # mod set entries in `named`
     note: str | None  # main_attack.json limit for this form
+    kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
 
     @property
     def value_class(self) -> str:
@@ -182,7 +183,7 @@ class Loadout:
 
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
-        return KILL
+        return KILL if self.kills_held else frozenset()
 
     @property
     def beam_ramp_start(self) -> float | None:
@@ -209,6 +210,17 @@ class Loadout:
         return shot(self.weapon, self.parts, self.no_multishot, b, self.bonus_element, self.form)
 
 
+def _share(weapon: Weapon, bonus: DamageType | None, share: float | None) -> float | None:
+    if not bonus or not weapon.bonus_element:
+        return None
+    top = weapon.bonus_element.max_share
+    if share is None:
+        return top
+    if not 0 < share <= top:
+        raise BuildError("bad_bonus_share", f"bonus share must be in (0, {top}]", "bonus_share")
+    return share
+
+
 def loadout(
     weapon: Weapon,
     mods: Sequence[Mod],
@@ -219,15 +231,17 @@ def loadout(
     arcane: Arcane | None = None,
     sets: Mapping[str, ModSet] | None = None,
     exilus: Mod | None = None,
+    share: float | None = None,
 ) -> Loadout:
     """`form` defaults to Incarnon Form for Incarnon guns (Q11); `sets`: every mod set of
-    `mods` by uniqueName; `exilus`: the mod in the exilus slot."""
+    `mods` by uniqueName; `exilus`: the mod in the exilus slot; `share`: the bonus element's
+    share of the weapon's own roll (default: the max)."""
     check(weapon, mods, bonus, arcane, exilus)
     mods = [*mods, *([exilus] if exilus else [])]
     picked = chosen_perks(incarnon, perks)
     form = form or ("incarnon" if incarnon else "normal")
     active = [p for p in picked if p.form in ("both", form)]
-    share = weapon.bonus_element.max_share if bonus and weapon.bonus_element else None
+    share = _share(weapon, bonus, share)
     set_named = set_entries(mods, sets or {})
     return Loadout(
         weapon=weapon,

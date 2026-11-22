@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from app.domain.effects import DamageType
@@ -107,3 +109,19 @@ def test_vigilante_set_bonus_counts_the_pieces_on_the_gun(gamedata: GameData) ->
 def test_set_mod_needs_its_set(gamedata: GameData) -> None:
     with pytest.raises(ValueError, match="mod set"):
         loadout(_weapon(gamedata, "Soma Prime"), _mods(gamedata, "Vigilante Armaments"))
+
+
+def test_bonus_share_defaults_to_max_and_takes_a_roll(gamedata: GameData) -> None:
+    hind = _weapon(gamedata, "Kuva Hind")
+    top = hind.bonus_element.max_share  # type: ignore[union-attr]
+    assert loadout(hind, [], DamageType.HEAT).bonus_element == (DamageType.HEAT, top)
+    assert loadout(hind, [], DamageType.HEAT, share=0.4).bonus_element == (DamageType.HEAT, 0.4)
+    for bad in (0.0, top + 0.01):
+        with pytest.raises(BuildError) as error:
+            loadout(hind, [], DamageType.HEAT, share=bad)
+        assert error.value.code == "bad_bonus_share"
+
+
+def test_start_holds_no_kill_triggers(gamedata: GameData) -> None:
+    lo = loadout(_weapon(gamedata, "Soma Prime"), [])
+    assert lo.kill_triggers and not replace(lo, kills_held=False).kill_triggers

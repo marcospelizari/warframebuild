@@ -12,12 +12,15 @@ import uvicorn
 
 from app.api.answers import Answers
 from app.api.app import IMG, RELEASES, create_app
+from app.domain.combat import CAP_S
+from app.domain.effects import DamageType
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import (
     build_all,
     check,
     fixtures,
     frozen_data,
+    predict,
     reference_rows,
     refresh,
     sample,
@@ -109,6 +112,20 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also search riven advice beside each Recommended build (slower; off by default)",
     )
+    pre = sub.add_parser(
+        "predict", help="in-game test prediction: arsenal and Start/Stacked time to kill (TESTS)"
+    )
+    pre.add_argument("weapon", help='display name, e.g. "Soma Prime"')
+    pre.add_argument("--mod", action="append", default=[], help="mod name, slot order; repeat")
+    pre.add_argument("--exilus")
+    pre.add_argument("--arcane")
+    pre.add_argument("--perk", action="append", default=[], help="Incarnon perk; repeat")
+    pre.add_argument(
+        "--bonus", type=DamageType, choices=list(DamageType), help="bonus element, e.g. magnetic"
+    )
+    pre.add_argument("--share", type=float, help="bonus element share, e.g. 0.57")
+    pre.add_argument("--level", type=_positive, default=220)
+    pre.add_argument("--enemy", default="Heavy Gunner")
     args = parser.parse_args(argv)
 
     if args.command == "serve":
@@ -178,9 +195,52 @@ def main(argv: list[str] | None = None) -> int:
             ),
             "update failed",
         )
+    elif args.command == "predict":
+        if args.share is not None and args.bonus is None:
+            parser.error("--share needs --bonus")
+        return _predict(args)
     elif args.command == "fixtures":
         fixtures.write(ROOT / "cache/raw", ROOT / "tests/fixtures/raw")
         frozen_data.write(ROOT / "gamedata", ROOT / "tests/fixtures/gamedata")
+    return 0
+
+
+def _predict(args: argparse.Namespace) -> int:
+    from app.gamedata.store import load
+    from app.optimize.loadout import BuildError
+    from app.pipeline.errors import RefreshError
+
+    req = predict.Request(
+        args.weapon,
+        args.mod,
+        args.exilus,
+        args.arcane,
+        args.perk,
+        args.bonus,
+        args.share,
+        args.level,
+        args.enemy,
+    )
+    try:
+        data = predict.at_level(
+            load(ROOT / "gamedata"), ROOT / "cache/raw", ROOT / "reference", args.level
+        )
+        out = predict.predict(data, req)
+    except BuildError as error:
+        print(f"error: {error.message}", file=sys.stderr)
+        return 1
+    except (OSError, RefreshError) as error:  # cache/raw/ missing or unreadable
+        print(f"error: {error} (run `wfb refresh` first)", file=sys.stderr)
+        return 1
+    print(f"{out.weapon}, {out.enemy} level {out.level}")
+    for line in out.arsenal:
+        print(f"  {line}")
+    for ph in out.phases:
+        if ph.ttk is not None:
+            print(f"  {ph.name} [{ph.form}]: {ph.ttk:.2f} s")
+        else:
+            guess = f", ~{CAP_S / ph.removed:.0f} s if linear" if ph.removed > 0 else ""
+            print(f"  {ph.name} [{ph.form}]: alive at {CAP_S:g} s, {ph.removed:.0%} removed{guess}")
     return 0
 
 
