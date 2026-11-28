@@ -126,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     pre.add_argument("--share", type=float, help="bonus element share, e.g. 0.57")
     pre.add_argument("--level", type=_positive, default=220)
     pre.add_argument("--enemy", default="Heavy Gunner")
+    pre.add_argument("--aura", help='the frame\'s aura, e.g. "Corrosive Projection"')
     args = parser.parse_args(argv)
 
     if args.command == "serve":
@@ -220,6 +221,7 @@ def _predict(args: argparse.Namespace) -> int:
         args.share,
         args.level,
         args.enemy,
+        args.aura,
     )
     try:
         data = predict.at_level(
