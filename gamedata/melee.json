@@ -15529,13 +15529,38 @@
     },
     {
      "effects": {
-      "effects": [],
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "base",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_damage",
+        "value": 0.6,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Increase Base Critical Multiplier by +0.6x"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Critical Forte",
@@ -17793,13 +17818,38 @@
     },
     {
      "effects": {
-      "effects": [],
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "base",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_damage",
+        "value": 1.2,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Increase Base Critical Multiplier by +1.2x"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Critical Forte",
@@ -18751,10 +18801,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Incarnon Imago",
@@ -19128,10 +19176,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Swift Transmute",
@@ -19145,10 +19191,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "+100% Jump and Double Jump Height"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Vaulting Leap",
@@ -19524,10 +19568,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Swift Transmute",
@@ -19825,10 +19867,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Gain +5% Movement Speed per Melee Combo Multiplier"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Gathering Momentum",
@@ -19919,10 +19959,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Reach 3x Combo and Heavy Attack to activate Incarnon Form"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Swift Transmute",
@@ -19936,10 +19974,8 @@
       "effects": [],
       "note": null,
       "requires_trigger": null,
-      "support": "unsupported",
-      "unparsed": [
-       "Gain +1 mid-air jumps"
-      ]
+      "support": "full",
+      "unparsed": []
      },
      "form": "both",
      "name": "Ternary Vault",

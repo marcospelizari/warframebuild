@@ -12294,10 +12294,8 @@
     "tier: 3"
    ],
    "name": "Dera Vandal: Evolved Autoloader",
-   "support": "unsupported",
-   "unparsed": [
-    "+50% Magazine Reloaded per second when Holstered."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/ClanTech/Energy/DeraVandal#Extended Volley": {
    "kind": "perk",
@@ -12470,10 +12468,8 @@
     "tier: 3"
    ],
    "name": "Dera: Evolved Autoloader",
-   "support": "unsupported",
-   "unparsed": [
-    "+50% Magazine Reloaded per second when Holstered."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/ClanTech/Energy/EnergyRifle#Extended Volley": {
    "kind": "perk",
@@ -16058,11 +16054,8 @@
     "tier: 4"
    ],
    "name": "Angstrum: Critical Parallel",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +14%.",
-    "Increase Critical Damage Multiplier by +0.2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Fatal Affliction": {
    "kind": "perk",
@@ -16112,9 +16105,8 @@
     "tier: 2"
    ],
    "name": "Angstrum: Paladin Virtue",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +75.",
     "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
    ]
   },
@@ -16139,11 +16131,8 @@
     "tier: 4"
    ],
    "name": "Angstrum: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +9%.",
-    "Increase Status Chance by +9%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Swift Deliverance": {
    "kind": "perk",
@@ -16257,11 +16246,8 @@
     "tier: 4"
    ],
    "name": "Prisma Angstrum: Critical Parallel",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +10%.",
-    "Increase Critical Damage Multiplier by +0.2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Fatal Affliction": {
    "kind": "perk",
@@ -16311,9 +16297,8 @@
     "tier: 2"
    ],
    "name": "Prisma Angstrum: Paladin Virtue",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +75.",
     "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
    ]
   },
@@ -16338,11 +16323,8 @@
     "tier: 4"
    ],
    "name": "Prisma Angstrum: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +6%.",
-    "Increase Status Chance by +6%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Swift Deliverance": {
    "kind": "perk",
@@ -18858,10 +18840,8 @@
     "tier: 3"
    ],
    "name": "Miter: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 160"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun#Plentiful Mayhem": {
    "kind": "perk",
@@ -21423,10 +21403,8 @@
     "tier: 4"
    ],
    "name": "Atomos: Commodore's Fortune",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +19%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Elemental Balance": {
    "kind": "perk",
@@ -21436,10 +21414,8 @@
     "tier: 4"
    ],
    "name": "Atomos: Elemental Balance",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Status Chance by +20%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Hoplite Virtue": {
    "kind": "perk",
@@ -21451,9 +21427,8 @@
     "tier: 2"
    ],
    "name": "Atomos: Hoplite Virtue",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +24.",
     "On Shield Break: Increase Damage by +30 for 8s."
    ]
   },
@@ -21466,10 +21441,8 @@
     "tier: 3"
    ],
    "name": "Atomos: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase ammo capacity to 560."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Moonrise Velocity": {
    "kind": "perk",
@@ -21495,9 +21468,8 @@
     "tier: 2"
    ],
    "name": "Atomos: Paladin Virtue",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +24.",
     "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
    ]
   },
@@ -21524,11 +21496,8 @@
     "tier: 4"
    ],
    "name": "Atomos: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +10%.",
-    "Increase Status Chance by +10%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/WraithSingleViper/WraithSingleViper": {
    "kind": "weapon",
@@ -23544,10 +23513,8 @@
     "tier: 2"
    ],
    "name": "Dual Toxocyst: Carnage Reign",
-   "support": "partial",
-   "unparsed": [
-    "Increase Damage by +60."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep#Commodore's Fortune": {
    "kind": "perk",
@@ -23557,10 +23524,8 @@
     "tier: 4"
    ],
    "name": "Dual Toxocyst: Commodore's Fortune",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +20%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep#Evolved Autoloader": {
    "kind": "perk",
@@ -23583,10 +23548,8 @@
     "tier: 2"
    ],
    "name": "Dual Toxocyst: Fevered Frenzy",
-   "support": "partial",
-   "unparsed": [
-    "Increase Damage by +50."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep#Marksman's Hand": {
    "kind": "perk",
@@ -24255,8 +24218,10 @@
     "tier: 3"
    ],
    "name": "MK1-Furis: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%"
+   ]
   },
   "/Lotus/Weapons/MK1Series/MK1Furis#Prelude of Might": {
    "kind": "perk",
@@ -24451,9 +24416,8 @@
     "tier: 2"
    ],
    "name": "MK1-Kunai: Swift Conclusion",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +80.",
     "Increase Damage by +200% if enemy has less than half health.",
     "Damage bonus if enemy has less than half health is additive with Hornet Strike in basic Kunai form, and multiplicative in Incarnon form. It is also additive with Galvanized Shot in hover=GunCO is multiplicative in incarnon form. The game logic that checks the proc status of a target is likely the same logic that checks its HP, providing the same bonus.."
    ]
@@ -26310,11 +26274,8 @@
     "tier: 4"
    ],
    "name": "Rakta Ballistica: Elemental Balance",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Status by +20% per projectile.",
-    "Increase Base Status by +20%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Syndicates/RedVeil/Pistols/RVBallistica#Headcracker": {
    "kind": "perk",
@@ -26364,11 +26325,8 @@
     "tier: 4"
    ],
    "name": "Rakta Ballistica: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status by +8% per projectile.",
-    "Increase Base Status by +8%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Syndicates/RedVeil/Pistols/RVBallistica#Swift Deliverance": {
    "kind": "perk",
@@ -28423,10 +28381,8 @@
     "tier: 3"
    ],
    "name": "Dread: Hitman's Hoard",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 144"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Bows/StalkerBow#Hitman's Opportunity": {
    "kind": "perk",
@@ -28889,11 +28845,8 @@
     "tier: 4"
    ],
    "name": "Dex Sybaris: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +5%.",
-    "Increase Status Chance by +10%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird#Well Rehearsed": {
    "kind": "perk",
@@ -31372,8 +31325,10 @@
     "tier: 3"
    ],
    "name": "Soma Prime: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%."
+   ]
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle#Rapid Reinforcement": {
    "kind": "perk",
@@ -31913,11 +31868,8 @@
     "tier: 4"
    ],
    "name": "Sybaris Prime: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +5%.",
-    "Increase Status Chance by +10%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle#Well Rehearsed": {
    "kind": "perk",
@@ -32507,10 +32459,8 @@
     "tier: 3"
    ],
    "name": "Vectis Prime: Silent Running",
-   "support": "unsupported",
-   "unparsed": [
-    "Reduce the chance an enemy will hear gunfire by 100%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle#Survivor's Edge": {
    "kind": "perk",
@@ -34422,11 +34372,8 @@
     "tier: 4"
    ],
    "name": "Sybaris: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +5%.",
-    "Increase Status Chance by +10%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle#Well Rehearsed": {
    "kind": "perk",
@@ -34942,8 +34889,10 @@
     "tier: 3"
    ],
    "name": "Furis: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%"
+   ]
   },
   "/Lotus/Weapons/Tenno/Pistol/AutoPistol#Prelude of Might": {
    "kind": "perk",
@@ -35122,8 +35071,10 @@
     "tier: 3"
    ],
    "name": "Bronco Prime: Practised Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +30%."
+   ]
   },
   "/Lotus/Weapons/Tenno/Pistol/BroncoPrime#Rain of Lead": {
    "kind": "perk",
@@ -35133,10 +35084,8 @@
     "tier: 4"
    ],
    "name": "Bronco Prime: Rain of Lead",
-   "support": "unsupported",
-   "unparsed": [
-    "+2 Base Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/BroncoPrime#Speeding Bullet": {
    "kind": "perk",
@@ -35552,8 +35501,10 @@
     "tier: 3"
    ],
    "name": "Bronco: Practised Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +30%."
+   ]
   },
   "/Lotus/Weapons/Tenno/Pistol/HandShotGun#Rain of Lead": {
    "kind": "perk",
@@ -35563,10 +35514,8 @@
     "tier: 4"
    ],
    "name": "Bronco: Rain of Lead",
-   "support": "unsupported",
-   "unparsed": [
-    "+2 Base Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/HandShotGun#Speeding Bullet": {
    "kind": "perk",
@@ -36411,10 +36360,8 @@
     "tier: 3"
    ],
    "name": "Vasto: Awakened Readiness",
-   "support": "unsupported",
-   "unparsed": [
-    "+20% Magazine Reloaded per second when Holstered."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/RevolverPistol#Commodore's Fortune": {
    "kind": "perk",
@@ -36782,11 +36729,8 @@
     "tier: 4"
    ],
    "name": "Ballistica: Elemental Balance",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Status by +20% per projectile.",
-    "Increase Base Status by +20%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow#Headcracker": {
    "kind": "perk",
@@ -36836,11 +36780,8 @@
     "tier: 4"
    ],
    "name": "Ballistica: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status by +10% per projectile.",
-    "Increase Base Status by +10%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow#Swift Deliverance": {
    "kind": "perk",
@@ -37852,11 +37793,8 @@
     "tier: 4"
    ],
    "name": "Ballistica Prime: Elemental Balance",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Status by +18% per projectile.",
-    "Increase Base Status by +72%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeBallistica/PrimeBallistica#Headcracker": {
    "kind": "perk",
@@ -37906,11 +37844,8 @@
     "tier: 4"
    ],
    "name": "Ballistica Prime: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status by +7% per projectile.",
-    "Increase Base Status by +28%"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeBallistica/PrimeBallistica#Swift Deliverance": {
    "kind": "perk",
@@ -39009,10 +38944,8 @@
     "tier: 3"
    ],
    "name": "Vasto Prime: Awakened Readiness",
-   "support": "unsupported",
-   "unparsed": [
-    "+20% Magazine Reloaded per second when Holstered."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeVasto/PrimeVastoPistol#Commodore's Fortune": {
    "kind": "perk",
@@ -40764,10 +40697,8 @@
     "tier: 3"
    ],
    "name": "Braton Prime: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 1125."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/BratonPrime#Munitions Grit": {
    "kind": "perk",
@@ -41577,10 +41508,8 @@
     "tier: 3"
    ],
    "name": "Braton: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 675."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/Rifle#Munitions Grit": {
    "kind": "perk",
@@ -42082,10 +42011,8 @@
     "tier: 3"
    ],
    "name": "MK1-Braton: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 600."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/StartingRifle#Munitions Grit": {
    "kind": "perk",
@@ -42299,8 +42226,10 @@
     "tier: 3"
    ],
    "name": "Soma: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%."
+   ]
   },
   "/Lotus/Weapons/Tenno/Rifle/TennoAR#Rapid Reinforcement": {
    "kind": "perk",
@@ -42554,10 +42483,8 @@
     "tier: 3"
    ],
    "name": "Vectis: Silent Running",
-   "support": "unsupported",
-   "unparsed": [
-    "Reduce the chance an enemy will hear gunfire by 100%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle#Survivor's Edge": {
    "kind": "perk",
@@ -42722,10 +42649,8 @@
     "tier: 3"
    ],
    "name": "Braton Vandal: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 750."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/VIPRifle#Munitions Grit": {
    "kind": "perk",
@@ -43027,10 +42952,8 @@
     "tier: 4"
    ],
    "name": "Boar: Elemental Balance",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status Chance by +12% per projectile."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Fortress Salvo": {
    "kind": "perk",
@@ -43052,10 +42975,8 @@
     "tier: 3"
    ],
    "name": "Boar: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 195."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Practiced Grip": {
    "kind": "perk",
@@ -43065,8 +42986,10 @@
     "tier: 3"
    ],
    "name": "Boar: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%."
+   ]
   },
   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Ready Retaliation": {
    "kind": "perk",
@@ -43109,10 +43032,8 @@
     "tier: 4"
    ],
    "name": "Boar: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status Chance by +6% per projectile."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar": {
    "kind": "weapon",
@@ -43212,10 +43133,8 @@
     "tier: 4"
    ],
    "name": "Boar Prime: Elemental Balance",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status Chance by +12% per projectile."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Fortress Salvo": {
    "kind": "perk",
@@ -43237,10 +43156,8 @@
     "tier: 3"
    ],
    "name": "Boar Prime: Mercenary Chamber",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Base Ammo Capacity to 195."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Practiced Grip": {
    "kind": "perk",
@@ -43250,8 +43167,10 @@
     "tier: 3"
    ],
    "name": "Boar Prime: Practiced Grip",
-   "support": "full",
-   "unparsed": []
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Accuracy by +50%."
+   ]
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Ready Retaliation": {
    "kind": "perk",
@@ -43294,10 +43213,8 @@
     "tier: 4"
    ],
    "name": "Boar Prime: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Status Chance by +6% per projectile."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun": {
    "kind": "weapon",
@@ -44011,9 +43928,8 @@
     "tier: 2"
    ],
    "name": "Kunai: Swift Conclusion",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +70.",
     "Increase Damage by +200% if enemy has less than half health.",
     "Damage bonus if enemy has less than half health is additive with Hornet Strike in basic Kunai form, and multiplicative in Incarnon form. It is also additive with Galvanized Shot in hover=GunCO is multiplicative in incarnon form. The game logic that checks the proc status of a target is likely the same logic that checks its HP, providing the same bonus.."
    ]
@@ -44306,11 +44222,8 @@
     "tier: 4"
    ],
    "name": "Despair: Critical Parallel",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +18%.",
-    "Increase Critical Damage Multiplier by +0.4x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai#Elemental Balance": {
    "kind": "perk",
@@ -44320,10 +44233,8 @@
     "tier: 4"
    ],
    "name": "Despair: Elemental Balance",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Status Chance by +24%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai#Fatal Affliction": {
    "kind": "perk",
@@ -44334,10 +44245,8 @@
     "tier: 2"
    ],
    "name": "Despair: Fatal Affliction",
-   "support": "partial",
-   "unparsed": [
-    "Increase Damage by +50."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai#Marksman's Focus": {
    "kind": "perk",
@@ -44373,9 +44282,8 @@
     "tier: 2"
    ],
    "name": "Despair: Stalker's Vendetta",
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Damage by +60.",
     "With Dread and Hate equipped: Multishot consumes ammo directly from Capacity and increases Damage by +100%.",
     "With Dread and Hate equipped: +30% Multishot.",
     "Damage bonus is a unique modifier that is multiplicative to other damage buffs."
@@ -44390,11 +44298,8 @@
     "tier: 4"
    ],
    "name": "Despair: Survivor's Edge",
-   "support": "unsupported",
-   "unparsed": [
-    "Increase Critical Chance by +12%.",
-    "Increase Status Chance by +12%."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai#Swift Deliverance": {
    "kind": "perk",
@@ -44933,10 +44838,8 @@
     "tier: 4"
    ],
    "name": "Felarx: Incarnon Catalyst",
-   "support": "unsupported",
-   "unparsed": [
-    "Headshots Build +50% more Incarnon Transmutation charge."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Kinetic Baffle": {
    "kind": "perk",
@@ -45135,10 +45038,8 @@
     "tier: 4"
    ],
    "name": "Phenmor: Incarnon Efficiency",
-   "support": "unsupported",
-   "unparsed": [
-    "Headshots Build +50% more Incarnon Transmutation charge."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Lingering Judgement": {
    "kind": "perk",
@@ -45352,10 +45253,8 @@
     "tier: 3"
    ],
    "name": "Laetum: Awakened Readiness",
-   "support": "unsupported",
-   "unparsed": [
-    "30% Magazine Reloaded per second while Holstered"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Caput Mortuum": {
    "kind": "perk",
@@ -45419,10 +45318,8 @@
     "tier: 4"
    ],
    "name": "Laetum: Incarnon Efficiency",
-   "support": "unsupported",
-   "unparsed": [
-    "Headshots Build +50% more Incarnon Transmutation charge."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Lethal Rearmament": {
    "kind": "perk",
@@ -45655,10 +45552,8 @@
     "tier: 3"
    ],
    "name": "Onos: Extended Volley",
-   "support": "unsupported",
-   "unparsed": [
-    "+10 Base Magazine Capacity"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Hunter's Rearmament": {
    "kind": "perk",
@@ -45700,10 +45595,8 @@
     "tier: 4"
    ],
    "name": "Onos: Incarnon Efficiency",
-   "support": "unsupported",
-   "unparsed": [
-    "Headshots Build +50% more Incarnon Transmutation charge."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Lethal Lance": {
    "kind": "perk",

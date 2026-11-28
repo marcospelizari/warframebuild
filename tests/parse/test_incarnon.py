@@ -66,3 +66,62 @@ def test_melee_range_line() -> None:
         (Stat.RANGE, 0.5, Operation.ADD)
     ]
     assert parse_perk(["+0.5 Range"], [])[0].support == Support.UNSUPPORTED
+
+
+def test_plain_wordings_add_to_the_base() -> None:
+    """Saved Incarnon:771-772 (Commodore's Fortune raises base crit chance), :996-997
+    (Elemental Balance adds base status per projectile), Critical_Hit:235-237 (Critical
+    Parallel's +x joins the base multiplier); Atomos "+24 Damage" on base 29 is x1.83 in
+    game (G115)."""
+    parsed, _ = parse_perk(
+        [
+            "Increase Critical Chance by +19%.",
+            "Increase Status Chance by +20%.",
+            "Increase Critical Damage Multiplier by +0.4x.",
+            "Increase Damage by +24.",
+            "Increase Base Status by +10% per projectile.",
+            "+1 Base Multishot.",
+        ],
+        [],
+    )
+    assert parsed.support == Support.FULL
+    assert [(e.stat, e.value, e.operation) for e in parsed.effects] == [
+        (Stat.CRITICAL_CHANCE, 0.19, Operation.BASE),
+        (Stat.STATUS_CHANCE, 0.2, Operation.BASE),
+        (Stat.CRITICAL_DAMAGE, 0.4, Operation.BASE),
+        (Stat.DAMAGE, 24.0, Operation.BASE),
+        (Stat.STATUS_CHANCE, 0.1, Operation.BASE),
+        (Stat.MULTISHOT, 1.0, Operation.BASE),
+    ]
+
+
+def test_percent_damage_without_base_is_not_base_damage() -> None:
+    parsed, _ = parse_perk(["Increase Damage by +30% if enemy has less than half health."], [])
+    assert not any(e.operation == Operation.BASE for e in parsed.effects)
+    assert parsed.support != Support.FULL
+
+
+def test_incarnon_utility_lines_change_no_damage() -> None:
+    parsed, _ = parse_perk(
+        [
+            "Increase Base Ammo Capacity to 160",
+            "+50% Magazine Reloaded per second when Holstered.",
+            "Headshots Build +50% more Incarnon Transmutation charge.",
+        ],
+        [],
+    )
+    assert (parsed.effects, parsed.unparsed) == ([], [])
+
+
+def test_incarnon_form_line_replaces_the_normal_line_of_that_stat() -> None:
+    """Ballistica Prime Elemental Balance: +18% per projectile (normal form) and +72% for
+    Incarnon Form; the perk acts in form only, so only the +72% counts."""
+    parsed, form = parse_perk(
+        [
+            "Increase Base Status by +18% per projectile.",
+            "Increase Base Status by +72% for Incarnon Form.",
+        ],
+        [],
+    )
+    assert form == "incarnon"
+    assert [(e.stat, e.value) for e in parsed.effects] == [(Stat.STATUS_CHANCE, 0.72)]

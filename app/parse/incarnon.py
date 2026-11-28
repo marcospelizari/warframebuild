@@ -1,7 +1,11 @@
 """Incarnon perk text -> effects and the form it applies to (Q11, R6).
 
-"Increase Base X by N" adds to the weapon's base value (`Operation.BASE`); other lines use
-the mod parser. Notes that state a stacking rule keep the perk partial until reviewed.
+"Increase Base X by N" adds to the weapon's base value (`Operation.BASE`), and so do the
+lines without "Base" (saved Incarnon:771-772 and :996-997: Commodore's Fortune and
+Elemental Balance raise the base chance; Critical_Hit:235-237: Critical Parallel's +x joins
+the base multiplier; Atomos "+24 Damage" on base 29 shows x1.83 in game, G115) except a
+"% Damage" bonus; "+N Base Multishot" too. Other lines use the mod parser. Notes that
+state a stacking rule keep the perk partial until reviewed.
 """
 
 import re
@@ -17,13 +21,17 @@ _BASE_STATS = {
     "damage": Stat.DAMAGE,
     "critical chance": Stat.CRITICAL_CHANCE,
     "critical damage multiplier": Stat.CRITICAL_DAMAGE,
+    "critical multiplier": Stat.CRITICAL_DAMAGE,
     "status chance": Stat.STATUS_CHANCE,
+    "status": Stat.STATUS_CHANCE,
     "magazine capacity": Stat.MAGAZINE_CAPACITY,
     "multishot": Stat.MULTISHOT,
 }
 _BASE = re.compile(
-    r"Increased? Base (?P<stat>[A-Za-z ]+?) by \+?(?P<value>-?\d+(?:\.\d+)?)(?P<unit>%|x)?"
-    r"(?: for (?P<dur>\d+(?:\.\d+)?)(?: seconds|s))?\.?"
+    r"(?:Increased? (?P<base>Base )?(?P<stat>[A-Za-z ]+?) by "
+    r"|(?=\+\d+(?:\.\d+)? Base (?P<plus>Multishot|Magazine Capacity)\b))"
+    r"\+?(?P<value>-?\d+(?:\.\d+)?)(?P<unit>%|x)?(?: Base (?:Multishot|Magazine Capacity))?"
+    r"(?: per projectile)?(?: for (?P<dur>\d+(?:\.\d+)?)(?: seconds|s))?\.?"
     r"(?: Stacks up to (?P<stacks>\d+)x\.?)?",
     re.I,
 )
@@ -45,6 +53,7 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
     """`melee`: a melee weapon's perk: melee-only lines (Range, ...) are read too, and lines
     under a `met_conditions` header count as unconditional."""
     effects: list[Effect] = []
+    in_form: list[Effect] = []  # from "... for Incarnon Form" lines
     unparsed: list[str] = []
     form: Form = "normal" if any(_NORMAL_ONLY.search(n) for n in notes + lines) else "both"
     for raw in lines:
@@ -60,6 +69,8 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
             if not line:
                 continue
         found = _base(line)
+        if found and line != raw:
+            in_form += found
         if found is None:
             p = parse([line], melee=melee)
             effects += p.effects
@@ -69,6 +80,10 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
         else:
             unparsed.append(line)
     unparsed += [n for n in notes if _STACKING_NOTE.search(n)]
+    # A stat also given "for Incarnon Form" takes that line's value: the other line is the
+    # normal form's (Ballistica Elemental Balance: +18% per projectile / +72% in form).
+    stats = {e.stat for e in in_form}
+    effects = [e for e in effects if e in in_form or e.stat not in stats]
     return Parsed(effects=effects, unparsed=unparsed), form
 
 
@@ -81,7 +96,9 @@ def _base(line: str) -> list[Effect] | None:
     m = _BASE.fullmatch(rest.strip())
     if m is None:
         return None
-    stat = _BASE_STATS.get(m["stat"].lower())
+    stat = _BASE_STATS.get((m["stat"] or m["plus"]).lower())
+    if m["stat"] and not m["base"] and stat == Stat.DAMAGE and m["unit"]:
+        return None  # "+N% Damage": a damage bonus, the mod parser's
     if stat is None or trigger is None:
         return []
     value = float(m["value"]) / (100 if m["unit"] == "%" else 1)

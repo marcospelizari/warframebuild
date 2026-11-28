@@ -542,10 +542,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+50% Magazine Reloaded per second when Holstered."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Evolved Autoloader",
@@ -896,10 +894,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+50% Magazine Reloaded per second when Holstered."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Evolved Autoloader",
@@ -1371,12 +1367,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 75.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +75.",
       "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
      ]
     },
@@ -1467,14 +1489,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.14,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +14%.",
-      "Increase Critical Damage Multiplier by +0.2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
@@ -1486,14 +1558,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.09,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.09,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +9%.",
-      "Increase Status Chance by +9%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -1603,12 +1725,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 75.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +75.",
       "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
      ]
     },
@@ -1699,14 +1847,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +10%.",
-      "Increase Critical Damage Multiplier by +0.2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
@@ -1718,14 +1916,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +6%.",
-      "Increase Status Chance by +6%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -1919,10 +2167,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 160"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -3089,12 +3335,38 @@
   "perks": [
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 24.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +24.",
       "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
      ]
     },
@@ -3108,12 +3380,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 24.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +24.",
       "On Shield Break: Increase Damage by +30 for 8s."
      ]
     },
@@ -3150,10 +3448,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase ammo capacity to 560."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mercenary Chamber",
@@ -3183,13 +3479,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Status Chance by +20%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Balance",
@@ -3200,13 +3521,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.19,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +19%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Commodore's Fortune",
@@ -3217,14 +3563,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +10%.",
-      "Increase Status Chance by +10%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -3248,6 +3644,32 @@
    {
     "effects": {
      "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 60.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
       {
        "class_values": {},
        "damage_type": null,
@@ -3277,10 +3699,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Damage by +60."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Carnage Reign",
@@ -3294,6 +3714,32 @@
    {
     "effects": {
      "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
       {
        "class_values": {},
        "damage_type": null,
@@ -3323,10 +3769,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Damage by +50."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fevered Frenzy",
@@ -3387,13 +3831,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +20%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Commodore's Fortune",
@@ -3566,8 +4035,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%"
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -3751,12 +4222,38 @@
   "perks": [
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 80.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +80.",
       "Increase Damage by +200% if enemy has less than half health.",
       "Damage bonus if enemy has less than half health is additive with Hornet Strike in basic Kunai form, and multiplicative in Incarnon form. It is also additive with Galvanized Shot in hover=GunCO is multiplicative in incarnon form. The game logic that checks the proc status of a target is likely the same logic that checks its HP, providing the same bonus.."
      ]
@@ -4536,32 +5033,6 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.11,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 1.1,
        "when": {
         "chance": 1.0,
@@ -4647,32 +5118,6 @@
         "status_type": false
        },
        "stat": "critical_chance",
-       "value": 0.02,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 0.02,
        "when": {
         "chance": 1.0,
@@ -5993,14 +6438,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Status by +20% per projectile.",
-      "Increase Base Status by +20%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Elemental Balance",
@@ -6038,15 +6533,64 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.08,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.08,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status by +8% per projectile.",
-      "Increase Base Status by +8%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Survivor's Edge",
@@ -6783,10 +7327,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 144"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Hitman's Hoard",
@@ -7189,14 +7731,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +5%.",
-      "Increase Status Chance by +10%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -7964,8 +8556,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%."
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -8323,32 +8917,6 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.113,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 1.36,
        "when": {
         "chance": 1.0,
@@ -8434,32 +9002,6 @@
         "status_type": false
        },
        "stat": "critical_chance",
-       "value": 0.04,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 0.04,
        "when": {
         "chance": 1.0,
@@ -8752,14 +9294,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +5%.",
-      "Increase Status Chance by +10%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -8935,10 +9527,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Reduce the chance an enemy will hear gunfire by 100%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Silent Running",
@@ -9317,14 +9907,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +5%.",
-      "Increase Status Chance by +10%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -9748,8 +10388,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%"
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -10040,8 +10682,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +30%."
+     ]
     },
     "form": "both",
     "name": "Practised Grip",
@@ -10153,13 +10797,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 2.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+2 Base Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Rain of Lead",
@@ -10577,8 +11246,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +30%."
+     ]
     },
     "form": "both",
     "name": "Practised Grip",
@@ -10690,13 +11361,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 2.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+2 Base Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Rain of Lead",
@@ -12285,10 +12981,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+20% Magazine Reloaded per second when Holstered."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Awakened Readiness",
@@ -12654,14 +13348,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Status by +20% per projectile.",
-      "Increase Base Status by +20%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Elemental Balance",
@@ -12699,15 +13443,64 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status by +10% per projectile.",
-      "Increase Base Status by +10%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Survivor's Edge",
@@ -13372,14 +14165,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.72,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Status by +18% per projectile.",
-      "Increase Base Status by +72%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Elemental Balance",
@@ -13417,15 +14234,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.28,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status by +7% per projectile.",
-      "Increase Base Status by +28%"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Survivor's Edge",
@@ -14366,10 +15206,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+20% Magazine Reloaded per second when Holstered."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Awakened Readiness",
@@ -15411,10 +16249,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 1125."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -16678,10 +17514,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 675."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -17331,10 +18165,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 600."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -17658,8 +18490,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%."
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -17980,10 +18814,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Reduce the chance an enemy will hear gunfire by 100%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Silent Running",
@@ -18262,10 +19094,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 750."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -18592,10 +19422,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 195."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mercenary Chamber",
@@ -18609,8 +19437,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%."
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -18651,10 +19481,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status Chance by +12% per projectile."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Elemental Balance",
@@ -18791,10 +19619,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status Chance by +6% per projectile."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Survivor's Edge",
@@ -18930,10 +19756,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 195."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mercenary Chamber",
@@ -18947,8 +19771,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%."
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -18989,10 +19815,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status Chance by +12% per projectile."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Elemental Balance",
@@ -19129,10 +19953,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Status Chance by +6% per projectile."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "incarnon",
     "name": "Survivor's Edge",
@@ -19346,32 +20168,6 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.11,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 1.32,
        "when": {
         "chance": 1.0,
@@ -19457,32 +20253,6 @@
         "status_type": false
        },
        "stat": "critical_chance",
-       "value": 0.04,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 0.04,
        "when": {
         "chance": 1.0,
@@ -19738,32 +20508,6 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.1,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 1.0,
        "when": {
         "chance": 1.0,
@@ -19875,32 +20619,6 @@
         "status_type": false
        },
        "stat": "status_chance",
-       "value": 0.048,
-       "when": {
-        "chance": 1.0,
-        "duration_s": null,
-        "single_target": true,
-        "target_cold_stacks": null,
-        "trigger": "always",
-        "trigger_damage_type": null,
-        "while_aiming": false
-       }
-      },
-      {
-       "class_values": {},
-       "damage_type": null,
-       "faction": null,
-       "fire_rate_boost": null,
-       "operation": "base",
-       "per": {
-        "cap": null,
-        "combo": false,
-        "decimals": null,
-        "max_stacks": 1,
-        "status_chance": null,
-        "status_type": false
-       },
-       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
@@ -19940,12 +20658,38 @@
   "perks": [
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 70.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +70.",
       "Increase Damage by +200% if enemy has less than half health.",
       "Damage bonus if enemy has less than half health is additive with Hornet Strike in basic Kunai form, and multiplicative in Incarnon form. It is also additive with Galvanized Shot in hover=GunCO is multiplicative in incarnon form. The game logic that checks the proc status of a target is likely the same logic that checks its HP, providing the same bonus.."
      ]
@@ -20283,6 +21027,32 @@
        "damage_type": null,
        "faction": null,
        "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
        "operation": "stacking_multiply",
        "per": {
         "cap": null,
@@ -20307,10 +21077,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Damage by +50."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fatal Affliction",
@@ -20322,12 +21090,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 60.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +60.",
       "With Dread and Hate equipped: Multishot consumes ammo directly from Capacity and increases Damage by +100%.",
       "With Dread and Hate equipped: +30% Multishot.",
       "Damage bonus is a unique modifier that is multiplicative to other damage buffs."
@@ -20418,13 +21212,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.24,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Status Chance by +24%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Balance",
@@ -20435,14 +21254,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.12,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.12,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +12%.",
-      "Increase Status Chance by +12%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -20454,14 +21323,64 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.18,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.4,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +18%.",
-      "Increase Critical Damage Multiplier by +0.4x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
@@ -20667,10 +21586,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Catalyst",
@@ -21045,10 +21962,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Efficiency",
@@ -21319,10 +22234,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "30% Magazine Reloaded per second while Holstered"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Awakened Readiness",
@@ -21398,10 +22311,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Efficiency",
@@ -21674,13 +22585,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 10.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+10 Base Magazine Capacity"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Extended Volley",
@@ -21773,10 +22709,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Efficiency",
