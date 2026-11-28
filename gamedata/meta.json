@@ -19,14 +19,14 @@
   "mods_full": 323,
   "mods_partial": 37,
   "mods_unsupported": 113,
-  "perks_full": 395,
-  "perks_partial": 86,
+  "perks_full": 426,
+  "perks_partial": 55,
   "perks_unsupported": 87,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "09334910138ad7b6",
+ "dataset_hash": "2f7b9e63834dad35",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-20",
  "game_update": "Update 44.0",
- "schema_version": 35,
+ "schema_version": 36,
  "sources": [
   {
    "path": "de/ExportManifest.json",

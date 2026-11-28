@@ -61,6 +61,11 @@ def single_target_kept(e: Effect) -> bool:
     return e.when.single_target
 
 
+def frame_kept(e: Effect) -> bool:
+    """The effect needs no Warframe state: counted outside the frame build (G118)."""
+    return e.when.frame is None
+
+
 def steady_stacks(
     triggers_per_s: float, duration_s: float | None, max_stacks: int, chance: float = 1.0
 ) -> float:

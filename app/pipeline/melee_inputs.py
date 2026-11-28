@@ -19,6 +19,7 @@ NOT_READ = frozenset(
         "joins",
         "weapons",
         "incarnon",  # gun Incarnon data (melee evolutions are in melee.json)
+        "frame",  # gun Incarnon view switch (G118)
         "archon_shards",
         "auras",
         "reference_head",

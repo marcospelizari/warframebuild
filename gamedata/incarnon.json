@@ -29,6 +29,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -74,6 +75,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -156,6 +158,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -199,6 +202,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -241,6 +245,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -267,6 +272,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -310,6 +316,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -363,6 +370,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -389,6 +397,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 5.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_kill",
@@ -432,6 +441,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -458,6 +468,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 5.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -516,6 +527,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -574,6 +586,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -600,6 +613,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -662,6 +676,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -715,6 +730,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -741,6 +757,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 5.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_kill",
@@ -784,6 +801,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -810,6 +828,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 5.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -868,6 +887,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -926,6 +946,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -952,6 +973,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1014,6 +1036,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1067,6 +1090,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1113,6 +1137,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.8,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Armor Over 450",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1123,10 +1175,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Armor Over 450: +80% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fortress Salvo",
@@ -1158,6 +1208,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1230,6 +1281,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1272,6 +1324,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1342,6 +1395,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1352,10 +1433,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Damage by +50."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -1387,6 +1466,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max Over 700",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1397,10 +1504,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Paladin Virtue",
@@ -1448,6 +1553,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1509,6 +1615,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1535,6 +1642,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1578,6 +1686,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1604,6 +1713,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1647,6 +1757,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1700,6 +1811,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1710,10 +1849,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Damage by +50."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -1745,6 +1882,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max Over 700",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1755,10 +1920,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Paladin Virtue",
@@ -1806,6 +1969,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1867,6 +2031,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1893,6 +2058,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1936,6 +2102,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1962,6 +2129,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2005,6 +2173,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2059,6 +2228,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.7,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2069,10 +2266,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +70% Fire Rate."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Swift Sawblades",
@@ -2104,6 +2299,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2167,6 +2363,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -2250,6 +2447,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2292,6 +2490,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2318,6 +2517,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2373,6 +2573,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2419,6 +2620,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2465,6 +2667,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -2507,6 +2710,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2564,6 +2768,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2590,6 +2795,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2633,6 +2839,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2675,6 +2882,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2729,6 +2937,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2775,6 +2984,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2821,6 +3031,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -2863,6 +3074,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2920,6 +3132,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2946,6 +3159,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2989,6 +3203,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3031,6 +3246,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3085,6 +3301,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3111,6 +3328,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -3162,6 +3380,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "blast_radius",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max above 700",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3174,7 +3420,6 @@
      "requires_trigger": null,
      "support": "partial",
      "unparsed": [
-      "With Energy Max above 700: +50% Blast Radius",
       "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
      ]
     },
@@ -3212,6 +3457,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3270,6 +3516,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -3312,6 +3559,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3338,6 +3586,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3381,6 +3630,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3407,6 +3657,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3480,6 +3731,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max over 700",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3490,10 +3769,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Paladin Virtue",
@@ -3525,6 +3802,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3606,6 +3884,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -3649,6 +3928,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3691,6 +3971,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3733,6 +4014,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3759,6 +4041,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3813,6 +4096,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3839,6 +4123,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3883,6 +4168,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3909,6 +4195,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_ability_cast",
@@ -3953,6 +4240,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -4026,6 +4314,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4068,6 +4357,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -4137,6 +4427,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4147,10 +4465,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +30."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -4182,6 +4498,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4244,6 +4561,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4304,6 +4622,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 2.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -4364,6 +4683,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4417,6 +4737,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4464,6 +4785,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4474,10 +4823,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +100% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Sage's Resolve",
@@ -4524,6 +4871,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4566,6 +4914,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4609,6 +4958,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4635,6 +4985,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4680,6 +5031,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 0.5,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -4723,6 +5075,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4749,6 +5102,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4804,6 +5158,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.8,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4814,10 +5196,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Deadly Pace",
@@ -4852,6 +5232,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 40.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -4862,10 +5270,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +40."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Guardian's Might",
@@ -4967,6 +5373,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5009,6 +5416,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_hit",
@@ -5064,6 +5472,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5108,6 +5517,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5134,6 +5544,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -5183,6 +5594,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5261,6 +5673,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5304,6 +5717,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5346,6 +5760,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5372,6 +5787,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5427,6 +5843,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5472,6 +5889,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5532,6 +5950,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5574,6 +5993,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5616,6 +6036,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5658,6 +6079,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5684,6 +6106,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5727,6 +6150,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5781,6 +6205,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.25,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability Active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5791,10 +6243,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability Active: +25% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Sage's Resolve",
@@ -5826,6 +6276,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5904,6 +6355,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5946,6 +6398,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -5972,6 +6425,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6015,6 +6469,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6041,6 +6496,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6084,6 +6540,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6138,6 +6595,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.25,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability Active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6148,10 +6633,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability Active: +25% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Sage's Resolve",
@@ -6183,6 +6666,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6261,6 +6745,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6303,6 +6788,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6329,6 +6815,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6372,6 +6859,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6398,6 +6886,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6441,6 +6930,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6494,6 +6984,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6520,6 +7011,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -6564,6 +7056,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6609,6 +7102,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6682,6 +7176,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6708,6 +7203,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6751,6 +7247,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6777,6 +7274,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6803,6 +7301,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6847,6 +7346,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6873,6 +7373,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6927,6 +7428,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.8,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6937,10 +7466,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Deadly Pace",
@@ -6975,6 +7502,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 52.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -6985,10 +7540,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +52."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Guardian's Might",
@@ -7090,6 +7643,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7132,6 +7686,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_hit",
@@ -7186,6 +7741,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.8,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7196,10 +7779,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Deadly Pace",
@@ -7234,6 +7815,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 74.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7244,10 +7853,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +74."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Guardian's Might",
@@ -7349,6 +7956,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7391,6 +7999,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_hit",
@@ -7445,6 +8054,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7491,6 +8101,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7584,6 +8195,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7610,6 +8222,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7653,6 +8266,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7695,6 +8309,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7748,6 +8363,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7774,6 +8390,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_weak_point_hit",
@@ -7817,6 +8434,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7843,6 +8461,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -7889,6 +8508,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -7931,6 +8551,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -8025,6 +8646,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8051,6 +8673,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8105,6 +8728,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8150,6 +8774,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8210,6 +8835,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8252,6 +8878,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8294,6 +8921,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8336,6 +8964,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8362,6 +8991,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8405,6 +9035,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8461,6 +9092,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8508,6 +9140,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8551,6 +9184,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8593,6 +9227,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -8671,6 +9306,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8713,6 +9349,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8766,6 +9403,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8810,6 +9448,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8889,6 +9528,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -8931,6 +9571,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -8976,6 +9617,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9018,6 +9660,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9072,6 +9715,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9116,6 +9760,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9142,6 +9787,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -9191,6 +9837,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9269,6 +9916,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9312,6 +9960,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9354,6 +10003,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9380,6 +10030,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9435,6 +10086,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9461,6 +10113,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_weak_point_hit",
@@ -9504,6 +10157,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9530,6 +10184,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -9576,6 +10231,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9618,6 +10274,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -9712,6 +10369,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9738,6 +10396,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9795,6 +10454,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9838,6 +10498,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9885,6 +10546,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -9957,6 +10619,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10000,6 +10663,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10026,6 +10690,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10098,6 +10763,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10124,6 +10790,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_weak_point_hit",
@@ -10167,6 +10834,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10193,6 +10861,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -10239,6 +10908,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10281,6 +10951,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -10375,6 +11046,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10401,6 +11073,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10456,6 +11129,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10482,6 +11156,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 8.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -10526,6 +11201,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.3,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10536,10 +11239,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Swift Punishment",
@@ -10588,6 +11289,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10664,6 +11366,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10707,6 +11410,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10763,6 +11467,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10773,10 +11505,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +30."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -10808,6 +11538,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10870,6 +11601,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -10930,6 +11662,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 2.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -10990,6 +11723,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11043,6 +11777,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11087,6 +11822,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11164,6 +11900,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11223,6 +11960,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11265,6 +12003,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11318,6 +12057,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11404,6 +12144,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11446,6 +12187,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11488,6 +12230,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11530,6 +12273,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11607,6 +12351,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11651,6 +12396,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11728,6 +12474,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11787,6 +12534,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11829,6 +12577,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11882,6 +12631,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11927,6 +12677,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -11937,10 +12715,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +60% Ammo Efficiency."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Trusty Sidearm",
@@ -11987,6 +12763,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12029,6 +12806,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -12088,6 +12866,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12130,6 +12909,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12156,6 +12936,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12210,6 +12991,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 34.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12220,10 +13029,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +34."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -12255,6 +13062,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12281,6 +13089,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -12378,6 +13187,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12404,6 +13214,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12447,6 +13258,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12473,6 +13285,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12517,6 +13330,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12570,6 +13384,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 40.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12580,10 +13422,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +40."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -12615,6 +13455,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12641,6 +13482,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -12738,6 +13580,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12764,6 +13607,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12807,6 +13651,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12833,6 +13678,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12877,6 +13723,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12930,6 +13777,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 40.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -12940,10 +13815,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +40."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -12975,6 +13848,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13001,6 +13875,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -13098,6 +13973,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13124,6 +14000,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13167,6 +14044,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13193,6 +14071,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13237,6 +14116,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13290,6 +14170,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13316,6 +14197,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13342,6 +14224,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13388,6 +14271,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13414,6 +14298,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13440,6 +14325,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13485,6 +14371,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13559,6 +14446,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13601,6 +14489,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13627,6 +14516,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13671,6 +14561,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 2.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -13725,6 +14616,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13751,6 +14643,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -13795,6 +14688,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13840,6 +14734,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13913,6 +14808,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13939,6 +14835,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -13982,6 +14879,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14008,6 +14906,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14034,6 +14933,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14078,6 +14978,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14104,6 +15005,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14159,6 +15061,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14185,6 +15088,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -14231,6 +15135,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14257,6 +15162,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -14301,6 +15207,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14344,6 +15251,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14402,6 +15310,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14428,6 +15337,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14471,6 +15381,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14513,6 +15424,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14566,6 +15478,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14592,6 +15505,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -14636,6 +15550,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14681,6 +15596,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14754,6 +15670,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14797,6 +15714,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14823,6 +15741,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14867,6 +15786,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14893,6 +15813,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14947,6 +15868,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -14992,6 +15914,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15002,10 +15952,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +60% Ammo Efficiency."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Trusty Sidearm",
@@ -15052,6 +16000,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15094,6 +16043,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -15153,6 +16103,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15195,6 +16146,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15221,6 +16173,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15275,6 +16228,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15361,6 +16315,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15403,6 +16358,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15445,6 +16401,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15487,6 +16444,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15564,6 +16522,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15590,6 +16549,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15616,6 +16576,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15662,6 +16623,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15688,6 +16650,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15714,6 +16677,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15759,6 +16723,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15833,6 +16798,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15875,6 +16841,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15901,6 +16868,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -15945,6 +16913,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 2.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -16000,6 +16969,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16026,6 +16996,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -16072,6 +17043,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16098,6 +17070,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -16142,6 +17115,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16185,6 +17159,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16243,6 +17218,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16269,6 +17245,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16312,6 +17289,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16354,6 +17332,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16407,6 +17386,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16452,6 +17432,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16512,6 +17493,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16554,6 +17536,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16596,6 +17579,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16638,6 +17622,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16664,6 +17649,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16707,6 +17693,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16761,6 +17748,61 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 38.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16771,11 +17813,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: Increase Base Damage by +38.",
-      "With Channeled Ability active: +50% Ammo Efficiency"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Daring Reverie",
@@ -16808,6 +17847,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16834,6 +17874,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16935,6 +17976,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -16961,6 +18003,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17023,6 +18066,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17049,6 +18093,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17106,6 +18151,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17153,6 +18199,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17196,6 +18243,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17238,6 +18286,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -17316,6 +18365,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17358,6 +18408,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17412,6 +18463,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17458,6 +18510,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17504,6 +18557,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -17546,6 +18600,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17603,6 +18658,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17629,6 +18685,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17672,6 +18729,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17714,6 +18772,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17768,6 +18827,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17794,6 +18854,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 8.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -17838,6 +18899,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.3,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17848,10 +18937,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Swift Punishment",
@@ -17900,6 +18987,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -17976,6 +19064,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18019,6 +19108,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18076,6 +19166,61 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18086,11 +19231,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: Increase Base Damage by +30.",
-      "With Channeled Ability active: +50% Ammo Efficiency"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Daring Reverie",
@@ -18123,6 +19265,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18149,6 +19292,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18250,6 +19394,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18276,6 +19421,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18338,6 +19484,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18364,6 +19511,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18419,6 +19567,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18445,6 +19594,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 8.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -18489,6 +19639,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.3,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18499,10 +19677,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Swift Punishment",
@@ -18551,6 +19727,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18627,6 +19804,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18670,6 +19848,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18727,6 +19906,61 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 22.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18737,11 +19971,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: Increase Base Damage by +22.",
-      "With Channeled Ability active: +50% Ammo Efficiency"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Daring Reverie",
@@ -18774,6 +20005,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18800,6 +20032,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18901,6 +20134,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18927,6 +20161,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -18989,6 +20224,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19015,6 +20251,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19069,6 +20306,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19113,6 +20351,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19192,6 +20431,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19234,6 +20474,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -19279,6 +20520,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19321,6 +20563,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19377,6 +20620,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19420,6 +20664,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19467,6 +20712,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19539,6 +20785,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19582,6 +20829,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19608,6 +20856,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19681,6 +20930,61 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 34.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19691,11 +20995,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: Increase Base Damage by +34.",
-      "With Channeled Ability active: +50% Ammo Efficiency"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Daring Reverie",
@@ -19728,6 +21029,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19754,6 +21056,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19855,6 +21158,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19881,6 +21185,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19943,6 +21248,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -19969,6 +21275,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20023,6 +21330,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20049,6 +21357,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -20094,6 +21403,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20137,6 +21447,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -20213,6 +21524,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20256,6 +21568,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20282,6 +21595,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20325,6 +21639,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20351,6 +21666,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20406,6 +21722,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20432,6 +21749,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -20477,6 +21795,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20520,6 +21839,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_reload",
@@ -20596,6 +21916,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20639,6 +21960,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20665,6 +21987,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20708,6 +22031,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20734,6 +22058,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20790,6 +22115,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20834,6 +22160,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20860,6 +22187,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -20909,6 +22237,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -20987,6 +22316,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21030,6 +22360,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21072,6 +22403,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21098,6 +22430,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21154,6 +22487,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21198,6 +22532,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21224,6 +22559,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -21273,6 +22609,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21351,6 +22688,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21394,6 +22732,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21436,6 +22775,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21462,6 +22802,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21517,6 +22858,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21564,6 +22906,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21574,10 +22944,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +100% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Sage's Resolve",
@@ -21624,6 +22992,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21666,6 +23035,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21709,6 +23079,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21735,6 +23106,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21780,6 +23152,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 0.5,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_fire",
@@ -21823,6 +23196,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21849,6 +23223,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21905,6 +23280,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21931,6 +23307,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -21974,6 +23351,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22054,6 +23432,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22096,6 +23475,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22138,6 +23518,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22164,6 +23545,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22207,6 +23589,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22233,6 +23616,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22396,6 +23780,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22422,6 +23807,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22484,6 +23870,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22510,6 +23897,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22637,6 +24025,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22694,6 +24083,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22773,6 +24163,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22799,6 +24190,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22860,6 +24252,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22886,6 +24279,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -22969,6 +24363,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 8.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -23039,6 +24434,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23149,6 +24545,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23209,6 +24606,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23235,6 +24633,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23279,6 +24678,7 @@
        "when": {
         "chance": 0.5,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_noncrit",
@@ -23341,6 +24741,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 10.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_noncrit_no_status",
@@ -23412,6 +24813,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23469,6 +24871,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23512,6 +24915,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23607,6 +25011,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23633,6 +25038,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -23677,6 +25083,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_weak_point_hit",

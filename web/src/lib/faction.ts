@@ -8,3 +8,6 @@ export function factionSlug(name: string): string {
 
 /** URL segment of the Single-target build (G100): /w/<slug>/single-target. */
 export const SINGLE_TARGET = "single-target";
+
+/** URL segment of the frame build (G118): /w/<slug>/frame. */
+export const FRAME = "frame";

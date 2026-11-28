@@ -145,7 +145,7 @@ def _capped(stored: Stored) -> int:
     return sum(
         b.budget_capped
         for v in stored.variants
-        for b in (v.max, v.recommended, *v.factions.values(), v.primer, v.single_target)
+        for b in (v.max, v.recommended, *v.factions.values(), v.primer, v.single_target, v.frame)
         if b is not None
     )
 

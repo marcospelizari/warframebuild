@@ -12606,6 +12606,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -14399,6 +14400,7 @@
     "zoom.effects[0].value: 1.0",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -14418,6 +14420,7 @@
     "zoom.effects[1].value: 1.0",
     "zoom.effects[1].when.chance: 1.0",
     "zoom.effects[1].when.duration_s: -",
+    "zoom.effects[1].when.frame: -",
     "zoom.effects[1].when.single_target: True",
     "zoom.effects[1].when.target_cold_stacks: -",
     "zoom.effects[1].when.trigger: always",
@@ -14437,6 +14440,7 @@
     "zoom.effects[2].value: 1.0",
     "zoom.effects[2].when.chance: 1.0",
     "zoom.effects[2].when.duration_s: -",
+    "zoom.effects[2].when.frame: -",
     "zoom.effects[2].when.single_target: True",
     "zoom.effects[2].when.target_cold_stacks: -",
     "zoom.effects[2].when.trigger: always",
@@ -14456,6 +14460,7 @@
     "zoom.effects[3].value: -0.75",
     "zoom.effects[3].when.chance: 1.0",
     "zoom.effects[3].when.duration_s: -",
+    "zoom.effects[3].when.frame: -",
     "zoom.effects[3].when.single_target: True",
     "zoom.effects[3].when.target_cold_stacks: -",
     "zoom.effects[3].when.trigger: always",
@@ -15447,10 +15452,8 @@
     "tier: 2"
    ],
    "name": "Cestra: Fortress Salvo",
-   "support": "partial",
-   "unparsed": [
-    "With Armor Over 450: +80% Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun#Rapid Reinforcement": {
    "kind": "perk",
@@ -16077,10 +16080,8 @@
     "tier: 2"
    ],
    "name": "Angstrum: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Damage by +50."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Hitman's Hoard": {
    "kind": "perk",
@@ -16105,10 +16106,8 @@
     "tier: 2"
    ],
    "name": "Angstrum: Paladin Virtue",
-   "support": "partial",
-   "unparsed": [
-    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Rapid Reinforcement": {
    "kind": "perk",
@@ -16269,10 +16268,8 @@
     "tier: 2"
    ],
    "name": "Prisma Angstrum: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Damage by +50."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Hitman's Hoard": {
    "kind": "perk",
@@ -16297,10 +16294,8 @@
     "tier: 2"
    ],
    "name": "Prisma Angstrum: Paladin Virtue",
-   "support": "partial",
-   "unparsed": [
-    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Rapid Reinforcement": {
    "kind": "perk",
@@ -18912,10 +18907,8 @@
     "tier: 2"
    ],
    "name": "Miter: Swift Sawblades",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: +70% Fire Rate."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle": {
    "kind": "weapon",
@@ -18988,6 +18981,7 @@
     "zoom.effects[0].value: 0.7",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -19071,6 +19065,7 @@
     "zoom.effects[0].value: 0.7",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -20549,7 +20544,6 @@
    "name": "Stug: Overcharge Blast",
    "support": "partial",
    "unparsed": [
-    "With Energy Max above 700: +50% Blast Radius",
     "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
    ]
   },
@@ -21459,10 +21453,8 @@
     "tier: 2"
    ],
    "name": "Atomos: Paladin Virtue",
-   "support": "partial",
-   "unparsed": [
-    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Resonant Restore": {
    "kind": "perk",
@@ -22105,6 +22097,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -22805,6 +22798,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -24181,10 +24175,8 @@
     "tier: 2"
    ],
    "name": "MK1-Furis: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +30."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Furis#Headcracker": {
    "kind": "perk",
@@ -24373,10 +24365,8 @@
     "tier: 2"
    ],
    "name": "MK1-Kunai: Sage's Resolve",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: +100% Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Kunai#Survivor's Edge": {
    "kind": "perk",
@@ -24550,10 +24540,8 @@
     "tier: 2"
    ],
    "name": "MK1-Paris: Deadly Pace",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Paris#Elemental Balance": {
    "kind": "perk",
@@ -24575,10 +24563,8 @@
     "tier: 2"
    ],
    "name": "MK1-Paris: Guardian's Might",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +40."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Paris#Markman's Focus": {
    "kind": "perk",
@@ -25581,10 +25567,8 @@
     "tier: 2"
    ],
    "name": "Gammacor: Sage's Resolve",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability Active: +25% Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray#Survivor's Edge": {
    "kind": "perk",
@@ -25771,10 +25755,8 @@
     "tier: 2"
    ],
    "name": "Synoid Gammacor: Sage's Resolve",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability Active: +25% Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor#Survivor's Edge": {
    "kind": "perk",
@@ -27583,10 +27565,8 @@
     "tier: 2"
    ],
    "name": "Paris: Deadly Pace",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Bows/HuntingBow#Elemental Balance": {
    "kind": "perk",
@@ -27608,10 +27588,8 @@
     "tier: 2"
    ],
    "name": "Paris: Guardian's Might",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +52."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Bows/HuntingBow#Markman's Focus": {
    "kind": "perk",
@@ -28157,10 +28135,8 @@
     "tier: 2"
    ],
    "name": "Paris Prime: Deadly Pace",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Elemental Balance": {
    "kind": "perk",
@@ -28182,10 +28158,8 @@
     "tier: 2"
    ],
    "name": "Paris Prime: Guardian's Might",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +74."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Markman's Focus": {
    "kind": "perk",
@@ -29027,6 +29001,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -30893,6 +30868,7 @@
     "zoom.effects[0].value: 0.4",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -32334,6 +32310,7 @@
     "zoom.effects[0].value: 0.6",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -32783,6 +32760,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -33783,6 +33761,7 @@
     "zoom.effects[0].value: 0.4",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -34672,10 +34651,8 @@
     "tier: 2"
    ],
    "name": "Latron Wraith: Swift Punishment",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataAugment": {
    "kind": "mod",
@@ -34833,10 +34810,8 @@
     "tier: 2"
    ],
    "name": "Furis: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +30."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/AutoPistol#Headcracker": {
    "kind": "perk",
@@ -35675,10 +35650,8 @@
     "tier: 2"
    ],
    "name": "Lex: Trusty Sidearm",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: +60% Ammo Efficiency."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/LatoPrime": {
    "kind": "weapon",
@@ -35804,10 +35777,8 @@
     "tier: 2"
    ],
    "name": "Lato Prime: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +34."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/LatoPrime#Marksman's Gain": {
    "kind": "perk",
@@ -35985,10 +35956,8 @@
     "tier: 2"
    ],
    "name": "Lato Vandal: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +40."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/LatoVandal#Marksman's Gain": {
    "kind": "perk",
@@ -36166,10 +36135,8 @@
     "tier: 2"
    ],
    "name": "Lato: Haven Foray",
-   "support": "partial",
-   "unparsed": [
-    "With Overshields: Increase Base Damage by +40."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/Pistol#Marksman's Gain": {
    "kind": "perk",
@@ -38351,10 +38318,8 @@
     "tier: 2"
    ],
    "name": "Lex Prime: Trusty Sidearm",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: +60% Ammo Efficiency."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeMagnus/PrimeMagnusWeapon": {
    "kind": "weapon",
@@ -40621,11 +40586,8 @@
     "tier: 2"
    ],
    "name": "Braton Prime: Daring Reverie",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: Increase Base Damage by +38.",
-    "With Channeled Ability active: +50% Ammo Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/BratonPrime#Gunsmoke Pick Up": {
    "kind": "perk",
@@ -41304,10 +41266,8 @@
     "tier: 2"
    ],
    "name": "Latron Prime: Swift Punishment",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/Rifle": {
    "kind": "weapon",
@@ -41428,11 +41388,8 @@
     "tier: 2"
    ],
    "name": "Braton: Daring Reverie",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: Increase Base Damage by +30.",
-    "With Channeled Ability active: +50% Ammo Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/Rifle#Gunsmoke Pick Up": {
    "kind": "perk",
@@ -41722,10 +41679,8 @@
     "tier: 2"
    ],
    "name": "Latron: Swift Punishment",
-   "support": "partial",
-   "unparsed": [
-    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/SniperRifle": {
    "kind": "weapon",
@@ -41798,6 +41753,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -41931,11 +41887,8 @@
     "tier: 2"
    ],
    "name": "MK1-Braton: Daring Reverie",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: Increase Base Damage by +22.",
-    "With Channeled Ability active: +50% Ammo Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/StartingRifle#Gunsmoke Pick Up": {
    "kind": "perk",
@@ -42335,6 +42288,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -42567,11 +42521,8 @@
     "tier: 2"
    ],
    "name": "Braton Vandal: Daring Reverie",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: Increase Base Damage by +34.",
-    "With Channeled Ability active: +50% Ammo Efficiency"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/VIPRifle#Gunsmoke Pick Up": {
    "kind": "perk",
@@ -42729,6 +42680,7 @@
     "zoom.effects[0].value: 0.5",
     "zoom.effects[0].when.chance: 1.0",
     "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.frame: -",
     "zoom.effects[0].when.single_target: True",
     "zoom.effects[0].when.target_cold_stacks: -",
     "zoom.effects[0].when.trigger: always",
@@ -43834,10 +43786,8 @@
     "tier: 2"
    ],
    "name": "Kunai: Sage's Resolve",
-   "support": "partial",
-   "unparsed": [
-    "With Channeled Ability active: +100% Multishot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai#Survivor's Edge": {
    "kind": "perk",

@@ -1,3 +1,5 @@
+import pytest
+
 from app.domain.effects import Operation, Stat, Support, Trigger
 from app.parse.incarnon import met_conditions, parse_perk
 
@@ -142,3 +144,68 @@ def test_reload_from_empty_and_firing_headers() -> None:
         (Trigger.ON_RELOAD, 2),
         (Trigger.ON_FIRE, 10),
     ]
+
+
+@pytest.mark.parametrize(
+    ("line", "cond", "stat", "value"),
+    [
+        ("With Overshields: Increase Base Damage by +40.", "Overshields", Stat.DAMAGE, 40.0),
+        ("With Overshields: Increase Damage by +50.", "Overshields", Stat.DAMAGE, 50.0),
+        (
+            "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+            "Energy Max Over 700",
+            Stat.CRITICAL_DAMAGE,
+            0.5,
+        ),
+        (
+            "With Channeled Ability active: +70% Fire Rate.",
+            "Channeled Ability active",
+            Stat.FIRE_RATE,
+            0.7,
+        ),
+        (
+            "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+            "Sprint Speed 1.2 or Higher",
+            Stat.FIRE_RATE,
+            0.8,
+        ),
+        ("With Armor Over 450: +80% Multishot.", "Armor Over 450", Stat.MULTISHOT, 0.8),
+    ],
+)
+def test_frame_state_lines_parse_marked_with_their_condition(
+    line: str, cond: str, stat: Stat, value: float
+) -> None:
+    """G118: Warframe-state lines give effects marked `when.frame`, otherwise as unmarked."""
+    parsed, _ = parse_perk([line], [])
+    assert parsed.support == Support.FULL
+    [e] = parsed.effects
+    assert (e.stat, e.value, e.when.frame, e.when.trigger) == (stat, value, cond, Trigger.ALWAYS)
+
+
+def test_frame_line_with_two_stats_marks_both() -> None:
+    parsed, _ = parse_perk(
+        ["With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency"], []
+    )
+    assert [(e.stat, e.when.frame) for e in parsed.effects] == [
+        (Stat.DAMAGE, "Channeled Ability active"),
+        (Stat.AMMO_EFFICIENCY, "Channeled Ability active"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "On Shield Break: +50% Fire Rate.",  # target state, not the Warframe's
+        "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x.",
+        "With Channeled Ability Active: +3 Punch Through, +40% Accuracy.",
+    ],
+)
+def test_other_conditions_and_unmodelled_frame_lines_stay_unparsed(line: str) -> None:
+    parsed, _ = parse_perk([line], [])
+    assert parsed.effects == [] and parsed.unparsed == [line]
+
+
+def test_melee_perks_get_no_frame_marker() -> None:
+    """Melee keeps its own met conditions (G99 Q6); frame lines there stay as before."""
+    parsed, _ = parse_perk(["With Armor over 450: +80% Finisher Damage."], [], melee=True)
+    assert all(e.when.frame is None for e in parsed.effects)

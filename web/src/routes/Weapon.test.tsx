@@ -328,3 +328,44 @@ test("an edit from the Single-target tab is scored as Single-target", async () =
   const [call] = fetch.mock.calls.filter(([url]) => url === "/api/calc");
   expect(JSON.parse(String(call![1]!.body)).single_target).toBe(true);
 });
+
+const withFrame = (same: boolean) => ({
+  ...builds,
+  variants: builds.variants.map((v) => ({
+    ...v,
+    frame: { ...v.recommended, score: 0.5, build: singleBuild },
+    frame_same: same,
+    frame_needs: ["Overshields"],
+  })),
+});
+
+test("the frame tab shows its build and the condition it needs (G118)", async () => {
+  const { router } = renderAt("/w/soma-prime", serving(withFrame(false)));
+  const tabs = await screen.findByRole("navigation", { name: "Build type" });
+  fireEvent.click(within(tabs).getByRole("link", { name: "With frame condition" }));
+  expect(await screen.findByRole("heading", { name: "With frame condition" })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe("/w/soma-prime/frame");
+  expect(screen.getByText("Needs Overshields.")).toBeInTheDocument();
+  expect(screen.getByText("2 s")).toBeInTheDocument(); // the frame build's kill time
+  expect(document.title).toBe("Soma Prime build with frame condition | warframeBuild");
+});
+
+test("no frame tab when the frame build is Recommended or there is none", async () => {
+  renderAt("/w/soma-prime", serving(withFrame(true)));
+  expect(await screen.findByRole("link", { name: "Recommended" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "With frame condition" })).toBeNull();
+});
+
+test("an edit from the frame tab is scored with the condition met", async () => {
+  const { router, fetch } = renderAt("/w/soma-prime/frame", serving(withFrame(false)));
+  fireEvent.click(await screen.findByRole("button", { name: "Edit build" }));
+  await waitFor(() => expect(router.state.location.search).toHaveProperty("b"));
+  fireEvent.click(screen.getByRole("button", { name: /^Serration.*Change mod\.$/ }));
+  const dialog = await screen.findByRole("dialog", { name: "Choose a mod for slot 1" });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Leave empty" }));
+  await waitFor(() =>
+    expect(fetch.mock.calls.filter(([url]) => url === "/api/calc")).toHaveLength(1),
+  );
+  const [call] = fetch.mock.calls.filter(([url]) => url === "/api/calc");
+  expect(JSON.parse(String(call![1]!.body)).frame).toBe(true);
+});

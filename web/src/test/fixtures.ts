@@ -142,6 +142,7 @@ export const builds: BuildsResponse = {
       factions: { Grineer: stored, "The Murmur": stored },
       denominators: {},
       single_target_same: false,
+      frame_same: false,
       primer: {
         build: { ...stored, score: 2, without: { "/Serration": 1.5, "/Merciless": 2 } },
         boost: 4.63,

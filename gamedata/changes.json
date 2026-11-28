@@ -2,975 +2,828 @@
  "entries": [
   {
    "after": [
-    "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x.",
-    "This bonus does not affect Incarnon form",
-    "form: normal",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x.",
-    "This bonus does not affect Incarnon form",
-    "form: normal",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Resonant Restore",
-   "kind": "perk",
-   "name": "Atomos: Resonant Restore",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "As the reload speed bonus is only applied at the end of the first reload from empty, the bonus will not apply to the first reload, only subsequent ones.",
-    "Bonus stacks additively with reload speed mods such as Tactical Pump.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "As the reload speed bonus is only applied at the end of the first reload from empty, the bonus will not apply to the first reload, only subsequent ones.",
-    "Bonus stacks additively with reload speed mods such as Tactical Pump.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Ready Retaliation",
-   "kind": "perk",
-   "name": "Boar Prime: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +10.",
-    "On Reload From Empty: Increase Base Damage by +14.",
-    "The damage bonus is applied after finishing a reload while the magazine is empty, and lasts indefinitely until a manual reload is initiated while the magazine is not empty. Refilling the magazine through other means (such as with Blood For Ammo) will not remove the bonus.",
-    "Reload From empty bonus is incorrectly listed as +10 in game.",
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +10.",
-    "On Reload From Empty: Increase Base Damage by +14.",
-    "The damage bonus is applied after finishing a reload while the magazine is empty, and lasts indefinitely until a manual reload is initiated while the magazine is not empty. Refilling the magazine through other means (such as with Blood For Ammo) will not remove the bonus.",
-    "Reload From empty bonus is incorrectly listed as +10 in game.",
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Reified Bane",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Haven Foray",
    "kind": "perk",
-   "name": "Boar Prime: Reified Bane",
+   "name": "Angstrum: Haven Foray",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload From Empty: Increase Base Damage by +14."
+    "With Overshields: Increase Damage by +50."
    ]
   },
   {
    "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "As the reload speed bonus is only applied at the end of the first reload from empty, the bonus will not apply to the first reload, only subsequent ones.",
-    "Bonus stacks additively with reload speed mods such as Tactical Pump.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "As the reload speed bonus is only applied at the end of the first reload from empty, the bonus will not apply to the first reload, only subsequent ones.",
-    "Bonus stacks additively with reload speed mods such as Tactical Pump.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Ready Retaliation",
-   "kind": "perk",
-   "name": "Boar: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +10.",
-    "On Reload From Empty: Increase Base Damage by +14.",
-    "The damage bonus is applied after finishing a reload while the magazine is empty, and lasts indefinitely until a manual reload is initiated while the magazine is not empty. Refilling the magazine through other means (such as with Blood For Ammo) will not remove the bonus.",
-    "Reload From empty bonus is incorrectly listed as +10 in game.",
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +10.",
-    "On Reload From Empty: Increase Base Damage by +14.",
-    "The damage bonus is applied after finishing a reload while the magazine is empty, and lasts indefinitely until a manual reload is initiated while the magazine is not empty. Refilling the magazine through other means (such as with Blood For Ammo) will not remove the bonus.",
-    "Reload From empty bonus is incorrectly listed as +10 in game.",
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Reified Bane",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Paladin Virtue",
    "kind": "perk",
-   "name": "Boar: Reified Bane",
+   "name": "Angstrum: Paladin Virtue",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload From Empty: Increase Base Damage by +14."
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
    ]
   },
   {
    "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeBurston/PrimeBurston#Ready Retaliation",
-   "kind": "perk",
-   "name": "Burston Prime: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Rifle/BurstRifle#Ready Retaliation",
-   "kind": "perk",
-   "name": "Burston: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +15.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "Increase Damage by +24.",
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +15.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "Increase Damage by +24.",
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird#Blazing Barrel",
+   "key": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Paladin Virtue",
    "kind": "perk",
-   "name": "Dex Sybaris: Blazing Barrel",
-   "support_after": "partial",
-   "support_before": "partial",
-   "unparsed": [
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
-   ],
-   "unparsed_before": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird#Ready Retaliation",
-   "kind": "perk",
-   "name": "Dex Sybaris: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +60% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Reload from Empty: +100% Reload Speed.",
-    "Currently does not work.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload from Empty: +100% Reload Speed.",
-    "Currently does not work.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep#Ready Retaliation",
-   "kind": "perk",
-   "name": "Dual Toxocyst: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload from Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/LongGuns/WraithGorgon/WraithGorgon#Resonant Restore",
-   "kind": "perk",
-   "name": "Gorgon Wraith: Resonant Restore",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Rifle/HeavyRifle#Resonant Restore",
-   "kind": "perk",
-   "name": "Gorgon: Resonant Restore",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
-  },
-  {
-   "after": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x.",
-    "Bonus stacks additively with fire rate mods such as Gunslinger.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x.",
-    "Bonus stacks additively with fire rate mods such as Gunslinger.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai#Accelerating Volley",
-   "kind": "perk",
-   "name": "Kunai: Accelerating Volley",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +2.",
-    "On Reload from Empty Magazine: Increase Base Damage by +24.",
-    "form: both",
-    "tier: 2"
-   ],
-   "before": [
-    "Increase Base Damage by +2.",
-    "On Reload from Empty Magazine: Increase Base Damage by +24.",
-    "form: both",
-    "tier: 2"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistol/LatoPrime#Reified Bane",
-   "kind": "perk",
-   "name": "Lato Prime: Reified Bane",
+   "name": "Atomos: Paladin Virtue",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload from Empty Magazine: Increase Base Damage by +24."
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +4.",
+    "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +4.",
+    "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/BratonPrime#Daring Reverie",
+   "kind": "perk",
+   "name": "Braton Prime: Daring Reverie",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: Increase Base Damage by +38.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
    ]
   },
   {
    "after": [
     "Increase Base Damage by +12.",
-    "On Reload from Empty Magazine: Increase Base Damage by +30.",
+    "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
     "tier: 2"
    ],
    "before": [
     "Increase Base Damage by +12.",
-    "On Reload from Empty Magazine: Increase Base Damage by +30.",
+    "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistol/LatoVandal#Reified Bane",
+   "key": "/Lotus/Weapons/Tenno/Rifle/VIPRifle#Daring Reverie",
    "kind": "perk",
-   "name": "Lato Vandal: Reified Bane",
+   "name": "Braton Vandal: Daring Reverie",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload from Empty Magazine: Increase Base Damage by +30."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +30.",
-    "On Reload from Empty Magazine: Increase Base Damage by +30.",
-    "form: both",
-    "tier: 2"
-   ],
-   "before": [
-    "Increase Base Damage by +30.",
-    "On Reload from Empty Magazine: Increase Base Damage by +30.",
-    "form: both",
-    "tier: 2"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistol/Pistol#Reified Bane",
-   "kind": "perk",
-   "name": "Lato: Reified Bane",
-   "support_after": "full",
-   "support_before": "partial",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload from Empty Magazine: Increase Base Damage by +30."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex#Ready Retaliation",
-   "kind": "perk",
-   "name": "Lex Prime: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +100% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistol/HeavyPistol#Ready Retaliation",
-   "kind": "perk",
-   "name": "Lex: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x.",
-    "Bonus stacks additively with fire rate mods such as Gunslinger.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x.",
-    "Bonus stacks additively with fire rate mods such as Gunslinger.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/MK1Series/MK1Kunai#Accelerating Volley",
-   "kind": "perk",
-   "name": "MK1-Kunai: Accelerating Volley",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +68.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
-    "form: both",
-    "tier: 2"
-   ],
-   "before": [
-    "Increase Base Damage by +68.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
-    "form: both",
-    "tier: 2"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/MK1Series/MK1Strun#Blazing Barrel",
-   "kind": "perk",
-   "name": "MK1-Strun: Blazing Barrel",
-   "support_after": "full",
-   "support_before": "partial",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-   ]
-  },
-  {
-   "after": [
-    "On Reload from Empty: +100% Reload Speed",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload from Empty: +100% Reload Speed",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun#Ready Retaliation",
-   "kind": "perk",
-   "name": "Miter: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload from Empty: +100% Reload Speed"
-   ]
-  },
-  {
-   "after": [
-    "On Reload from Empty: +100% Reload Speed for 6 seconds",
-    "Affects untransformed Phenmor. Can affect transition into Incarnon form with a well-timed manual reload. Does not affect transition from Incarnon back to base form.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload from Empty: +100% Reload Speed for 6 seconds",
-    "Affects untransformed Phenmor. Can affect transition into Incarnon form with a well-timed manual reload. Does not affect transition from Incarnon back to base form.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Ready Retaliation",
-   "kind": "perk",
-   "name": "Phenmor: Ready Retaliation",
-   "support_after": "unsupported",
-   "support_before": "unsupported",
-   "unparsed": [
-    "+100% Reload Speed for 6 seconds"
-   ],
-   "unparsed_before": [
-    "On Reload from Empty: +100% Reload Speed for 6 seconds"
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/LongGuns/VoidTraderGorgon/VTGorgon#Resonant Restore",
-   "kind": "perk",
-   "name": "Prisma Gorgon: Resonant Restore",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
-    "Buff lasts permanently throughout the mission but is lost on death.",
-    "Switching to Incarnon Form from empty will also trigger the buff.",
-    "Damage increase is applied per pellet, giving Incarnon Form a total maximum base damage increase of +96.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
-    "Buff lasts permanently throughout the mission but is lost on death.",
-    "Switching to Incarnon Form from empty will also trigger the buff.",
-    "Damage increase is applied per pellet, giving Incarnon Form a total maximum base damage increase of +96.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle#Fresh Havoc",
-   "kind": "perk",
-   "name": "Soma Prime: Fresh Havoc",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
-    "Buff lasts permanently throughout the mission but is lost on death.",
-    "Switching to Incarnon Form from empty will also trigger the buff.",
-    "Damage increase is applied per pellet, giving Incarnon Form a total maximum base damage increase of +96.",
-    "form: both",
-    "tier: 4"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
-    "Buff lasts permanently throughout the mission but is lost on death.",
-    "Switching to Incarnon Form from empty will also trigger the buff.",
-    "Damage increase is applied per pellet, giving Incarnon Form a total maximum base damage increase of +96.",
-    "form: both",
-    "tier: 4"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Rifle/TennoAR#Fresh Havoc",
-   "kind": "perk",
-   "name": "Soma: Fresh Havoc",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +2.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
-    "form: both",
-    "tier: 2"
-   ],
-   "before": [
-    "Increase Base Damage by +2.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
-    "form: both",
-    "tier: 2"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon#Blazing Barrel",
-   "kind": "perk",
-   "name": "Strun Prime: Blazing Barrel",
-   "support_after": "full",
-   "support_before": "partial",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
+    "With Channeled Ability active: Increase Base Damage by +34.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
    ]
   },
   {
    "after": [
     "Increase Base Damage by +24.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
+    "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
     "tier: 2"
    ],
    "before": [
     "Increase Base Damage by +24.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
+    "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/ShotgunVandal#Blazing Barrel",
+   "key": "/Lotus/Weapons/Tenno/Rifle/Rifle#Daring Reverie",
    "kind": "perk",
-   "name": "Strun Wraith: Blazing Barrel",
+   "name": "Braton: Daring Reverie",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
+    "With Channeled Ability active: Increase Base Damage by +30.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
    ]
   },
   {
    "after": [
-    "Increase Base Damage by +54.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
+    "Increase Base Damage by +10.",
+    "With Armor Over 450: +80% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +54.",
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x.",
-    "Damage increase is per pellet.",
-    "The in-game description of +5 Multishot is incorrect.",
-    "The Multishot bonus adds 0.25 pellets to the base Multishot of both forms when fully stacked.",
-    "The Multishot bonus is lost upon reloading.",
-    "This can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
-    "Entering Incarnon Form counts as reloading but exiting does not.",
+    "Increase Base Damage by +10.",
+    "With Armor Over 450: +80% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Shotgun/Shotgun#Blazing Barrel",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun#Fortress Salvo",
    "kind": "perk",
-   "name": "Strun: Blazing Barrel",
+   "name": "Cestra: Fortress Salvo",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
+    "With Armor Over 450: +80% Multishot."
    ]
   },
   {
    "after": [
-    "Increase Base Damage by +175.",
-    "On Firing: +5% Multishot. Stacks up to 10x",
-    "Base Damage bonus of +175 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
-    "Base form embed DoT is increased from 4 - 36 to 179 - 211, and explosion damage is increased from 75 - 750 to 250 - 925.",
-    "Incarnon form embed DoT is increased from 50 - 200 to 225 - 375, and explosion damage is increased from 200 to 375.",
-    "Does not require the shots to hit enemies to stack.",
-    "Bonus is additive to other sources of multishot such as Split Chamber.",
-    "Resets after reloading, which can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
+    "Increase Base Damage by +28.",
+    "With Overshields: Increase Base Damage by +30.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +175.",
-    "On Firing: +5% Multishot. Stacks up to 10x",
-    "Base Damage bonus of +175 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
-    "Base form embed DoT is increased from 4 - 36 to 179 - 211, and explosion damage is increased from 75 - 750 to 250 - 925.",
-    "Incarnon form embed DoT is increased from 50 - 200 to 225 - 375, and explosion damage is increased from 200 to 375.",
-    "Does not require the shots to hit enemies to stack.",
-    "Bonus is additive to other sources of multishot such as Split Chamber.",
-    "Resets after reloading, which can be bypassed by using Blood Forge, but not effects that reload the weapon while holstered such as Lock and Load.",
+    "Increase Base Damage by +28.",
+    "With Overshields: Increase Base Damage by +30.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun#Blazing Barrel",
+   "key": "/Lotus/Weapons/Tenno/Pistol/AutoPistol#Haven Foray",
    "kind": "perk",
-   "name": "Stug: Blazing Barrel",
-   "support_after": "partial",
-   "support_before": "partial",
-   "unparsed": [
-    "Bonus is additive to other sources of multishot such as Split Chamber."
-   ],
-   "unparsed_before": [
-    "On Firing: +5% Multishot. Stacks up to 10x",
-    "Bonus is additive to other sources of multishot such as Split Chamber."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +10. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +10. Stacks up to 3x.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun#Resonant Restore",
-   "kind": "perk",
-   "name": "Stug: Resonant Restore",
+   "name": "Furis: Haven Foray",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +10. Stacks up to 3x."
+    "With Overshields: Increase Base Damage by +30."
    ]
   },
   {
    "after": [
-    "Increase Base Damage by +15.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +15.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle#Blazing Barrel",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray#Sage's Resolve",
    "kind": "perk",
-   "name": "Sybaris Prime: Blazing Barrel",
-   "support_after": "partial",
-   "support_before": "partial",
-   "unparsed": [
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
-   ],
-   "unparsed_before": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
-   ]
-  },
-  {
-   "after": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle#Ready Retaliation",
-   "kind": "perk",
-   "name": "Sybaris Prime: Ready Retaliation",
+   "name": "Gammacor: Sage's Resolve",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload From Empty: +60% Reload Speed."
+    "With Channeled Ability Active: +25% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +70",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +70",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai#Sage's Resolve",
+   "kind": "perk",
+   "name": "Kunai: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +100% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +2.",
+    "With Overshields: Increase Base Damage by +34.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +2.",
+    "With Overshields: Increase Base Damage by +34.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/LatoPrime#Haven Foray",
+   "kind": "perk",
+   "name": "Lato Prime: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +34."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +22.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +22.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/LatoVandal#Haven Foray",
+   "kind": "perk",
+   "name": "Lato Vandal: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/Pistol#Haven Foray",
+   "kind": "perk",
+   "name": "Lato: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +6.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +6.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/LatronPrime#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron Prime: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +12.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +12.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron Wraith: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +48.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +48.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
    ]
   },
   {
    "after": [
     "Increase Base Damage by +20.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
     "form: both",
     "tier: 2"
    ],
    "before": [
     "Increase Base Damage by +20.",
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle#Blazing Barrel",
+   "key": "/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex#Trusty Sidearm",
    "kind": "perk",
-   "name": "Sybaris: Blazing Barrel",
+   "name": "Lex Prime: Trusty Sidearm",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +60% Ammo Efficiency."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +80.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +80.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/HeavyPistol#Trusty Sidearm",
+   "kind": "perk",
+   "name": "Lex: Trusty Sidearm",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +60% Ammo Efficiency."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +28.",
+    "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +28.",
+    "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/StartingRifle#Daring Reverie",
+   "kind": "perk",
+   "name": "MK1-Braton: Daring Reverie",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: Increase Base Damage by +22.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +34.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +34.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Furis#Haven Foray",
+   "kind": "perk",
+   "name": "MK1-Furis: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +30."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +80",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +80",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Kunai#Sage's Resolve",
+   "kind": "perk",
+   "name": "MK1-Kunai: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +100% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Paris#Deadly Pace",
+   "kind": "perk",
+   "name": "MK1-Paris: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Paris#Guardian's Might",
+   "kind": "perk",
+   "name": "MK1-Paris: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +77.",
+    "With Channeled Ability active: +70% Fire Rate.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +77.",
+    "With Channeled Ability active: +70% Fire Rate.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun#Swift Sawblades",
+   "kind": "perk",
+   "name": "Miter: Swift Sawblades",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +70% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +20.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +20.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Deadly Pace",
+   "kind": "perk",
+   "name": "Paris Prime: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +20.",
+    "With Overshields: Increase Base Damage by +74.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +20.",
+    "With Overshields: Increase Base Damage by +74.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Guardian's Might",
+   "kind": "perk",
+   "name": "Paris Prime: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +74."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/HuntingBow#Deadly Pace",
+   "kind": "perk",
+   "name": "Paris: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +52.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +52.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/HuntingBow#Guardian's Might",
+   "kind": "perk",
+   "name": "Paris: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +52."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Haven Foray",
+   "kind": "perk",
+   "name": "Prisma Angstrum: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Damage by +50."
+   ]
+  },
+  {
+   "after": [
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Paladin Virtue",
+   "kind": "perk",
+   "name": "Prisma Angstrum: Paladin Virtue",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +300.",
+    "With Energy Max above 700: +50% Blast Radius",
+    "Base Damage bonus of +300 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
+    "Base form embed DoT is increased from 4 - 36 to 304 - 336, and explosion damage is increased from 75 - 750 to 375 - 1075.",
+    "Incarnon form embed DoT is increased from 50 - 200 to 350 - 500, and explosion damage is increased from 200 to 500.",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +300.",
+    "With Energy Max above 700: +50% Blast Radius",
+    "Base Damage bonus of +300 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
+    "Base form embed DoT is increased from 4 - 36 to 304 - 336, and explosion damage is increased from 75 - 750 to 375 - 1075.",
+    "Incarnon form embed DoT is increased from 50 - 200 to 350 - 500, and explosion damage is increased from 200 to 500.",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun#Overcharge Blast",
+   "kind": "perk",
+   "name": "Stug: Overcharge Blast",
    "support_after": "partial",
    "support_before": "partial",
    "unparsed": [
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
    ],
    "unparsed_before": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
-    "The multishot bonus is additive to other sources of multishot such as Split Chamber."
+    "With Energy Max above 700: +50% Blast Radius",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
    ]
   },
   {
    "after": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload From Empty: +60% Reload Speed.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle#Ready Retaliation",
-   "kind": "perk",
-   "name": "Sybaris: Ready Retaliation",
-   "support_after": "full",
-   "support_before": "unsupported",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: +60% Reload Speed."
-   ]
-  },
-  {
-   "after": [
-    "On Reload from Empty: Lingering damage field duration doubles on first shot.",
-    "form: both",
-    "tier: 3"
-   ],
-   "before": [
-    "On Reload from Empty: Lingering damage field duration doubles on first shot.",
-    "form: both",
-    "tier: 3"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/ClanTech/Bio/BioWeapon#Renewed Horror",
-   "kind": "perk",
-   "name": "Torid: Renewed Horror",
-   "support_after": "unsupported",
-   "support_before": "unsupported",
-   "unparsed": [
-    "Lingering damage field duration doubles on first shot."
-   ],
-   "unparsed_before": [
-    "On Reload from Empty: Lingering damage field duration doubles on first shot."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +30.",
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x.",
-    "Stacks are shown as a buff, which are lost when reloading from a partial magazine or on death.",
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "before": [
-    "Increase Base Damage by +30.",
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x.",
-    "Stacks are shown as a buff, which are lost when reloading from a partial magazine or on death.",
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
     "form: both",
     "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistols/PrimeZylok/ZylokPrimePistol#Mauler's Magazine",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor#Sage's Resolve",
    "kind": "perk",
-   "name": "Zylok Prime: Mauler's Magazine",
+   "name": "Synoid Gammacor: Sage's Resolve",
    "support_after": "full",
    "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
-   ]
-  },
-  {
-   "after": [
-    "Increase Base Damage by +76.",
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x.",
-    "Stacks are shown as a buff, which are lost when reloading from a partial magazine or on death.",
-    "form: both",
-    "tier: 2"
-   ],
-   "before": [
-    "Increase Base Damage by +76.",
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x.",
-    "Stacks are shown as a buff, which are lost when reloading from a partial magazine or on death.",
-    "form: both",
-    "tier: 2"
-   ],
-   "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol#Mauler's Magazine",
-   "kind": "perk",
-   "name": "Zylok: Mauler's Magazine",
-   "support_after": "full",
-   "support_before": "partial",
-   "unparsed": [],
-   "unparsed_before": [
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
+    "With Channeled Ability Active: +25% Multishot."
    ]
   }
  ],
- "from_hash": "c09953ad711c6171",
+ "from_hash": "09334910138ad7b6",
  "sources_changed": false,
- "to_hash": "09334910138ad7b6",
+ "to_hash": "2f7b9e63834dad35",
  "unavailable": null
 }

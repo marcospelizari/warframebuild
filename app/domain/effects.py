@@ -148,6 +148,8 @@ class When(BaseModel):
     # Only against a target with at least these Cold stacks (Melee Careen's frozen targets).
     target_cold_stacks: Annotated[float, Field(gt=0)] | None = None
     single_target: bool = True  # False: off in a Single-target fight (kill stacks, G100)
+    # Warframe state the effect needs ("Overshields"): counted only in the frame build (G118).
+    frame: str | None = None
 
     @model_validator(mode="after")
     def _shape(self) -> "When":

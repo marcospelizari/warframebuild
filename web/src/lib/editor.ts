@@ -41,8 +41,14 @@ export function showChoices(build: Build, c: Choices, items: ModList): Build {
   };
 }
 
-/** `singleTarget`: an edit of the Single-target build, scored the same way (G100). */
-export function toRequest(weapon: string, c: Choices, singleTarget = false): CalcRequest {
+/** `singleTarget` / `frame`: an edit of the Single-target (G100) or frame (G118) build,
+ * scored the same way. */
+export function toRequest(
+  weapon: string,
+  c: Choices,
+  singleTarget = false,
+  frame = false,
+): CalcRequest {
   return {
     weapon,
     mods: c.mods,
@@ -51,6 +57,7 @@ export function toRequest(weapon: string, c: Choices, singleTarget = false): Cal
     perks: c.perks,
     bonus_element: c.element,
     single_target: singleTarget,
+    frame,
   };
 }
 

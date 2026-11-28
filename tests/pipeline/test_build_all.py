@@ -15,7 +15,7 @@ import pytest
 
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
-from app.optimize.builds import Search
+from app.optimize.build_tasks import Search
 from app.optimize.candidates import fits
 from app.pipeline import (
     build_all,

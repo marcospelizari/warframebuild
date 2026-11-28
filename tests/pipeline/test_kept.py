@@ -1,7 +1,7 @@
 from app.domain.effects import DamageType
 from app.gamedata.builds import Build, ElementRow, SearchedBuild, Variant, WeaponBuilds
 from app.gamedata.melee_builds import MeleeBuild, MeleeElementRow, MeleeWeaponBuilds
-from app.optimize.builds import Search
+from app.optimize.build_tasks import Search
 from app.optimize.melee_builds import MeleeSearch
 from app.pipeline.kept import gun_kept, melee_kept
 

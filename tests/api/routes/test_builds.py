@@ -285,3 +285,66 @@ def test_old_release_has_no_single_target(tmp_path: Path, gamedata: GameData, bu
     )
     assert body["variants"][0]["single_target"] is None
     assert body["variants"][0]["single_target_same"] is False
+
+
+def _frame_client(tmp_path: Path, gamedata: GameData, built: Built) -> TestClient:
+    """A release of Paris Prime, whose Guardian's Might needs Overshields (G118)."""
+    return _published(tmp_path, gamedata, built("Paris Prime", 20))
+
+
+def test_frame_build_is_served_and_scored_with_its_condition_met(
+    tmp_path: Path, gamedata: GameData, built: Built
+) -> None:
+    """G118: stored score = its re-scored build, as /calc with frame scores it; without
+    frame the Overshields line of Guardian's Might is not counted."""
+    client = _frame_client(tmp_path, gamedata, built)
+    [variant] = client.get("/api/weapons/paris-prime/builds").json()["variants"]
+    frame = variant["frame"]
+    b = frame["build"]
+    assert rounded(1 / b["combat"]["score"]) == frame["score"]
+    body = {
+        "weapon": "paris-prime",
+        "mods": [s["mod"] for s in b["slots"] if s["mod"]],
+        "exilus": b["exilus"]["mod"] if b["exilus"] else None,
+        "arcane": b["arcane"]["unique_name"] if b["arcane"] else None,
+        "perks": b["perks"],
+        "frame": True,
+    }
+    calc = client.post("/api/calc", json=body).json()
+    assert rounded(1 / calc["combat"]["score"]) == frame["score"]
+    might = {**body, "perks": ["Guardian's Might"]}
+    met = client.post("/api/calc", json=might).json()["combat"]["score"]
+    unmet = client.post("/api/calc", json={**might, "frame": False}).json()["combat"]["score"]
+    assert met < unmet  # seconds per kill
+    needs = {"Sprint Speed 1.2 or Higher", "Overshields"}
+    assert set(variant["frame_needs"]) <= needs
+    assert ("Overshields" in variant["frame_needs"]) == ("Guardian's Might" in b["perks"])
+
+
+def test_gun_without_frame_perk_has_no_frame_build(client: TestClient) -> None:
+    for slug in ("soma-prime", "kuva-hind"):
+        for variant in client.get(f"/api/weapons/{slug}/builds").json()["variants"]:
+            assert variant["frame"] is None
+            assert (variant["frame_same"], variant["frame_needs"]) == (False, [])
+
+
+def test_tier_list_ranks_by_recommended_not_the_frame_build(
+    tmp_path: Path, gamedata: GameData, built: Built
+) -> None:
+    """G118: the tier list always uses the build without the frame condition."""
+    stored = built("Paris Prime", 20)
+    v = stored.variants[0]
+    assert v.frame is not None
+    faster = v.frame.model_copy(update={"score": v.recommended.score * 10})
+    edited = stored.model_copy(update={"variants": [v.model_copy(update={"frame": faster})]})
+    data = replace(gamedata, weapons=[gamedata.weapon_by_slug["paris-prime"]])
+    folder = tmp_path / "frame-releases"
+    key = running_key(gamedata.meta.dataset_hash, 20)
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", [edited], {"paris-prime"}, answer=ANSWER
+    )
+    app = create_app(web_dist=tmp_path / "missing", data=data, releases=folder)
+    app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
+    body = TestClient(app).get("/api/tiers/primary").json()
+    [paris] = [g for t in body["tiers"] for g in t["guns"]]
+    assert paris["kill_time"] == pytest.approx(1 / v.recommended.score)

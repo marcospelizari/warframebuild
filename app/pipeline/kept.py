@@ -2,14 +2,16 @@
 
 from app.gamedata.builds import Build, SearchedBuild, WeaponBuilds
 from app.gamedata.melee_builds import MeleeBuild, MeleeWeaponBuilds
-from app.optimize.builds import Search
+from app.optimize.build_tasks import Search
 from app.optimize.melee_builds import MeleeSearch
 
 
 def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:
     """The build `task` searched in `stored`; None when the file has none (a what-if, an
     element ranked lower, a file made before G108)."""
-    recommended = task.kind == "combat" and task.faction is None and not task.single_target
+    recommended = (
+        task.kind == "combat" and task.faction is None and not task.single_target and not task.frame
+    )
     for v in stored.variants:
         if v.element != task.bonus:
             continue
@@ -19,6 +21,8 @@ def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:
             return _of(v.primer)
         if task.single_target:
             return _of(v.single_target)
+        if task.frame:
+            return _of(v.frame)
         if task.faction is not None:
             return _of(v.factions.get(task.faction))
         return _of(v.recommended)

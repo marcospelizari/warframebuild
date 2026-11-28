@@ -13,7 +13,7 @@ from typing import Literal
 
 from app.domain.effects import Effect, Operation, Parsed, Per, Stat, Trigger, When
 from app.parse.effects import parse
-from app.parse.groups import header
+from app.parse.groups import header, sentences
 
 Form = Literal["both", "normal", "incarnon"]
 
@@ -42,6 +42,12 @@ _NORMAL_ONLY = re.compile(
 _STACKING_NOTE = re.compile(r"\b(multiplicative|additive|flat value)\b", re.I)
 # Melee perk conditions counted as met (PLAN G99 Q6): the warframe's Armor; the weapon in hand.
 _MET = re.compile(r"(?P<cond>With Armor over \d{1,4}|With Melee Weapon Equipped)\s?:\s?", re.I)
+# Gun perk Warframe-state conditions: effects marked with them (PLAN G118).
+_FRAME = re.compile(
+    r"With (?P<cond>Overshields|Energy Max (?:over|above) \d{1,4}|Channeled Ability active"
+    r"|Sprint Speed \d(?:\.\d{1,2})? or Higher|Armor Over \d{1,4})\s?:\s?",
+    re.I,
+)
 
 
 def met_conditions(lines: list[str]) -> list[str]:
@@ -51,7 +57,8 @@ def met_conditions(lines: list[str]) -> list[str]:
 
 def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple[Parsed, Form]:
     """`melee`: a melee weapon's perk: melee-only lines (Range, ...) are read too, and lines
-    under a `met_conditions` header count as unconditional."""
+    under a `met_conditions` header count as unconditional. Gun lines under a Warframe-state
+    header ("With Overshields:") give effects marked `when.frame`."""
     effects: list[Effect] = []
     in_form: list[Effect] = []  # from "... for Incarnon Form" lines
     unparsed: list[str] = []
@@ -62,6 +69,13 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
         line = _INCARNON_ONLY.sub("", raw)
         if line != raw:
             form = "incarnon"
+        frame = None if melee else _FRAME.match(line)
+        if frame:
+            for part in sentences(line[frame.end() :]):
+                p = _parse_line(part)
+                effects += [_framed(e, frame["cond"]) for e in p.effects]
+                unparsed += [f"{frame[0]}{part}"] if p.unparsed else []
+            continue
         if melee:  # melee stat patterns are written for DE's text, without a full stop
             if met := _MET.match(line):
                 line = line[met.end() :]
@@ -85,6 +99,17 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
     stats = {e.stat for e in in_form}
     effects = [e for e in effects if e in in_form or e.stat not in stats]
     return Parsed(effects=effects, unparsed=unparsed), form
+
+
+def _parse_line(line: str) -> Parsed:
+    found = _base(line)
+    if found is None:
+        return parse([line])
+    return Parsed(effects=found, unparsed=[] if found else [line])
+
+
+def _framed(e: Effect, cond: str) -> Effect:
+    return e.model_copy(update={"when": e.when.model_copy(update={"frame": cond})})
 
 
 def _base(line: str) -> list[Effect] | None:

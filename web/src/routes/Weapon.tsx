@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ApiFailure, getBuilds, getMods, getWeapons } from "@/api/client";
 import { BuildView } from "@/components/BuildView";
-import { factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
+import { FRAME, factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 
 const BUSY = new Set(["no_release", "release_mismatch", "release_gone"]);
 
@@ -44,8 +44,9 @@ export function WeaponPage({ slug, faction, code }: Props) {
   const factions = variant ? Object.keys(variant.factions) : [];
   const isPrimer = faction === PRIMER;
   const isSingle = faction === SINGLE_TARGET;
+  const isFrame = faction === FRAME;
   const name =
-    faction === null || isPrimer || isSingle
+    faction === null || isPrimer || isSingle || isFrame
       ? null
       : factions.find((f) => factionSlug(f) === faction);
   const gun = builds.data?.weapon.name;
@@ -56,10 +57,12 @@ export function WeaponPage({ slug, faction, code }: Props) {
       ? `${gun} primer build: status mods | ${SITE}`
       : isSingle
         ? `${gun} single-target build | ${SITE}`
+        : isFrame
+        ? `${gun} build with frame condition | ${SITE}`
         : name
         ? `${gun} build against ${name} | ${SITE}`
         : `${gun} build: mods, forma, arcane | ${SITE}`;
-  }, [gun, name, isPrimer, isSingle]);
+  }, [gun, name, isPrimer, isSingle, isFrame]);
 
   const error = builds.error ?? mods.error;
   if (error) return <Problem error={error} />;
@@ -81,7 +84,10 @@ export function WeaponPage({ slug, faction, code }: Props) {
   if (isSingle && !variant.single_target) {
     return <NotShown text={`${builds.data.weapon.name} has no Single-target build yet.`} />;
   }
-  if (faction !== null && !isPrimer && !isSingle && !name) {
+  if (isFrame && !variant.frame) {
+    return <NotShown text={`${builds.data.weapon.name} has no build with a frame condition.`} />;
+  }
+  if (faction !== null && !isPrimer && !isSingle && !isFrame && !name) {
     return <NotShown text="There is no such faction build for this gun." />;
   }
   return (
@@ -91,7 +97,7 @@ export function WeaponPage({ slug, faction, code }: Props) {
       data={builds.data}
       items={mods.data}
       item={list.data?.weapons.find((w) => w.slug === slug)}
-      faction={isPrimer ? PRIMER : isSingle ? SINGLE_TARGET : (name ?? null)}
+      faction={isPrimer ? PRIMER : isSingle ? SINGLE_TARGET : isFrame ? FRAME : (name ?? null)}
       code={code}
     />
   );

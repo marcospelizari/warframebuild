@@ -149,3 +149,8 @@ def test_single_target_page_has_its_own_title(client: TestClient) -> None:
     assert "<title>Soma Prime single-target build | warframeBuild</title>" in page.text
     assert "without Galvanized kill stacks" in page.text
     assert 'href="http://testserver/w/soma-prime/single-target"' in page.text
+
+
+def test_frame_page_is_a_404_for_a_gun_without_a_frame_build(client: TestClient) -> None:
+    """G118: /w/<slug>/frame exists only for a gun with a frame build."""
+    assert client.get("/w/soma-prime/frame").status_code == 404

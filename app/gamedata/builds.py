@@ -120,6 +120,9 @@ class Variant(Model):
     # G100: Recommended searched without Galvanized kill stacks; None before it.
     single_target: Build | None = None
     single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
+    # G118: Recommended searched with Warframe-state perk effects met; element 1 of a gun
+    # with such a perk only, None otherwise and before it.
+    frame: Build | None = None
 
 
 class ElementRow(Model):

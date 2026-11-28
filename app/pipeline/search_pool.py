@@ -16,7 +16,7 @@ from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.store import GameData, load
 from app.optimize import builds, melee_builds
-from app.optimize.builds import Found, Search, Task
+from app.optimize.build_tasks import Found, Search, Task, run
 from app.optimize.melee_builds import MeleeBuild, MeleeSearch
 from app.pipeline import release
 from app.pipeline.kept import gun_kept, melee_kept
@@ -177,5 +177,5 @@ def _task(
     if isinstance(task, MeleeSearch):
         found = melee_builds.run(_data, _melee[slug], task, budget, kept)
     else:
-        found = builds.run(_data, _data.weapon_by_slug[slug], task, budget, kept)
+        found = run(_data, _data.weapon_by_slug[slug], task, budget, kept)
     return found, time.monotonic() - started
