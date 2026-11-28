@@ -36,11 +36,14 @@ def composition(
     type (Piercing Caliber +120% -> {puncture: 1.2}), with no effect on a type the base
     lacks. `bonus_element`: a Kuva/Tenet progenitor element and its share of the base total
     (60% assumed, Q29); it counts as an innate element (saved Damage: two innate primaries
-    combine last, in Heat > Cold > Electricity > Toxin order).
+    combine last, in Heat > Cold > Electricity > Toxin order) and as base for element mods,
+    which add their % of base x (1 + share) (PLAN G112, ten in-game arsenals). Quantization
+    keeps the innate base (no evidence on the share there).
     """
-    total = math.fsum(base.values())
-    if total <= 0:
+    innate_total = math.fsum(base.values())
+    if innate_total <= 0:
         return {}
+    total = innate_total * (1 + bonus_element[1]) if bonus_element is not None else innate_total
     unknown = set(physical_bonus) - PHYSICAL_TYPES
     if unknown:
         raise ValueError(f"physical bonus for non-physical types {sorted(unknown)}")
@@ -55,10 +58,10 @@ def composition(
         element, share = bonus_element
         if element not in ELEMENTS:
             raise ValueError(f"bonus element {element} is not an element")
-        innate.append(Part(element, innate=share * total))
+        innate.append(Part(element, innate=share * innate_total))
     for element, parts in combine(element_mods, innate).items():
         raw[element] = math.fsum(p.mod_fraction * total + p.innate for p in parts)
-    out = {t: quantize(v, total) for t, v in raw.items()} if quantized else dict(raw)
+    out = {t: quantize(v, innate_total) for t, v in raw.items()} if quantized else dict(raw)
     return {t: v for t, v in sorted(out.items()) if v}
 
 

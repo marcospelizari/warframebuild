@@ -58,5 +58,16 @@ def test_kuva_bonus_element_is_innate() -> None:
     with it (Toxin mod + 60% Heat -> Gas)."""
     base = {D.IMPACT: 30, D.PUNCTURE: 30, D.SLASH: 40}
     out = composition(base, [Part(D.TOXIN, 0.9)], {}, bonus_element=(D.HEAT, 0.6))
-    assert out[D.GAS] == quantize(0.9 * 100 + 0.6 * 100, 100)
+    assert out[D.GAS] == quantize(0.9 * 160 + 0.6 * 100, 100)
     assert D.HEAT not in out and D.TOXIN not in out
+
+
+def test_element_mods_take_the_progenitor_share_as_base() -> None:
+    """PLAN G112, Tenet Arca Plasmor arsenal (clip 074953, base 646, Magnetic 56.96%):
+    Electricity mod +165% -> 1,673; a Magnetic mod +60% joins the Valence Magnetic -> 976.3."""
+    base = {D.IMPACT: 646.0}
+    share = 0.5696
+    out = composition(base, [Part(D.ELECTRICITY, 1.65)], {}, (D.MAGNETIC, share), False)
+    assert out[D.ELECTRICITY] == pytest.approx(1673.0, abs=0.5)
+    out = composition(base, [Part(D.MAGNETIC, 0.6)], {}, (D.MAGNETIC, share), False)
+    assert out[D.MAGNETIC] == pytest.approx(976.3, abs=0.5)
