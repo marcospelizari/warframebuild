@@ -63,6 +63,7 @@ class ModdedHit:
     weak_point_damage: float = 0.0  # summed bonus (Acuity +3.5)
     headshot_bonus: float = 0.0  # summed headshot-multiplier bonus (Deadhead, Target Acquired)
     direct_bonus: float | None = None  # Galvanized-style bonus once applied
+    direct_base_share: float = 1.0  # base the adding bonus sees: Incarnon +base left out
     noncrit_factor: float = 1.0  # damage factor only non-crits get (Devouring Attrition)
     stack_cap_bonus: dict[DamageType, int] = field(default_factory=dict)  # +N max stacks
     blast_radius: float = 0.0  # summed AoE radius bonus (Firestorm +0.44)
@@ -195,6 +196,7 @@ def modded_hit(
     )
     factions = {e.faction for e, _ in bonuses if e.stat == Stat.FACTION_DAMAGE and e.faction}
     base_total = math.fsum(damage.values())
+    seen = math.fsum(base.damage.values()) / base_total if base_total > 0 else 1.0
     # The progenitor bonus is base damage (Kuva_Weapons:96, Tenet_Weapons:116, Coda_Weapons:145).
     if bonus_element is not None:
         base_total *= 1 + bonus_element[1]
@@ -232,6 +234,7 @@ def modded_hit(
         base_total=base_total,
         modded_base=base_total * damage_multiplier,
         damage_multiplier=damage_multiplier,
+        direct_base_share=seen,
         element_bonus=element_bonuses(elements),
         status_damage=modded(
             1.0, Stat.STATUS_DAMAGE, [(e, v) for e, v in bonuses if e.damage_type is None]
@@ -282,11 +285,12 @@ def with_direct_bonus(hit: ModdedHit, behaviour: DirectBonus, direct: float) -> 
     once per source: a second call raises. The DoT seed takes the same factor: procs are
     generated from the bonused hit (same page, Blast/Electricity/Gas line; G63 extends it
     to Heat, Slash and Toxin as an assumption). Attack-specific DoT parts (Tysis, Stinger)
-    are separate attacks with behaviour `none`.
+    are separate attacks with behaviour `none`. Adding ignores Incarnon +base (same page).
     """
     if hit.direct_bonus is not None:
         raise ValueError("direct bonus already applied: pass the summed bonus once")
-    factor = damage_factor(behaviour, hit.damage_multiplier, direct)
+    seen = direct * hit.direct_base_share if behaviour == DirectBonus.ADDING else direct
+    factor = damage_factor(behaviour, hit.damage_multiplier, seen)
     return replace(
         hit,
         direct_bonus=direct,
