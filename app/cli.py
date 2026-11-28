@@ -21,6 +21,7 @@ from app.pipeline import (
     fixtures,
     frozen_data,
     predict,
+    predict_melee,
     reference_rows,
     refresh,
     sample,
@@ -227,7 +228,8 @@ def _predict(args: argparse.Namespace) -> int:
         data = predict.at_level(
             load(ROOT / "gamedata"), ROOT / "cache/raw", ROOT / "reference", args.level
         )
-        out = predict.predict(data, req)
+        run = predict_melee.predict if predict_melee.is_melee(data, req.weapon) else predict.predict
+        out = run(data, req)
     except BuildError as error:
         print(f"error: {error.message}", file=sys.stderr)
         return 1
@@ -243,6 +245,8 @@ def _predict(args: argparse.Namespace) -> int:
         else:
             guess = f", ~{CAP_S / ph.removed:.0f} s if linear" if ph.removed > 0 else ""
             print(f"  {ph.name} [{ph.form}]: alive at {CAP_S:g} s, {ph.removed:.0%} removed{guess}")
+    for line in out.details:
+        print(f"  {line}")
     return 0
 
 

@@ -46,6 +46,7 @@ class MeleeLoadout:
     spread: tuple[DamageType, ...] = ()  # types Melee Influence spreads, one part each
     finisher: Finisher | None = None  # the Obex finisher loop: the last part
     spread_only: bool = False  # scored target is in Influence range, not struck
+    kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
 
     @property
     def mark(self) -> Headshot | None:
@@ -57,7 +58,7 @@ class MeleeLoadout:
 
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
-        return MELEE_KILLS
+        return MELEE_KILLS if self.kills_held else frozenset()
 
     @property
     def beam_ramp_start(self) -> float | None:

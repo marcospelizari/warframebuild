@@ -3,7 +3,7 @@ time to kill one enemy at a chosen level, to compare with a recorded clip."""
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from app.domain.auras import Aura
@@ -12,6 +12,7 @@ from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize import combat
+from app.optimize.candidates import Slotted
 from app.optimize.evaluate import evaluate_loadout
 from app.optimize.loadout import BuildError, Loadout, check, loadout
 from app.optimize.shot import Form
@@ -48,6 +49,7 @@ class Prediction:
     enemy: str
     arsenal: list[str]
     phases: list[Phase]
+    details: list[str] = field(default_factory=list)  # extra lines (melee hits, crowd)
 
 
 def at_level(data: GameData, raw_dir: Path, reference_dir: Path, level: int) -> GameData:
@@ -58,10 +60,10 @@ def at_level(data: GameData, raw_dir: Path, reference_dir: Path, level: int) -> 
 
 def predict(data: GameData, req: Request) -> Prediction:
     """`data` already at the wanted level (`at_level`)."""
-    weapon = _one([w for w in data.weapons if w.name == req.weapon], "weapon", req.weapon)
-    mods = [_mod(data, weapon, n) for n in req.mods]
-    exilus = _mod(data, weapon, req.exilus) if req.exilus else None
-    arcane = _arcane(data, weapon, req.arcane) if req.arcane else None
+    weapon = only([w for w in data.weapons if w.name == req.weapon], "weapon", req.weapon)
+    mods = [find_mod(data, weapon, n) for n in req.mods]
+    exilus = find_mod(data, weapon, req.exilus) if req.exilus else None
+    arcane = find_arcane(data, weapon, req.arcane) if req.arcane else None
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
     aura = _aura(data, weapon, req.aura) if req.aura else None
 
@@ -82,8 +84,8 @@ def predict(data: GameData, req: Request) -> Prediction:
     # The aura acts in the fight, not on the arsenal screen.
     stacked = _with_aura(build(None), aura)
     start = replace(_with_aura(build("normal"), aura), kills_held=False)
-    enemy = _weakened(
-        _one([e for e in data.enemies if e.name == req.enemy], "enemy", req.enemy), aura
+    enemy = weakened(
+        only([e for e in data.enemies if e.name == req.enemy], "enemy", req.enemy), aura
     )
     phases = [
         Phase(name, lo.form, *_ttk(lo, data, enemy))
@@ -105,7 +107,7 @@ def _with_aura(lo: Loadout, aura: Aura | None) -> Loadout:
     return replace(lo, named=[*lo.named, (aura.name, entry)])
 
 
-def _weakened(enemy: Enemy, aura: Aura | None) -> Enemy:
+def weakened(enemy: Enemy, aura: Aura | None) -> Enemy:
     """An enemy-change aura lowers armor and shields (as `optimize.auras`)."""
     if aura is None:
         return enemy
@@ -115,7 +117,7 @@ def _weakened(enemy: Enemy, aura: Aura | None) -> Enemy:
 
 def _aura(data: GameData, weapon: Weapon, name: str) -> Aura:
     fits = [a for a in data.auras.for_weapon(weapon.weapon_type) if a.name == name]
-    return _one(fits, "aura", name)
+    return only(fits, "aura", name)
 
 
 def _arsenal(lo: Loadout) -> list[str]:
@@ -138,7 +140,7 @@ def _arsenal(lo: Loadout) -> list[str]:
     return lines
 
 
-def _mod(data: GameData, weapon: Weapon, name: str) -> Mod:
+def find_mod(data: GameData, weapon: Slotted, name: str) -> Mod:
     """The mod of that name that fits `weapon` (names repeat across categories)."""
     fitting = []
     for m in (m for m in data.mods.mods if m.name == name):
@@ -147,10 +149,10 @@ def _mod(data: GameData, weapon: Weapon, name: str) -> Mod:
         except BuildError:
             continue
         fitting.append(m)
-    return _one(fitting, "mod", name)
+    return only(fitting, "mod", name)
 
 
-def _arcane(data: GameData, weapon: Weapon, name: str) -> Arcane:
+def find_arcane(data: GameData, weapon: Slotted, name: str) -> Arcane:
     fitting = []
     for a in (a for a in data.arcanes if a.name == name):
         try:
@@ -158,10 +160,10 @@ def _arcane(data: GameData, weapon: Weapon, name: str) -> Arcane:
         except BuildError:
             continue
         fitting.append(a)
-    return _one(fitting, "arcane", name)
+    return only(fitting, "arcane", name)
 
 
-def _one[T](found: list[T], kind: str, name: str) -> T:
+def only[T](found: list[T], kind: str, name: str) -> T:
     if len(found) != 1:
         raise BuildError(f"unknown_{kind}", f"{kind} {name!r}: {len(found)} matches", kind)
     return found[0]
