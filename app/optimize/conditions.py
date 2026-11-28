@@ -37,6 +37,7 @@ from app.optimize.shot import Shot, own_procs
 class Rates:
     """Triggers per second in steady state."""
 
+    shots: float
     hits: float
     crits: float
     plain: float  # hits that neither crit nor proc a status
@@ -46,6 +47,8 @@ class Rates:
 
     def of(self, e: Effect) -> float:
         w = e.when
+        if w.trigger == Trigger.ON_FIRE:
+            return self.shots
         if w.trigger == Trigger.ON_HIT:
             return self.hits
         if w.trigger == Trigger.ON_CRIT:
@@ -140,7 +143,9 @@ class _Pass:
         if w.trigger == Trigger.FIRST_SHOT:
             return self.rates.first_shot
         if w.trigger == Trigger.ON_RELOAD:
-            return reload_uptime(w.duration_s, self.rates.reload_cycle)
+            # A buff with no duration lasts the fight: every reload adds a stack (Fresh Havoc).
+            up = reload_uptime(w.duration_s, self.rates.reload_cycle)
+            return up * top if w.duration_s is None else up
         if w.trigger == Trigger.ON_NONCRIT:
             # Only the non-crit branch itself is modelled: value = the expected factor there.
             instant = w.duration_s is None and e.stat == Stat.DAMAGE
@@ -200,6 +205,7 @@ def _rates(lo: Shooter, shot: Shot, on_head: bool) -> Rates:
         for dt, p in own_procs(hit, attack).items():
             procs[dt] = procs.get(dt, 0.0) + shots * p
     return Rates(
+        shots=shots,
         hits=math.fsum(hits),
         crits=math.fsum(crits),
         plain=math.fsum(plain),

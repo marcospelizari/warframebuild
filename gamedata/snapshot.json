@@ -11801,7 +11801,7 @@
    "name": "Torid: Renewed Horror",
    "support": "unsupported",
    "unparsed": [
-    "On Reload from Empty: Lingering damage field duration doubles on first shot."
+    "Lingering damage field duration doubles on first shot."
    ]
   },
   "/Lotus/Weapons/ClanTech/Bio/BioWeapon#Survivor's Edge": {
@@ -18868,10 +18868,8 @@
     "tier: 3"
    ],
    "name": "Miter: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload from Empty: +100% Reload Speed"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun#Sawblade Storm": {
    "kind": "perk",
@@ -20078,10 +20076,8 @@
     "tier: 3"
    ],
    "name": "Prisma Gorgon: Resonant Restore",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/LongGuns/VoidTraderGorgon/VTGorgon#Survivor's Edge": {
    "kind": "perk",
@@ -20274,10 +20270,8 @@
     "tier: 3"
    ],
    "name": "Gorgon Wraith: Resonant Restore",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/LongGuns/WraithGorgon/WraithGorgon#Survivor's Edge": {
    "kind": "perk",
@@ -20511,7 +20505,6 @@
    "name": "Stug: Blazing Barrel",
    "support": "partial",
    "unparsed": [
-    "On Firing: +5% Multishot. Stacks up to 10x",
     "Bonus is additive to other sources of multishot such as Split Chamber."
    ]
   },
@@ -20579,10 +20572,8 @@
     "tier: 3"
    ],
    "name": "Stug: Resonant Restore",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +10. Stacks up to 3x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun#Survivor's Edge": {
    "kind": "perk",
@@ -21482,10 +21473,8 @@
     "tier: 3"
    ],
    "name": "Atomos: Resonant Restore",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Survivor's Edge": {
    "kind": "perk",
@@ -23583,10 +23572,8 @@
     "tier: 3"
    ],
    "name": "Dual Toxocyst: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload from Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep#Ripper Rounds": {
    "kind": "perk",
@@ -24337,10 +24324,8 @@
     "tier: 4"
    ],
    "name": "MK1-Kunai: Accelerating Volley",
-   "support": "unsupported",
-   "unparsed": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Kunai#Deathtrap Trigger": {
    "kind": "perk",
@@ -24760,10 +24745,8 @@
     "tier: 2"
    ],
    "name": "MK1-Strun: Blazing Barrel",
-   "support": "partial",
-   "unparsed": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/MK1Series/MK1Strun#Brutal Edge": {
    "kind": "perk",
@@ -28768,7 +28751,6 @@
    "name": "Dex Sybaris: Blazing Barrel",
    "support": "partial",
    "unparsed": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
     "The multishot bonus is additive to other sources of multishot such as Split Chamber."
    ]
   },
@@ -28816,10 +28798,8 @@
     "tier: 3"
    ],
    "name": "Dex Sybaris: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +60% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird#Reaver's Rapture": {
    "kind": "perk",
@@ -30331,10 +30311,8 @@
     "tier: 3"
    ],
    "name": "Burston Prime: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeBurston/PrimeBurston#Reaver's Rapture": {
    "kind": "perk",
@@ -31301,10 +31279,8 @@
     "tier: 4"
    ],
    "name": "Soma Prime: Fresh Havoc",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle#Kinetic Battle": {
    "kind": "perk",
@@ -31600,10 +31576,8 @@
     "tier: 2"
    ],
    "name": "Strun Prime: Blazing Barrel",
-   "support": "partial",
-   "unparsed": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon#Brutal Edge": {
    "kind": "perk",
@@ -31791,7 +31765,6 @@
    "name": "Sybaris Prime: Blazing Barrel",
    "support": "partial",
    "unparsed": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
     "The multishot bonus is additive to other sources of multishot such as Split Chamber."
    ]
   },
@@ -31839,10 +31812,8 @@
     "tier: 3"
    ],
    "name": "Sybaris Prime: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +60% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle#Reaver's Rapture": {
    "kind": "perk",
@@ -34295,7 +34266,6 @@
    "name": "Sybaris: Blazing Barrel",
    "support": "partial",
    "unparsed": [
-    "On Firing: +5% Multishot. Stacks up to 10x.",
     "The multishot bonus is additive to other sources of multishot such as Split Chamber."
    ]
   },
@@ -34343,10 +34313,8 @@
     "tier: 3"
    ],
    "name": "Sybaris: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +60% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle#Reaver's Rapture": {
    "kind": "perk",
@@ -35695,10 +35663,8 @@
     "tier: 3"
    ],
    "name": "Lex: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/HeavyPistol#Trusty Sidearm": {
    "kind": "perk",
@@ -35867,10 +35833,8 @@
     "tier: 2"
    ],
    "name": "Lato Prime: Reified Bane",
-   "support": "partial",
-   "unparsed": [
-    "On Reload from Empty Magazine: Increase Base Damage by +24."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/LatoPrime#Survivor's Edge": {
    "kind": "perk",
@@ -36050,10 +36014,8 @@
     "tier: 2"
    ],
    "name": "Lato Vandal: Reified Bane",
-   "support": "partial",
-   "unparsed": [
-    "On Reload from Empty Magazine: Increase Base Damage by +30."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/LatoVandal#Survivor's Edge": {
    "kind": "perk",
@@ -36233,10 +36195,8 @@
     "tier: 2"
    ],
    "name": "Lato: Reified Bane",
-   "support": "partial",
-   "unparsed": [
-    "On Reload from Empty Magazine: Increase Base Damage by +30."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistol/Pistol#Survivor's Edge": {
    "kind": "perk",
@@ -36955,10 +36915,8 @@
     "tier: 2"
    ],
    "name": "Zylok: Mauler's Magazine",
-   "support": "partial",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol#Precision's Payoff": {
    "kind": "perk",
@@ -38381,10 +38339,8 @@
     "tier: 3"
    ],
    "name": "Lex Prime: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex#Trusty Sidearm": {
    "kind": "perk",
@@ -39316,10 +39272,8 @@
     "tier: 2"
    ],
    "name": "Zylok Prime: Mauler's Magazine",
-   "support": "partial",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Pistols/PrimeZylok/ZylokPrimePistol#Precision's Payoff": {
    "kind": "perk",
@@ -40933,10 +40887,8 @@
     "tier: 3"
    ],
    "name": "Burston: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/BurstRifle#Reaver's Rapture": {
    "kind": "perk",
@@ -41123,10 +41075,8 @@
     "tier: 3"
    ],
    "name": "Gorgon: Resonant Restore",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/HeavyRifle#Survivor's Edge": {
    "kind": "perk",
@@ -42202,10 +42152,8 @@
     "tier: 4"
    ],
    "name": "Soma: Fresh Havoc",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/TennoAR#Kinetic Battle": {
    "kind": "perk",
@@ -43001,10 +42949,8 @@
     "tier: 3"
    ],
    "name": "Boar: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Reified Bane": {
    "kind": "perk",
@@ -43017,10 +42963,8 @@
     "tier: 2"
    ],
    "name": "Boar: Reified Bane",
-   "support": "partial",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Damage by +14."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun#Survivor's Edge": {
    "kind": "perk",
@@ -43182,10 +43126,8 @@
     "tier: 3"
    ],
    "name": "Boar Prime: Ready Retaliation",
-   "support": "unsupported",
-   "unparsed": [
-    "On Reload From Empty: +100% Reload Speed."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Reified Bane": {
    "kind": "perk",
@@ -43198,10 +43140,8 @@
     "tier: 2"
    ],
    "name": "Boar Prime: Reified Bane",
-   "support": "partial",
-   "unparsed": [
-    "On Reload From Empty: Increase Base Damage by +14."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar#Survivor's Edge": {
    "kind": "perk",
@@ -43389,10 +43329,8 @@
     "tier: 2"
    ],
    "name": "Strun: Blazing Barrel",
-   "support": "partial",
-   "unparsed": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/Shotgun#Brutal Edge": {
    "kind": "perk",
@@ -43596,10 +43534,8 @@
     "tier: 2"
    ],
    "name": "Strun Wraith: Blazing Barrel",
-   "support": "partial",
-   "unparsed": [
-    "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Shotgun/ShotgunVandal#Brutal Edge": {
    "kind": "perk",
@@ -43849,10 +43785,8 @@
     "tier: 4"
    ],
    "name": "Kunai: Accelerating Volley",
-   "support": "unsupported",
-   "unparsed": [
-    "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai#Deathtrap Trigger": {
    "kind": "perk",
@@ -45075,7 +45009,7 @@
    "name": "Phenmor: Ready Retaliation",
    "support": "unsupported",
    "unparsed": [
-    "On Reload from Empty: +100% Reload Speed for 6 seconds"
+    "+100% Reload Speed for 6 seconds"
    ]
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Retribution's Vessel": {

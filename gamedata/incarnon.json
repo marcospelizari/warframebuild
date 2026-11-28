@@ -124,7 +124,7 @@
      "requires_trigger": null,
      "support": "unsupported",
      "unparsed": [
-      "On Reload from Empty: Lingering damage field duration doubles on first shot."
+      "Lingering damage field duration doubles on first shot."
      ]
     },
     "form": "both",
@@ -2147,13 +2147,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload from Empty: +100% Reload Speed"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -2420,13 +2445,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 3,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 15.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Resonant Restore",
@@ -2751,13 +2801,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 3,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 15.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Resonant Restore",
@@ -3016,13 +3091,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 10,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
      "support": "partial",
      "unparsed": [
-      "On Firing: +5% Multishot. Stacks up to 10x",
       "Bonus is additive to other sources of multishot such as Split Chamber."
      ]
     },
@@ -3150,13 +3250,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 3,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 10.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Magazine Capacity by +10. Stacks up to 3x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Resonant Restore",
@@ -3461,13 +3586,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 7,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 5.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Resonant Restore",
@@ -3783,13 +3933,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload from Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -4485,13 +4660,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": 0.5,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Accelerating Volley",
@@ -4914,14 +5114,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Blazing Barrel",
@@ -7599,13 +7823,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 10,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
      "support": "partial",
      "unparsed": [
-      "On Firing: +5% Multishot. Stacks up to 10x.",
       "The multishot bonus is additive to other sources of multishot such as Split Chamber."
      ]
     },
@@ -7662,13 +7911,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +60% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -8299,13 +8573,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -8612,13 +8911,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 2,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 6.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fresh Havoc",
@@ -8798,14 +9122,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Blazing Barrel",
@@ -9162,13 +9510,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 10,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
      "support": "partial",
      "unparsed": [
-      "On Firing: +5% Multishot. Stacks up to 10x.",
       "The multishot bonus is additive to other sources of multishot such as Split Chamber."
      ]
     },
@@ -9225,13 +9598,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +60% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -9775,13 +10173,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 10,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
      "support": "partial",
      "unparsed": [
-      "On Firing: +5% Multishot. Stacks up to 10x.",
       "The multishot bonus is additive to other sources of multishot such as Split Chamber."
      ]
     },
@@ -9838,13 +10261,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +60% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -11561,13 +12009,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -11788,14 +12261,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 24.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload from Empty Magazine: Increase Base Damage by +24."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Reified Bane",
@@ -12124,14 +12621,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload from Empty Magazine: Increase Base Damage by +30."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Reified Bane",
@@ -12460,14 +12981,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload from Empty Magazine: Increase Base Damage by +30."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Reified Bane",
@@ -13692,14 +14237,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 2,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mauler's Magazine",
@@ -14505,13 +15074,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -15484,14 +16078,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 2,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mauler's Magazine",
@@ -16600,13 +17218,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -16841,13 +17484,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 3,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 15.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Resonant Restore",
@@ -18546,13 +19214,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 2,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 6.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fresh Havoc",
@@ -19336,14 +20029,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 14.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Damage by +14."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Reified Bane",
@@ -19400,13 +20117,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -19670,14 +20412,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 14.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Damage by +14."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Reified Bane",
@@ -19734,13 +20500,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -20049,14 +20840,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Blazing Barrel",
@@ -20389,14 +21204,38 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 0.05,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "On Firing: +0.05 Base Multishot. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Blazing Barrel",
@@ -20921,13 +21760,38 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": 0.5,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Accelerating Volley",
@@ -21858,7 +22722,7 @@
      "requires_trigger": null,
      "support": "unsupported",
      "unparsed": [
-      "On Reload from Empty: +100% Reload Speed for 6 seconds"
+      "+100% Reload Speed for 6 seconds"
      ]
     },
     "form": "both",

@@ -125,3 +125,20 @@ def test_incarnon_form_line_replaces_the_normal_line_of_that_stat() -> None:
     )
     assert form == "incarnon"
     assert [(e.stat, e.value) for e in parsed.effects] == [(Stat.STATUS_CHANCE, 0.72)]
+
+
+def test_reload_from_empty_and_firing_headers() -> None:
+    """Sustained fire reloads only from empty (G72), so "On Reload From Empty" is every
+    reload; "On Firing" stacks per shot fired."""
+    parsed, _ = parse_perk(
+        [
+            "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
+            "On Firing: +5% Multishot. Stacks up to 10x.",
+        ],
+        [],
+    )
+    assert parsed.support == Support.FULL
+    assert [(e.when.trigger, e.per.max_stacks) for e in parsed.effects] == [
+        (Trigger.ON_RELOAD, 2),
+        (Trigger.ON_FIRE, 10),
+    ]

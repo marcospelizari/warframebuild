@@ -104,6 +104,7 @@ class Trigger(StrEnum):
     ON_WEAK_POINT_KILL = "on_weak_point_kill"
     ON_STATUS = "on_status"  # `trigger_damage_type` = that status only
     ON_RELOAD = "on_reload"
+    ON_FIRE = "on_fire"  # each shot fired (Incarnon "On Firing: ... Stacks up to Nx")
     ON_ABILITY_CAST = "on_ability_cast"
     ON_MELEE_KILL = "on_melee_kill"
     FIRST_SHOT = "first_shot"  # first shot in the magazine
