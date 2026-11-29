@@ -236,3 +236,21 @@ def test_a_search_cut_short_never_ends_below_its_seed() -> None:
     assert found.budget_capped
     assert {m.name for m in found.mods} == {"t0", "t1", "t2", "f00"}
     assert found.score == pytest.approx(score(found.mods, None, ())[0])
+
+
+def test_a_seed_that_breaks_the_rules_is_never_kept() -> None:
+    """A family rule added after the release: a stored build with two mods of one family is
+    not returned, however high it scores."""
+    pool, trio = _trio()
+    pool = [m.model_copy(update={"family": "t"}) if m.name in ("t0", "t1") else m for m in pool]
+    by_name = {m.name: m for m in _trio()[0]}
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        return trio([by_name[m.name] for m in regular], exilus, picks)
+
+    assert score([m for m in pool if m.name in ("t0", "t1", "t2")], None, ())[0] >= 100
+    found = settle(pool, score, 2, (), (), None, [_stored("t0", "t1", "t2", "f00")])
+    assert not {"t0", "t1"} <= {m.name for m in found.mods}
+    assert found.score < 100

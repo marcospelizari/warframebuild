@@ -1,10 +1,11 @@
 """Resume an interrupted build-all (PLAN G121).
 
 A run writes each weapon's builds as it finishes into the hidden `.<id>.tmp` folder. At the
-next start these files move to `.<id>.resume`, which a run of the same release key keeps
+next start these files move to `.<id>.resume`, which a run of the same release key reuses
 when the current release is still the one it started from: same inputs, and the search is
 deterministic, so a finished weapon is reused instead of searched again. A file that does
-not parse (cut off mid-write) is searched again. Removed when the release is published.
+not parse (cut off mid-write) is searched again. A run with other inputs (another flag)
+leaves other ids' folders alone; every one is removed once a release is published.
 """
 
 import shutil
@@ -25,11 +26,9 @@ STARTED_FROM = "previous"
 def take(releases: Path, rid: str, previous: Path | None) -> dict[str, Stored]:
     """The weapons an interrupted run of release `rid` finished, by slug; prepares the
     folder this run's finished weapons are kept in. The caller holds the build-all lock."""
+    for temp in releases.glob(".*.tmp"):
+        _stash(temp, releases / f"{temp.name.removesuffix('.tmp')}.resume")
     folder = releases / f".{rid}.resume"
-    for stale in releases.glob(".*.resume"):
-        if stale != folder:
-            shutil.rmtree(stale)
-    _stash(releases / f".{rid}.tmp", folder)
     start = previous.name if previous is not None else ""
     mark = folder / STARTED_FROM
     if folder.is_dir() and (not mark.is_file() or mark.read_text() != start):
@@ -46,8 +45,10 @@ def take(releases: Path, rid: str, previous: Path | None) -> dict[str, Stored]:
     return out
 
 
-def clear(releases: Path, rid: str) -> None:
-    shutil.rmtree(releases / f".{rid}.resume", ignore_errors=True)
+def clear(releases: Path) -> None:
+    """After a publish: every run's folder starts from an older release now."""
+    for folder in releases.glob(".*.resume"):
+        shutil.rmtree(folder)
 
 
 def _stash(temp: Path, folder: Path) -> None:

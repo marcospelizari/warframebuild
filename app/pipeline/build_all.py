@@ -117,7 +117,7 @@ def run(
             seeds,
             (guns.improved | melee.improved, improve or 0),
         )
-        resume.clear(paths.releases, key.id)
+        resume.clear(paths.releases)
     minutes = (time.monotonic() - started) / 60
     gate = ", ".join(f"{n} {o}" for o, n in sorted(outcomes.items()))
     return [

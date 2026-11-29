@@ -427,6 +427,21 @@ def test_a_resume_needs_the_same_starting_release(tmp_path: Path) -> None:
     assert not (releases / ".rid.resume/builds/x.json").exists()
 
 
+def test_a_run_with_other_inputs_keeps_a_stopped_run_s_weapons(tmp_path: Path) -> None:
+    """G121: a run started with another flag (another release id) does not discard what a
+    stopped run finished; the stopped run's own command resumes from it."""
+    releases = tmp_path / "releases"
+    (releases / ".a.tmp/builds").mkdir(parents=True)
+    done = releases / ".a.tmp/builds/lex-prime.json"
+    done.write_text("{}")
+    (releases / ".a.resume").mkdir()
+    (releases / ".a.resume/previous").write_text("")
+    assert resume.take(releases, "b", None) == {}
+    assert (releases / ".a.resume/builds/lex-prime.json").is_file()
+    resume.clear(releases)
+    assert not list(releases.glob(".*.resume"))
+
+
 def test_improve_also_takes_gated_weapons(tmp_path: Path) -> None:
     """G120: after a code change, `improve` searches the capped builds on instead of only
     gating them; no build scores below the one before."""
@@ -444,7 +459,10 @@ def test_improve_also_takes_gated_weapons(tmp_path: Path) -> None:
     summary = build_all.run(
         paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, improve=300
     )
-    assert "improve (weapons with capped builds, searched on): 2" in lines[0] and " gated;" not in lines[0]
+    assert (
+        "improve (weapons with capped builds, searched on): 2" in lines[0]
+        and " gated;" not in lines[0]
+    )
     assert "0 gated, 1 improved" in summary[0]
     second = current(paths.releases)
     assert second is not None

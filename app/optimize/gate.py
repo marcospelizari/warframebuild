@@ -19,7 +19,7 @@ from app.domain.elements import PRIMARY
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk
 from app.optimize.search import Option, Result, Score, Start, rounded, search
-from app.optimize.search.climb import Budget, Climb, Moves, rank
+from app.optimize.search.climb import Budget, Climb, Moves, legal, rank
 from app.optimize.search.model import State
 
 
@@ -55,8 +55,8 @@ def _floor(
     choices: Sequence[Sequence[Option]],
     seeds: Sequence[SearchedBuild],
 ) -> Result:
-    """`found`, or a seed that scores higher (after rounding) with every mod and option it
-    has still offered: a search cut short by its budget never ends below its seeds."""
+    """`found`, or a legal seed that scores higher (after rounding) with every mod and option
+    it has still offered: a search cut short by its budget never ends below its seeds."""
     index = {m.unique_name: m for m in pool}
     slots = [list(c) for c in choices]
     best = found
@@ -64,6 +64,8 @@ def _floor(
         picks = _picks(slots, b)
         names = [*b.mods, *([b.exilus] if b.exilus else [])]
         if picks is None or any(n not in index for n in names):
+            continue
+        if not legal([index[n] for n in names]):
             continue
         options = tuple(o[i] for o, i in zip(slots, picks, strict=True))
         exilus = index[b.exilus] if b.exilus else None
