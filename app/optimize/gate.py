@@ -18,7 +18,7 @@ from app.domain.effects import Stat
 from app.domain.elements import PRIMARY
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk
-from app.optimize.search import Option, Result, Score, Start, search
+from app.optimize.search import Option, Result, Score, Start, rounded, search
 from app.optimize.search.climb import Budget, Climb, Moves, rank
 from app.optimize.search.model import State
 
@@ -38,11 +38,46 @@ def settle(
     `Result.probes`: the gate's evaluations."""
     held = seeded(pool, choices, seeds)
     if kept is None:
-        return search(pool, score, budget, choices, starts, held)
+        return _floor(
+            search(pool, score, budget, choices, starts, held), pool, score, choices, seeds
+        )
     found, again, spent = gate(pool, score, budget, choices, kept)
     if found is not None:
         return found
-    return replace(search(pool, score, budget, choices, starts, [*again, *held]), probes=spent)
+    result = replace(search(pool, score, budget, choices, starts, [*again, *held]), probes=spent)
+    return _floor(result, pool, score, choices, seeds)
+
+
+def _floor(
+    found: Result,
+    pool: Sequence[Mod],
+    score: Score,
+    choices: Sequence[Sequence[Option]],
+    seeds: Sequence[SearchedBuild],
+) -> Result:
+    """`found`, or a seed that scores higher (after rounding) with every mod and option it
+    has still offered: a search cut short by its budget never ends below its seeds."""
+    index = {m.unique_name: m for m in pool}
+    slots = [list(c) for c in choices]
+    best = found
+    for b in seeds:
+        picks = _picks(slots, b)
+        names = [*b.mods, *([b.exilus] if b.exilus else [])]
+        if picks is None or any(n not in index for n in names):
+            continue
+        options = tuple(o[i] for o, i in zip(slots, picks, strict=True))
+        exilus = index[b.exilus] if b.exilus else None
+        value = score([index[n] for n in b.mods], exilus, options)[0]
+        if rounded(value) > rounded(best.score):
+            best = replace(
+                found,
+                mods=[index[n] for n in b.mods],
+                exilus=exilus,
+                picks=options,
+                score=value,
+                status="best_found",
+            )
+    return best
 
 
 def seeded(

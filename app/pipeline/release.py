@@ -47,6 +47,7 @@ class Key:
     answers: str = ""  # gun answer code version (G101 R6)
     melee_answers: str = ""
     search: str = ""  # search package version (G108); not part of the id
+    improved: str = ""  # build-all --improve (G120): "<budget>:<release improved on>"
 
     @property
     def id(self) -> str:
@@ -55,6 +56,7 @@ class Key:
         text += f"\0melee:{self.melee}" if self.melee else ""
         if self.answers or self.melee_answers:
             text += f"\0answers:{self.answers}:{self.melee_answers}"
+        text += f"\0improved:{self.improved}" if self.improved else ""
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 

@@ -9,9 +9,13 @@ current release's are copied from it instead of searched (G90 U3, `gun_inputs`,
 changed only through calculator code goes through the result gate (G108, `triage`,
 `optimize.gate`): its stored builds are re-scored and kept, or searched again where a probe
 beats them. Every other search climbs first from the weapon's builds in the current release
-(G119), so a data change never loses a better stored build.
+(G119), so a data change never loses a better stored build. `improve`: an unchanged weapon
+with builds that ended at the budget is searched on instead of copied, each such build from
+itself with that budget (never ending below it), its other builds gated (G120). A stopped
+run's finished weapons are reused by the next run of the same release (G121, `resume`).
 """
 
+import dataclasses
 import itertools
 import os
 import time
@@ -21,13 +25,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.gamedata import release as gamedata_release
-from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.release import GUN_ANSWERS, MELEE, MELEE_ANSWERS, MELEE_SEARCH, current
 from app.gamedata.store import GameData, load
 from app.optimize.melee_builds import modes
 from app.optimize.search import MAX_EVALUATIONS
-from app.pipeline import melee_inputs, release, search_pool, triage
+from app.pipeline import melee_inputs, release, resume, search_pool, stored, triage
 from app.pipeline.answers import Answer
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys
@@ -54,9 +56,11 @@ def run(
     rivens: bool = False,
     *,
     answer: Answer,
+    improve: int | None = None,
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
-    `answer`: makes each weapon's stored /builds answer (the API's `Answers`)."""
+    `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
+    the budget for searching on capped builds of unchanged weapons (G120)."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -75,37 +79,63 @@ def run(
         mkeys = melee_keys(data, key.melee, budget)
         previous = current(paths.releases)
         guns, melee = _triage(previous, data, key, keys, mkeys)
-        gated = _stored(previous, guns.gated, melee.gated)
-        seeds = _seeds(previous, guns, melee)
-        todo = slowest_first(data, sorted([*guns.searched, *melee.searched, *gated]))
+        if improve and previous is not None:
+            stored.to_improve(previous, guns, melee)
+            key = dataclasses.replace(key, improved=f"{improve}:{previous.name}")
+        gated = stored.builds(previous, guns.gated | guns.improved, melee.gated | melee.improved)
+        seeds = stored.seeds(previous, guns, melee)
+        todo = slowest_first(data, sorted({*guns.searched, *melee.searched, *gated}))
+        done = {s: b for s, b in resume.take(paths.releases, key.id, previous).items() if s in todo}
+        todo = [s for s in todo if s not in done]
         workers = workers or os.cpu_count() or 1
         copied = sorted(guns.copied | melee.copied)
-        capped = sum(map(_capped, gated.values()))
-        capped += sum(_capped(b) for b in _kept(previous, guns.copied, copied))
+        capped = sum(
+            stored.capped(b) for s, b in gated.items() if s not in guns.improved | melee.improved
+        )
+        capped += sum(stored.capped(b) for b in stored.kept(previous, guns.copied, copied))
         recorded = previous is None or bool(triage.manifest(previous).get("search_version"))
         progress(
             f"build-all: {len(keys)} guns and {len(mkeys)} melee, {len(todo)} to gate or "
             f"search; {triage.start_line(guns, melee, capped, recorded)}; "
-            f"{workers} workers, budget {budget}{', riven advice' if rivens else ''}; "
+            + (f"resumed (finished before the run was stopped): {len(done)}; " if done else "")
+            + f"{workers} workers, budget {budget}{', riven advice' if rivens else ''}; "
             "one line per gated or searched weapon (the first may take minutes); Ctrl+C stops"
         )
         tally: dict[str, search_pool.Tally] = {}
         outcomes: Counter[str] = Counter()
         report = _Report(len(todo), started, progress, gated, tally, outcomes)
-        kept = _kept(previous, guns.copied, copied)
+        kept = itertools.chain(stored.kept(previous, guns.copied, copied), done.values())
         folder = _publish(
-            paths, data, key, (keys, mkeys), todo, kept, workers, budget, report, answer, seeds
+            paths,
+            data,
+            key,
+            (keys, mkeys),
+            todo,
+            kept,
+            workers,
+            budget,
+            report,
+            answer,
+            seeds,
+            (guns.improved | melee.improved, improve or 0),
         )
+        resume.clear(paths.releases, key.id)
     minutes = (time.monotonic() - started) / 60
     gate = ", ".join(f"{n} {o}" for o, n in sorted(outcomes.items()))
     return [
         f"release {key.id}: {len(keys)} guns ({len(guns.searched)} searched, "
-        f"{len(guns.gated)} gated, {len(guns.copied)} copied), "
+        f"{len(guns.gated)} gated, {_improved(guns, improve)}{len(guns.copied)} copied), "
         f"{len(mkeys)} melee ({len(melee.searched)} searched, {len(melee.gated)} gated, "
-        f"{len(melee.copied)} copied), budget {budget}, {minutes:.1f} min"
+        f"{_improved(melee, improve)}{len(melee.copied)} copied), budget {budget}"
+        + (f", improve budget {improve}" if improve else "")
+        + f", {minutes:.1f} min"
         + (f"; gate: {gate}" if gate else ""),
         f"written to {folder}, now current",
     ]
+
+
+def _improved(t: triage.Triage, improve: int | None) -> str:
+    return f"{len(t.improved)} improved, " if improve else ""
 
 
 def _triage(
@@ -127,45 +157,6 @@ def _triage(
     return guns, melee
 
 
-def _stored(previous: Path | None, guns: set[str], melee: set[str]) -> dict[str, Stored]:
-    if previous is None:
-        return {}
-    out: dict[str, Stored] = {s: _read(previous, s) for s in guns}
-    return out | {s: _read_melee(previous, s) for s in melee}
-
-
-def _seeds(
-    previous: Path | None, guns: triage.Triage, melee: triage.Triage
-) -> dict[str, list[Stored]]:
-    """Each searched weapon's builds in `previous`, where it has them (G119)."""
-    out: dict[str, list[Stored]] = {}
-    if previous is None:
-        return out
-    for slugs, folder, read in ((guns, "builds", _read), (melee, MELEE, _read_melee)):
-        for s in slugs.searched:
-            if (previous / folder / f"{s}.json").is_file():
-                out[s] = [read(previous, s)]
-    return out
-
-
-def _kept(previous: Path | None, guns: set[str], slugs: list[str]) -> Iterator[Stored]:
-    """The copied weapons' builds, read as they are needed."""
-    for s in slugs:
-        assert previous is not None
-        yield _read(previous, s) if s in guns else _read_melee(previous, s)
-
-
-def _capped(stored: Stored) -> int:
-    if isinstance(stored, MeleeWeaponBuilds):
-        return sum(b.budget_capped for b in stored.builds)
-    return sum(
-        b.budget_capped
-        for v in stored.variants
-        for b in (v.max, v.recommended, *v.factions.values(), v.primer, v.single_target, v.frame)
-        if b is not None
-    )
-
-
 def slowest_first(data: GameData, slugs: list[str]) -> list[str]:
     """Weapons with a bonus element (one Recommended search per element) first, then
     Incarnon guns and melee with two modes, then the rest: a long one never runs alone at the
@@ -182,14 +173,6 @@ def slowest_first(data: GameData, slugs: list[str]) -> list[str]:
     return sorted(slugs, key=key)
 
 
-def _read(previous: Path, slug: str) -> WeaponBuilds:
-    return WeaponBuilds.model_validate_json((previous / "builds" / f"{slug}.json").read_bytes())
-
-
-def _read_melee(previous: Path, slug: str) -> MeleeWeaponBuilds:
-    return MeleeWeaponBuilds.model_validate_json((previous / MELEE / f"{slug}.json").read_bytes())
-
-
 def _publish(
     paths: Paths,
     data: GameData,
@@ -202,6 +185,7 @@ def _publish(
     report: "_Report",
     answer: Answer,
     seeds: dict[str, list[Stored]],
+    improve: tuple[set[str], int],
 ) -> Path:
     guns, melee = keys
 
@@ -232,6 +216,7 @@ def _publish(
         gated=report.gated,
         tally=report.tally,
         seeds=seeds,
+        improve=improve,
     )
 
 

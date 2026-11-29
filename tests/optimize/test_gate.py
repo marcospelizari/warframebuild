@@ -226,3 +226,13 @@ def test_seeds_keep_their_mods_still_in_the_pool_once_each() -> None:
     pool, _ = _trio()
     seeds = [_stored("t0", "gone"), _stored("gone"), _stored("t0", "gone")]
     assert gate.seeded(pool, (), seeds) == [([pool[12]], ())]
+
+
+def test_a_search_cut_short_never_ends_below_its_seed() -> None:
+    """G120: a budget too small to climb from the seed still returns the seed."""
+    pool, score = _trio()
+    seed = _stored("t0", "t1", "t2", "f00")
+    found = settle(pool, score, 2, (), (), None, [seed])
+    assert found.budget_capped
+    assert {m.name for m in found.mods} == {"t0", "t1", "t2", "f00"}
+    assert found.score == pytest.approx(score(found.mods, None, ())[0])

@@ -20,6 +20,7 @@ class Triage:
     copied: set[str] = field(default_factory=set)
     gated: set[str] = field(default_factory=set)
     searched: dict[str, str] = field(default_factory=dict)  # slug -> reason
+    improved: set[str] = field(default_factory=set)  # unchanged, capped builds searched on (G120)
 
 
 def manifest(previous: Path | None) -> dict[str, object]:
@@ -85,6 +86,8 @@ def start_line(guns: Triage, melee: Triage, capped: int, recorded: bool) -> str:
     parts = [f"calculator code changed ({' and '.join(classes)}): {gated} gated"] if gated else []
     reasons = Counter([*guns.searched.values(), *melee.searched.values()])
     parts += [f"{r}: {n}" for r, n in sorted(reasons.items())]
+    if improved := len(guns.improved) + len(melee.improved):
+        parts.append(f"improve (capped builds searched on): {improved}")
     parts.append(f"copied: {len(guns.copied) + len(melee.copied)}")
     note = "" if recorded else " (not recorded before G108)"
     parts.append(f"stored builds that ended at the budget: {capped}{note}")

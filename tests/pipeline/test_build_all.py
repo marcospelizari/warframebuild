@@ -25,7 +25,9 @@ from app.pipeline import (
     melee_inputs,
     refresh,
     release,
+    resume,
     search_pool,
+    stored,
     triage,
     workers,
 )
@@ -332,4 +334,93 @@ def test_a_data_change_searches_from_the_stored_builds(
     assert {line.split()[1] for line in lines[1:]} == {"lex-prime"}
     (seeds,) = seen
     assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1
-    assert seeds["lex-prime"][0] == build_all._read(first, "lex-prime")
+    assert seeds["lex-prime"][0] == stored.read(first, "lex-prime")
+
+
+def _scores(folder: Path) -> dict[tuple[str, str], float]:
+    out: dict[tuple[str, str], float] = {}
+    for f in sorted((folder / "builds").glob("*.json")):
+        for v in json.loads(f.read_text())["variants"]:
+            for kind in ("max", "recommended", "primer", "single_target", "frame"):
+                if (b := v.get(kind)) and b["status"] != "what_if":
+                    out[(f.stem, f"{v['element']}/{kind}")] = b["score"]
+    for f in sorted((folder / "melee").glob("*.json")):
+        for i, b in enumerate(json.loads(f.read_text())["builds"]):
+            out[(f.stem, f"melee/{i}")] = b["score"]
+    return out
+
+
+def test_improve_searches_capped_builds_on_and_never_lowers_one(tmp_path: Path) -> None:
+    """G120: nothing changed; `improve` searches the weapons with capped builds again from
+    them with its budget, into a new release; no build scores below the one before."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app")
+    build_all.run(paths, workers=2, budget=1, answer=ANSWER)
+    first = current(paths.releases)
+    assert first is not None
+    lines: list[str] = []
+    summary = build_all.run(
+        paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, improve=300
+    )
+    second = current(paths.releases)
+    assert second is not None and second != first and first.is_dir()
+    assert "improve (capped builds searched on): 2" in lines[0]
+    assert "1 improved, 0 copied" in summary[0] and "improve budget 300" in summary[0]
+    before, after = _scores(first), _scores(second)
+    assert before.keys() == after.keys()
+    assert all(after[k] >= before[k] * (1 - 1e-9) for k in before)
+    assert any(after[k] > before[k] for k in before)
+
+
+def test_a_stopped_run_resumes_from_the_weapons_it_finished(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """G121: a run stopped after one weapon leaves no release; the next run reuses that
+    weapon, searches the other and ends equal to a run never stopped."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app")
+    real: Any = search_pool.search
+
+    def stopping(*args: Any, **kwargs: Any) -> Any:
+        consume = args[5]
+
+        def first_only(found: Any) -> Any:
+            for i, b in enumerate(found):
+                if i == 1:
+                    raise KeyboardInterrupt
+                yield b
+
+        return real(*args[:5], lambda found: consume(first_only(found)), *args[6:], **kwargs)
+
+    monkeypatch.setattr(search_pool, "search", stopping)
+    with pytest.raises(KeyboardInterrupt):
+        build_all.run(paths, workers=2, budget=1, answer=ANSWER)
+    assert current(paths.releases) is None
+    monkeypatch.undo()
+    lines: list[str] = []
+    build_all.run(paths, workers=2, budget=1, progress=lines.append, answer=ANSWER)
+    assert "resumed (finished before the run was stopped): 1" in lines[0]
+    assert len(lines) == 2  # the start line, one weapon searched
+    assert not list(paths.releases.glob(".*.resume"))
+    full = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "full", ROOT / "app")
+    build_all.run(full, workers=2, budget=1, answer=ANSWER)
+    a, b = current(paths.releases), current(full.releases)
+    assert a is not None and b is not None and a.name == b.name
+    assert _same_tree(a / "builds", b / "builds") and _same_tree(a / "melee", b / "melee")
+
+
+def test_a_resume_needs_the_same_starting_release(tmp_path: Path) -> None:
+    """G121: finished weapons from a run that started on another current release, or a
+    file cut off mid-write, are not reused."""
+    releases = tmp_path / "releases"
+    (releases / ".rid.tmp/builds").mkdir(parents=True)
+    (releases / ".rid.tmp/builds/cut.json").write_text('{"slug": "cu')
+    assert resume.take(releases, "rid", None) == {}
+    assert not (releases / ".rid.resume/builds/cut.json").exists()
+    (releases / "old").mkdir()
+    (releases / ".rid.resume/builds").mkdir()
+    (releases / ".rid.resume/builds/x.json").write_text("{}")
+    assert resume.take(releases, "rid", releases / "old") == {}
+    assert not (releases / ".rid.resume/builds/x.json").exists()

@@ -67,13 +67,16 @@ def search[T](
     gated: dict[str, Stored] | None = None,
     tally: dict[str, Tally] | None = None,
     seeds: dict[str, list[Stored]] | None = None,
+    improve: tuple[set[str], int] = (set(), 0),
 ) -> T:
     """Search `slugs`, guns and melee (started in this order); `consume` gets each weapon's
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
     seconds. `rivens`: each gun plan adds the riven advice (G95). `gated`: stored builds of
     weapons whose searches go through the result gate (G108); `tally`, if given, gets each
     weapon's `Tally`; `seeds`: stored builds of earlier releases each search of that weapon
-    climbs from first (G119)."""
+    climbs from first (G119). `improve`: weapons (their stored builds in `gated`) whose
+    capped builds are searched on from themselves with the given budget, the rest gated
+    (G120)."""
     if not slugs:
         return consume(iter(()))
     with spawned(workers, _load, (gamedata, data.meta.dataset_hash)) as pool:
@@ -83,6 +86,7 @@ def search[T](
                 gated or {},
                 {} if tally is None else tally,
                 seeds or {},
+                *improve,
             )
             return consume(_scheduled(pool, data, slugs, workers, budget, seen, rivens))
         except BaseException:
@@ -96,13 +100,19 @@ class _Seen:
     gated: dict[str, Stored]
     tally: dict[str, Tally]
     seeds: dict[str, list[Stored]]
+    improved: set[str]
+    improve_budget: int
 
-    def kept(self, slug: str, task: Job) -> SearchedBuild | None:
+    def job(
+        self, slug: str, task: Job, budget: int
+    ) -> tuple[int, SearchedBuild | None, list[SearchedBuild]]:
+        """The task's budget, stored build for the gate and seeds."""
         stored = self.gated.get(slug)
-        return None if stored is None else _searched(stored, task)
-
-    def seeded(self, slug: str, task: Job) -> list[SearchedBuild]:
-        return [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
+        kept = None if stored is None else _searched(stored, task)
+        if slug in self.improved and kept is not None and kept.budget_capped:
+            return self.improve_budget, None, [kept]
+        seeds = [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
+        return budget, kept, seeds
 
 
 def _searched(stored: Stored, task: Job) -> SearchedBuild | None:
@@ -147,8 +157,7 @@ def _scheduled(
                 queue(slug, next(plans[slug]))
                 continue
             slug, i, task = ready.popleft()
-            kept, seeds = seen.kept(slug, task), seen.seeded(slug, task)
-            running[pool.submit(_task, slug, task, budget, kept, seeds)] = (slug, i)
+            running[pool.submit(_task, slug, task, *seen.job(slug, task, budget))] = (slug, i)
         if not running:
             return
         done, _ = wait(running, return_when=FIRST_COMPLETED)

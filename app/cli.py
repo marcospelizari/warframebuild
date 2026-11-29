@@ -89,6 +89,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also search riven advice beside each Recommended build (slower; off by default)",
     )
+    every.add_argument(
+        "--improve",
+        type=_positive,
+        metavar="BUDGET",
+        help="search on from builds that ended at the budget, with this budget (G120)",
+    )
     smp = sub.add_parser(
         "sample",
         help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
@@ -180,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
                 lambda line: print(line, file=sys.stderr, flush=True),
                 args.rivens,
                 answer=Answers(IMG),
+                improve=args.improve,
             ),
             "build-all failed, current release unchanged",
         )
