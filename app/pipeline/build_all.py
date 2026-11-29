@@ -9,8 +9,8 @@ current release's are copied from it instead of searched (G90 U3, `gun_inputs`,
 changed only through calculator code goes through the result gate (G108, `triage`,
 `optimize.gate`): its stored builds are re-scored and kept, or searched again where a probe
 beats them. Every other search climbs first from the weapon's builds in the current release
-(G119), so a data change never loses a better stored build. `improve`: an unchanged weapon
-with builds that ended at the budget is searched on instead of copied, each such build from
+(G119), so a data change never loses a better stored build. `improve`: an unchanged or gated
+weapon with builds that ended at the budget is searched on instead, each such build from
 itself with that budget (never ending below it), its other builds gated (G120). A stopped
 run's finished weapons are reused by the next run of the same release (G121, `resume`).
 """

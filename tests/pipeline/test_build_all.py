@@ -424,3 +424,29 @@ def test_a_resume_needs_the_same_starting_release(tmp_path: Path) -> None:
     (releases / ".rid.resume/builds/x.json").write_text("{}")
     assert resume.take(releases, "rid", releases / "old") == {}
     assert not (releases / ".rid.resume/builds/x.json").exists()
+
+
+def test_improve_also_takes_gated_weapons(tmp_path: Path) -> None:
+    """G120: after a code change, `improve` searches the capped builds on instead of only
+    gating them; no build scores below the one before."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    app = tmp_path / "app"
+    shutil.copytree(ROOT / "app", app, ignore=shutil.ignore_patterns("__pycache__"))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", app)
+    build_all.run(paths, workers=2, budget=1, answer=ANSWER)
+    first = current(paths.releases)
+    assert first is not None
+    with (app / "optimize/builds.py").open("a") as f:
+        f.write("# edit\n")
+    lines: list[str] = []
+    summary = build_all.run(
+        paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, improve=300
+    )
+    assert "improve (capped builds searched on): 2" in lines[0] and " gated;" not in lines[0]
+    assert "0 gated, 1 improved" in summary[0]
+    second = current(paths.releases)
+    assert second is not None
+    before, after = _scores(first), _scores(second)
+    assert all(after[k] >= before[k] * (1 - 1e-9) for k in before)
+    assert any(after[k] > before[k] for k in before)

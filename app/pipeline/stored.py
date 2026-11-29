@@ -19,10 +19,11 @@ def builds(previous: Path | None, guns: set[str], melee: set[str]) -> dict[str, 
 
 
 def to_improve(previous: Path, guns: triage.Triage, melee: triage.Triage) -> None:
-    """Copied weapons with a build that ended at the budget move to `improved`."""
+    """Copied or gated weapons with a build that ended at the budget move to `improved`."""
     for t, reader in ((guns, read), (melee, read_melee)):
-        moved = {s for s in t.copied if capped(reader(previous, s))}
+        moved = {s for s in t.copied | t.gated if capped(reader(previous, s))}
         t.copied.difference_update(moved)
+        t.gated.difference_update(moved)
         t.improved.update(moved)
 
 
