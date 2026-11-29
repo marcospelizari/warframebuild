@@ -3,6 +3,7 @@ from dataclasses import replace
 import pytest
 
 from app.domain.effects import Effect, Operation, Per, Stat, Support, Trigger, When
+from app.domain.fire_rate import shots_per_magazine
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.conditions import Resolved, resolve
@@ -160,6 +161,25 @@ def test_reload_buff_without_duration_holds_its_stacks(gamedata: GameData) -> No
     )
     plain, buffed = _body(lo).shot.hits[0], _body(_with_entry(lo, havoc)).shot.hits[0]
     assert buffed.base_total == pytest.approx(plain.base_total + 12)
+    start = replace(_with_entry(lo, havoc), kills_held=False)
+    assert _body(start).shot.hits[0].base_total == pytest.approx(plain.base_total)
+
+
+def test_stacks_lost_on_reload_build_up_over_each_magazine(gamedata: GameData) -> None:
+    """Blazing Barrel (icon ...ResetOnReload): shot k of a magazine fires with k stacks, capped
+    at 10, so the magazine's mean is below 10."""
+    lo = _lo(gamedata, "Braton Prime", form="normal")
+    fire = Effect(
+        stat=Stat.MULTISHOT,
+        value=0.05,
+        when=When(trigger=Trigger.ON_FIRE, resets_on_reload=True),
+        per=Per(max_stacks=10),
+    )
+    n = shots_per_magazine(lo.shot([]).firing)
+    assert n is not None and n > 10
+    expected = (sum(range(10)) + 10 * (n - 10)) / n
+    ((name, stacks, top),) = _body(_with_entry(lo, fire)).held
+    assert (name, top) == ("Test perk", 10) and stacks == pytest.approx(expected)
 
 
 def test_on_fire_stacks_follow_the_shot_rate(gamedata: GameData) -> None:

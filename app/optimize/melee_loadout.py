@@ -61,6 +61,10 @@ class MeleeLoadout:
         return MELEE_KILLS if self.kills_held else frozenset()
 
     @property
+    def fight_start(self) -> bool:
+        return not self.kills_held
+
+    @property
     def beam_ramp_start(self) -> float | None:
         return None
 

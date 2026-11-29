@@ -105,7 +105,7 @@ def _scores(folder: Path) -> dict[tuple[str, ...], float]:
         gun = WeaponBuilds.model_validate_json(p.read_bytes())
         for v in gun.variants:
             named = {"max": v.max, "rec": v.recommended, "primer": v.primer}
-            named |= {"single": v.single_target, **v.factions}
+            named |= {"single": v.single_target, "frame": v.frame, **v.factions}
             for name, b in named.items():
                 if b is not None:
                     out[(gun.slug, str(v.element), name)] = b.score

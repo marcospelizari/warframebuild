@@ -6,9 +6,16 @@ only describes them.
 """
 
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+    model_validator,
+)
 
 
 class DamageType(StrEnum):
@@ -150,6 +157,8 @@ class When(BaseModel):
     single_target: bool = True  # False: off in a Single-target fight (kill stacks, G100)
     # Warframe state the effect needs ("Overshields"): counted only in the frame build (G118).
     frame: str | None = None
+    # Stacks lost on every reload (Blazing Barrel): built up over each magazine.
+    resets_on_reload: bool = False
 
     @model_validator(mode="after")
     def _shape(self) -> "When":
@@ -157,7 +166,17 @@ class When(BaseModel):
             raise ValueError("trigger_damage_type only on on_status")
         if not self.single_target and self.trigger not in KILL_TRIGGERS:
             raise ValueError("single_target false only on kill triggers")
+        if self.resets_on_reload and self.trigger in (Trigger.ALWAYS, Trigger.ON_RELOAD):
+            raise ValueError("resets_on_reload only on stacks built while firing")
         return self
+
+    @model_serializer(mode="wrap")
+    def _dump(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """`resets_on_reload` written only when set: other effects' data stays as it was."""
+        out: dict[str, Any] = handler(self)
+        if not self.resets_on_reload:
+            out.pop("resets_on_reload", None)
+        return out
 
 
 class Per(BaseModel):

@@ -29,7 +29,7 @@ def test_choice_slots_hold_the_arcane_and_one_per_evo_tier(gamedata: GameData) -
         assert all(isinstance(p, Perk) and p.effects.support != "unsupported" for p in tier[1:])
     names = {p.name for t in tiers for p in t[1:] if p}
     assert "Fortifying Bloodshed" in names  # partial: its +10 Base Damage counts (G102)
-    assert "Fresh Havoc" not in names  # unsupported (R6)
+    assert "Fresh Havoc" in names  # on-reload stacks (G115)
     assert "Kinetic Battle" not in names  # no damage effects
 
 

@@ -1,5 +1,7 @@
 import pytest
 
+from app.parse.incarnon import parse_perk
+from app.pipeline.build.incarnon import RESETS_ON_RELOAD, reset_on_reload
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources import wiki_local
 from app.pipeline.sources.wiki_incarnon import NATIVE_FEED, clean, genesis, native, native_stems
@@ -49,3 +51,18 @@ def test_native_pages_come_from_the_saved_page_list() -> None:
     assert "Incarnon_Evolutions" not in stems  # Genesis table, read separately
     new = Page("New_Gun", "New Gun", "high", [NATIVE_FEED])
     assert "New_Gun" in native_stems([*pages, new])
+
+
+def test_a_perk_whose_icon_says_reset_on_reload_loses_its_stacks() -> None:
+    """Blazing Barrel's icon (saved Incarnon_Evolutions:3525) marks its on-fire stacks as lost
+    on every reload; its other effects stay as parsed."""
+    icon = "'''Critical Parallel''' [[File:GainMultishotOnFireResetOnReload(xWhite).png|64px]]"
+    stub = GENESIS_STUB.replace("'''Critical Parallel'''", icon)
+    perk = next(p for p in genesis(stub) if p.name == "Critical Parallel")
+    assert perk.icon == "GainMultishotOnFireResetOnReload"
+    assert RESETS_ON_RELOAD.search(perk.icon)
+    parsed, _ = parse_perk(
+        ["Increase Base Damage by +175.", "On Firing: +5% Multishot. Stacks up to 10x"], []
+    )
+    marked = reset_on_reload(parsed)
+    assert [e.when.resets_on_reload for e in marked.effects] == [False, True]

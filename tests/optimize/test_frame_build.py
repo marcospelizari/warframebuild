@@ -53,7 +53,7 @@ def test_gun_with_a_frame_perk_gets_a_frame_build(gamedata: GameData) -> None:
     on the data without them."""
     data = _with_frame_perk(gamedata)
     paris = _gun(data, "Paris Prime")
-    assert frame_conditions(data, paris) == ["Overshields"]
+    assert frame_conditions(data, paris) == ["Sprint Speed 1.2 or Higher", "Overshields"]
     [v] = weapon_builds(data, paris, BUDGET).variants
     assert v.frame is not None
     assert v.frame == run(data, paris, Search("combat", None, frame=True), BUDGET).build

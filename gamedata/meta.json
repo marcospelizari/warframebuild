@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-28",
+ "changed_on": "2026-11-29",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "2f7b9e63834dad35",
+ "dataset_hash": "8c853b35b01df4b0",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,

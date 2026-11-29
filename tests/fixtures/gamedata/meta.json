@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-20",
+ "changed_on": "2026-11-29",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -19,14 +19,14 @@
   "mods_full": 323,
   "mods_partial": 37,
   "mods_unsupported": 113,
-  "perks_full": 322,
-  "perks_partial": 100,
-  "perks_unsupported": 146,
+  "perks_full": 426,
+  "perks_partial": 55,
+  "perks_unsupported": 87,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "5a461ca89f5c83ad",
+ "dataset_hash": "7b0f3da1458cf896",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -75,43 +75,43 @@
    "unique_name": "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire"
   }
  ],
- "fetched": "2026-11-17",
+ "fetched": "2026-11-20",
  "game_update": "Update 44.0",
  "schema_version": 36,
  "sources": [
   {
    "path": "de/ExportManifest.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "55b7a52c2f0709ae",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_y10Y6QId+-io-dCB3GMEmg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "3475b6fbd4bd6364",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A"
   },
   {
    "path": "de/ExportSentinels_en.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "f4c6fcc19c4b6e1b",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_8iGr2T9MTskXt5zeKEVNmQ"
   },
   {
    "path": "de/ExportUpgrades_en.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "df5c898b3e4b8574",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA"
   },
   {
    "path": "de/ExportWeapons_en.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "c40c2bc40f770d0f",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_Lp7tYn3OPr4R3amRyHcSaA"
   },
   {
    "path": "de/index_en.txt.lzma",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "4a6e4acee99be6d0",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
@@ -129,19 +129,19 @@
   },
   {
    "path": "wfcd/Arcanes.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "72d67360bdce45b9",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Arcanes.json"
   },
   {
    "path": "wfcd/Primary.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "d31b5a542ef06708",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Primary.json"
   },
   {
    "path": "wfcd/Secondary.json",
-   "retrieved": "2026-11-17",
+   "retrieved": "2026-11-20",
    "sha256_16": "c5adaa44161e4990",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
@@ -438,6 +438,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "518f5512462a15a2",
    "url": "https://wiki.warframe.com/w/Epitaph_Prime"
+  },
+  {
+   "path": "wiki/Exalted_Weapon.wikitext",
+   "retrieved": "2026-11-20",
+   "sha256_16": "c1cfd43bb59fde38",
+   "url": "https://wiki.warframe.com/w/Exalted_Weapon"
   },
   {
    "path": "wiki/Exilus_Mods.wikitext",

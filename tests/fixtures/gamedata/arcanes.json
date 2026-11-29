@@ -133,6 +133,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 25.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_ability_cast",
@@ -195,6 +196,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -368,6 +370,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "next_heavy_attack",
@@ -467,6 +470,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "warframe_shields",
@@ -529,6 +533,7 @@
      "when": {
       "chance": 0.2,
       "duration_s": 18.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -746,6 +751,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -772,6 +778,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -834,6 +841,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 4.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_kill",
@@ -860,6 +868,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -923,6 +932,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 20.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_melee_kill",
@@ -986,6 +996,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 24.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_weak_point_kill",
@@ -1012,6 +1023,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -1149,6 +1161,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -1175,6 +1188,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -1349,6 +1363,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_crit",
@@ -1523,6 +1538,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 10.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -1585,6 +1601,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 4.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_kill",
@@ -1611,6 +1628,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -1674,6 +1692,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 20.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_melee_kill",
@@ -1737,6 +1756,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 24.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_weak_point_kill",
@@ -1763,6 +1783,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -1864,6 +1885,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -1890,6 +1912,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 12.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_status",
@@ -2026,6 +2049,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 10.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_weak_point_hit",
@@ -2052,6 +2076,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 10.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_weak_point_hit",
@@ -2188,6 +2213,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": 10.0,
       "trigger": "always",
@@ -2214,6 +2240,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": 10.0,
       "trigger": "always",
@@ -2276,6 +2303,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": 5.0,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "on_ability_cast",

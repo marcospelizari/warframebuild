@@ -26,6 +26,9 @@ class Shooter(Protocol):
     def kill_triggers(self) -> frozenset[Trigger]: ...  # triggers its kills meet
 
     @property
+    def fight_start(self) -> bool: ...  # Start of a fight: no stacks from earlier (G109)
+
+    @property
     def beam_ramp_start(self) -> float | None: ...
 
     @property

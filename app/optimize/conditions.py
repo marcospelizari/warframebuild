@@ -18,6 +18,7 @@ from app.domain.conditions import (
     FightState,
     applies,
     first_shot_share,
+    magazine_stacks,
     reload_uptime,
     steady_stacks,
     value_at,
@@ -44,6 +45,7 @@ class Rates:
     procs: dict[DamageType, float]
     reload_cycle: float | None
     first_shot: float  # share of shots that open a magazine
+    magazine: int | None  # shots per magazine; None: never reloads
 
     def of(self, e: Effect) -> float:
         w = e.when
@@ -143,14 +145,20 @@ class _Pass:
         if w.trigger == Trigger.FIRST_SHOT:
             return self.rates.first_shot
         if w.trigger == Trigger.ON_RELOAD:
-            # A buff with no duration lasts the fight: every reload adds a stack (Fresh Havoc).
+            # A buff with no duration lasts the mission: every reload adds a stack (Fresh
+            # Havoc); none yet at the Start of a fight (owner, 2026-11-29).
+            if w.duration_s is None and self.lo.fight_start:
+                return 0.0
             up = reload_uptime(w.duration_s, self.rates.reload_cycle)
             return up * top if w.duration_s is None else up
         if w.trigger == Trigger.ON_NONCRIT:
             # Only the non-crit branch itself is modelled: value = the expected factor there.
             instant = w.duration_s is None and e.stat == Stat.DAMAGE
             return w.chance if instant and e.operation == Operation.MULTIPLY else 0.0
-        return steady_stacks(self.rates.of(e), w.duration_s, top, w.chance)
+        r = self.rates
+        if w.resets_on_reload and w.duration_s is None and r.magazine and r.shots > 0:
+            return magazine_stacks(r.of(e) * w.chance / r.shots, r.magazine, top)
+        return steady_stacks(r.of(e), w.duration_s, top, w.chance)
 
     def _note(self, name: str, e: Effect, stacks: float) -> None:
         t = e.when.trigger
@@ -212,4 +220,5 @@ def _rates(lo: Shooter, shot: Shot, on_head: bool) -> Rates:
         procs=procs,
         reload_cycle=reload_cycle(shot.firing, shot.rate),
         first_shot=first_shot_share(shots_per_magazine(shot.firing)),
+        magazine=shots_per_magazine(shot.firing),
     )

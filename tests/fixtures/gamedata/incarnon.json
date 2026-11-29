@@ -29,6 +29,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -74,6 +75,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -124,7 +126,7 @@
      "requires_trigger": null,
      "support": "unsupported",
      "unparsed": [
-      "On Reload from Empty: Lingering damage field duration doubles on first shot."
+      "Lingering damage field duration doubles on first shot."
      ]
     },
     "form": "both",
@@ -156,6 +158,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -199,6 +202,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -241,6 +245,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -267,6 +272,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -310,6 +316,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -344,14 +351,66 @@
   "perks": [
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 24.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max over 700",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Damage by +24.",
-      "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Paladin Virtue",
@@ -363,12 +422,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 24.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +24.",
       "On Shield Break: Increase Damage by +30 for 8s."
      ]
     },
@@ -405,10 +491,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase ammo capacity to 560."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Mercenary Chamber",
@@ -420,13 +504,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 7,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 5.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase magazine capacity by +5. Stacks up to 7x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Resonant Restore",
@@ -438,13 +548,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Status Chance by +20%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Elemental Balance",
@@ -455,13 +591,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.19,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +19%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Commodore's Fortune",
@@ -472,14 +634,66 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Critical Chance by +10%.",
-      "Increase Status Chance by +10%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Survivor's Edge",
@@ -522,6 +736,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.8,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -532,10 +774,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Deadly Pace",
@@ -570,6 +810,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 74.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -580,10 +848,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +74."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Guardian's Might",
@@ -685,6 +951,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -727,6 +994,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 3.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_hit",
@@ -784,6 +1052,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -831,6 +1100,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -874,6 +1144,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -896,13 +1167,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -969,6 +1266,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1011,6 +1309,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1064,6 +1363,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1108,6 +1408,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1153,8 +1454,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%."
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -1185,6 +1488,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1207,13 +1511,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 2,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 6.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Fresh Havoc",
@@ -1247,6 +1577,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1289,6 +1620,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1345,6 +1677,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1388,6 +1721,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1435,6 +1769,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1475,10 +1810,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Reduce the chance an enemy will hear gunfire by 100%."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Silent Running",
@@ -1509,6 +1842,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1552,6 +1886,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1578,6 +1913,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1650,6 +1986,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 30.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1660,10 +2024,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Overshields: Increase Base Damage by +30."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Haven Foray",
@@ -1695,6 +2057,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1723,8 +2086,10 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "full",
-     "unparsed": []
+     "support": "unsupported",
+     "unparsed": [
+      "Increase Accuracy by +50%"
+     ]
     },
     "form": "both",
     "name": "Practiced Grip",
@@ -1755,6 +2120,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1815,6 +2181,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 2.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_headshot",
@@ -1875,6 +2242,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1928,6 +2296,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1973,6 +2342,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -1983,10 +2380,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +60% Ammo Efficiency."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Trusty Sidearm",
@@ -2033,6 +2428,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2055,13 +2451,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_reload",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Reload From Empty: +100% Reload Speed."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Ready Retaliation",
@@ -2109,6 +2531,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2151,6 +2574,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2177,6 +2601,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2232,6 +2657,61 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 38.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "ammo_efficiency",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2242,11 +2722,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: Increase Base Damage by +38.",
-      "With Channeled Ability active: +50% Ammo Efficiency"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Daring Reverie",
@@ -2279,6 +2756,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2305,6 +2783,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2338,10 +2817,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Increase Base Ammo Capacity to 1125."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Mercenary Chamber",
@@ -2408,6 +2885,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2434,6 +2912,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2496,6 +2975,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2522,6 +3002,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2577,6 +3058,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2603,6 +3085,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 8.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_status",
@@ -2647,6 +3130,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.3,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Sprint Speed 1.2 or Higher",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2657,10 +3168,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Swift Punishment",
@@ -2709,6 +3218,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2785,6 +3295,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2828,6 +3339,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2864,12 +3376,39 @@
   "perks": [
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 70.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
+     "support": "partial",
      "unparsed": [
-      "Increase Damage by +70.",
       "Increase Damage by +200% if enemy has less than half health.",
       "Damage bonus if enemy has less than half health is additive with Hornet Strike in basic Kunai form, and multiplicative in Incarnon form. It is also additive with Galvanized Shot in hover=GunCO is multiplicative in incarnon form. The game logic that checks the proc status of a target is likely the same logic that checks its HP, providing the same bonus.."
      ]
@@ -2905,6 +3444,34 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "multishot",
+       "value": 1.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Channeled Ability active",
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -2915,10 +3482,8 @@
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "With Channeled Ability active: +100% Multishot."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Sage's Resolve",
@@ -2965,6 +3530,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3007,6 +3573,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3050,6 +3617,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3076,6 +3644,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 4.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3101,13 +3670,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 5,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "fire_rate",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": 0.5,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "on_fire",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Accelerating Volley",
@@ -3139,6 +3734,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3165,6 +3761,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3236,6 +3833,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3295,10 +3893,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "30% Magazine Reloaded per second while Holstered"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Awakened Readiness",
@@ -3348,6 +3944,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3374,10 +3971,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Efficiency",
@@ -3410,6 +4005,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3436,6 +4032,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3480,6 +4077,7 @@
        "when": {
         "chance": 0.5,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_noncrit",
@@ -3542,6 +4140,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": 10.0,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_noncrit_no_status",
@@ -3613,6 +4212,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3650,13 +4250,39 @@
    },
    {
     "effects": {
-     "effects": [],
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "magazine_capacity",
+       "value": 10.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "+10 Base Magazine Capacity"
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "normal",
     "name": "Extended Volley",
@@ -3688,6 +4314,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3749,10 +4376,8 @@
      "effects": [],
      "note": null,
      "requires_trigger": null,
-     "support": "unsupported",
-     "unparsed": [
-      "Headshots Build +50% more Incarnon Transmutation charge."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Incarnon Efficiency",
@@ -3785,6 +4410,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3811,6 +4437,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "always",
@@ -3855,6 +4482,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
         "trigger": "on_weak_point_hit",
