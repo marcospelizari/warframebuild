@@ -187,3 +187,42 @@ def test_the_gate_is_deterministic() -> None:
     assert runs[0][2] == runs[1][2] > 0
     a, b = (settle(pool, score, 20_000, (), (), kept) for _ in range(2))
     assert a == b
+
+
+def _trio() -> tuple[list[Mod], Scorer]:
+    """Twelve fillers and three mods worth 100 only all together: no climb from the empty
+    build reaches them, one from a stored build holding them does."""
+    fillers, fill = _fillers()
+    trio = [_mod(f"t{i}") for i in range(3)]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        rest = [m for m in regular if m not in trio]
+        bonus = 100.0 if all(m in regular for m in trio) else 0.0
+        return fill(rest, exilus, picks)[0] + bonus, 0.0
+
+    return [*fillers, *trio], score
+
+
+def _stored(*mods: str) -> SearchedBuild:
+    return SearchedBuild(
+        mods=list(mods), exilus=None, arcane=None, perks=[], status="best_found", evaluations=1
+    )
+
+
+def test_a_search_climbs_from_its_seeds_first() -> None:
+    """G119: a fresh search misses the trio; seeded with a stored build holding it, the
+    search ends above that build, the fillers added around it."""
+    pool, score = _trio()
+    assert search(pool, score, 3_000).score < 100
+    found = settle(pool, score, 3_000, (), (), None, [_stored("t0", "t1", "t2")])
+    assert {"t0", "t1", "t2"} <= {m.name for m in found.mods}
+    assert found.score > 100 + 2 * 4  # five fillers beside the trio
+    assert not found.kept
+
+
+def test_seeds_keep_their_mods_still_in_the_pool_once_each() -> None:
+    pool, _ = _trio()
+    seeds = [_stored("t0", "gone"), _stored("gone"), _stored("t0", "gone")]
+    assert gate.seeded(pool, (), seeds) == [([pool[12]], ())]

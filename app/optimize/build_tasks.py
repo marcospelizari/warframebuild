@@ -1,6 +1,7 @@
 """One task of a gun's build plan (`builds.plan`) and how it runs: a search plus its stored
 build, a swapped faction build, a what-if score or riven advice."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
 from typing import Literal
@@ -81,10 +82,16 @@ class Found:
 
 
 def run(
-    data: GameData, weapon: Weapon, task: Task, budget: int, kept: SearchedBuild | None = None
+    data: GameData,
+    weapon: Weapon,
+    task: Task,
+    budget: int,
+    kept: SearchedBuild | None = None,
+    seeds: Sequence[SearchedBuild] = (),
 ) -> Found:
     """One task: a search plus its stored build, a swapped faction build, or a what-if.
-    `kept`: a Search's stored build for the result gate (G108)."""
+    `kept`: a Search's stored build for the result gate (G108); `seeds`: builds the search
+    climbs from first (G119)."""
     scope = _scope(weapon)
     if isinstance(task, Search | RivenTask) and task.single_target:
         data = single_target(data)
@@ -106,15 +113,15 @@ def run(
             None, stored_build(data, weapon, swapped, task.second, enemies, swap, "what_if")
         )
     if task.kind == "max":
-        found = best_max(data, weapon, task.bonus, budget, kept)
+        found = best_max(data, weapon, task.bonus, budget, kept, seeds)
         return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
     if task.kind == "primer":
-        found = best_primer(data, weapon, task.bonus, budget, kept)
+        found = best_primer(data, weapon, task.bonus, budget, kept, seeds)
         primer = partial(primer_objective, data)
         build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
         lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
         return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
-    found = best_combat(data, weapon, task.faction, task.bonus, budget, kept)
+    found = best_combat(data, weapon, task.faction, task.bonus, budget, kept, seeds)
     enemies = data.enemies if task.faction is None else _enemies_of(data, task.faction)
     return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
 

@@ -10,6 +10,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -295,3 +296,38 @@ def test_rows_that_cannot_apply_to_a_gun_leave_its_key_alone(gamedata: GameData)
     assert {s for s in after if after[s] != before[s]} == {
         s for s, c in category.items() if c == "secondary"
     }
+
+
+def test_seed_releases_search_gated_guns_from_their_builds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """G119: after a gun code change, `--seed` searches the gated gun instead, from its builds
+    in the current and the seed release; an unknown seed fails before any work."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    app = tmp_path / "app"
+    shutil.copytree(ROOT / "app", app, ignore=shutil.ignore_patterns("__pycache__"))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", app)
+    build_all.run(paths, workers=2, budget=1, answer=ANSWER)
+    first = current(paths.releases)
+    assert first is not None
+    with (app / "optimize/builds.py").open("a") as f:
+        f.write("# edit\n")
+    with pytest.raises(release.ReleaseError, match="--seed nope"):
+        build_all.run(paths, workers=2, budget=1, answer=ANSWER, seed=["nope"])
+    seen: list[dict[str, list[search_pool.Stored]]] = []
+    real = search_pool.search
+
+    def spy(*args: Any, **kwargs: Any) -> Any:
+        seen.append(kwargs["seeds"])
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(search_pool, "search", spy)
+    lines: list[str] = []
+    build_all.run(
+        paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, seed=[first.name]
+    )
+    assert f"seeded from {first.name}: 1" in lines[0]
+    assert {line.split()[1] for line in lines[1:]} == {"lex-prime"}
+    (seeds,) = seen
+    assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1  # one folder, once

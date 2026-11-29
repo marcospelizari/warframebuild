@@ -164,8 +164,10 @@ def run(
     task: MeleeSearch,
     budget: int,
     kept: SearchedBuild | None = None,
+    seeds: Sequence[SearchedBuild] = (),
 ) -> MeleeBuild:
-    """One search and its forma layout; `kept`: a stored build for the result gate (G108)."""
+    """One search and its forma layout; `kept`: a stored build for the result gate (G108);
+    `seeds`: builds the search climbs from first (G119)."""
     if task.single_target:
         data = single_target(data)
     enemies = [e for e in data.enemies if task.faction is None or e.faction == task.faction]
@@ -180,7 +182,7 @@ def run(
 
     mods = combat_mods(data, weapon, task.faction)
     slots = [arcane_options(data, weapon), *perk_options(weapon)]
-    found = settle(mods, score, budget, slots, (), kept)
+    found = settle(mods, score, budget, slots, (), kept, seeds)
     return MeleeBuild(
         task, found, melee_forma(weapon, found.mods, found.exilus), weapon.polarities is None
     )

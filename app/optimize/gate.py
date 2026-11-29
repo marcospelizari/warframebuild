@@ -1,5 +1,6 @@
 """Result gate (PLAN G108): a stored build is kept when the new code finds no better build
-around it, else searched again with it as a start.
+around it, else searched again with it as a start. Seeds (G119): stored builds a full
+search climbs from first, so it never ends below them.
 
 Probes, all from the stored build with the current pool and choices: the moves the search's
 climb stops on (`Climb.stages`: single, joint and pair moves), every pair of primary-element
@@ -29,16 +30,39 @@ def settle(
     choices: Sequence[Sequence[Option]] = (),
     starts: Sequence[Sequence[Mod]] = (),
     kept: SearchedBuild | None = None,
+    seeds: Sequence[SearchedBuild] = (),
 ) -> Result:
     """`search`; with `kept`: the kept build re-scored (`Result.kept`) when no probe beats
     it, else a search that climbs first from the probe that beat it, then from it.
+    `seeds`: builds every search here climbs from first, after the gate's.
     `Result.probes`: the gate's evaluations."""
+    held = seeded(pool, choices, seeds)
     if kept is None:
-        return search(pool, score, budget, choices, starts)
-    held, again, spent = gate(pool, score, budget, choices, kept)
-    if held is not None:
-        return held
-    return replace(search(pool, score, budget, choices, starts, again), probes=spent)
+        return search(pool, score, budget, choices, starts, held)
+    found, again, spent = gate(pool, score, budget, choices, kept)
+    if found is not None:
+        return found
+    return replace(search(pool, score, budget, choices, starts, [*again, *held]), probes=spent)
+
+
+def seeded(
+    pool: Sequence[Mod], choices: Sequence[Sequence[Option]], seeds: Sequence[SearchedBuild]
+) -> list[Start]:
+    """Each distinct seed as a search start: its mods still in `pool`, its arcane and perks
+    where offered (else each slot's first option); a seed with none of its mods left adds
+    nothing."""
+    index = {m.unique_name: m for m in pool}
+    slots = [list(c) for c in choices]
+    out: list[Start] = []
+    for b in seeds:
+        mods = [
+            index[n] for n in sorted({*b.mods, *([b.exilus] if b.exilus else [])}) if n in index
+        ]
+        picks = _picks(slots, b) or tuple(0 for _ in slots)
+        start = (mods, tuple(o[i] for o, i in zip(slots, picks, strict=True)))
+        if mods and start not in out:
+            out.append(start)
+    return out
 
 
 def gate(

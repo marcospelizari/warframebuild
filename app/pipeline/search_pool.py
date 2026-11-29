@@ -66,17 +66,24 @@ def search[T](
     rivens: bool = False,
     gated: dict[str, Stored] | None = None,
     tally: dict[str, Tally] | None = None,
+    seeds: dict[str, list[Stored]] | None = None,
 ) -> T:
     """Search `slugs`, guns and melee (started in this order); `consume` gets each weapon's
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
     seconds. `rivens`: each gun plan adds the riven advice (G95). `gated`: stored builds of
     weapons whose searches go through the result gate (G108); `tally`, if given, gets each
-    weapon's `Tally`."""
+    weapon's `Tally`; `seeds`: stored builds of earlier releases each search of that weapon
+    climbs from first (G119)."""
     if not slugs:
         return consume(iter(()))
     with spawned(workers, _load, (gamedata, data.meta.dataset_hash)) as pool:
         try:
-            seen = _Seen({} if busy is None else busy, gated or {}, {} if tally is None else tally)
+            seen = _Seen(
+                {} if busy is None else busy,
+                gated or {},
+                {} if tally is None else tally,
+                seeds or {},
+            )
             return consume(_scheduled(pool, data, slugs, workers, budget, seen, rivens))
         except BaseException:
             stop(pool)
@@ -88,14 +95,23 @@ class _Seen:
     busy: dict[str, float]
     gated: dict[str, Stored]
     tally: dict[str, Tally]
+    seeds: dict[str, list[Stored]]
 
     def kept(self, slug: str, task: Job) -> SearchedBuild | None:
         stored = self.gated.get(slug)
-        if isinstance(stored, WeaponBuilds) and isinstance(task, Search):
-            return gun_kept(stored, task)
-        if isinstance(stored, MeleeWeaponBuilds) and isinstance(task, MeleeSearch):
-            return melee_kept(stored, task)
-        return None
+        return None if stored is None else _searched(stored, task)
+
+    def seeded(self, slug: str, task: Job) -> list[SearchedBuild]:
+        return [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
+
+
+def _searched(stored: Stored, task: Job) -> SearchedBuild | None:
+    """`task`'s build in `stored`, if it has one."""
+    if isinstance(stored, WeaponBuilds) and isinstance(task, Search):
+        return gun_kept(stored, task)
+    if isinstance(stored, MeleeWeaponBuilds) and isinstance(task, MeleeSearch):
+        return melee_kept(stored, task)
+    return None
 
 
 def _scheduled(
@@ -131,7 +147,8 @@ def _scheduled(
                 queue(slug, next(plans[slug]))
                 continue
             slug, i, task = ready.popleft()
-            running[pool.submit(_task, slug, task, budget, seen.kept(slug, task))] = (slug, i)
+            kept, seeds = seen.kept(slug, task), seen.seeded(slug, task)
+            running[pool.submit(_task, slug, task, budget, kept, seeds)] = (slug, i)
         if not running:
             return
         done, _ = wait(running, return_when=FIRST_COMPLETED)
@@ -168,14 +185,18 @@ def _load(gamedata: Path, dataset: str) -> None:
 
 
 def _task(
-    slug: str, task: Job, budget: int, kept: SearchedBuild | None = None
+    slug: str,
+    task: Job,
+    budget: int,
+    kept: SearchedBuild | None = None,
+    seeds: Sequence[SearchedBuild] = (),
 ) -> tuple[Answer, float]:
     if _error or _data is None:
         raise release.ReleaseError(_error or "worker started without its dataset")
     started = time.monotonic()
     found: Answer
     if isinstance(task, MeleeSearch):
-        found = melee_builds.run(_data, _melee[slug], task, budget, kept)
+        found = melee_builds.run(_data, _melee[slug], task, budget, kept, seeds)
     else:
-        found = run(_data, _data.weapon_by_slug[slug], task, budget, kept)
+        found = run(_data, _data.weapon_by_slug[slug], task, budget, kept, seeds)
     return found, time.monotonic() - started
