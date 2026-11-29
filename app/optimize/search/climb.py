@@ -1,6 +1,6 @@
 """The local climb over builds and the moves it stops on (PLAN G81, G102, G107, G108)."""
 
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator
 from itertools import combinations, product
 from typing import Literal
 
@@ -46,7 +46,10 @@ class Climb:
                         yield frozenset(chosen), p
 
     def legal(self, chosen: frozenset[int]) -> bool:
-        return legal([self.pool[i] for i in chosen])
+        mods = [self.pool[i] for i in chosen]
+        if len(mods) > REGULAR_SLOTS + 1 or sum(not m.exilus for m in mods) > REGULAR_SLOTS:
+            return False
+        return not families.clashes((m.unique_name, m.family) for m in mods)
 
     def consider(self, state: State) -> None:
         key = self.key(state)
@@ -184,13 +187,6 @@ class Climb:
             for c, i in zip(self.choices, picks, strict=True)
         ]
         return (*mods, "|", *options)
-
-
-def legal(mods: Sequence[Mod]) -> bool:
-    """Fits the regular slots plus one exilus-capable mod, with no two of one family."""
-    if len(mods) > REGULAR_SLOTS + 1 or sum(not m.exilus for m in mods) > REGULAR_SLOTS:
-        return False
-    return not families.clashes((m.unique_name, m.family) for m in mods)
 
 
 def rank(value: tuple[float, float]) -> tuple[float, float]:
