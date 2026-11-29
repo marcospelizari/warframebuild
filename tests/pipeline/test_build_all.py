@@ -365,7 +365,8 @@ def test_improve_searches_capped_builds_on_and_never_lowers_one(tmp_path: Path) 
     )
     second = current(paths.releases)
     assert second is not None and second != first and first.is_dir()
-    assert "improve (capped builds searched on): 2" in lines[0]
+    assert "improve (weapons with capped builds, searched on): 2" in lines[0]
+    assert "stored builds that ended at the budget: 0" not in lines[0]
     assert "1 improved, 0 copied" in summary[0] and "improve budget 300" in summary[0]
     before, after = _scores(first), _scores(second)
     assert before.keys() == after.keys()
@@ -443,7 +444,7 @@ def test_improve_also_takes_gated_weapons(tmp_path: Path) -> None:
     summary = build_all.run(
         paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, improve=300
     )
-    assert "improve (capped builds searched on): 2" in lines[0] and " gated;" not in lines[0]
+    assert "improve (weapons with capped builds, searched on): 2" in lines[0] and " gated;" not in lines[0]
     assert "0 gated, 1 improved" in summary[0]
     second = current(paths.releases)
     assert second is not None

@@ -89,9 +89,7 @@ def run(
         todo = [s for s in todo if s not in done]
         workers = workers or os.cpu_count() or 1
         copied = sorted(guns.copied | melee.copied)
-        capped = sum(
-            stored.capped(b) for s, b in gated.items() if s not in guns.improved | melee.improved
-        )
+        capped = sum(stored.capped(b) for b in gated.values())
         capped += sum(stored.capped(b) for b in stored.kept(previous, guns.copied, copied))
         recorded = previous is None or bool(triage.manifest(previous).get("search_version"))
         progress(
