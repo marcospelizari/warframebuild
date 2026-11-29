@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from app.gamedata import store
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
 from app.optimize.build_tasks import Search
@@ -298,23 +299,26 @@ def test_rows_that_cannot_apply_to_a_gun_leave_its_key_alone(gamedata: GameData)
     }
 
 
-def test_seed_releases_search_gated_guns_from_their_builds(
+def test_a_data_change_searches_from_the_stored_builds(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """G119: after a gun code change, `--seed` searches the gated gun instead, from its builds
-    in the current and the seed release; an unknown seed fails before any work."""
+    """G119: a gun whose data changed is searched, climbing first from its builds in the
+    current release; the unchanged melee is copied."""
     gamedata = tmp_path / "gamedata"
     frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
-    app = tmp_path / "app"
-    shutil.copytree(ROOT / "app", app, ignore=shutil.ignore_patterns("__pycache__"))
-    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", app)
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app")
     build_all.run(paths, workers=2, budget=1, answer=ANSWER)
     first = current(paths.releases)
     assert first is not None
-    with (app / "optimize/builds.py").open("a") as f:
-        f.write("# edit\n")
-    with pytest.raises(release.ReleaseError, match="--seed nope"):
-        build_all.run(paths, workers=2, budget=1, answer=ANSWER, seed=["nope"])
+    weapons = gamedata / "weapons.json"
+    data = json.loads(weapons.read_text())
+    rows = data if isinstance(data, list) else next(v for v in data.values() if isinstance(v, list))
+    rows[0]["fire_rate"] += 0.5
+    weapons.write_text(json.dumps(data))
+    meta = json.loads((gamedata / "meta.json").read_text())
+    files = {n: (gamedata / n).read_bytes() for n in store.DATA_FILES}
+    meta["dataset_hash"] = store.dataset_hash(files)
+    (gamedata / "meta.json").write_text(json.dumps(meta))
     seen: list[dict[str, list[search_pool.Stored]]] = []
     real = search_pool.search
 
@@ -324,10 +328,8 @@ def test_seed_releases_search_gated_guns_from_their_builds(
 
     monkeypatch.setattr(search_pool, "search", spy)
     lines: list[str] = []
-    build_all.run(
-        paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, seed=[first.name]
-    )
-    assert f"seeded from {first.name}: 1" in lines[0]
+    build_all.run(paths, workers=2, budget=1, progress=lines.append, answer=ANSWER)
     assert {line.split()[1] for line in lines[1:]} == {"lex-prime"}
     (seeds,) = seen
-    assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1  # one folder, once
+    assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1
+    assert seeds["lex-prime"][0] == build_all._read(first, "lex-prime")

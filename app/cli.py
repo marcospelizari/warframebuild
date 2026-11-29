@@ -89,13 +89,6 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also search riven advice beside each Recommended build (slower; off by default)",
     )
-    every.add_argument(
-        "--seed",
-        action="append",
-        default=[],
-        metavar="RELEASE",
-        help="also climb from this earlier release's builds (searches gated weapons too); repeat",
-    )
     smp = sub.add_parser(
         "sample",
         help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
@@ -187,7 +180,6 @@ def main(argv: list[str] | None = None) -> int:
                 lambda line: print(line, file=sys.stderr, flush=True),
                 args.rivens,
                 answer=Answers(IMG),
-                seed=args.seed,
             ),
             "build-all failed, current release unchanged",
         )

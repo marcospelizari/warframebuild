@@ -9,15 +9,14 @@ current release's are copied from it instead of searched (G90 U3, `gun_inputs`,
 changed only through calculator code goes through the result gate (G108, `triage`,
 `optimize.gate`): its stored builds are re-scored and kept, or searched again where a probe
 beats them. Every other search climbs first from the weapon's builds in the current release
-and in the `seed` releases (G119), so a data change never loses a better stored build; with
-`seed` releases, gated weapons are searched that way too.
+(G119), so a data change never loses a better stored build.
 """
 
 import itertools
 import os
 import time
 from collections import Counter
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -55,11 +54,9 @@ def run(
     rivens: bool = False,
     *,
     answer: Answer,
-    seed: Sequence[str] = (),
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
-    `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `seed`: ids
-    of earlier releases whose builds every search climbs from too (G119)."""
+    `answer`: makes each weapon's stored /builds answer (the API's `Answers`)."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -78,13 +75,8 @@ def run(
         mkeys = melee_keys(data, key.melee, budget)
         previous = current(paths.releases)
         guns, melee = _triage(previous, data, key, keys, mkeys)
-        extra = [_release(paths.releases, r) for r in seed]
-        if extra:
-            for t in (guns, melee):
-                t.searched.update({s: f"seeded from {', '.join(seed)}" for s in t.gated})
-                t.gated.clear()
         gated = _stored(previous, guns.gated, melee.gated)
-        seeds = _seeds(list(dict.fromkeys(p for p in (previous, *extra) if p)), guns, melee)
+        seeds = _seeds(previous, guns, melee)
         todo = slowest_first(data, sorted([*guns.searched, *melee.searched, *gated]))
         workers = workers or os.cpu_count() or 1
         copied = sorted(guns.copied | melee.copied)
@@ -142,23 +134,17 @@ def _stored(previous: Path | None, guns: set[str], melee: set[str]) -> dict[str,
     return out | {s: _read_melee(previous, s) for s in melee}
 
 
-def _release(releases: Path, rid: str) -> Path:
-    folder = releases / rid
-    if not (folder / "manifest.json").is_file():
-        raise release.ReleaseError(f"--seed {rid}: no such release in {releases}")
-    return folder
-
-
 def _seeds(
-    folders: list[Path], guns: triage.Triage, melee: triage.Triage
+    previous: Path | None, guns: triage.Triage, melee: triage.Triage
 ) -> dict[str, list[Stored]]:
-    """Each searched weapon's builds in `folders` that have it (G119)."""
+    """Each searched weapon's builds in `previous`, where it has them (G119)."""
     out: dict[str, list[Stored]] = {}
+    if previous is None:
+        return out
     for slugs, folder, read in ((guns, "builds", _read), (melee, MELEE, _read_melee)):
         for s in slugs.searched:
-            found = [read(f, s) for f in folders if (f / folder / f"{s}.json").is_file()]
-            if found:
-                out[s] = found
+            if (previous / folder / f"{s}.json").is_file():
+                out[s] = [read(previous, s)]
     return out
 
 
