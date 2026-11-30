@@ -19,7 +19,7 @@ from app.optimize import builds, melee_builds
 from app.optimize.build_tasks import Found, Search, Task, run
 from app.optimize.melee_builds import MeleeBuild, MeleeSearch
 from app.pipeline import release
-from app.pipeline.kept import gun_kept, melee_kept
+from app.pipeline.kept import gun_builds, gun_kept, melee_kept
 from app.pipeline.workers import spawned, stop
 
 Stored = WeaponBuilds | MeleeWeaponBuilds
@@ -68,6 +68,7 @@ def search[T](
     tally: dict[str, Tally] | None = None,
     seeds: dict[str, list[Stored]] | None = None,
     improve: tuple[set[str], int] = (set(), 0),
+    reseed: set[str] | None = None,
 ) -> T:
     """Search `slugs`, guns and melee (started in this order); `consume` gets each weapon's
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
@@ -76,7 +77,8 @@ def search[T](
     weapon's `Tally`; `seeds`: stored builds of earlier releases each search of that weapon
     climbs from first (G119). `improve`: weapons (their stored builds in `gated`) whose
     capped builds are searched on from themselves with the given budget, the rest gated
-    (G120)."""
+    (G120). `reseed`: guns (stored builds in `gated`) searched again with no gate, each
+    search seeded with the task's stored build, then the gun's other builds."""
     if not slugs:
         return consume(iter(()))
     with spawned(workers, _load, (gamedata, data.meta.dataset_hash)) as pool:
@@ -87,6 +89,7 @@ def search[T](
                 {} if tally is None else tally,
                 seeds or {},
                 *improve,
+                reseed or set(),
             )
             return consume(_scheduled(pool, data, slugs, workers, budget, seen, rivens))
         except BaseException:
@@ -102,6 +105,7 @@ class _Seen:
     seeds: dict[str, list[Stored]]
     improved: set[str]
     improve_budget: int
+    reseeded: set[str]
 
     def job(
         self, slug: str, task: Job, budget: int
@@ -111,6 +115,9 @@ class _Seen:
         kept = None if stored is None else _searched(stored, task)
         if slug in self.improved and kept is not None and kept.budget_capped:
             return self.improve_budget, None, [kept]
+        if slug in self.reseeded and isinstance(stored, WeaponBuilds):
+            siblings = [b for b in gun_builds(stored) if b != kept]
+            return budget, None, [kept, *siblings] if kept else siblings
         seeds = [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
         return budget, kept, seeds
 

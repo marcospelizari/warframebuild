@@ -1,5 +1,6 @@
-"""Builds of a stored release that build-all reads: gated, copied, seeds and the capped
-builds `--improve` searches on (PLAN G108, G119, G120)."""
+"""Builds of a stored release that build-all reads: gated, copied, seeds, the capped
+builds `--improve` searches on and the guns `--reseed` searches again (PLAN G108, G119,
+G120)."""
 
 from collections.abc import Iterator
 from pathlib import Path
@@ -25,6 +26,15 @@ def to_improve(previous: Path, guns: triage.Triage, melee: triage.Triage) -> Non
         t.copied.difference_update(moved)
         t.gated.difference_update(moved)
         t.improved.update(moved)
+
+
+def to_reseed(guns: triage.Triage) -> None:
+    """Copied and gated guns move to `reseeded`: every build searched again, seeded with
+    the gun's stored builds, so a build the gate keeps can still leave its local optimum
+    (wiki buildAll_09)."""
+    guns.reseeded.update(guns.copied | guns.gated)
+    guns.copied.clear()
+    guns.gated.clear()
 
 
 def seeds(
