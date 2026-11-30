@@ -129,6 +129,11 @@ def element_starts(mods: Sequence[Mod]) -> list[list[Mod]]:
     ]
 
 
+def pair_starts(mods: Sequence[Mod]) -> list[list[Mod]]:
+    """`element_starts` of exactly two elements: the search starts for one combined element."""
+    return [s for s in element_starts(mods) if len(s) == 2]
+
+
 def best_max(
     data: GameData,
     weapon: Weapon,
@@ -137,11 +142,13 @@ def best_max(
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
 ) -> Result:
-    """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15)."""
+    """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15). Climbs from each pair of
+    element mods too, as `best_combat`."""
     mods = [
         m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if not _bane(m)
     ]  # no faction: no use
-    return _search(data, weapon, mods, untied(max_objective(data)), bonus, budget, (), kept, seeds)
+    objective = untied(max_objective(data))
+    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
 
 
 def best_combat(
@@ -158,8 +165,7 @@ def best_combat(
     both halves are on (G49, G119); single moves add the rest."""
     objective = combat_ranked(data, faction)
     mods = combat_mods(data, weapon, faction)
-    starts = [s for s in element_starts(mods) if len(s) == 2]
-    return _search(data, weapon, mods, objective, bonus, budget, starts, kept, seeds)
+    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
 
 
 def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mod]:
