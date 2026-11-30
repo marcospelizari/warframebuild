@@ -69,7 +69,7 @@ class Around:
 
     rings: list[Ring]
     stacks: list[tuple[float, float, float]]  # the target's Blast stacks (`blast_hits`)
-    fuse: float  # s
+    fuses: list[float]  # s, each stack's
     cap: int
     radial: float  # radial burst per stack hit
 
@@ -142,11 +142,10 @@ class _Crowd:
         kinds = [t for t in (*tl.reach, BLAST) if any(p.get(t) for p in procs)]
         busy = bool(tl.times and kinds)
         ticks = _capped(tl.events(), tl) if busy else []
-        stacks = tl.blast_stacks if busy else []
+        stacks, fuses = (tl.blast_stacks, tl.blast_fuses) if busy else ([], [])
         blast = tl.rules.blast
-        fuse = tl.window[BLAST] * tl.duration
         bursts = [
-            _blast_event(t, blast.radial * v) for t, v in blast_bursts(stacks, fuse, blast.cap)
+            _blast_event(t, blast.radial * v) for t, v in blast_bursts(stacks, fuses, tl.blast_cap)
         ]
         segments = [(self.area, tuple(tl.times))]
         if after is not None:
@@ -169,7 +168,7 @@ class _Crowd:
             if n > reached and (events or inside):
                 rings.append(Ring(n - reached, sorted(events, key=lambda e: e.time), on, inside))
             inner, reached = outer, n
-        return Around(rings, stacks, fuse, blast.cap, blast.radial)
+        return Around(rings, stacks, fuses, tl.blast_cap, blast.radial)
 
     def _blast(
         self,
@@ -223,19 +222,26 @@ def _area(lo: Loadout | None) -> Area | None:
 
 
 def _capped(events: list[Event], tl: AreaTicks) -> list[Event]:
-    """Area ticks with at most `instances_max` live instances of a type on the target."""
+    """Area ticks with at most `instances_max` live instances of a type on the target, the
+    form's and the reverted normal form's together."""
+    parts = [tl, *([tl.after] if tl.after is not None and tl.after.times else [])]
     for dt, cap in tl.rules.instances_max.items():
-        per_shot, dot = tl.procs.get(dt, 0.0), tl.dots.get(dt)
-        if not per_shot or dot is None:
+        dot = tl.dots.get(dt)
+        if dot is None or not any(p.procs.get(dt) for p in parts):
             continue
-        ticks = dot_ticks(dot, tl.window[dt], tl.shot.hits[0].status_duration)
+        each = [
+            (p.procs[dt], dot_ticks(dot, p.window[dt], p.shot.hits[0].status_duration), p.times)
+            for p in parts
+            if p.procs.get(dt)
+        ]
         out = []
         for e in events:
-            shots = bisect_right(tl.times, e.time + TIME_EPS) - bisect_right(
-                tl.times, e.time - ticks + TIME_EPS
+            live = sum(
+                n * (bisect_right(ts, e.time + TIME_EPS) - bisect_right(ts, e.time - k + TIME_EPS))
+                for n, k, ts in each
             )
             armored = list(e.armored)
-            armored[INDEX[dt]] *= kept_share(per_shot * shots, cap)
+            armored[INDEX[dt]] *= kept_share(live, cap)
             out.append(replace(e, armored=armored))
         events = out
     return events
@@ -253,7 +259,7 @@ def _death(around: Around, ttk: float | None) -> tuple[float, float] | None:
     """(time, radial damage) of the stacks live when the target dies; None: none or alive."""
     if ttk is None or not around.stacks:
         return None
-    live = blast_live(around.stacks, around.fuse, around.cap, ttk)
+    live = blast_live(around.stacks, around.fuses, around.cap, ttk)
     return (ttk, around.radial * live) if live > 0 else None
 
 

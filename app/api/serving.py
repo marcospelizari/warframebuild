@@ -64,9 +64,23 @@ def stored_answer(
         except FileNotFoundError:  # a later build-all pruned this server's release
             raise ApiFailure(503, "release_gone", "builds were replaced, try again") from None
     remember(now.builds_cache, key, body, ANSWERS_KEPT)
-    if "gzip" in request.headers.get("accept-encoding", ""):
+    if accepts_gzip(request.headers.get("accept-encoding", "")):
         return Response(body, media_type="application/json", headers=headers | GZIP)
     return Response(gzip.decompress(body), media_type="application/json", headers=headers)
+
+
+def accepts_gzip(header: str) -> bool:
+    """Accept-Encoding allows gzip: `gzip` (else `*`) listed with a q-value above 0; an
+    explicit `gzip` entry wins over `*` (RFC 9110 12.5.3)."""
+    q: dict[str, float] = {}
+    for item in header.split(","):
+        name, *params = (part.strip() for part in item.split(";"))
+        value = next((v for k, _, v in (x.partition("=") for x in params) if k.strip() == "q"), "1")
+        try:
+            q.setdefault(name.lower(), float(value))
+        except ValueError:
+            q.setdefault(name.lower(), 0.0)
+    return q.get("gzip", q.get("*", 0.0)) > 0
 
 
 @dataclass

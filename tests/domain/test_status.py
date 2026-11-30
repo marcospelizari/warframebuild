@@ -198,3 +198,15 @@ def test_blast_live_counts_the_killing_hit() -> None:
     assert blast_live(stacks, 1.5, 10, 2.0) == pytest.approx(50.0)
     assert blast_live(stacks, 1.5, 10, 1.9) == pytest.approx(20.0)
     assert blast_live(stacks, 1.5, 2, 1.0) == 0.0  # detonated at the cap
+
+
+def test_blast_stacks_of_two_forms_count_together_each_with_its_fuse() -> None:
+    """An Incarnon Form's live stacks join the normal form's toward the cap (Blast_Damage:23);
+    each stack runs out on its own fuse."""
+    form = [(0.1 * i, 1.0, 10.0) for i in range(6)]
+    normal = [(0.6 + 0.1 * i, 1.0, 20.0) for i in range(4)]
+    [(at, damage)] = blast_hits(form + normal, [3.0] * 6 + [1.5] * 4, cap=10)
+    assert at == pytest.approx(0.9) and damage == pytest.approx(6 * 10 + 4 * 20)
+    short = blast_hits([(0.0, 1.0, 10.0), (0.5, 1.0, 20.0)], [3.0, 1.0], cap=10)
+    assert sorted(short) == [(1.5, 20.0), (3.0, 10.0)]  # the later stack ends first
+    assert blast_live([(0.0, 1.0, 10.0), (0.5, 1.0, 20.0)], [3.0, 1.0], 10, 2.0) == 10.0

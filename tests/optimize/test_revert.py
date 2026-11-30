@@ -8,6 +8,7 @@ from app.optimize.crowd import crowd_combat
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.revert import normal_form
 from app.optimize.timeline import Timeline
+from app.pipeline import predict
 
 PERKS = ["Paladin Virtue", "Hitman's Hoard"]  # both forms; normal form only
 
@@ -83,3 +84,20 @@ def test_the_normal_form_s_explosions_reach_the_crowd(gamedata: GameData) -> Non
         lo = _incarnon(gamedata, _charges(gun, n))
         fights = crowd_combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules)
         assert any(r.crowd is not None for r in fights.enemies) is area
+
+
+def test_the_heat_burn_and_sniper_combo_carry_on_after_the_revert(gamedata: GameData) -> None:
+    """Heat procs of both forms keep one burn from the form's first (Heat_Damage:66), so its
+    strip holds; the combo counter is the gun's, kept while hits land (Sniper_Rifle:37)."""
+    gun = _charges(_gun(gamedata, "Kunai"), 5)
+    mods = [predict.find_mod(gamedata, gun, n) for n in ("Heated Charge", "Barrel Diffusion")]
+    lo = loadout(gun, mods, None, gamedata.incarnon_by_id[gun.unique_name], [], "incarnon")
+    tl = Timeline(lo, resolve(lo, False), None, None, gamedata.status_rules)
+    tl.events()
+    after = tl.after
+    assert after is not None and tl.burns.starts and not after.burns.sparse
+    assert after.burns.starts == tl.burns.starts[:1]
+    late = tl.times[-1] + tl.burns.life + 0.5  # the form's own burn has ended by then
+    kept = tl.debuffs_at(late).armor_kept
+    assert late < 10 and kept < tl.debuffs_at(tl.times[-1]).armor_kept  # still burning
+    assert after.combo_hits > tl.combo_hits > 0

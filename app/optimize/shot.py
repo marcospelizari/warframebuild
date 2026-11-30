@@ -36,11 +36,7 @@ def shot(
 ) -> Shot:
     no_ms = [x for x in b if x[0].stat != Stat.MULTISHOT]
     hits = [
-        modded_hit(
-            stats,
-            no_ms if a and a.name in no_multishot else b,
-            bonus_element,
-        )
+        modded_hit(stats, no_ms if a and a.name in no_multishot else b, bonus_element)
         for stats, a in parts
     ]
     attack = parts[0][1]

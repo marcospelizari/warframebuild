@@ -4,7 +4,8 @@ Expected-value model: every shot of a build is the same, so procs per shot are e
 counts and debuff stacks are those counts over each debuff's window. Conditional effects come
 resolved (`optimize.conditions`); the Galvanized bonus follows the target's status types.
 An Incarnon Form whose charges run out goes on as its normal form (`optimize.revert`), a
-second timeline that keeps the procs, debuffs and Heat strip the form left on the target.
+second timeline that keeps the procs, debuffs, Heat burn, Blast stacks and sniper combo the
+form left (`_pooled`).
 """
 
 import math
@@ -19,23 +20,16 @@ from app.domain.effects import DamageType, Faction
 from app.domain.fire_rate import shot_times
 from app.domain.headshot import Head
 from app.domain.hit import with_direct_bonus
-from app.domain.status import (
-    blast_hits,
-    blast_proc,
-    dot_seed,
-    dot_tick,
-    dot_ticks,
-    heat_ticks,
-)
+from app.domain.status import blast_hits, blast_proc, dot_seed, dot_tick, dot_ticks
 from app.domain.status_rules import POOLED, StatusRules
 from app.optimize.conditions import Resolved
 from app.optimize.head import AOE, head_args
-from app.optimize.heat_burn import burns, strip_at
+from app.optimize.heat_burn import Heat, HeatHits, burns, joined, pooled_ticks, strip_at
 from app.optimize.procs import missed_per_shot, part_procs, per_shot
 from app.optimize.revert import reverted
 from app.optimize.shooter import Shooter
 
-HEAT = DamageType.HEAT
+HEAT, BLAST = DamageType.HEAT, DamageType.BLAST
 TIME_EPS = 1e-6  # s
 
 
@@ -80,7 +74,12 @@ class Timeline:
         self.duration = 1 + self.shot.hits[0].status_duration if self.shot.hits else 1.0
         life = self.window[HEAT] * self.duration
         self.burns = burns(self.times, self.procs.get(HEAT, 0.0), life, self.duration)
-        self.blast_stacks: list[tuple[float, float, float]] = []  # set by `events`
+        if self.before is not None:
+            self.burns = joined(self.before.burns, self.burns)
+        self.heat: Heat = []  # set by `events`, with the Blast stacks and the sniper combo
+        self.blast_stacks: list[tuple[float, float, float]] = []
+        self.blast_fuses: list[float] = []  # s, each stack's
+        self.blast_cap, self.combo_hits = self.rules.blast.cap, 0.0
         stacking = self.rules.stacking
         self.debuff_rules = tuple(
             stacking(t) for t in (DamageType.CORROSIVE, DamageType.VIRAL, DamageType.MAGNETIC)
@@ -103,10 +102,27 @@ class Timeline:
         if not self.times:  # never fires (fire-rate factor at or below 0): no damage
             return []
         self._fill()
+        parts = [self]
         if self.after is not None and self.after.times:
             self.after._fill()
             self._merge(self.after)
+            parts.append(self.after)
+        self._pooled(parts)
         return self._with_debuffs()
+
+    def _pooled(self, parts: "list[Timeline]") -> None:
+        """Heat ticks and Blast hits over the form and the normal form after it: one burn,
+        and the stacks of both count toward the cap, each with its own fuse
+        (Blast_Damage:23)."""
+        hits = [HeatHits(p.heat, p.times, p.window[HEAT] * p.duration) for p in parts]
+        if any(h.heat for h in hits):
+            for tick, v in pooled_ticks(hits, self.dots[HEAT].first_tick_s, CAP_S):
+                self._add(tick, HEAT, v)
+        fuses = [p.window[BLAST] * p.duration for p in parts for _ in p.blast_stacks]
+        self.blast_stacks, self.blast_fuses = [s for p in parts for s in p.blast_stacks], fuses
+        self.blast_cap = max(p.rules.blast.cap for p in parts)
+        for at, v in blast_hits(self.blast_stacks, self.blast_fuses, self.blast_cap):
+            self._add(at, BLAST, v)
 
     def _merge(self, other: "Timeline") -> None:
         """`other`'s damage and Blast stacks joined to this timeline's."""
@@ -116,7 +132,6 @@ class Timeline:
                 into = mine.setdefault(key, [0.0] * len(TYPES))
                 for i, v in enumerate(row):
                     into[i] += v
-        self.blast_stacks = self.blast_stacks + other.blast_stacks
 
     def _fill(self) -> None:
         hits, parts = self.shot.hits, self.lo.parts
@@ -127,9 +142,9 @@ class Timeline:
         duration, procs = self.duration, self.procs
         rules = self.rules
         puncture, cold = rules.stacking(DamageType.PUNCTURE), rules.stacking(DamageType.COLD)
-        heat: list[tuple[float, float, float, float]] = []  # time, seeds, procs, tick factor
+        heat: Heat = []
         blast: list[tuple[float, float, float]] = []  # time, expected stacks, one stack
-        combo_hits = 0.0
+        combo_hits = self.before.combo_hits if self.before else 0.0  # the gun's (Sniper_Rifle:37)
         for t in self.times:
             if ramp is not None:  # on target while firing; reloads are time off it
                 off = max(0.0, t - last - interval)
@@ -181,11 +196,8 @@ class Timeline:
                         rules.blast, hit.modded_base, factor, bane, hit.status_damage
                     )
                     blast.append((t, own.total[DamageType.BLAST], stack))
-        self._heat(heat, duration)
+        self.heat, self.combo_hits = heat, combo_hits
         self.blast_stacks = blast  # (time, expected stacks, one stack's hit) per shot part
-        fuse = self.window[DamageType.BLAST] * duration
-        for at, v in blast_hits(blast, fuse, rules.blast.cap):
-            self._add(at, DamageType.BLAST, v)
 
     def _combo(self, hits: float) -> float:
         minimum = self.lo.sniper_combo_min
@@ -244,19 +256,6 @@ class Timeline:
         self.exact.setdefault(key, t)
         row = table.setdefault(key, [0.0] * len(TYPES))
         row[INDEX[dt]] += v
-
-    def _heat(self, heat: list[tuple[float, float, float, float]], duration: float) -> None:
-        """Expected Heat procs closer together than the burn keep it going (each refreshes
-        all stacks); sparser ones each last one duration."""
-        if not heat:
-            return
-        life = self.window[HEAT] * duration
-        dot = self.dots[HEAT]
-        per_shot = math.fsum(p for t, _, p, _ in heat if t == heat[0][0])
-        gap = (self.times[1] - self.times[0]) / per_shot if len(self.times) > 1 else life
-        procs = [(t, s, p) for t, s, p, _ in heat]
-        for tick, v in heat_ticks(procs, heat[0][3], life, gap <= life, CAP_S, dot.first_tick_s):
-            self._add(tick, HEAT, v)
 
     def _with_debuffs(self) -> list[Event]:
         zero = [0.0] * len(TYPES)

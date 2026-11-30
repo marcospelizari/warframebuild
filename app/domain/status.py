@@ -7,7 +7,6 @@ Blast rules (sources in each section).
 """
 
 import math
-from collections import deque
 from collections.abc import Mapping, Sequence
 from enum import StrEnum
 from typing import Annotated
@@ -197,25 +196,32 @@ def blast_proc(
     return max(1.0, blast.proc * modded_base * hit_multiplier * faction * (1 + status_damage))
 
 
+Fuse = float | Sequence[float]  # one fuse for every stack, or each stack's own
+
+
 def blast_hits(
-    stacks: Sequence[tuple[float, float, float]], fuse: float, cap: int
+    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int
 ) -> list[tuple[float, float]]:
     """Blast damage on the target: (time, expected stacks, one stack's damage) per hit ->
     (time, damage). Each stack hits its target when its fuse runs out; at `cap` active stacks
     they all hit at once. The radial burst never hits the detonating target
     (Blast_Damage:23, :59), so the target takes the same total, only sooner."""
     out: list[tuple[float, float]] = []
-    active: deque[tuple[float, float, float]] = deque()
-    for t, n, damage in stacks:
-        while active and active[0][0] + fuse <= t:
-            at, sn, sd = active.popleft()
-            out.append((at + fuse, sn * sd))
-        active.append((t, n, damage))
+    active: list[tuple[float, float, float]] = []  # (fuse end, stacks, one stack's damage)
+    for (t, n, damage), f in zip(stacks, _fuses(stacks, fuse), strict=True):
+        if any(e <= t for e, _, _ in active):
+            out += [(e, sn * sd) for e, sn, sd in active if e <= t]
+            active = [a for a in active if a[0] > t]
+        active.append((t + f, n, damage))
         if math.fsum(s[1] for s in active) >= cap:
             out.append((t, math.fsum(sn * sd for _, sn, sd in active)))
             active.clear()
-    out += [(at + fuse, sn * sd) for at, sn, sd in active]
+    out += [(e, sn * sd) for e, sn, sd in active]
     return out
+
+
+def _fuses(stacks: Sequence[tuple[float, float, float]], fuse: Fuse) -> Sequence[float]:
+    return [fuse] * len(stacks) if isinstance(fuse, int | float) else fuse
 
 
 def blast_detonation(blast: Detonation, stack_hits: Sequence[float]) -> float:
@@ -226,17 +232,16 @@ def blast_detonation(blast: Detonation, stack_hits: Sequence[float]) -> float:
 
 
 def blast_bursts(
-    stacks: Sequence[tuple[float, float, float]], fuse: float, cap: int
+    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int
 ) -> list[tuple[float, float]]:
     """(time, summed stack hits) of each detonation at `cap` active stacks, the ones whose
     radial burst reaches other enemies; stacks that run out their fuse deal no radial damage
     (Blast_Damage:23, :46). `stacks` as in `blast_hits`."""
     out: list[tuple[float, float]] = []
-    active: deque[tuple[float, float, float]] = deque()
-    for t, n, damage in stacks:
-        while active and active[0][0] + fuse <= t:
-            active.popleft()
-        active.append((t, n, damage))
+    active: list[tuple[float, float, float]] = []
+    for (t, n, damage), f in zip(stacks, _fuses(stacks, fuse), strict=True):
+        active = [a for a in active if a[0] > t]
+        active.append((t + f, n, damage))
         if math.fsum(s[1] for s in active) >= cap:
             out.append((t, math.fsum(sn * sd for _, sn, sd in active)))
             active.clear()
@@ -244,17 +249,16 @@ def blast_bursts(
 
 
 def blast_live(
-    stacks: Sequence[tuple[float, float, float]], fuse: float, cap: int, at: float
+    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int, at: float
 ) -> float:
     """Summed hits of the stacks live at `at`, the killing hit's own included: they detonate
     radially when the enemy dies (Blast_Damage:23, :65)."""
-    active: deque[tuple[float, float, float]] = deque()
-    for t, n, damage in stacks:
+    active: list[tuple[float, float, float]] = []
+    for (t, n, damage), f in zip(stacks, _fuses(stacks, fuse), strict=True):
         if t > at:
             break
-        while active and active[0][0] + fuse <= t:
-            active.popleft()
-        active.append((t, n, damage))
+        active = [a for a in active if a[0] > t]
+        active.append((t + f, n, damage))
         if math.fsum(s[1] for s in active) >= cap:
             active.clear()
-    return math.fsum(n * d for t, n, d in active if t + fuse > at)
+    return math.fsum(n * d for e, n, d in active if e > at)

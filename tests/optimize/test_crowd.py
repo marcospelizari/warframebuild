@@ -1,12 +1,17 @@
+from bisect import bisect_right
 from dataclasses import replace
 
 import pytest
 
+from app.domain.combat import INDEX
+from app.domain.crowd import kept_share
 from app.domain.effects import DamageType
+from app.domain.status import dot_ticks
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.combat import combat
-from app.optimize.crowd import AreaTicks, aoe_parts, crowd_combat
+from app.optimize.conditions import resolve
+from app.optimize.crowd import AreaTicks, _capped, aoe_parts, crowd_combat
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.scoring import combat_objective, combat_of, max_objective
 from app.optimize.shot import Form
@@ -117,3 +122,26 @@ def test_a_split_shots_aoe_part_reaches_the_crowd(gamedata: GameData) -> None:
     assert aoe_parts(summary) is None
     assert combat_objective(gamedata)(lo) > combat_objective(gamedata)(summary)
     assert combat_objective(gamedata)(lo) > combat_objective(_one(gamedata))(lo)
+
+
+def test_gas_cap_counts_both_forms_after_the_revert(gamedata: GameData) -> None:
+    """Kunai's 20 charges run out mid-fight: the live Gas instances of the Incarnon Form and
+    the normal form count together toward the cap."""
+    gas, g = DamageType.GAS, INDEX[DamageType.GAS]
+    types = gamedata.status_rules.types
+    one = types[gas].model_copy(update={"instances_max": 1})
+    rules = gamedata.status_rules.model_copy(update={"types": {**types, gas: one}})
+    lo = _lo(gamedata, "Kunai", ["Hornet Strike", "Pathogen Rounds", "Heated Charge"])
+    tl = AreaTicks(lo, resolve(lo, False), None, None, rules)
+    events = tl.events()
+    assert tl.after is not None and tl.after.procs[gas] > 0
+    capped = _capped(events, tl)
+    at = next(i for i, e in enumerate(events) if e.time > tl.after.times[1] and e.armored[g])
+    t, live = events[at].time, 0.0
+    for p in (tl, tl.after):
+        k = dot_ticks(tl.dots[gas], p.window[gas], p.shot.hits[0].status_duration)
+        live += p.procs[gas] * (
+            bisect_right(p.times, t + 1e-6) - bisect_right(p.times, t - k + 1e-6)
+        )
+    share = capped[at].armored[g] / events[at].armored[g]
+    assert share == pytest.approx(kept_share(live, 1)) and share < 1
