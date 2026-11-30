@@ -130,20 +130,20 @@ def test_start_holds_no_kill_triggers(gamedata: GameData) -> None:
     assert lo.kill_triggers and not replace(lo, kills_held=False).kill_triggers
 
 
-def _torid(data: GameData, split: bool, form: Form = "normal") -> Loadout:
-    """Torid with a "+51 base damage" perk; `split=False`: DE's summary as one part."""
+def _torid(data: GameData, split: bool, form: Form = "normal", perk: bool = True) -> Loadout:
+    """Torid, with a "+51 base damage" perk unless `perk` is False; `split=False`: DE's
+    summary as one part."""
     w = _weapon(data, "Torid")
     w = w if split else w.model_copy(update={"shot_parts": []})
     inc = data.incarnon_by_id[w.unique_name]
-    return loadout(
-        w, _mods(data, "Serration", "Point Strike"), None, inc, ["Final Fusillade"], form
-    )
+    perks = ["Final Fusillade"] if perk else []
+    return loadout(w, _mods(data, "Serration", "Point Strike"), None, inc, perks, form)
 
 
 def test_a_split_shot_deals_the_summarys_damage_per_shot(gamedata: GameData) -> None:
-    """Grenade + its Poison Cloud, each with its own stats; summed they are DE's summary,
-    the Incarnon "+N base damage" counted once."""
-    split, summary = _torid(gamedata, True), _torid(gamedata, False)
+    """Grenade + its Poison Cloud, each with its own stats; with no "+N base" perk, summed
+    they are DE's summary."""
+    split, summary = _torid(gamedata, True, perk=False), _torid(gamedata, False, perk=False)
     assert [a.name for _, a in split.parts if a] == ["Grenade Impact", "Poison Cloud"]
     assert len(summary.parts) == 1
     hits = split.shot(split.body_bonuses()).hits
@@ -152,6 +152,20 @@ def test_a_split_shot_deals_the_summarys_damage_per_shot(gamedata: GameData) -> 
         assert math.fsum(h.arsenal_damage.get(t, 0.0) for h in hits) == pytest.approx(v)
     assert math.fsum(h.average_shot() for h in hits) == pytest.approx(whole.average_shot())
     assert evaluate_loadout(split).hit == evaluate_loadout(summary).hit  # arsenal: summary
+
+
+def test_a_base_damage_perk_adds_to_every_part(gamedata: GameData) -> None:
+    """In-game arsenal, Prisma Angstrum with Paladin Virtue (+75): impact 200 -> 275 and
+    explosion 250 -> 325 scale (cache/builds-to-test.md, 2026-11-30): each part gets +N."""
+    lo = _torid(gamedata, True)
+    plain = _torid(gamedata, True, perk=False)
+    hits = lo.shot(lo.body_bonuses()).hits
+    bare = plain.shot(plain.body_bonuses()).hits
+    for (_, a), h, b in zip(lo.parts, hits, bare, strict=True):
+        assert a is not None
+        base = math.fsum(a.damage.values())
+        total, before = math.fsum(h.arsenal_damage.values()), math.fsum(b.arsenal_damage.values())
+        assert total / before == pytest.approx((base + 51) / base)
 
 
 def test_a_gun_whose_children_do_not_sum_keeps_the_summary(gamedata: GameData) -> None:

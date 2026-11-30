@@ -39,6 +39,15 @@ def charge_time(f: Firing, rate_factor: float) -> float | None:
     return min(f.charge_time / rate_factor, CHARGE_CAP * f.charge_time)
 
 
+def full_charge_volley(charge_time: float, magazine: float) -> tuple[int, float]:
+    """(rockets, base charge time) of a full charge that fires the whole magazine: one rocket
+    per base charge, as many as the magazine holds, magazine mods included (saved
+    Prisma_Angstrum:16, :51-52; Fire_Rate:111 "0.20/0.60 sec single/3 rocket(s), scales with
+    magazine size"). Fire-rate mods then divide the whole charge (Fire_Rate:24)."""
+    rockets = max(1, math.floor(magazine + 1e-9))
+    return rockets, charge_time * rockets
+
+
 def effective_fire_rate(f: Firing, rate_factor: float) -> float:
     """0 when the fire-rate factor is at or below 0 and nothing caps it (no saved floor)."""
     charge = charge_time(f, rate_factor)

@@ -342,6 +342,838 @@
  },
  {
   "attacks": [
+   "Incarnon Form"
+  ],
+  "name": "Angstrum",
+  "no_multishot": [],
+  "note": null,
+  "perks": [
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Haven Foray",
+    "text": [
+     "Increase Base Damage by +50.",
+     "With Overshields: Increase Damage by +50."
+    ],
+    "tier": 2
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 75.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max Over 700",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Paladin Virtue",
+    "text": [
+     "Increase Damage by +75.",
+     "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
+    ],
+    "tier": 2
+   },
+   {
+    "effects": {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Swift Deliverance",
+    "text": [
+     "+30% Projectile Speed.",
+     "Bonus stacks additively with Terminal Velocity."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Rapid Reinforcement",
+    "text": [
+     "+50% Reload Speed.",
+     "Bonus stacks additively with reload speed mods such as Fast Hands."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "unsupported",
+     "unparsed": [
+      "Increase ammo maximum by +9."
+     ]
+    },
+    "form": "normal",
+    "name": "Hitman's Hoard",
+    "text": [
+     "Increase ammo maximum by +9.",
+     "This bonus does not apply to the Incarnon form."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.14,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Critical Parallel",
+    "text": [
+     "Increase Critical Chance by +14%.",
+     "Increase Critical Damage Multiplier by +0.2x."
+    ],
+    "tier": 4
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.09,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.09,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Survivor's Edge",
+    "text": [
+     "Increase Critical Chance by +9%.",
+     "Increase Status Chance by +9%."
+    ],
+    "tier": 4
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.4,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Fatal Affliction",
+    "text": [
+     "+40% Direct Damage per Status Type affecting the target."
+    ],
+    "tier": 4
+   }
+  ],
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher"
+ },
+ {
+  "attacks": [
+   "Incarnon Form"
+  ],
+  "name": "Prisma Angstrum",
+  "no_multishot": [],
+  "note": null,
+  "perks": [
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 50.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Overshields",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Haven Foray",
+    "text": [
+     "Increase Base Damage by +50.",
+     "With Overshields: Increase Damage by +50."
+    ],
+    "tier": 2
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "damage",
+       "value": 75.0,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": "Energy Max Over 700",
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Paladin Virtue",
+    "text": [
+     "Increase Damage by +75.",
+     "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
+    ],
+    "tier": 2
+   },
+   {
+    "effects": {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Swift Deliverance",
+    "text": [
+     "+30% Projectile Speed.",
+     "Bonus stacks additively with Terminal Velocity."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "reload_speed",
+       "value": 0.5,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Rapid Reinforcement",
+    "text": [
+     "+50% Reload Speed.",
+     "Bonus stacks additively with reload speed mods such as Fast Hands."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "unsupported",
+     "unparsed": [
+      "Increase ammo maximum by +9."
+     ]
+    },
+    "form": "normal",
+    "name": "Hitman's Hoard",
+    "text": [
+     "Increase ammo maximum by +9.",
+     "This bonus does not apply to the Incarnon form."
+    ],
+    "tier": 3
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Critical Parallel",
+    "text": [
+     "Increase Critical Chance by +10%.",
+     "Increase Critical Damage Multiplier by +0.2x."
+    ],
+    "tier": 4
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Survivor's Edge",
+    "text": [
+     "Increase Critical Chance by +6%.",
+     "Increase Status Chance by +6%."
+    ],
+    "tier": 4
+   },
+   {
+    "effects": {
+     "effects": [
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "stacking_multiply",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": true
+       },
+       "stat": "direct_damage",
+       "value": 0.4,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      }
+     ],
+     "note": null,
+     "requires_trigger": null,
+     "support": "full",
+     "unparsed": []
+    },
+    "form": "both",
+    "name": "Fatal Affliction",
+    "text": [
+     "+40% Direct Damage per Status Type affecting the target."
+    ],
+    "tier": 4
+   }
+  ],
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum"
+ },
+ {
+  "attacks": [
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],

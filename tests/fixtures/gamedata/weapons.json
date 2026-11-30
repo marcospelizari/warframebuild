@@ -94,6 +94,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.5000001,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 5,
   "mastery_req": 4,
@@ -169,6 +170,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 8.0,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 200,
   "mastery_req": 9,
@@ -306,6 +308,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 1.0,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -476,6 +479,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.0,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 5,
   "mastery_req": 14,
@@ -584,6 +588,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 5.0000005,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -744,6 +749,263 @@
    {
     "ammo_cost": 1.0,
     "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": 0.5,
+    "critical_chance": 0.16,
+    "critical_multiplier": 2.0,
+    "damage": {
+     "blast": 200.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 2.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Single Rocket Impact",
+    "parent": null,
+    "shot_speed": 150.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.22
+   },
+   {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": 0.5,
+    "critical_chance": 0.16,
+    "critical_multiplier": 2.0,
+    "damage": {
+     "blast": 250.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 3.6,
+     "reduction": 0.4,
+     "start": 0.0
+    },
+    "fire_rate": 2.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Single Rocket Explosion",
+    "parent": "Single Rocket Impact",
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.22
+   },
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.18,
+    "critical_multiplier": 1.8,
+    "damage": {
+     "heat": 30.0
+    },
+    "direct_bonus": "multiplying",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 6.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Incarnon Form",
+    "parent": null,
+    "shot_speed": 80.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.18
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [
+   "Single Rocket Explosion"
+  ],
+  "bonus_element": null,
+  "category": "secondary",
+  "compatibility_tags": [
+   "AOE",
+   "PROJECTILE",
+   "SINGLESHOT"
+  ],
+  "critical_chance": 0.16,
+  "critical_multiplier": 2.0,
+  "damage": {
+   "blast": 450.0
+  },
+  "exilus_polarity": null,
+  "fire_rate": 2.0,
+  "full_charge_volley": true,
+  "headshot": [],
+  "magazine_size": 3,
+  "mastery_req": 4,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+   "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
+   "/Lotus/Weapons/Tenno/Pistol/LotusSinglePistolOther"
+  ],
+  "multishot": 1.0,
+  "name": "Angstrum",
+  "no_reload": false,
+  "polarities": [
+   "vazarin"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 2.5,
+  "riven_disposition": 1.2,
+  "shot_parts": [
+   "Single Rocket Impact",
+   "Single Rocket Explosion"
+  ],
+  "slug": "angstrum",
+  "sniper_combo_min": null,
+  "status_chance": 0.22000003,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Angstrum.png!00_KvY1RwLZumh9TgK9rD3Kng",
+  "trigger": "CHARGE",
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+  "weapon_type": "Pistol",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": 0.2,
+    "critical_chance": 0.18,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "blast": 200.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 2.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Single Rocket Impact",
+    "parent": null,
+    "shot_speed": 150.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.26
+   },
+   {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": 0.2,
+    "critical_chance": 0.18,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "blast": 250.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 3.6,
+     "reduction": 0.4,
+     "start": 0.0
+    },
+    "fire_rate": 2.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Single Rocket Explosion",
+    "parent": "Single Rocket Impact",
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.26
+   },
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.26,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "heat": 50.0
+    },
+    "direct_bonus": "multiplying",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 6.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Incarnon Form",
+    "parent": null,
+    "shot_speed": 80.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.2
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [
+   "Single Rocket Explosion"
+  ],
+  "bonus_element": null,
+  "category": "secondary",
+  "compatibility_tags": [
+   "AOE",
+   "PROJECTILE",
+   "SINGLESHOT"
+  ],
+  "critical_chance": 0.18000001,
+  "critical_multiplier": 2.2,
+  "damage": {
+   "blast": 450.0
+  },
+  "exilus_polarity": null,
+  "fire_rate": 2.0,
+  "full_charge_volley": true,
+  "headshot": [],
+  "magazine_size": 3,
+  "mastery_req": 8,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+   "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum",
+   "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
+   "/Lotus/Weapons/Tenno/Pistol/LotusSinglePistolOther"
+  ],
+  "multishot": 1.0,
+  "name": "Prisma Angstrum",
+  "no_reload": false,
+  "polarities": [
+   "vazarin"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 1.8,
+  "riven_disposition": 1.2,
+  "shot_parts": [
+   "Single Rocket Impact",
+   "Single Rocket Explosion"
+  ],
+  "slug": "prisma-angstrum",
+  "sniper_combo_min": null,
+  "status_chance": 0.25999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/PrismaAngstrum.png!00_aU1OhbSUy7dGpCLojWRjHw",
+  "trigger": "CHARGE",
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum",
+  "weapon_type": "Pistol",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
     "burst_count": 5,
     "burst_delay": 0.07,
     "charge_time": null,
@@ -845,6 +1107,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 9.09091,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 90,
   "mastery_req": 15,
@@ -926,6 +1189,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 2.0,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -1091,6 +1355,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 8.0,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 70,
   "mastery_req": 5,
@@ -1189,6 +1454,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.0,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -1324,6 +1590,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 0.66666669,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -1436,6 +1703,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.0,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -1571,6 +1839,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.0,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -1714,6 +1983,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 9.375,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 45,
   "mastery_req": 12,
@@ -1841,6 +2111,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 4.5,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 40,
   "mastery_req": 15,
@@ -1948,6 +2219,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 15.000001,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 200,
   "mastery_req": 7,
@@ -2117,6 +2389,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 2.6666667,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -2249,6 +2522,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 3.6666667,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -2394,6 +2668,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 10.000001,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -2482,6 +2757,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 4.0,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 8,
   "mastery_req": 14,
@@ -2586,6 +2862,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 2.0833335,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -2728,6 +3005,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 9.583334,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 75,
   "mastery_req": 8,
@@ -2857,6 +3135,7 @@
   },
   "exilus_polarity": "madurai",
   "fire_rate": 4.166667,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -2955,6 +3234,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 2.1666667,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 4,
   "mastery_req": 4,
@@ -3054,6 +3334,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 3.3333335,
+  "full_charge_volley": false,
   "headshot": [],
   "magazine_size": 10,
   "mastery_req": 0,
@@ -3178,6 +3459,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 2.5000002,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,
@@ -3339,6 +3621,7 @@
   },
   "exilus_polarity": "naramon",
   "fire_rate": 1.4000001,
+  "full_charge_volley": false,
   "headshot": [
    {
     "flat": false,

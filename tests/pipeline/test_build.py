@@ -572,6 +572,34 @@ def test_reload_override_replaces_de_value(paths: Paths) -> None:
     assert weapons["Nataruk"].reload_time == 0.6
 
 
+def test_full_charge_volley_rows(paths: Paths) -> None:
+    """Both Angstrums: magazine 3 (DE 1) and the volley flag; no other gun has either."""
+    weapons = {w.name: w for w in build(paths.raw, paths.reference).weapons}
+    for name in ("Angstrum", "Prisma Angstrum"):
+        assert (weapons[name].magazine_size, weapons[name].full_charge_volley) == (3, True)
+    assert [w for w in weapons if weapons[w].full_charge_volley] == ["Angstrum", "Prisma Angstrum"]
+
+
+def test_full_charge_volley_on_a_non_charge_gun_fails(paths: Paths) -> None:
+    path, fire = _fire_rows(paths)
+    fire["weapons"]["/Lotus/Weapons/Tenno/Rifle/BratonPrime"] = {
+        "name": "Braton Prime",
+        "full_charge_volley": True,
+        "verified": "2026-11-30",
+    }
+    path.write_text(json.dumps(fire))
+    with pytest.raises(RefreshError, match="non-charge"):
+        build(paths.raw, paths.reference)
+
+
+def test_magazine_override_must_be_a_whole_number(paths: Paths) -> None:
+    path, fire = _fire_rows(paths)
+    fire["weapons"]["/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum"]["magazine_size"] = 2.5
+    path.write_text(json.dumps(fire))
+    with pytest.raises(RefreshError, match="magazine_size"):
+        build(paths.raw, paths.reference)
+
+
 def test_reload_override_must_be_a_number(paths: Paths) -> None:
     table = paths.reference / "fire_overrides.json"
     data = json.loads(table.read_text())

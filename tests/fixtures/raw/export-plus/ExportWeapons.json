@@ -217,6 +217,184 @@
   "trigger": "SEMI",
   "variantType": "VT_NORMAL"
  },
+ "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher": {
+  "accuracy": 26.666666,
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 3.999996,
+     "DT_PUNCTURE": 3.999996,
+     "DT_SLASH": 4.000008,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_EXPLOSION": 200,
+      "procChance": 0.22
+     },
+     "explosiveAttack": {
+      "DT_EXPLOSION": 250,
+      "procChance": 0.22
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerCharge"
+   },
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 10,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_FIRE": 30,
+      "procChance": 0.18
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerAuto"
+   }
+  ],
+  "codexSecret": false,
+  "compatibilityTags": [
+   "PROJECTILE",
+   "AOE",
+   "SINGLESHOT"
+  ],
+  "criticalChance": 0.16,
+  "criticalMultiplier": 2,
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   450,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "/Lotus/Language/Items/CorpusHandRocketLauncherDesc",
+  "fireRate": 2,
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Angstrum.png",
+  "introducedAt": 1400110431,
+  "magazineSize": 1,
+  "masteryReq": 4,
+  "multishot": 1,
+  "name": "/Lotus/Language/Items/CorpusHandRocketLauncherName",
+  "noise": "ALARMING",
+  "omegaAttenuation": 1.35,
+  "parentName": "/Lotus/Weapons/Tenno/Pistol/LotusSinglePistolOther",
+  "platinumCost": 190,
+  "procChance": 0.22,
+  "productCategory": "Pistols",
+  "reloadTime": 2.5,
+  "slot": 0,
+  "totalDamage": 450,
+  "tradable": false,
+  "trigger": "CHARGE",
+  "variantType": "VT_NORMAL"
+ },
+ "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum": {
+  "accuracy": 26.666666,
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 3.999996,
+     "DT_PUNCTURE": 3.999996,
+     "DT_SLASH": 4.000008,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_EXPLOSION": 200,
+      "procChance": 0.26
+     },
+     "explosiveAttack": {
+      "DT_EXPLOSION": 250
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerCharge"
+   },
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 10,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_FIRE": 50,
+      "procChance": 0.2
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerAuto"
+   }
+  ],
+  "codexSecret": false,
+  "compatibilityTags": [
+   "PROJECTILE",
+   "AOE",
+   "SINGLESHOT"
+  ],
+  "criticalChance": 0.18,
+  "criticalMultiplier": 2.2,
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   450,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "/Lotus/Language/Weapons/PrismaAngstrumDesc",
+  "excludeFromMarket": true,
+  "fireRate": 2,
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/PrismaAngstrum.png",
+  "introducedAt": 1504809852,
+  "magazineSize": 1,
+  "masteryReq": 8,
+  "multishot": 1,
+  "name": "/Lotus/Language/Weapons/PrismaAngstrumName",
+  "noise": "ALARMING",
+  "omegaAttenuation": 1.3,
+  "parentName": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+  "platinumCost": 190,
+  "procChance": 0.26,
+  "productCategory": "Pistols",
+  "reloadTime": 1.8,
+  "slot": 0,
+  "totalDamage": 450,
+  "tradable": true,
+  "trigger": "CHARGE",
+  "variantType": "VT_VARIANT"
+ },
  "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol": {
   "accuracy": 1.818182,
   "behaviours": [

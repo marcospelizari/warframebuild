@@ -7,10 +7,10 @@ zoom bonus, and headshot-triggered effects at 0 and at max stacks (PLAN G70).
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.domain.effects import DamageType, Support
-from app.domain.fire_rate import shooting_share
+from app.domain.fire_rate import charge_time, shooting_share
 from app.domain.headshot import Head
 from app.domain.hit import ModdedHit, modded_hit
 from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
@@ -25,6 +25,8 @@ class Evaluation:
     form: Form
     perks: list[str]
     fire_rate: float  # effective, shots/s
+    fire_rate_stat: float | None  # modded Fire Rate stat; None = no delay between shots
+    charge_time: float | None  # modded, of the whole shot (a volley: all its rockets)
     magazine: float | None
     reload_time: float
     direct_burst_dps: float
@@ -76,11 +78,16 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
     hit = body.hits[0]
     if lo.form == "normal" and weapon.shot_parts:  # the arsenal shows DE's summary
         hit = modded_hit(summary_stats(weapon), lo.body_bonuses(), lo.bonus_element)
+        hit = replace(hit, multishot=hit.multishot * body.rockets)  # the volley's rockets
     return Evaluation(
         hit=hit,
         form=lo.form,
         perks=[p.name for p in picked],
         fire_rate=body.rate,
+        fire_rate_stat=None
+        if body.firing.fire_rate is None
+        else body.firing.fire_rate * body.rate_factor,
+        charge_time=charge_time(body.firing, body.rate_factor),
         magazine=body.magazine,
         reload_time=body.firing.reload_time,
         direct_burst_dps=burst,

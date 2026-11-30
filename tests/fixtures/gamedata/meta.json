@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "a197f57a630602f5",
+ "dataset_hash": "f2fd354a544a8148",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-20",
  "game_update": "Update 44.0",
- "schema_version": 38,
+ "schema_version": 39,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -156,6 +156,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "6dbdb51209ca5813",
    "url": "https://wiki.warframe.com/w/Ancient_Healer"
+  },
+  {
+   "path": "wiki/Angstrum.wikitext",
+   "retrieved": "2026-11-30",
+   "sha256_16": "18b224d0773b8509",
+   "url": "https://wiki.warframe.com/w/Angstrum"
   },
   {
    "path": "wiki/Arcane_Enhancement.wikitext",
@@ -954,6 +960,12 @@
    "retrieved": "2026-11-13",
    "sha256_16": "e118662029ddebfa",
    "url": "https://wiki.warframe.com/w/Priming"
+  },
+  {
+   "path": "wiki/Prisma_Angstrum.wikitext",
+   "retrieved": "2026-11-30",
+   "sha256_16": "dd171876bb04b6cf",
+   "url": "https://wiki.warframe.com/w/Prisma_Angstrum"
   },
   {
    "path": "wiki/Puncture_Damage.wikitext",

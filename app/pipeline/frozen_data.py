@@ -11,6 +11,7 @@ from app.gamedata import store
 # Guns the optimizer tests use; every mod, arcane, enemy and faction is kept.
 GUNS = (
     "Aksondol",
+    "Angstrum",
     "Atomos",
     "Braton Prime",
     "Burston Prime",
@@ -31,6 +32,7 @@ GUNS = (
     "Onos",
     "Opticor",
     "Paris Prime",
+    "Prisma Angstrum",
     "Rubico Prime",
     "Soma Prime",
     "Torid",

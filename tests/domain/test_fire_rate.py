@@ -5,6 +5,7 @@ import pytest
 from app.domain.fire_rate import (
     Firing,
     effective_fire_rate,
+    full_charge_volley,
     reload_cycle,
     shooting_share,
     shot_times,
@@ -155,3 +156,11 @@ def test_a_shot_due_at_the_cap_is_kept(rate: float) -> None:
     """Shot n lands at n/rate, so the last one at 10 s is not lost to summing drift."""
     f = _firing(fire_rate=rate, no_reload=True)
     assert len(shot_times(f, 1.0, 10.0)) == int(rate * 10)
+
+
+def test_full_charge_volley_is_one_rocket_per_round() -> None:
+    """Fire_Rate:111: 0.20 s per rocket, 0.60 s for 3, scales with magazine size."""
+    rockets, charge = full_charge_volley(0.2, 3)
+    assert rockets == 3 and charge == pytest.approx(0.6)
+    assert full_charge_volley(0.2, 4.8)[0] == 4  # whole rockets only
+    assert full_charge_volley(0.5, 0.5)[0] == 1  # at least the tapped rocket

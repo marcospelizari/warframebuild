@@ -1,5 +1,5 @@
 {
-  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
+  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `magazine_size`: replaces DE magazineSize. `full_charge_volley`: a full charge fires the whole magazine as one volley, one rocket per base charge time (CHARGE guns only). `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
   "defaults": {
     "beam_ramp_start": {
       "value": 0.2,
@@ -61,6 +61,20 @@
       "reload_time": 0.6,
       "source": "Module_Weapons_data_primary: Nataruk Reload = 0.6 (DE reloadTime 0.05)",
       "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher": {
+      "name": "Angstrum",
+      "magazine_size": 3,
+      "full_charge_volley": true,
+      "source": "Angstrum:35 'magazine size of 3 rounds' and Module_Weapons_data_secondary Magazine = 3 (DE magazineSize 1); Angstrum:17 'Fully charged shot consumes the entire magazine, even when magazine mods are used'; Angstrum:56-57 a rocket per 0.5 s held, 'limited by the current magazine capacity', each consuming magazine; Fire_Rate:107 '0.50/1.50 sec single/3 rocket(s), scales with magazine size'",
+      "verified": "2026-11-30"
+    },
+    "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum": {
+      "name": "Prisma Angstrum",
+      "magazine_size": 3,
+      "full_charge_volley": true,
+      "source": "Prisma_Angstrum:29 'magazine size of 3 rounds' and Module_Weapons_data_secondary Magazine = 3 (DE magazineSize 1); Prisma_Angstrum:16 'Fully charged shot consumes the entire magazine, even when magazine mods are used'; Prisma_Angstrum:51-52 a rocket per 0.2 s held, 'limited by the current magazine capacity', each consuming magazine; Fire_Rate:111 '0.20/0.60 sec single/3 rocket(s), scales with magazine size'",
+      "verified": "2026-11-30"
     }
   }
 }

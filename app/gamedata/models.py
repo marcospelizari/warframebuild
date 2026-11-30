@@ -141,6 +141,8 @@ class Weapon(Model):
     reload_replaces_shot: bool
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon); HELD trigger only.
     beam_ramp_start: Fraction | None
+    # A full charge fires the whole magazine as one volley (Angstrum; fire_overrides.json).
+    full_charge_volley: bool = False
     bonus_element: BonusElement | None  # saved <Family>_Weapons pages
     headshot: list[Headshot] = []  # forms aimed at heads (reference/headshot.json)
     # The primary fire's AoE attacks (names in `attacks`), for the primer's radius and the

@@ -1,11 +1,10 @@
 """One shot of a build: modded hit per shot part and the firing that sets the rate."""
 
-import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
-from app.domain.effects import DamageType, Operation, Stat
-from app.domain.fire_rate import Firing, effective_fire_rate
+from app.domain.effects import DamageType, Stat
+from app.domain.fire_rate import Firing, effective_fire_rate, full_charge_volley
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.stats import modded, modded_time
 from app.domain.status import expected_procs, proc_shares
@@ -23,6 +22,7 @@ class Shot:
     magazine: float | None
     firing: Firing
     ammo_cost_assumed: bool
+    rockets: int = 1  # full-charge volley: rockets per shot, each a whole shot of `hits`
 
 
 def shot(
@@ -37,7 +37,7 @@ def shot(
     hits = [
         modded_hit(
             stats,
-            _base_shared(weapon, stats, no_ms if a and a.name in no_multishot else b, form),
+            no_ms if a and a.name in no_multishot else b,
             bonus_element,
         )
         for stats, a in parts
@@ -51,9 +51,15 @@ def shot(
     )
     reload = modded_time(weapon.reload_time, modded(1.0, Stat.RELOAD_SPEED, b) - 1)
     base_rate = attack.fire_rate if form == "incarnon" and attack else None
+    charge = attack.charge_time if attack else None
+    rockets = 1
+    if weapon.full_charge_volley and charge and magazine is not None:
+        rockets, charge = full_charge_volley(charge, magazine)
+        hits = [replace(h, multishot=h.multishot * rockets) for h in hits]
+        ammo_cost = magazine  # the volley empties the magazine
     firing = Firing(
         fire_rate=base_rate or weapon.fire_rate,
-        charge_time=attack.charge_time if attack else None,
+        charge_time=charge,
         burst_count=attack.burst_count if attack else None,
         burst_delay=attack.burst_delay if attack else None,
         bow=weapon.weapon_type == BOW,
@@ -65,19 +71,7 @@ def shot(
     )
     factor = modded(1.0, Stat.FIRE_RATE, b)
     rate = effective_fire_rate(firing, factor)
-    return Shot(hits, rate, factor, magazine, firing, ammo_cost is None)
-
-
-def _base_shared(weapon: Weapon, stats: AttackStats, b: list[Bonus], form: Form) -> list[Bonus]:
-    """A split normal-form part takes its base-damage share of an Incarnon "+N base damage":
-    the shot gets it once, as on DE's summary."""
-    if form != "normal" or not weapon.shot_parts:
-        return b
-    share = math.fsum(stats.damage.values()) / math.fsum(weapon.damage.values())
-    return [
-        (e, v * share) if e.stat == Stat.DAMAGE and e.operation == Operation.BASE else (e, v)
-        for e, v in b
-    ]
+    return Shot(hits, rate, factor, magazine, firing, ammo_cost is None, rockets)
 
 
 def own_procs(hit: ModdedHit, attack: Attack | None) -> dict[DamageType, float]:

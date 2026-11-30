@@ -16,10 +16,12 @@ WEAPON_KEYS = {
     "reload_replaces_shot",
     "beam_ramp_start",
     "reload_time",
+    "magazine_size",
+    "full_charge_volley",
     "source",
     "verified",
 }
-FLAGS = ("no_reload", "reload_replaces_shot")
+FLAGS = ("no_reload", "reload_replaces_shot", "full_charge_volley")
 HELD = "HELD"  # DE trigger of continuous (beam) weapons
 CHARGE = "CHARGE"
 
@@ -66,6 +68,21 @@ class FireOverrides:
         if isinstance(value, bool) or not isinstance(value, int | float) or value < 0:
             raise RefreshError(f"reference/{FILE} {uid}: reload_time must be a number >= 0")
         return float(value)
+
+    def magazine_size(self, uid: str) -> int | None:
+        """The row's magazine size; None = no row value (DE or the wiki module decide)."""
+        value = self.weapons.get(uid, {}).get("magazine_size")
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise RefreshError(f"reference/{FILE} {uid}: magazine_size must be a whole number >= 1")
+        return value
+
+    def full_charge_volley(self, uid: str, name: str, trigger: str) -> bool:
+        volley = self.weapons.get(uid, {}).get("full_charge_volley", False) is True
+        if volley and trigger != CHARGE:
+            raise RefreshError(f"reference/{FILE} {name}: full_charge_volley on a non-charge gun")
+        return volley
 
     def beam_start(self, uid: str, name: str, trigger: str) -> float | None:
         value = self.weapons.get(uid, {}).get("beam_ramp_start")

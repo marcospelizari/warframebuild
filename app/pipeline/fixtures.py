@@ -11,6 +11,7 @@ from typing import Any
 from app.pipeline.sources import export_plus, load_json
 
 WEAPONS = (
+    "Angstrum",  # full charge fires the whole magazine (fire_overrides.json)
     "Braton Prime",  # Incarnon, AoE attack
     "Burston Prime",  # burst trigger
     "Convectrix",  # beam with its own ramp-up start (fire_overrides.json)
@@ -26,6 +27,7 @@ WEAPONS = (
     "Lex Prime",  # secondary
     "Nataruk",  # bow; reload from the wiki module (fire_overrides.json)
     "Phage",  # beam with its own ramp-up start
+    "Prisma Angstrum",  # full charge fires the whole magazine
     "Sirocco",  # Drifter weapon -> excluded by category
     "Sonicor",  # attacks differ from DE summary
     "Strun Wraith",  # shotgun, falloff
