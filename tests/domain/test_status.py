@@ -7,8 +7,10 @@ from app.domain.elements import Part
 from app.domain.status import (
     CrowdControl,
     Dot,
+    blast_bursts,
     blast_detonation,
     blast_hits,
+    blast_live,
     blast_proc,
     boosted,
     chance_of_at_least_one,
@@ -180,3 +182,19 @@ def test_no_proc_chance_above_100_percent_status_draws_twice() -> None:
     miss = no_proc_chance(0.75, 1, status_chance=1.5, share=0.5)
     assert miss == pytest.approx(1 - chance_of_at_least_one(1.5, 0.5))
     assert miss == pytest.approx(0.5 * 0.75)
+
+
+def test_blast_bursts_only_at_the_cap() -> None:
+    """Stacks that run out their fuse deal no radial damage; at the cap all detonate together
+    (Blast_Damage:23, :46)."""
+    stacks = [(0.0, 4.0, 10.0), (1.0, 4.0, 10.0), (2.0, 4.0, 10.0), (5.0, 1.0, 10.0)]
+    assert blast_bursts(stacks, 1.5, 10) == []  # the first runs out before the third lands
+    assert blast_bursts(stacks, 3.0, 10) == [(2.0, 120.0)]
+
+
+def test_blast_live_counts_the_killing_hit() -> None:
+    """Stacks live at the kill detonate, the killing hit's own included (Blast_Damage:65)."""
+    stacks = [(0.0, 1.0, 10.0), (1.0, 1.0, 20.0), (2.0, 1.0, 30.0)]
+    assert blast_live(stacks, 1.5, 10, 2.0) == pytest.approx(50.0)
+    assert blast_live(stacks, 1.5, 10, 1.9) == pytest.approx(20.0)
+    assert blast_live(stacks, 1.5, 2, 1.0) == 0.0  # detonated at the cap

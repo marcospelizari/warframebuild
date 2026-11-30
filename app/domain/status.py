@@ -173,13 +173,15 @@ def heat_ticks(
 
 class Detonation(BaseModel):
     """Blast stacks: `cap` active stacks detonate at once; each stack deals `proc` x modded
-    base damage to its target; `radial` x each stack's hit damage hits other enemies."""
+    base damage to its target; `radial` x each stack's hit damage hits other enemies within
+    `radius_m`."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
 
     cap: Annotated[int, Field(ge=1)]
     proc: Annotated[float, Field(gt=0)]
     radial: Annotated[float, Field(ge=0)]
+    radius_m: Annotated[float, Field(gt=0)]
 
 
 def blast_proc(
@@ -221,3 +223,38 @@ def blast_detonation(blast: Detonation, stack_hits: Sequence[float]) -> float:
     i.e. 300% base per stack (not scored: the detonating target never takes it,
     Blast_Damage:23)."""
     return blast.radial * math.fsum(stack_hits)
+
+
+def blast_bursts(
+    stacks: Sequence[tuple[float, float, float]], fuse: float, cap: int
+) -> list[tuple[float, float]]:
+    """(time, summed stack hits) of each detonation at `cap` active stacks, the ones whose
+    radial burst reaches other enemies; stacks that run out their fuse deal no radial damage
+    (Blast_Damage:23, :46). `stacks` as in `blast_hits`."""
+    out: list[tuple[float, float]] = []
+    active: deque[tuple[float, float, float]] = deque()
+    for t, n, damage in stacks:
+        while active and active[0][0] + fuse <= t:
+            active.popleft()
+        active.append((t, n, damage))
+        if math.fsum(s[1] for s in active) >= cap:
+            out.append((t, math.fsum(sn * sd for _, sn, sd in active)))
+            active.clear()
+    return out
+
+
+def blast_live(
+    stacks: Sequence[tuple[float, float, float]], fuse: float, cap: int, at: float
+) -> float:
+    """Summed hits of the stacks live at `at`, the killing hit's own included: they detonate
+    radially when the enemy dies (Blast_Damage:23, :65)."""
+    active: deque[tuple[float, float, float]] = deque()
+    for t, n, damage in stacks:
+        if t > at:
+            break
+        while active and active[0][0] + fuse <= t:
+            active.popleft()
+        active.append((t, n, damage))
+        if math.fsum(s[1] for s in active) >= cap:
+            active.clear()
+    return math.fsum(n * d for t, n, d in active if t + fuse > at)

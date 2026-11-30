@@ -16,8 +16,9 @@ from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import forma
 from app.optimize.candidates import Slotted, arcane_fits, counted, pool
-from app.optimize.combat import Horizon, combat
+from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.conditions import resolve
+from app.optimize.crowd import crowd_combat
 from app.optimize.gate import settle
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.primer import primed
@@ -75,10 +76,19 @@ def enemies_ranked(data: GameData, enemies: Sequence[Enemy]) -> Ranked:
     horizon = Horizon()  # early stop: same outcomes, less timeline made
 
     def ranked(lo: Loadout) -> tuple[float, float]:
-        c = combat(lo, fought, data.factions, data.status_rules, horizon)
+        c = combat_of(data, lo, fought, horizon)
         return 1 / c.score, c.overkill
 
     return ranked
+
+
+def combat_of(
+    data: GameData, lo: Loadout, enemies: list[Enemy], horizon: Horizon | None = None
+) -> Combat:
+    """The combat score's fights: over a crowd, one target on Single-target data (G100)."""
+    if data.single_target:
+        return combat(lo, enemies, data.factions, data.status_rules, horizon)
+    return crowd_combat(lo, enemies, data.factions, data.status_rules, horizon)
 
 
 def primer_objective(data: GameData, enemies: Sequence[Enemy] | None = None) -> Objective:

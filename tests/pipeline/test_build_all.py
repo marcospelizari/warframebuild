@@ -512,3 +512,13 @@ def test_a_reseeded_search_starts_from_its_own_build_then_the_gun_s_others(
     assert (budget, kept) == (20, None)
     assert own is not None and seeds[0] == own
     assert len(seeds) > 1 and own not in seeds[1:] and len(set(map(repr, seeds))) == len(seeds)
+
+
+def test_reseed_takes_copied_gated_and_searched_guns_with_stored_builds(tmp_path: Path) -> None:
+    (tmp_path / "builds").mkdir()
+    for s in ("kept", "gated", "changed"):
+        (tmp_path / "builds" / f"{s}.json").write_text("{}")
+    guns = triage.Triage({"kept"}, {"gated"}, {"changed": "game data changed", "new": "new"})
+    stored.to_reseed(tmp_path, guns)
+    assert guns.reseeded == {"kept", "gated", "changed"}
+    assert (guns.copied, guns.gated, guns.searched) == (set(), set(), {"new": "new"})

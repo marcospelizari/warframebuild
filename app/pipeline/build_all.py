@@ -12,7 +12,7 @@ beats them. Every other search climbs first from the weapon's builds in the curr
 (G119), so a data change never loses a better stored build. `improve`: an unchanged or gated
 weapon with builds that ended at the budget is searched on instead, each such build from
 itself with that budget (never ending below it), its other builds gated (G120). `reseed`:
-every copied or gated gun is searched again with no gate, each search seeded with the
+every gun with stored builds is searched again with no gate, each search seeded with the
 gun's stored builds (wiki buildAll_09). A stopped run's finished weapons are reused by
 the next run of the same release (G121, `resume`).
 """
@@ -64,7 +64,7 @@ def run(
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
     `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
     the budget for searching on capped builds of unchanged weapons (G120). `reseed`: search
-    every unchanged or gated gun again from its builds."""
+    every gun with stored builds again from all of them."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -87,7 +87,7 @@ def run(
             stored.to_improve(previous, guns, melee)
             key = dataclasses.replace(key, improved=f"{improve}:{previous.name}")
         if reseed and previous is not None:
-            stored.to_reseed(guns)
+            stored.to_reseed(previous, guns)
             key = dataclasses.replace(key, reseeded=previous.name)
         held = guns.gated | guns.improved | guns.reseeded
         gated = stored.builds(previous, held, melee.gated | melee.improved)

@@ -1,0 +1,33 @@
+import pytest
+
+from app.domain.crowd import crowd_cost, kept_share, ring_falloff
+from app.domain.melee import disc_falloff_average
+
+
+def test_falloff_over_the_whole_disc_matches_the_linear_disc_average() -> None:
+    # 40% reduction at the edge: (1 + 2 x 0.6) / 3
+    assert ring_falloff(0.0, 3.6, 0.4, 0.0, 3.6) == pytest.approx(disc_falloff_average(0.6))
+
+
+def test_falloff_is_full_before_its_start_and_none_past_the_blast() -> None:
+    assert ring_falloff(2.0, 4.0, 0.5, 0.0, 2.0) == pytest.approx(1.0)
+    assert ring_falloff(2.0, 4.0, 0.5, 4.0, 5.0) == 0.0
+    # a 1 m blast with no falloff covers a quarter of the 2 m disc
+    assert ring_falloff(1.0, 1.0, 0.0, 0.0, 2.0) == pytest.approx(0.25)
+
+
+def test_falloff_rings_add_up_to_the_disc() -> None:
+    whole = ring_falloff(0.0, 5.0, 0.3, 0.0, 5.0) * 25
+    parts = ring_falloff(0.0, 5.0, 0.3, 0.0, 3.0) * 9 + ring_falloff(0.0, 5.0, 0.3, 3.0, 5.0) * 16
+    assert parts == pytest.approx(whole)
+
+
+def test_crowd_cost_adds_kill_rates() -> None:
+    assert crowd_cost(2.0, []) == pytest.approx(2.0)
+    assert crowd_cost(2.0, [(2.0, 4.0)]) == pytest.approx(1.0)  # 0.5 + 2 x 0.25 kills/s
+    assert crowd_cost(2.0, [(0.0, 1.0)]) == pytest.approx(2.0)
+
+
+def test_kept_share_caps_live_instances() -> None:
+    assert kept_share(4.0, 10) == 1.0
+    assert kept_share(20.0, 10) == pytest.approx(0.5)

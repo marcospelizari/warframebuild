@@ -24,6 +24,7 @@ from app.api.schemas.build import (
 from app.domain.combat import CAP_S
 from app.domain.elements import PARTS
 from app.domain.headshot import Head
+from app.domain.status_rules import StatusRules
 from app.gamedata.builds import Forma
 from app.gamedata.enemies import Enemy, ReferenceHead
 from app.gamedata.models import Arcane, Mod, Weapon
@@ -34,7 +35,7 @@ from app.optimize.evaluate import Evaluation, evaluate_loadout
 from app.optimize.forma import forma_layout, stored_forma
 from app.optimize.frame_build import frame_met
 from app.optimize.loadout import MAX_SLOTS, BuildError, loadout
-from app.optimize.scoring import max_score
+from app.optimize.scoring import combat_of, max_score
 from app.optimize.single_target import single_target
 
 
@@ -77,7 +78,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
         raise ApiFailure(422, error.code, error.message, error.field) from error
     head = Head(data.reference_head.multiplier, data.reference_head.critical)
     result = evaluate_loadout(lo, head)
-    scored = combat.combat(lo, data.enemies, data.factions, data.status_rules)
+    scored = combat_of(data, lo, data.enemies)
     fights = combat_ref(scored, lo.mark is not None)
     return _build(
         data.meta.dataset_hash,
@@ -92,6 +93,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
         fights,
         scored.conditions,
         data.enemies,
+        None if data.single_target else data.status_rules,
     )
 
 
@@ -123,7 +125,7 @@ def combat_ref(c: combat.Combat, aimed: bool) -> Combat:
                 target=r.enemy.head.part if aimed and r.enemy.head else "Body",
                 ttk=r.outcome.ttk,
                 removed=r.outcome.removed,
-                cost=r.outcome.cost,
+                cost=r.cost,
             )
             for r in c.enemies
         ],
@@ -145,6 +147,7 @@ def _build(
     fights: Combat,
     conditions: Resolved,
     enemies: list[Enemy],
+    crowd: StatusRules | None,
 ) -> Build:
     hit = e.hit
     slots = [slot_ref(i, m) for i, m in enumerate([*mods, *[None] * (MAX_SLOTS - len(mods))])]
@@ -193,5 +196,5 @@ def _build(
         if e.headshot
         else None,
         combat=fights,
-        assumptions=assumptions(weapon, e, fights, conditions, enemies),
+        assumptions=assumptions(weapon, e, fights, conditions, enemies, crowd),
     )

@@ -2,8 +2,7 @@
 
 Expected-value model: every shot of a build is the same, so procs per shot are expected
 counts and debuff stacks are those counts over each debuff's window. Conditional effects come
-resolved (`optimize.conditions`); the Galvanized-style bonus follows the status types on the
-target shot by shot.
+resolved (`optimize.conditions`); the Galvanized bonus follows the target's status types.
 """
 
 import math
@@ -28,7 +27,7 @@ from app.domain.status import (
     no_proc_chance,
     proc_shares,
 )
-from app.domain.status_rules import StatusRules
+from app.domain.status_rules import POOLED, StatusRules
 from app.optimize.conditions import Resolved
 from app.optimize.head import AOE, head_args
 from app.optimize.procs import part_procs
@@ -36,7 +35,6 @@ from app.optimize.shooter import Shooter
 
 HEAT = DamageType.HEAT
 TIME_EPS = 1e-6  # s
-POOLED = (HEAT,)  # Heat stacks share one tick and refresh each other (Heat_Damage:66)
 
 
 @dataclass(frozen=True)
@@ -149,6 +147,7 @@ class Timeline:
                     )
                     blast.append((t, own.total[DamageType.BLAST], stack))
         self._heat(heat, duration)
+        self.blast_stacks = blast  # (time, expected stacks, one stack's hit) per shot part
         fuse = self.window[DamageType.BLAST] * duration
         for at, v in blast_hits(blast, fuse, rules.blast.cap):
             self._add(at, DamageType.BLAST, v)

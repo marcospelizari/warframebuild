@@ -23,6 +23,8 @@ STACKING = frozenset(
         DamageType.MAGNETIC,
     }
 )
+# DoT types whose stacks share one tick (Heat_Damage:66).
+POOLED = frozenset({DamageType.HEAT})
 # Types whose stack cap a build can raise: the stacking debuffs and Blast's detonation.
 CAPPED = STACKING | {DamageType.BLAST}
 
@@ -35,6 +37,8 @@ class StatusRule(BaseModel):
     dot: Dot | None = None
     heat_strip: HeatStrip | None = None
     blast: Detonation | None = None
+    area_radius_m: Annotated[float, Field(gt=0)] | None = None  # DoT ticks hit all within it
+    instances_max: Annotated[int, Field(ge=1)] | None = None  # live DoT instances on a host
 
 
 class StatusRules(BaseModel):
@@ -54,6 +58,8 @@ class StatusRules(BaseModel):
                 raise ValueError(f"{t}: heat_strip only (and always) on heat")
             if (rule.blast is not None) != (t == DamageType.BLAST):
                 raise ValueError(f"{t}: blast only (and always) on blast")
+            if (rule.area_radius_m or rule.instances_max) and (rule.dot is None or t in POOLED):
+                raise ValueError(f"{t}: area_radius_m and instances_max need an unpooled dot")
         if self.types[DamageType.HEAT].dot is None:
             raise ValueError("heat: dot required")
         return self
@@ -80,6 +86,15 @@ class StatusRules(BaseModel):
         rule = self.types[DamageType.BLAST].blast
         assert rule is not None  # validated
         return rule
+
+    @property
+    def area_ticks(self) -> dict[DamageType, float]:
+        """DoT types whose ticks hit every enemy within their radius (m) of the host."""
+        return {t: r.area_radius_m for t, r in self.types.items() if r.area_radius_m}
+
+    @property
+    def instances_max(self) -> dict[DamageType, int]:
+        return {t: r.instances_max for t, r in self.types.items() if r.instances_max}
 
     def with_extra_stacks(self, extra: Mapping[DamageType, int]) -> "StatusRules":
         """These rules with each type's stack cap raised by `extra` (never below 0)."""

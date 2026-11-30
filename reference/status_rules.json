@@ -1,5 +1,5 @@
 {
-  "about": "Status numbers per damage type (step 8, U13), built into gamedata/status_rules.json. `duration_s`: one proc's base duration, x (1 + status duration); it is also the DoT duration and each stack's window. `stacking`: debuff value at one stack (`first`), added per further stack (`step`), stacks counted (`cap`; a build's \"+N max <Type> stacks\" raises it). `dot`: tick coefficient C of (seeds + 1) x C x M and the first tick's delay. `heat_strip`: armor stripped per step after the first proc, `step_s` apart; after the burn ends the steps return in reverse, one per `restore_s`, then 0 (Heat_Damage:81). `blast`: stacks that detonate at once, share of modded base damage per stack on the target, radial burst on other enemies per stack, as a multiple of that stack's hit (300% base = 10x the 30% hit, Blast_Damage:23). Which mechanic uses which part is code; the numbers are here. `source` = saved wiki page:line. Puncture: the table gives 10 s (Status_Effect:256), a patch note there 6 s (:1048). Cold: crit damage counted to the 9th stack; the 10-stack freeze is not modelled. Void and Tau durations from the damage-type table (Status_Effect:84, :88).",
+  "about": "Status numbers per damage type (step 8, U13), built into gamedata/status_rules.json. `duration_s`: one proc's base duration, x (1 + status duration); it is also the DoT duration and each stack's window. `stacking`: debuff value at one stack (`first`), added per further stack (`step`), stacks counted (`cap`; a build's \"+N max <Type> stacks\" raises it). `dot`: tick coefficient C of (seeds + 1) x C x M and the first tick's delay. `heat_strip`: armor stripped per step after the first proc, `step_s` apart; after the burn ends the steps return in reverse, one per `restore_s`, then 0 (Heat_Damage:81). `blast`: stacks that detonate at once, share of modded base damage per stack on the target, radial burst on other enemies per stack, as a multiple of that stack's hit (300% base = 10x the 30% hit, Blast_Damage:23), and the radius it reaches (`radius_m`). `area_radius_m`: each tick of the DoT also hits every enemy within this radius of the host (Gas cloud, Tesla Chain); `instances_max`: most live instances of the DoT on one host, a newer one replacing the oldest. Which mechanic uses which part is code; the numbers are here. `source` = saved wiki page:line. Puncture: the table gives 10 s (Status_Effect:256), a patch note there 6 s (:1048). Cold: crit damage counted to the 9th stack; the 10-stack freeze is not modelled. Void and Tau durations from the damage-type table (Status_Effect:84, :88).",
   "types": {
     "impact": {
       "duration_s": 6,
@@ -34,8 +34,9 @@
     "electricity": {
       "duration_s": 6,
       "dot": {"coefficient": 0.5, "first_tick_s": 0},
-      "source": ["Status_Effect:267-268, :390-391", "Calculation:623"],
-      "verified": "2026-11-12"
+      "area_radius_m": 3,
+      "source": ["Status_Effect:267-268, :390-391", "Calculation:623", "Electricity_Damage:18, :46"],
+      "verified": "2026-11-30"
     },
     "toxin": {
       "duration_s": 6,
@@ -45,9 +46,9 @@
     },
     "blast": {
       "duration_s": 1.5,
-      "blast": {"cap": 10, "proc": 0.3, "radial": 10},
-      "source": ["Status_Effect:279-280", "Blast_Damage:21, :23, :36-41, :50, :64"],
-      "verified": "2026-11-12"
+      "blast": {"cap": 10, "proc": 0.3, "radial": 10, "radius_m": 5},
+      "source": ["Status_Effect:279-280", "Blast_Damage:21, :23, :36-41, :50, :63, :64"],
+      "verified": "2026-11-30"
     },
     "radiation": {
       "duration_s": 12,
@@ -57,8 +58,10 @@
     "gas": {
       "duration_s": 6,
       "dot": {"coefficient": 0.5, "first_tick_s": 0},
-      "source": ["Status_Effect:287-288, :393-394", "Calculation:623"],
-      "verified": "2026-11-12"
+      "area_radius_m": 3,
+      "instances_max": 10,
+      "source": ["Status_Effect:287-288, :393-394", "Calculation:623", "Gas_Damage:15, :20, :44"],
+      "verified": "2026-11-30"
     },
     "magnetic": {
       "duration_s": 6,

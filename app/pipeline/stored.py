@@ -28,13 +28,16 @@ def to_improve(previous: Path, guns: triage.Triage, melee: triage.Triage) -> Non
         t.improved.update(moved)
 
 
-def to_reseed(guns: triage.Triage) -> None:
-    """Copied and gated guns move to `reseeded`: every build searched again, seeded with
-    the gun's stored builds, so a build the gate keeps can still leave its local optimum
-    (wiki buildAll_09)."""
-    guns.reseeded.update(guns.copied | guns.gated)
+def to_reseed(previous: Path, guns: triage.Triage) -> None:
+    """Guns with builds in `previous` move to `reseeded`: every build searched again with no
+    gate, seeded with all the gun's stored builds, so a build the gate keeps can still leave
+    its local optimum (wiki buildAll_09). New guns stay searched."""
+    stored = {s for s in guns.searched if (previous / "builds" / f"{s}.json").is_file()}
+    guns.reseeded.update(guns.copied | guns.gated | stored)
     guns.copied.clear()
     guns.gated.clear()
+    for s in stored:
+        del guns.searched[s]
 
 
 def seeds(
