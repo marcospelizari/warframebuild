@@ -68,6 +68,8 @@ class Attack(Model):
     # headshot factor (Cernos Prime 0.5 -> x1.5; saved Enemy_Body_Parts, Notes).
     extra_headshot: float | None = None
     parent: str | None = None  # wiki AttackParentIndex: the attack this blast belongs to
+    # Wiki IncarnonCharges: the Incarnon Form's own ammunition (saved Incarnon:184).
+    incarnon_charges: Annotated[int, Field(ge=1)] | None = None
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon) when this attack is a
     # beam: its own Held trigger, or the gun's when the attack has none; None = not a beam.
     beam_ramp_start: Fraction | None = None

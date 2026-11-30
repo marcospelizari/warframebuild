@@ -155,6 +155,24 @@ def incarnon_gap_lines(dataset: Dataset) -> list[str]:
     ]
 
 
+def charge_gap_lines(dataset: Dataset) -> list[str]:
+    """Incarnon guns whose form's first attack has no IncarnonCharges in the saved wiki
+    weapon modules: the form keeps the normal magazine and reload."""
+    attacks = {w.unique_name: {a.name: a for a in w.attacks} for w in dataset.weapons}
+    names = sorted(
+        i.name
+        for i in dataset.incarnon
+        if attacks[i.unique_name][i.attacks[0]].incarnon_charges is None
+    )
+    if not names:
+        return []
+    return [
+        "Incarnon Form with no IncarnonCharges in the saved wiki weapon modules (form uses the "
+        "normal magazine and reload; re-save the modules):",
+        f"  weapons ({len(names)}): {_names(names)}",
+    ]
+
+
 def source_lines(changes: list[str] | None) -> list[str]:
     if changes is None:
         return ["sources: not checked (offline)"]

@@ -5,7 +5,8 @@ Forced Procs), burst count and delay (saved Fire_Rate), and per weapon: sniper m
 combo and the highest zoom level's bonus (saved Sniper_Rifle), magazine size where DE gives
 none (0 = no magazine), attacks with no delay between shots (`FireRate = math.huge`: Lanka,
 saved Fire_Rate), `ExtraHeadshotDmg` per attack (saved Enemy_Body_Parts, Notes) and an
-attack's own `Trigger` (beams in Incarnon Form only, saved Continuous_Weapon:47-71).
+attack's own `Trigger` (beams in Incarnon Form only, saved Continuous_Weapon:47-71) and an
+Incarnon Form attack's `IncarnonCharges` (its own ammunition, saved Incarnon:184).
 Keyed by `InternalName` = DE uniqueName; attack names equal WFCD's. Wiki-derived:
 CC BY-NC-SA 3.0 (NOTICE).
 """
@@ -62,6 +63,7 @@ class AttackData:
     extra_headshot: float | None = None  # -2 = 1x heads; > 0 = extra headshot factor
     held: bool | None = None  # own Trigger is Held (a beam); None = no own Trigger
     parent: str | None = None  # AttackParentIndex: the attack this one is part of (a blast)
+    incarnon_charges: int | None = None  # IncarnonCharges: Incarnon Form ammo; None = not listed
 
 
 @dataclass(frozen=True)
@@ -168,7 +170,17 @@ def _attack(where: str, a: dict[str, Any]) -> AttackData:
         multishot=_multishot(where, a),
         extra_headshot=_extra_headshot(where, a),
         held=_held(where, a),
+        incarnon_charges=_charges(where, a),
     )
+
+
+def _charges(where: str, a: dict[str, Any]) -> int | None:
+    value = a.get("IncarnonCharges")
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise RefreshError(f"{where}: IncarnonCharges must be a whole number >= 1")
+    return value
 
 
 def _held(where: str, a: dict[str, Any]) -> bool | None:

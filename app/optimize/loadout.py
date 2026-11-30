@@ -117,7 +117,7 @@ def chosen_perks(incarnon: Incarnon | None, names: Sequence[str]) -> list[Perk]:
     return out
 
 
-def _parts(
+def form_parts(
     weapon: Weapon, incarnon: Incarnon | None, form: Form
 ) -> list[tuple[AttackStats, Attack | None]]:
     """(stats, attack) per part of one shot; normal form = its `shot_parts`, else the DE
@@ -264,7 +264,7 @@ def loadout(
         + [(p.name, p.effects) for p in active]
         + ([(arcane.name, arcane.effects)] if arcane else [])
         + set_named,
-        parts=_parts(weapon, incarnon, form),
+        parts=form_parts(weapon, incarnon, form),
         no_multishot=set(incarnon.no_multishot) if incarnon and form == "incarnon" else set(),
         bonus_element=(bonus, share) if bonus is not None and share is not None else None,
         mark=next((h for h in weapon.headshot if h.form == form), None),

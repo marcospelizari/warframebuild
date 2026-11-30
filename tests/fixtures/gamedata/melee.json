@@ -813,6 +813,7 @@
      "impact",
      "slash"
     ],
+    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
@@ -841,6 +842,7 @@
      "impact",
      "slash"
     ],
+    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,

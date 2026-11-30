@@ -135,7 +135,7 @@ def test_sparse_heat_procs_let_the_armor_return_between_burns(gamedata: GameData
     shots = tuple(0.4 * i for i in range(1, 61))  # one expected Heat proc every ~8 s
     tl = Timeline(lo, resolve(lo, False), None, None, gamedata.status_rules, shots=shots)
     life = gamedata.status_rules.types[DamageType.HEAT].duration_s * tl.duration
-    first, second = tl.heat_starts[:2]
+    first, second = tl.burns.starts[:2]
     assert second - first > life
     burning, returning = tl.debuffs_at(first + life), tl.debuffs_at(second - 0.01)
     assert burning.armor_kept < returning.armor_kept
@@ -149,9 +149,9 @@ def test_one_sparse_heat_proc_burns_once_then_the_armor_returns(gamedata: GameDa
     shots = tuple(0.4 * i for i in range(1, 31))  # one expected Heat proc in 12 s
     tl = Timeline(lo, resolve(lo, False), None, None, gamedata.status_rules, shots=shots)
     life = gamedata.status_rules.types[DamageType.HEAT].duration_s * tl.duration
-    assert tl.heat_sparse
-    assert len(tl.heat_starts) == 1
-    (first,) = tl.heat_starts
+    assert tl.burns.sparse
+    assert len(tl.burns.starts) == 1
+    (first,) = tl.burns.starts
     assert first + life + 2 < shots[-1] + life  # still inside the old, too long burn
     burning = tl.debuffs_at(first + life)
     assert tl.debuffs_at(first + life + 2).armor_kept > burning.armor_kept

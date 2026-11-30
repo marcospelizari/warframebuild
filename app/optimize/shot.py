@@ -23,6 +23,7 @@ class Shot:
     firing: Firing
     ammo_cost_assumed: bool
     rockets: int = 1  # full-charge volley: rockets per shot, each a whole shot of `hits`
+    charges: bool = False  # `magazine` is the Incarnon Form's own charges
 
 
 def shot(
@@ -44,16 +45,19 @@ def shot(
     ]
     attack = parts[0][1]
     ammo_cost = attack.ammo_cost if attack and attack.ammo_cost is not None else None
-    magazine = (
-        None
-        if weapon.magazine_size is None
-        else modded(weapon.magazine_size, Stat.MAGAZINE_CAPACITY, b)
-    )
+    # Incarnon Form fires its own charges, which magazine mods leave alone (saved
+    # Incarnon:184, :1113); without a charge count it uses the normal magazine.
+    charges = attack.incarnon_charges if form == "incarnon" and attack else None
+    magazine: float | None = None
+    if charges is not None:
+        magazine = float(charges)
+    elif weapon.magazine_size is not None:
+        magazine = modded(weapon.magazine_size, Stat.MAGAZINE_CAPACITY, b)
     reload = modded_time(weapon.reload_time, modded(1.0, Stat.RELOAD_SPEED, b) - 1)
     base_rate = attack.fire_rate if form == "incarnon" and attack else None
     charge = attack.charge_time if attack else None
     rockets = 1
-    if weapon.full_charge_volley and charge and magazine is not None:
+    if weapon.full_charge_volley and charge and magazine is not None and charges is None:
         rockets, charge = full_charge_volley(charge, magazine)
         hits = [replace(h, multishot=h.multishot * rockets) for h in hits]
         ammo_cost = magazine  # the volley empties the magazine
@@ -68,10 +72,13 @@ def shot(
         reload_time=reload,  # battery guns: recharge = reload (G59)
         no_reload=weapon.no_reload,
         reload_replaces_shot=weapon.reload_replaces_shot,
+        ends_when_empty=charges is not None,
     )
     factor = modded(1.0, Stat.FIRE_RATE, b)
     rate = effective_fire_rate(firing, factor)
-    return Shot(hits, rate, factor, magazine, firing, ammo_cost is None, rockets)
+    return Shot(
+        hits, rate, factor, magazine, firing, ammo_cost is None, rockets, charges is not None
+    )
 
 
 def own_procs(hit: ModdedHit, attack: Attack | None) -> dict[DamageType, float]:

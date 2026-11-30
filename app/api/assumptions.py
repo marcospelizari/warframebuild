@@ -17,8 +17,16 @@ WIKI = "https://wiki.warframe.com/w/"
 
 MAIN_ATTACK = {
     "normal": "Charge and burst from the first listed attack",
-    "incarnon": "Incarnon Form; magazine and reload of the normal form",
+    "incarnon": "Incarnon Form; magazine and reload of the normal form (no charge count known)",
 }
+# Saved Incarnon:184 own ammunition, magazine refilled at the end, :1113 not magazine mods;
+# Laetum:42 reverts when spent; Multishot:6 no extra ammo per projectile.
+CHARGES = (
+    "Incarnon Form; its own charges are the magazine ({:g}, magazine mods do not change them), "
+    "one per ammo cost of a shot, multishot free; no reload; each fight starts with full "
+    "charges; once they are spent the gun reverts at once to its normal form, with a full "
+    "magazine, the perks of that form and the procs already on the target"
+)
 
 
 def assumptions(
@@ -50,7 +58,11 @@ def assumptions(
             ),
             source=Source(kind="wiki", url=WIKI + "Galvanized_Aptitude"),
         ),
-        Assumption(id="main_attack", text=MAIN_ATTACK[e.form]),
+        Assumption(
+            id="main_attack",
+            text=CHARGES.format(e.magazine) if e.charges else MAIN_ATTACK[e.form],
+            source=source("Incarnon") if e.charges else None,
+        ),
         Assumption(id="direct_only", text="DPS figures: direct hits on the body; no DoT or Blast"),
         Assumption(
             id="combat",

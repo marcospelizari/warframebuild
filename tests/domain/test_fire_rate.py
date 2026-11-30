@@ -4,6 +4,7 @@ import pytest
 
 from app.domain.fire_rate import (
     Firing,
+    charge_shots,
     effective_fire_rate,
     full_charge_volley,
     reload_cycle,
@@ -164,3 +165,22 @@ def test_full_charge_volley_is_one_rocket_per_round() -> None:
     assert rockets == 3 and charge == pytest.approx(0.6)
     assert full_charge_volley(0.2, 4.8)[0] == 4  # whole rockets only
     assert full_charge_volley(0.5, 0.5)[0] == 1  # at least the tapped rocket
+
+
+INCARNON = replace(AUTO, magazine=24, ends_when_empty=True)
+
+
+def test_incarnon_charges_end_the_shots_without_a_reload() -> None:
+    """Laetum:42: once the form's ammunition is spent it reverts; no reload in the form."""
+    times = shot_times(INCARNON, 1.0, 10.0)
+    assert len(times) == 24
+    assert times[-1] == pytest.approx(2.4)
+    assert reload_cycle(INCARNON, 10.0) is None
+    assert shooting_share(INCARNON, 10.0) == 1.0
+    assert shots_per_magazine(INCARNON) == 24
+
+
+def test_a_charge_per_ammo_cost_multishot_free() -> None:
+    """Multishot:6: projectiles per shot use no extra ammo; a shot costs its ammo cost."""
+    assert charge_shots(replace(INCARNON, ammo_cost=0.5)) == 48
+    assert charge_shots(replace(INCARNON, ammo_cost=0)) is None

@@ -42,6 +42,7 @@ class Evaluation:
     # Burst DPS on `head` with headshot-triggered effects at 0 and at max stacks.
     head_burst_dps: tuple[float, float] | None = None
     head_triggered: tuple[str, ...] = ()  # entries whose headshot-triggered effects count
+    charges: bool = False  # `magazine` is the Incarnon Form's own charges, no reload
 
 
 def evaluate(
@@ -104,4 +105,5 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         headshot=mark,
         head_burst_dps=head_dps,
         head_triggered=triggered,
+        charges=body.charges,
     )

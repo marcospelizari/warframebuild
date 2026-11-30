@@ -60,3 +60,22 @@ def test_fire_rate_mods_divide_the_whole_charge(gamedata: GameData) -> None:
 def test_incarnon_form_fires_no_volley(gamedata: GameData) -> None:
     s = _shot(gamedata, _gun(gamedata, "Prisma Angstrum"), [], "incarnon")
     assert s.rockets == 1 and s.firing.charge_time is None
+
+
+def test_incarnon_form_fires_its_own_charges(gamedata: GameData) -> None:
+    """Prisma Angstrum module IncarnonCharges = 120 (Incarnon:184 own ammunition); magazine
+    mods leave the charges alone (Incarnon:1113); no reload while they last."""
+    gun = _gun(gamedata, "Prisma Angstrum")
+    for mods in ([], ["Tainted Clip"]):
+        s = _shot(gamedata, gun, mods, "incarnon")
+        assert s.charges and s.magazine == 120
+        assert s.firing.ends_when_empty
+    assert not _shot(gamedata, gun, [], "normal").charges
+
+
+def test_incarnon_form_without_charges_keeps_the_normal_magazine(gamedata: GameData) -> None:
+    """Onos's Incarnon attacks list no IncarnonCharges: the normal magazine and reload."""
+    gun = _gun(gamedata, "Onos")
+    s = _shot(gamedata, gun, [], "incarnon")
+    assert not s.charges and not s.firing.ends_when_empty
+    assert s.magazine == gun.magazine_size

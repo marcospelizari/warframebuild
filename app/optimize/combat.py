@@ -140,7 +140,7 @@ def _fight(
         short = make(until)
         if len(short.times) < 2:
             break
-        events, last = short.events(), short.times[-1]
+        events, last = short.events(), short.last_shot
         rest = []
         for i in alive:
             o = fight(events, targets[i])

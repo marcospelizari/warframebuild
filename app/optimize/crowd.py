@@ -7,11 +7,11 @@ AoE parts at their average falloff on direct damage, with its own status rolls
 (Area_of_Effect:35); within a DoT's area radius, the Gas and Electricity ticks of the
 target's procs (`StatusRules.area_ticks`); inside the Blast radius, the target's Blast stacks
 that detonate at the cap and those live when it dies (Blast_Damage:23, :65); all at its own
-debuffs. AoE parts with no known radius stay on the target.
+debuffs. AoE parts with no known radius stay on the target. An Incarnon Form that reverts
+(`optimize.revert`) adds its normal form's AoE parts after the last charge.
 """
 
 from bisect import bisect_right
-from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from app.domain.combat import INDEX, TYPES, Event, fight
@@ -33,10 +33,10 @@ from app.optimize.conditions import Resolved, resolve
 from app.optimize.head import AOE
 from app.optimize.loadout import Loadout
 from app.optimize.primer import DENSITY, MAX_PRIMED
+from app.optimize.revert import normal_form
 from app.optimize.timeline import TIME_EPS, Timeline
 
 BLAST = DamageType.BLAST
-Radii = Sequence[tuple[float, float, float]]  # (falloff start, end, reduction) per AoE part
 
 
 @dataclass
@@ -117,8 +117,8 @@ class _Crowd:
     def __init__(self, lo: Loadout, rules: StatusRules, conditions: Resolved) -> None:
         """`conditions`: `combat`'s, resolved for the form's own aim."""
         self.lo, self.rules = lo, rules
-        self.area = aoe_parts(lo)
-        self.area_res = resolve(self.area, False) if self.area else None
+        self.area = _area(aoe_parts(lo))
+        self.normal: Area | None = None  # the normal form's, once a timeline reverts to it
         self.found: dict[Key, Around] = {}
         self.resolved: dict[bool, Resolved] = {lo.mark is not None: conditions}
 
@@ -135,7 +135,11 @@ class _Crowd:
 
     def _make(self, res: Resolved, head: Head | None, bane: Faction | None) -> Around:
         tl = AreaTicks(self.lo, res, head, bane, self.rules)
-        kinds = [t for t in (*tl.reach, BLAST) if tl.procs.get(t)]
+        after = tl.after
+        if after is not None and self.normal is None:
+            self.normal = _area(aoe_parts(normal_form(self.lo)))
+        procs = [tl.procs, *([after.procs] if after else [])]
+        kinds = [t for t in (*tl.reach, BLAST) if any(p.get(t) for p in procs)]
         busy = bool(tl.times and kinds)
         ticks = _capped(tl.events(), tl) if busy else []
         stacks = tl.blast_stacks if busy else []
@@ -144,15 +148,18 @@ class _Crowd:
         bursts = [
             _blast_event(t, blast.radial * v) for t, v in blast_bursts(stacks, fuse, blast.cap)
         ]
-        radii = self._radii()
+        segments = [(self.area, tuple(tl.times))]
+        if after is not None:
+            segments.append((self.normal, tuple(after.times)))
+        areas = [(a, times) for a, times in segments if a is not None and times]
         reaching = {r for k, r in tl.reach.items() if k in kinds} if ticks else set()
         burst = blast.radius_m if stacks else None
-        reach = max((end for _, end, _ in radii), default=None)
+        reach = max((end for a, _ in areas for _, end, _ in a.radii), default=None)
         rings: list[Ring] = []
         inner, reached = 0.0, 1.0  # the target itself
         for outer in sorted({r for r in (reach, burst, *reaching) if r}):
             n = enemies_hit(DENSITY, disc_area(outer), MAX_PRIMED)
-            events, on = self._blast(radii, inner, outer, bane, tuple(tl.times))
+            events, on = self._blast(areas, inner, outer, bane)
             kept = {k for k, r in tl.reach.items() if k in kinds and r >= outer}
             if ticks and kept:
                 events += _stamped(_only(ticks, kept), on)
@@ -164,38 +171,55 @@ class _Crowd:
             inner, reached = outer, n
         return Around(rings, stacks, fuse, blast.cap, blast.radial)
 
-    def _radii(self) -> list[tuple[float, float, float]]:
-        """(falloff start, end, reduction) of each AoE part after radius mods."""
-        if self.area is None or self.area_res is None:
-            return []
-        out = []
-        for hit, (_, a) in zip(self.area_res.shot.hits, self.area.parts, strict=True):
-            assert a is not None and a.falloff is not None and a.falloff.end
-            grow = 1 + hit.blast_radius
-            start = (a.falloff.start or 0.0) * grow
-            out.append((start, a.falloff.end * grow, a.falloff.reduction or 0.0))
-        return out
-
     def _blast(
         self,
-        radii: Radii,
+        areas: list[tuple["Area", tuple[float, ...]]],
         inner: float,
         outer: float,
         bane: Faction | None,
-        times: tuple[float, ...],
     ) -> tuple[list[Event], Timeline | None]:
-        """AoE part damage on one enemy of the ring and its timeline; none outside."""
-        shares = [ring_falloff(s, e, red, inner, outer) for s, e, red in radii]
-        if self.area is None or self.area_res is None or not any(shares):
+        """AoE part damage on one enemy of the ring and its timeline; none outside. A form
+        that reverts adds the normal form's AoE parts after its last charge."""
+        chain: list[Timeline] = []
+        for area, times in areas:
+            shares = [ring_falloff(s, e, red, inner, outer) for s, e, red in area.radii]
+            if not any(shares):
+                continue
+            hits = [
+                replace(h, damage={t: v * share for t, v in h.damage.items()})
+                for h, share in zip(area.res.shot.hits, shares, strict=True)
+            ]
+            res = replace(area.res, shot=replace(area.res.shot, hits=hits))
+            before = chain[-1] if chain else None
+            chain.append(Timeline(area.lo, res, None, bane, self.rules, shots=times, before=before))
+        if not chain:
             return [], None
-        res = self.area_res
-        hits = [
-            replace(h, damage={t: v * share for t, v in h.damage.items()})
-            for h, share in zip(res.shot.hits, shares, strict=True)
-        ]
-        res = replace(res, shot=replace(res.shot, hits=hits))
-        on = Timeline(self.area, res, None, bane, self.rules, shots=times)
-        return on.events(), on
+        if len(chain) > 1:
+            chain[0].after = chain[1]
+        return chain[0].events(), chain[0]
+
+
+@dataclass(frozen=True)
+class Area:
+    """A form's AoE parts that have a radius, resolved, and their radii after radius mods:
+    (falloff start, end, reduction) each."""
+
+    lo: Loadout
+    res: Resolved
+    radii: list[tuple[float, float, float]]
+
+
+def _area(lo: Loadout | None) -> Area | None:
+    if lo is None:
+        return None
+    res = resolve(lo, False)
+    out = []
+    for hit, (_, a) in zip(res.shot.hits, lo.parts, strict=True):
+        assert a is not None and a.falloff is not None and a.falloff.end
+        grow = 1 + hit.blast_radius
+        start = (a.falloff.start or 0.0) * grow
+        out.append((start, a.falloff.end * grow, a.falloff.reduction or 0.0))
+    return Area(lo, res, out)
 
 
 def _capped(events: list[Event], tl: AreaTicks) -> list[Event]:

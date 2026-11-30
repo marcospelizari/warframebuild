@@ -69,7 +69,7 @@ def test_laetum_overwhelming_attrition_needs_plain_hits(gamedata: GameData) -> N
     hits come at least once per 10 s, a share of one stack when rarer, none from 100% crit."""
     lo = _lo(gamedata, "Laetum", perks=("Overwhelming Attrition",))
     assert _body(lo).shot.hits[0].damage_multiplier == pytest.approx(1 + 3 * 4.0)
-    rare = _body(_with_crit(lo, 0.99))
+    rare = _body(_with_crit(lo, 0.995))  # 216 charges, no reload (Incarnon:184)
     stacks = rare.held[0][1]
     assert 0 < stacks < 1
     assert rare.shot.hits[0].damage_multiplier == pytest.approx(1 + stacks * 4.0)
