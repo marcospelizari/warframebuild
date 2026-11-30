@@ -1,3 +1,4 @@
+import math
 from dataclasses import replace
 
 import pytest
@@ -5,7 +6,9 @@ import pytest
 from app.domain.effects import DamageType
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.loadout import BuildError, loadout
+from app.optimize.evaluate import evaluate_loadout
+from app.optimize.loadout import BuildError, Loadout, loadout
+from app.optimize.shot import Form
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -125,3 +128,43 @@ def test_bonus_share_defaults_to_max_and_takes_a_roll(gamedata: GameData) -> Non
 def test_start_holds_no_kill_triggers(gamedata: GameData) -> None:
     lo = loadout(_weapon(gamedata, "Soma Prime"), [])
     assert lo.kill_triggers and not replace(lo, kills_held=False).kill_triggers
+
+
+def _torid(data: GameData, split: bool, form: Form = "normal") -> Loadout:
+    """Torid with a "+51 base damage" perk; `split=False`: DE's summary as one part."""
+    w = _weapon(data, "Torid")
+    w = w if split else w.model_copy(update={"shot_parts": []})
+    inc = data.incarnon_by_id[w.unique_name]
+    return loadout(
+        w, _mods(data, "Serration", "Point Strike"), None, inc, ["Final Fusillade"], form
+    )
+
+
+def test_a_split_shot_deals_the_summarys_damage_per_shot(gamedata: GameData) -> None:
+    """Grenade + its Poison Cloud, each with its own stats; summed they are DE's summary,
+    the Incarnon "+N base damage" counted once."""
+    split, summary = _torid(gamedata, True), _torid(gamedata, False)
+    assert [a.name for _, a in split.parts if a] == ["Grenade Impact", "Poison Cloud"]
+    assert len(summary.parts) == 1
+    hits = split.shot(split.body_bonuses()).hits
+    [whole] = summary.shot(summary.body_bonuses()).hits
+    for t, v in whole.arsenal_damage.items():
+        assert math.fsum(h.arsenal_damage.get(t, 0.0) for h in hits) == pytest.approx(v)
+    assert math.fsum(h.average_shot() for h in hits) == pytest.approx(whole.average_shot())
+    assert evaluate_loadout(split).hit == evaluate_loadout(summary).hit  # arsenal: summary
+
+
+def test_a_gun_whose_children_do_not_sum_keeps_the_summary(gamedata: GameData) -> None:
+    """Lenz: DE's summary leaves out Bubble Collapse, so the shot is not split."""
+    lenz = _weapon(gamedata, "Lenz")
+    assert lenz.shot_parts == []
+    [(stats, attack)] = loadout(lenz, []).parts
+    assert stats.damage == lenz.damage and attack == lenz.attacks[0]
+
+
+def test_incarnon_form_keeps_its_own_parts(gamedata: GameData) -> None:
+    split, summary = _torid(gamedata, True, "incarnon"), _torid(gamedata, False, "incarnon")
+    assert split.parts == summary.parts
+    inc = gamedata.incarnon_by_id[split.weapon.unique_name]
+    assert [a.name for _, a in split.parts if a] == inc.attacks
+    assert split.shot(split.body_bonuses()) == summary.shot(summary.body_bonuses())

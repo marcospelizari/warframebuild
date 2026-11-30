@@ -149,6 +149,10 @@ class Weapon(Model):
     # The primary-fire attacks the primer fires when DE's summary is another mode (Epitaph:
     # the uncharged shot, not the charged one); [] = the scored shot (reference/blasts.json).
     primer_shot: list[str] = []
+    # The normal-form shot's parts, each with its own attack stats: the first attack and its
+    # AoE children when DE's summary damage is their sum (pipeline.build.shot_parts);
+    # [] = DE's summary as one part.
+    shot_parts: list[str] = []
     # Highest zoom level's bonus (wiki module Zoom, saved Sniper_Rifle); applies while aiming.
     zoom: Effects | None = None
 

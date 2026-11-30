@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "c94c9bb992fe94b9",
+ "dataset_hash": "78ceff3c39d659c4",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -77,7 +77,7 @@
  ],
  "fetched": "2026-11-20",
  "game_update": "Update 44.0",
- "schema_version": 37,
+ "schema_version": 38,
  "sources": [
   {
    "path": "de/ExportManifest.json",

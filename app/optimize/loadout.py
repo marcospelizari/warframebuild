@@ -120,20 +120,28 @@ def chosen_perks(incarnon: Incarnon | None, names: Sequence[str]) -> list[Perk]:
 def _parts(
     weapon: Weapon, incarnon: Incarnon | None, form: Form
 ) -> list[tuple[AttackStats, Attack | None]]:
-    """(stats, attack) per part of one shot; normal form = the DE summary + first attack."""
+    """(stats, attack) per part of one shot; normal form = its `shot_parts`, else the DE
+    summary + first attack."""
+    attacks = {a.name: a for a in weapon.attacks}
     if form == "normal":
-        stats = AttackStats(
-            damage=weapon.damage,
-            critical_chance=weapon.critical_chance,
-            critical_multiplier=weapon.critical_multiplier,
-            status_chance=weapon.status_chance,
-            multishot=weapon.multishot,
-        )
-        return [(stats, weapon.attacks[0] if weapon.attacks else None)]  # main attack: step 8
+        if weapon.shot_parts:
+            return [(attack_stats(weapon, attacks[n]), attacks[n]) for n in weapon.shot_parts]
+        first = weapon.attacks[0] if weapon.attacks else None
+        return [(summary_stats(weapon), first)]  # main attack: step 8
     if incarnon is None:
         raise ValueError(f"{weapon.name} has no Incarnon Form")
-    attacks = {a.name: a for a in weapon.attacks}
     return [(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
+
+
+def summary_stats(weapon: Weapon) -> AttackStats:
+    """DE's summary stats: the whole normal-form shot, as the arsenal shows it."""
+    return AttackStats(
+        damage=weapon.damage,
+        critical_chance=weapon.critical_chance,
+        critical_multiplier=weapon.critical_multiplier,
+        status_chance=weapon.status_chance,
+        multishot=weapon.multishot,
+    )
 
 
 def attack_stats(weapon: Weapon, a: Attack) -> AttackStats:

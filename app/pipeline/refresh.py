@@ -196,6 +196,7 @@ def _run(paths: Paths, *, offline: bool, fetch_images: bool, client: PoliteClien
         + check.module_gap_lines(dataset)
         + check.incarnon_gap_lines(dataset)
         + check.blast_gap_lines(dataset)
+        + check.split_gap_lines(dataset)
         + check.aura_lines(dataset),
         # After a game update the hand-saved files need a look too.
         wiki=check.wiki_lines(paths.raw, paths.reference) if changed_sources else [],

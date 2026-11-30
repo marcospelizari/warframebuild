@@ -103,3 +103,17 @@ def test_single_target_and_max_stay_one_target(gamedata: GameData) -> None:
     one = combat(lo, single.enemies, single.factions, single.status_rules)
     assert combat_objective(single)(lo) == 1 / one.score
     assert max_objective(gamedata)(lo) == max_objective(_one(gamedata))(lo)
+
+
+def test_a_split_shots_aoe_part_reaches_the_crowd(gamedata: GameData) -> None:
+    """Torid's normal shot: the grenade's Poison Cloud is its own AoE part (falloff end 3 m)
+    and raises the crowd score; DE's summary as one part has none."""
+    lo = _lo(gamedata, "Torid", PLAIN, form="normal")
+    area = aoe_parts(lo)
+    assert area is not None
+    assert [a.name for _, a in area.parts if a] == ["Poison Cloud"]
+    whole = lo.weapon.model_copy(update={"shot_parts": []})
+    summary = loadout(whole, _mods(gamedata, whole, PLAIN), form="normal")
+    assert aoe_parts(summary) is None
+    assert combat_objective(gamedata)(lo) > combat_objective(gamedata)(summary)
+    assert combat_objective(gamedata)(lo) > combat_objective(_one(gamedata))(lo)

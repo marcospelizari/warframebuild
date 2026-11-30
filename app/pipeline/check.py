@@ -114,6 +114,19 @@ def blast_gap_lines(dataset: Dataset) -> list[str]:
     ]
 
 
+def split_gap_lines(dataset: Dataset) -> list[str]:
+    """Guns whose first attack has child attacks the normal-form shot keeps inside DE's
+    summary: the summary is not their sum, or a child is not AoE."""
+    names = sorted(dataset.split_left)
+    if not names:
+        return []
+    return [
+        "child attacks scored inside DE's summary (summary damage is not the attacks' sum, "
+        "or a child is not AoE; shot not split into parts):",
+        f"  weapons ({len(names)}): {_names(names)}",
+    ]
+
+
 def aura_lines(dataset: Dataset) -> list[str]:
     """Aura rows left out: DE's aura text changed or the aura is gone (G91)."""
     if not dataset.auras_changed:

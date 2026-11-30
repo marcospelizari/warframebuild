@@ -25,6 +25,7 @@ from app.pipeline.build import (
     melee_rules,
     mods,
     rivens,
+    shot_parts,
     status_rules,
     weapon_classes,
     weapon_tags,
@@ -75,6 +76,7 @@ class Dataset:
     overrides_off: list[SwitchedOff]  # entry text changed since written (U2)
     excluded_arcanes: list[Exclusion]  # new arcanes with incomplete data (U8)
     blast_missing: list[str]  # guns with an AoE attack no wiki module links (G49)
+    split_left: list[str]  # guns whose first attack's children are not split off
     auras_changed: list[str]  # aura rows left out: DE's aura changed or is gone (G91)
 
 
@@ -169,6 +171,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     gun_list, blast_missing = blasts.apply(
         reference(reference_dir / blasts.FILE), gun_list, perks, gun_gaps.ids
     )
+    gun_list, split_left = shot_parts.apply(gun_list, perks)
     enemy_list, factions = build_enemies(raw_dir, reference_dir, titles)
     rules = status_rules.build(reference(reference_dir / status_rules.FILE), titles)
     shards = archon_shards.build(reference(reference_dir / archon_shards.FILE), titles)
@@ -236,6 +239,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         overrides.switched_off,
         arcane_gaps.excluded,
         blast_missing,
+        split_left,
         auras_changed,
     )
 

@@ -12,16 +12,16 @@ from dataclasses import dataclass
 from app.domain.effects import DamageType, Support
 from app.domain.fire_rate import shooting_share
 from app.domain.headshot import Head
-from app.domain.hit import ModdedHit
+from app.domain.hit import ModdedHit, modded_hit
 from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
 from app.optimize.head import AOE, HEAD_TRIGGERS, head_burst
-from app.optimize.loadout import ZOOM, Loadout, loadout
+from app.optimize.loadout import ZOOM, Loadout, loadout, summary_stats
 from app.optimize.shot import Form
 
 
 @dataclass(frozen=True)
 class Evaluation:
-    hit: ModdedHit  # first part of the shot
+    hit: ModdedHit  # first part of the shot; DE's summary for a split normal-form shot
     form: Form
     perks: list[str]
     fire_rate: float  # effective, shots/s
@@ -73,8 +73,11 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
     if lo.mark and weapon.zoom and weapon.zoom.support != Support.FULL:
         named.append((ZOOM, weapon.zoom))  # the zoom belongs to every form aimed at heads
     parts, mark, picked = lo.parts, lo.mark, lo.picked
+    hit = body.hits[0]
+    if lo.form == "normal" and weapon.shot_parts:  # the arsenal shows DE's summary
+        hit = modded_hit(summary_stats(weapon), lo.body_bonuses(), lo.bonus_element)
     return Evaluation(
-        hit=body.hits[0],
+        hit=hit,
         form=lo.form,
         perks=[p.name for p in picked],
         fire_rate=body.rate,

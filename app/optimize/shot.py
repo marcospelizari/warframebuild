@@ -1,9 +1,10 @@
 """One shot of a build: modded hit per shot part and the firing that sets the rate."""
 
+import math
 from dataclasses import dataclass
 from typing import Literal
 
-from app.domain.effects import DamageType, Stat
+from app.domain.effects import DamageType, Operation, Stat
 from app.domain.fire_rate import Firing, effective_fire_rate
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.stats import modded, modded_time
@@ -34,7 +35,11 @@ def shot(
 ) -> Shot:
     no_ms = [x for x in b if x[0].stat != Stat.MULTISHOT]
     hits = [
-        modded_hit(stats, no_ms if a and a.name in no_multishot else b, bonus_element)
+        modded_hit(
+            stats,
+            _base_shared(weapon, stats, no_ms if a and a.name in no_multishot else b, form),
+            bonus_element,
+        )
         for stats, a in parts
     ]
     attack = parts[0][1]
@@ -61,6 +66,18 @@ def shot(
     factor = modded(1.0, Stat.FIRE_RATE, b)
     rate = effective_fire_rate(firing, factor)
     return Shot(hits, rate, factor, magazine, firing, ammo_cost is None)
+
+
+def _base_shared(weapon: Weapon, stats: AttackStats, b: list[Bonus], form: Form) -> list[Bonus]:
+    """A split normal-form part takes its base-damage share of an Incarnon "+N base damage":
+    the shot gets it once, as on DE's summary."""
+    if form != "normal" or not weapon.shot_parts:
+        return b
+    share = math.fsum(stats.damage.values()) / math.fsum(weapon.damage.values())
+    return [
+        (e, v * share) if e.stat == Stat.DAMAGE and e.operation == Operation.BASE else (e, v)
+        for e, v in b
+    ]
 
 
 def own_procs(hit: ModdedHit, attack: Attack | None) -> dict[DamageType, float]:
