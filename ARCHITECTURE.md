@@ -1,7 +1,7 @@
 # Architecture
 
-warframeBuild computes optimized builds for Warframe primary and secondary weapons
-and shows them in the browser. This page summarizes how it works.
+warframeBuild computes optimized builds for Warframe primary, secondary and melee
+weapons and shows them in the browser. This page summarizes how it works.
 
 ## What it computes
 
@@ -10,17 +10,28 @@ For each weapon:
 - **Max damage**: highest burst DPS (average shot damage × effective fire rate) against a neutral target,
   with sustained DPS (including reloads) shown next to it.
 - **Recommended**: one build to keep equipped for general play, without swapping mods per faction.
-- **Single-target**: the Recommended search with Galvanized mods' kill stacks at 0, for boss
-  fights where nothing dies to feed them; other kill stacks and the crowd stay as in
-  Recommended. Shown only when it picks other mods, exilus, arcane or evolutions.
+- **Single-target**: the Recommended search on one enemy, for boss fights: no crowd damage
+  and Galvanized mods' kill stacks at 0, since nothing dies to feed them. Shown only when it
+  picks other mods, exilus, arcane or evolutions.
 - **Faction builds**: one build for each main faction (Grineer, Corpus, Infested, Corrupted,
   Sentient, The Murmur, Scaldra, Techrot).
 
 Each build covers the 8 mod slots in slot order (element combinations depend on it), exilus,
 arcane, Incarnon evolutions, the Kuva/Tenet/Coda bonus element and the forma needed to fit
-the mods. Later versions add Archon Shards, aura mods, companions, riven advice, Warframe ability buffs
-and an enemy picker that re-scores a build against one chosen enemy (for information; builds stay
-optimized per faction).
+the mods. Beside the build: Archon Shard, aura mod and riven advice.
+
+Guns also get, where they apply:
+
+- **Primer build**: for guns that spread status effects, scored by how much more damage
+  follow-up hits do on the primed target and the enemies around it.
+- **Frame build**: for Incarnon guns whose evolutions pay only while the Warframe meets a
+  condition (Overshields, high Energy), the Recommended search with that condition met.
+
+Melee weapons get Recommended, Single-target and faction builds for each mode (normal, slam
+for slam weapons, throw for glaives), with melee arcanes and Incarnon evolutions.
+
+Later versions add Warframe ability buffs, companions and an enemy picker that re-scores a
+build against one chosen enemy (for information; builds stay optimized per faction).
 
 ## Scoring
 
@@ -34,6 +45,14 @@ optimized per faction).
 - Time-to-kill is the time of the event that kills: delayed damage (damage over time, Blast)
   counts when it lands. Fights are capped at 10 seconds; an enemy still alive scores by the share
   of its health removed, always worse than any kill, and is shown as "not killed in 10 s".
+- Recommended and faction builds also count the damage that reaches the enemies around the
+  target, at an assumed Steel Path crowd density: Gas clouds, Electricity chains, Blast
+  detonations and a shot's explosion, with radial falloff. Kill rates on the target and the
+  crowd add up into one cost per kill. Area radii and instance caps are status rules in
+  `reference/`.
+- A shot is scored in parts when the data splits it (impact and explosion), each with its own
+  damage, status chance and area. Incarnon Form fires its own charges and then reverts to the
+  normal form, carrying the target's status state across.
 - The calculation is deterministic. Monte Carlo simulation is used only for testing and to show
   the spread of real fights.
 - Every build lists its assumptions (headshots or body shots, enemy level, falloff, maximum stacks
@@ -54,7 +73,18 @@ Otherwise a local search starts from the empty build and takes the best-improvin
 remove or swap a mod, change one choice) until none helps or the budget ends. It then climbs
 once for every other arcane with that arcane fixed, so an arcane that wins early cannot hide a
 better one, and ends with a free climb from the best build; that result is "best found". The
-same data produces the same builds on any machine.
+Max damage search also climbs from each pair of element mods, so the element combination it
+finds first cannot hide a better one. The same data produces the same builds on any machine.
+
+Builds are kept between releases:
+
+- **Result gate**: when a code or data change touches a weapon, its stored build is probed
+  with nearby moves under the new rules. If none is better, the build is kept; otherwise the
+  weapon is searched again.
+- **Seeds**: a search climbs from the weapon's stored builds first, so it never ends below
+  them.
+- **Reseed**: `build-all --reseed` searches every gun again with no gate, seeded with its
+  stored builds, so a build the gate would keep can still leave a local optimum.
 
 The budget is 20,000 evaluations per combat build, sized so a full `build-all` stays within
 one overnight run on a 6-core laptop; the combat evaluator uses numpy. Measurements and the
