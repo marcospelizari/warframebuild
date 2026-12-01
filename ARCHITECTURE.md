@@ -121,7 +121,7 @@ workload are in `bench/README.md` (step 4.5 spike; step 8 re-measures with the r
 
 The backend is split into layers. Every module belongs to exactly one layer, and a layer
 imports only the layers listed for it. `tests/test_layers.py` checks the import rule and
-rules 4 (size and names) on every CI run, so they hold while a task grows.
+rules 4 (size and names) on every `scripts/gates.sh` run, so they hold while a task grows.
 
 | Layer | Owns | May import | Files and network |
 |-------|------|------------|-------------------|
@@ -145,16 +145,16 @@ Rules for placing code:
    A domain type such as `DamageType` is the single list of its values.
 3. **Source encodings stay in their adapter** (`pipeline/sources/`). `domain` and `parse`
    never know about DE or WFCD field names.
-4. **One module per entity or job.** A module over 300 lines fails CI and becomes a
+4. **One module per entity or job.** A module over 300 lines fails the gates and becomes a
    subpackage of modules per entity. Names say the job: `common`, `utils`, `helpers` and
-   `misc` fail CI. Shared code stays inside its layer (e.g. `pipeline/errors.py`).
+   `misc` fail the gates. Shared code stays inside its layer (e.g. `pipeline/errors.py`).
 5. **Tests mirror `app/`**: `tests/domain/test_damage.py` tests `app/domain/damage.py`.
 
 `bench/` holds performance measurements outside `app/`: nothing in `app/` imports it, and its
 stand-in mechanics are not game rules.
 
 The old `app/data/` package was split into these layers in step 3d (models and loader →
-`gamedata`, everything offline → `pipeline`, the command → `app/cli.py`); CI fails if it
+`gamedata`, everything offline → `pipeline`, the command → `app/cli.py`); the gates fail if it
 comes back.
 
 ## Licences

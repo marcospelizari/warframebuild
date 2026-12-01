@@ -1,12 +1,26 @@
-# CI gates: any failing job blocks the merge.
-# Images are pinned by digest; Renovate keeps tags and digests current.
-# Compute minutes are limited: gates run on merge requests only (they gate the merge), on
-# the weekly schedule as a safety net for master, and on a manual "Run pipeline". No
-# pipeline after the merge itself. One job per toolchain, so setup runs once.
+# CI: compute minutes are limited (400/month), so a merge request runs only gitleaks (the
+# repo is mirrored publicly); the python and web gates run locally with scripts/gates.sh
+# before every push. A merge request that changes only docs (*.md, LICENSE, NOTICE) runs no
+# pipeline. The full gates still run on a manual "Run pipeline"; the weekly schedule runs
+# gitleaks and Renovate. Images are pinned by digest; Renovate keeps tags and digests current.
 
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "app/**/*"
+        - "tests/**/*"
+        - "web/**/*"
+        - "bench/**/*"
+        - "reference/**/*"
+        - "gamedata/**/*"
+        - "scripts/**/*"
+        - ".vscode/**/*"
+        - ".*"
+        - "Dockerfile"
+        - "pyproject.toml"
+        - "uv.lock"
+        - "renovate.json"
     - if: $CI_PIPELINE_SOURCE == "schedule"
     - if: $CI_PIPELINE_SOURCE == "web"
 
@@ -35,9 +49,12 @@ variables:
     - cd web
     - npm ci
 
+# python and web: manual "Run pipeline" only; locally they are scripts/gates.sh.
 python:
   extends: .python
   stage: check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
   script:
     - uv run ruff check .
     - uv run ruff format --check .
@@ -54,6 +71,8 @@ python:
 web:
   extends: .node
   stage: build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
   needs: [python]
   script:
     - npm run lint
