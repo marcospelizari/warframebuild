@@ -31,7 +31,7 @@ from app.gamedata.release import GUN_ANSWERS, MELEE, MELEE_ANSWERS, MELEE_SEARCH
 from app.gamedata.store import GameData, load
 from app.optimize.melee_builds import modes
 from app.optimize.search import MAX_EVALUATIONS
-from app.pipeline import melee_inputs, release, resume, search_pool, stored, triage
+from app.pipeline import flags, melee_inputs, release, resume, search_pool, stored, triage
 from app.pipeline.answers import Answer
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys
@@ -60,11 +60,16 @@ def run(
     answer: Answer,
     improve: int | None = None,
     reseed: bool = False,
+    against: Path | None = None,
+    accept: bool = False,
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
     `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
     the budget for searching on capped builds of unchanged weapons (G120). `reseed`: search
-    every gun with stored builds again from all of them."""
+    every gun with stored builds again from all of them. Before the new release becomes
+    current its builds are checked for weird builds (`flags`) against the current release
+    of `against` (a releases folder; default: this run's previous release); a flag stops the
+    run (`flags.Flagged`, the next run resumes), unless `accept`."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -111,6 +116,8 @@ def run(
         outcomes: Counter[str] = Counter()
         report = _Report(len(todo), started, progress, gated, tally, outcomes, guns.reseeded)
         kept = itertools.chain(stored.kept(previous, guns.copied, copied), done.values())
+        baseline = current(against) if against is not None else previous
+        accepted: list[flags.Flag] = []
         folder = _publish(
             paths,
             data,
@@ -125,6 +132,7 @@ def run(
             seeds,
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
+            lambda temp: accepted.extend(flags.of_release(temp, baseline, accept)),
         )
         resume.clear(paths.releases)
     minutes = (time.monotonic() - started) / 60
@@ -139,6 +147,7 @@ def run(
         + (f", improve budget {improve}" if improve else "")
         + f", {minutes:.1f} min"
         + (f"; gate: {gate}" if gate else ""),
+        *flags.lines(accepted, baseline),
         f"written to {folder}, now current",
     ]
 
@@ -196,6 +205,7 @@ def _publish(
     seeds: dict[str, list[Stored]],
     improve: tuple[set[str], int],
     reseed: set[str],
+    check: Callable[[Path], None],
 ) -> Path:
     guns, melee = keys
 
@@ -213,6 +223,7 @@ def _publish(
             melee_keys=melee,
             answer=answer,
             workers=workers,
+            check=check,
         )
 
     return search_pool.search(

@@ -15,7 +15,7 @@ import hashlib
 import os
 import shutil
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -84,6 +84,7 @@ def publish(
     inputs: dict[str, str] | None = None,
     melee: set[str] | None = None,
     melee_keys: dict[str, str] | None = None,
+    check: Callable[[Path], None] = lambda _: None,
 ) -> Path:
     """Write the release from `builds` (guns and melee, consumed as they come), validate,
     switch `current`. `expected`: the slug of every gun that must have builds; `melee`: of
@@ -91,7 +92,8 @@ def publish(
     stored /builds answer, on up to `workers` processes. The caller holds `lock`.
     `updates.json` compares it with the current release (U10); `inputs` and `melee_keys`
     (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
-    incremental run."""
+    incremental run. `check` gets the written folder before `current` moves; if it raises,
+    the folder stays for the next run to resume from (G121)."""
     for old in releases.glob(".*.tmp.old"):  # crash between the two renames below
         live = releases / old.name.removeprefix(".").removesuffix(".tmp.old")
         if not live.exists():
@@ -138,6 +140,7 @@ def publish(
     served = Release(temp, key.id, key.dataset, melee is not None)
     answers.write(served, data, weapons, answer, workers)
     answers.validate(temp, key.id, weapons)
+    check(temp)
     manifest: dict[str, object] = {
         "id": key.id,
         "dataset_hash": key.dataset,

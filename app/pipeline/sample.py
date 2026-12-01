@@ -1,6 +1,7 @@
 """`wfb sample`: a release of a few guns and melee weapons, made exactly like build-all, in
 minutes instead of hours: to check a change before the full run and to work on the web app
-(`wfb serve --sample`). It has its own folders; the real release is never touched."""
+(`wfb serve --sample`). It has its own folders; the real release is never touched. Its
+builds are checked against the real release's for weird builds (`flags`); a flag stops it."""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -9,19 +10,18 @@ from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import build_all, frozen_data
 from app.pipeline.answers import Answer
 
-# The 5 primary and 5 secondary guns with the fastest Recommended kills in release
-# db2e44fbdacf44d0 (the top of the G92 tier list).
+# The test set (wiki buildAll_10 §2), run before any build-all: the gun types where model
+# errors showed (crowd, Blast, Incarnon, bonus element, primer); the full build-all on
+# GitHub checks every weapon (flags).
 GUNS = (
-    "Perigale",
-    "Phenmor",
-    "Sybaris Prime",
-    "Daikyu Prime",
-    "Kuva Bramma",
-    "Vasto",
-    "Vasto Prime",
-    "Laetum",
-    "Sicarus Prime",
-    "Ballistica Prime",
+    "Soma Prime",  # auto rifle, Incarnon, checked in game
+    "Paris Prime",  # charge bow, Incarnon, Blast detonation
+    "Vectis Prime",  # sniper, Incarnon
+    "Tigris Prime",  # duplex shotgun, checked in game
+    "Prisma Angstrum",  # volley, Incarnon charges
+    "Kuva Ogris",  # AoE launcher, Kuva bonus element
+    "Tenet Cycron",  # Tenet beam secondary
+    "Epitaph",  # primer
 )
 # A sword (normal), a slam weapon with a bonus element (normal + slam), a glaive (throw).
 MELEE = ("Skana Prime", "Tenet Exec", "Glaive Prime")
@@ -47,8 +47,14 @@ def run(
     rivens: bool = False,
     *,
     answer: Answer,
+    against: Path | None = None,
+    accept: bool = False,
 ) -> list[str]:
     """Copy `gamedata` with only GUNS and MELEE into `sample.gamedata`, then build-all on it;
-    weapons whose inputs did not change are copied from the previous sample release."""
+    weapons whose inputs did not change are copied from the previous sample release.
+    `against`: the real releases folder its builds are checked against for weird builds
+    (`build_all.run`)."""
     frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE)
-    return build_all.run(sample, workers, budget, progress, rivens, answer=answer)
+    return build_all.run(
+        sample, workers, budget, progress, rivens, answer=answer, against=against, accept=accept
+    )

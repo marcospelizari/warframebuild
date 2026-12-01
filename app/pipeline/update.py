@@ -25,7 +25,9 @@ def run(
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
     answer: Answer,
+    accept: bool = False,
 ) -> list[str]:
+    """`accept`: keep going past weird-build flags (`build_all.run`)."""
     try:
         report = refresh.run(refresh_paths, offline=offline, fetch_images=not offline)
     except Exception as error:
@@ -35,7 +37,9 @@ def run(
     m = report.meta
     progress(f"refresh done: dataset {m.dataset_hash} ({m.game_update}); now build-all")
     try:
-        built = build_all.run(build_paths, workers, budget, progress, rivens, answer=answer)
+        built = build_all.run(
+            build_paths, workers, budget, progress, rivens, answer=answer, accept=accept
+        )
     except Exception as error:
         raise UpdateError(
             "build-all failed, current release unchanged (gamedata/ is already refreshed: "

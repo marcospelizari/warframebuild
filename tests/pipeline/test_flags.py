@@ -1,0 +1,48 @@
+import math
+
+from app.gamedata.store import GameData
+from app.optimize.primer import MAX_PRIMED
+from app.pipeline.flags import Row, check, crowd_ratios, rows
+from tests.conftest import Built
+
+
+def _row(slug: str, score: float, kind: str = "faction", ratio: float | None = None) -> Row:
+    return Row(slug, "- The Murmur", kind, score, ratio)
+
+
+def test_a_change_far_from_its_kinds_median_is_flagged_up_and_down() -> None:
+    # median x2: x44 (Paris Prime The Murmur, wiki buildAll_10 §2) and x0.4 are flagged
+    now = [_row("a", 2.0), _row("b", 2.0), _row("c", 2.0), _row("paris", 44.0), _row("d", 0.4)]
+    before = {(r.slug, r.label): 1.0 for r in now}
+    assert [(f.slug, f.rule) for f in check(now, before)] == [("d", 1), ("paris", 1)]
+
+
+def test_a_build_missing_before_is_not_compared() -> None:
+    assert check([_row("new", 1000.0)], {}) == []
+
+
+def test_a_crowd_rate_over_the_crowd_cap_is_flagged() -> None:
+    # Paris Prime The Murmur before G128: about x200 its one-target rate; the cap is 12
+    assert [f.rule for f in check([_row("paris-prime", 56.7, ratio=200.0)], {})] == [2]
+    assert check([_row("kuva-ogris", 10.6, ratio=12.0)], {}) == []
+
+
+def test_a_score_not_finite_and_positive_is_flagged() -> None:
+    now = [_row("a", 0.0), _row("b", math.nan), _row("c", math.inf), _row("d", 1.0)]
+    assert [(f.slug, f.rule) for f in check(now, {})] == [("a", 3), ("b", 3), ("c", 3)]
+
+
+def test_a_score_that_was_already_zero_is_not_flagged_again() -> None:
+    # Sonicor's Primer scores 0 in releases a2638991c9eae7ae and baec8e6d0258161f
+    assert check([_row("sonicor", 0.0)], {("sonicor", "- The Murmur"): 0.0}) == []
+
+
+def test_a_stored_crowd_build_stays_within_the_crowd_cap(built: Built, gamedata: GameData) -> None:
+    """G128: each group around the target dies at most once per target fight."""
+    w = built("Kuva Ogris", 1)
+    ratio = crowd_ratios(gamedata)
+    for v in w.variants:
+        for faction, b in [(None, v.recommended), *v.factions.items()]:
+            assert 1.0 <= ratio(w, v.element, faction, b) <= MAX_PRIMED
+    kinds = {r.kind for r in rows(w, ratio) if r.ratio is not None}
+    assert kinds == {"recommended", "faction"} | ({"frame"} & kinds)

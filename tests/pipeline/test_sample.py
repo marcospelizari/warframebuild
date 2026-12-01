@@ -7,7 +7,7 @@ import pytest
 from app.gamedata.release import current
 from app.gamedata.store import load
 from app.optimize.melee_builds import modes
-from app.pipeline import build_all, sample
+from app.pipeline import build_all, flags, sample
 from tests.conftest import ANSWER, ROOT
 
 
@@ -46,3 +46,35 @@ def test_sample_melee_cover_every_mode() -> None:
     picked = [by_name[n] for n in sample.MELEE]
     assert [modes(w) for w in picked] == [["normal"], ["normal", "slam"], ["throw"]]
     assert picked[1].bonus_element is not None
+
+
+def test_sample_stops_on_a_weird_build_against_the_real_release(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gamedata = tmp_path / "gamedata"
+    shutil.copytree(ROOT / "tests/fixtures/gamedata", gamedata)
+    monkeypatch.setattr(sample, "GUNS", ("Soma Prime", "Kuva Hind"))
+    paths = build_all.Paths(
+        tmp_path / "sample/gamedata", ROOT / "reference", tmp_path / "sample/releases", ROOT / "app"
+    )
+    sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER)
+    real = tmp_path / "real"
+    shutil.copytree(paths.releases, real)
+    folder = current(real)
+    assert folder is not None
+    soma = folder / "builds/soma-prime.json"
+    stored = json.loads(soma.read_text())
+    stored["variants"][0]["recommended"]["score"] *= 100  # the new build is x0.01 of it
+    soma.write_text(json.dumps(stored))
+
+    with pytest.raises(flags.Flagged) as stop:
+        sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER, against=real)
+    found = stop.value.found
+    assert ("soma-prime", "- Recommended", 1) in [(f.slug, f.label, f.rule) for f in found]
+    lines = sample.run(
+        gamedata, paths, workers=2, budget=1, answer=ANSWER, against=real, accept=True
+    )
+    assert lines[-len(found) - 2 : -1] == [
+        f"weird-build flags against {folder.name}: {len(found)}",
+        *(f"accepted: {f.line()}" for f in found),
+    ]

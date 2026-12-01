@@ -80,15 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     every = sub.add_parser(
         "build-all", help="precompute every gun's and melee weapon's builds into a new release"
     )
-    every.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    every.add_argument(
-        "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
-    )
-    every.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(every, budget=True)
     once = every.add_mutually_exclusive_group()
     once.add_argument(
         "--improve",
@@ -101,28 +93,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     smp = sub.add_parser(
         "sample",
-        help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
-        "(minutes, not hours)",
+        help="build-all of the 8-gun test set and 3 melee into cache/sample/, checked for "
+        "weird builds against the current release (stops on a flag)",
     )
-    smp.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    smp.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(smp, budget=False)
     upd = sub.add_parser(
         "update", help="after a game update: refresh, build-all (changed guns only), what needs you"
     )
     upd.add_argument("--offline", action="store_true", help="use files already in cache/raw/")
-    upd.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    upd.add_argument(
-        "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
-    )
-    upd.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(upd, budget=True)
     pre = sub.add_parser(
         "predict", help="in-game test prediction: arsenal and Start/Stacked time to kill (TESTS)"
     )
@@ -178,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
                 answer=Answers(IMG),
+                against=RELEASES,
+                accept=args.accept_flags,
             ),
             "sample failed",
         )
@@ -192,6 +173,7 @@ def main(argv: list[str] | None = None) -> int:
                 answer=Answers(IMG),
                 improve=args.improve,
                 reseed=args.reseed,
+                accept=args.accept_flags,
             ),
             "build-all failed, current release unchanged",
         )
@@ -206,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
                 answer=Answers(IMG),
+                accept=args.accept_flags,
             ),
             "update failed",
         )
@@ -217,6 +200,21 @@ def main(argv: list[str] | None = None) -> int:
         fixtures.write(ROOT / "cache/raw", ROOT / "tests/fixtures/raw")
         frozen_data.write(ROOT / "gamedata", ROOT / "tests/fixtures/gamedata")
     return 0
+
+
+def _run_options(p: argparse.ArgumentParser, *, budget: bool) -> None:
+    """Options of the commands that run build-all."""
+    p.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
+    if budget:
+        p.add_argument(
+            "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
+        )
+    p.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
+    p.add_argument("--accept-flags", action="store_true", help="publish past weird-build flags")
 
 
 def _predict(args: argparse.Namespace) -> int:
