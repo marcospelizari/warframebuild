@@ -2,167 +2,828 @@
  "entries": [
   {
    "after": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Haven Foray",
    "kind": "perk",
-   "name": "Felarx: Brutal Edge",
+   "name": "Angstrum: Haven Foray",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Overshields: Increase Damage by +50."
    ]
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
-    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher#Paladin Virtue",
    "kind": "perk",
-   "name": "Felarx: Racking Wrath",
+   "name": "Angstrum: Paladin Virtue",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
    ]
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Damage by +24.",
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Damage by +24.",
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess",
+   "key": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun#Paladin Virtue",
    "kind": "perk",
-   "name": "Laetum: Elemental Excess",
+   "name": "Atomos: Paladin Virtue",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Energy Max over 700: Increase Critical Damage Multiplier by +1x."
    ]
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +4.",
+    "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +4.",
+    "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess",
+   "key": "/Lotus/Weapons/Tenno/Rifle/BratonPrime#Daring Reverie",
    "kind": "perk",
-   "name": "Onos: Elemental Excess",
+   "name": "Braton Prime: Daring Reverie",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Channeled Ability active: Increase Base Damage by +38.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
    ]
   },
   {
    "after": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +12.",
+    "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+20% Status Chance",
-    "-10% Critical Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +12.",
+    "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess",
+   "key": "/Lotus/Weapons/Tenno/Rifle/VIPRifle#Daring Reverie",
    "kind": "perk",
-   "name": "Phenmor: Elemental Excess",
+   "name": "Braton Vandal: Daring Reverie",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Channeled Ability active: Increase Base Damage by +34.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
    ]
   },
   {
    "after": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +24.",
+    "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "before": [
-    "+10% Critical Chance",
-    "+10% Status Chance",
-    "Bonuses are added after mods as a flat value.",
+    "Increase Base Damage by +24.",
+    "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
     "form: both",
-    "tier: 4"
+    "tier: 2"
    ],
    "change": "changed",
-   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge",
+   "key": "/Lotus/Weapons/Tenno/Rifle/Rifle#Daring Reverie",
    "kind": "perk",
-   "name": "Phenmor: Survivor's Edge",
+   "name": "Braton: Daring Reverie",
    "support_after": "full",
-   "support_before": "unsupported",
+   "support_before": "partial",
    "unparsed": [],
    "unparsed_before": [
-    "Bonuses are added after mods as a flat value."
+    "With Channeled Ability active: Increase Base Damage by +30.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +10.",
+    "With Armor Over 450: +80% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +10.",
+    "With Armor Over 450: +80% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun#Fortress Salvo",
+   "kind": "perk",
+   "name": "Cestra: Fortress Salvo",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Armor Over 450: +80% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +28.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +28.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/AutoPistol#Haven Foray",
+   "kind": "perk",
+   "name": "Furis: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +30."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray#Sage's Resolve",
+   "kind": "perk",
+   "name": "Gammacor: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability Active: +25% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +70",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +70",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai#Sage's Resolve",
+   "kind": "perk",
+   "name": "Kunai: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +100% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +2.",
+    "With Overshields: Increase Base Damage by +34.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +2.",
+    "With Overshields: Increase Base Damage by +34.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/LatoPrime#Haven Foray",
+   "kind": "perk",
+   "name": "Lato Prime: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +34."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +22.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +22.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/LatoVandal#Haven Foray",
+   "kind": "perk",
+   "name": "Lato Vandal: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/Pistol#Haven Foray",
+   "kind": "perk",
+   "name": "Lato: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +6.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +6.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/LatronPrime#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron Prime: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +12.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +12.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron Wraith: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +48.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +48.",
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle#Swift Punishment",
+   "kind": "perk",
+   "name": "Latron: Swift Punishment",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +20.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +20.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex#Trusty Sidearm",
+   "kind": "perk",
+   "name": "Lex Prime: Trusty Sidearm",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +60% Ammo Efficiency."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +80.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +80.",
+    "With Channeled Ability active: +60% Ammo Efficiency.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Pistol/HeavyPistol#Trusty Sidearm",
+   "kind": "perk",
+   "name": "Lex: Trusty Sidearm",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +60% Ammo Efficiency."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +28.",
+    "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +28.",
+    "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency",
+    "Channeled Abilities must be draining energy to be considered active. Abilities that do not drain energy over time such as Nekros's Desecrate, Hildryn's Haven, or Sevagoth's Gloom (with no enemies nearby) do not count.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Rifle/StartingRifle#Daring Reverie",
+   "kind": "perk",
+   "name": "MK1-Braton: Daring Reverie",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: Increase Base Damage by +22.",
+    "With Channeled Ability active: +50% Ammo Efficiency"
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +34.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +34.",
+    "With Overshields: Increase Base Damage by +30.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Furis#Haven Foray",
+   "kind": "perk",
+   "name": "MK1-Furis: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +30."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +80",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +80",
+    "With Channeled Ability active: +100% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Kunai#Sage's Resolve",
+   "kind": "perk",
+   "name": "MK1-Kunai: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +100% Multishot."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Paris#Deadly Pace",
+   "kind": "perk",
+   "name": "MK1-Paris: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Base Damage by +40.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/MK1Series/MK1Paris#Guardian's Might",
+   "kind": "perk",
+   "name": "MK1-Paris: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +40."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +77.",
+    "With Channeled Ability active: +70% Fire Rate.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +77.",
+    "With Channeled Ability active: +70% Fire Rate.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun#Swift Sawblades",
+   "kind": "perk",
+   "name": "Miter: Swift Sawblades",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability active: +70% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +20.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +20.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Deadly Pace",
+   "kind": "perk",
+   "name": "Paris Prime: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +20.",
+    "With Overshields: Increase Base Damage by +74.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +20.",
+    "With Overshields: Increase Base Damage by +74.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow#Guardian's Might",
+   "kind": "perk",
+   "name": "Paris Prime: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +74."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+    "The fire rate bonus stacks additively with fire rate mods such as Speed Trigger but does not apply twice.",
+    "Despite the description, the effect only requires 1.1 or higher sprint speed.",
+    "Equipping Amalgam Serration will allow any Warframe to reach the threshold without needing to mod for sprint speed on the Warframe itself.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/HuntingBow#Deadly Pace",
+   "kind": "perk",
+   "name": "Paris: Deadly Pace",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +52.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +40.",
+    "With Overshields: Increase Base Damage by +52.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Bows/HuntingBow#Guardian's Might",
+   "kind": "perk",
+   "name": "Paris: Guardian's Might",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Base Damage by +52."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +50.",
+    "With Overshields: Increase Damage by +50.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Haven Foray",
+   "kind": "perk",
+   "name": "Prisma Angstrum: Haven Foray",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Overshields: Increase Damage by +50."
+   ]
+  },
+  {
+   "after": [
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Damage by +75.",
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum#Paladin Virtue",
+   "kind": "perk",
+   "name": "Prisma Angstrum: Paladin Virtue",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +300.",
+    "With Energy Max above 700: +50% Blast Radius",
+    "Base Damage bonus of +300 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
+    "Base form embed DoT is increased from 4 - 36 to 304 - 336, and explosion damage is increased from 75 - 750 to 375 - 1075.",
+    "Incarnon form embed DoT is increased from 50 - 200 to 350 - 500, and explosion damage is increased from 200 to 500.",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +300.",
+    "With Energy Max above 700: +50% Blast Radius",
+    "Base Damage bonus of +300 is only applied once to the embed DoT and explosion, regardless of the number of stacks.",
+    "Base form embed DoT is increased from 4 - 36 to 304 - 336, and explosion damage is increased from 75 - 750 to 375 - 1075.",
+    "Incarnon form embed DoT is increased from 50 - 200 to 350 - 500, and explosion damage is increased from 200 to 500.",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun#Overcharge Blast",
+   "kind": "perk",
+   "name": "Stug: Overcharge Blast",
+   "support_after": "partial",
+   "support_before": "partial",
+   "unparsed": [
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
+   ],
+   "unparsed_before": [
+    "With Energy Max above 700: +50% Blast Radius",
+    "Blast Radius increase is additive with other sources, such as (Primed) Fulmination."
+   ]
+  },
+  {
+   "after": [
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "before": [
+    "Increase Base Damage by +10.",
+    "With Channeled Ability Active: +25% Multishot.",
+    "form: both",
+    "tier: 2"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor#Sage's Resolve",
+   "kind": "perk",
+   "name": "Synoid Gammacor: Sage's Resolve",
+   "support_after": "full",
+   "support_before": "partial",
+   "unparsed": [],
+   "unparsed_before": [
+    "With Channeled Ability Active: +25% Multishot."
    ]
   }
  ],
- "from_hash": "1030af3a9beb34af",
+ "from_hash": "09334910138ad7b6",
  "sources_changed": false,
- "to_hash": "ef9010444d4f9e76",
+ "to_hash": "2f7b9e63834dad35",
  "unavailable": null
 }

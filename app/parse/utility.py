@@ -25,7 +25,16 @@ _UTILITY = re.compile(
     r"|Improves the Blast Radius of weapons with Radial Attacks\.?"
     r"|Reveals target on Minimap for \+?\d{1,3}s\.?"
     r"|Reduces the chance an enemy will hear gunfire by \d{1,3}%\.?"
-    r"|Converts (?:Primary|Secondary) ammo pickups to \d{1,3}% of Ammo Pick Up\.?",
+    r"|Converts (?:Primary|Secondary) ammo pickups to \d{1,3}% of Ammo Pick Up\.?"
+    # Incarnon perks (G115): ammo pool, holstered reload, form charge, movement
+    r"|Increase (?:Base )?Ammo (?:Capacity to \d{1,4}|Maximum by \+\d{1,4})\.?"
+    r"|\+?\d{1,3}% Magazine Reloaded per second (?:when|while) Holstered\.?"
+    r"|Headshots Build \+\d{1,3}% more Incarnon Transmutation charge\.?"
+    r"|Reach \d{1,2}x Combo and Heavy Attack to activate Incarnon Form\.?"
+    r"|Increase Accuracy and Reduce Recoil by \+?\d{1,3}%\.?"
+    r"|Reduce the chance an enemy will hear gunfire by \d{1,3}%\.?"
+    r"|\+\d{1,3}% Jump and Double Jump Height\.?|Increase Double Jump strength by \+\d{1,3}%\.?"
+    r"|Gain \+\d mid-air jumps\.?|Gain \+\d{1,3}% Movement Speed per Melee Combo Multiplier\.?",
     re.IGNORECASE,
 )
 

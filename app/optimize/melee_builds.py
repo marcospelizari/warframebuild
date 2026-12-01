@@ -20,19 +20,21 @@ from typing import Protocol
 from app.domain.effects import DamageType
 from app.domain.polarity import Layout, capacity, solve
 from app.gamedata import melee_builds as stored_melee
+from app.gamedata.builds import SearchedBuild
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Perk
 from app.gamedata.store import GameData
 from app.optimize import forma
 from app.optimize.combat import Combat, Horizon
+from app.optimize.gate import searched, settle
 from app.optimize.melee_combat import melee_combat
 from app.optimize.melee_incarnon import form_entries, perk_options
 from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
 from app.optimize.melee_slam import SlamLoadout, slam_combat, slam_loadout
 from app.optimize.melee_throw import ThrowLoadout, throw_combat, throw_loadout
 from app.optimize.scoring import arcane_options, combat_mods
-from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded, search
+from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded
 from app.optimize.single_target import single_target
 from app.optimize.variants import Ranked, elements, ranked
 
@@ -70,9 +72,7 @@ class MeleeBuilds:
     weapon: str  # uniqueName
     slug: str
     builds: list[MeleeBuild]  # per mode: Recommended, the factions in order, Single-target
-    elements: dict[
-        Mode, list[tuple[DamageType, float]]
-    ]  # Recommended score per element, best first
+    elements: dict[Mode, list[tuple[DamageType, Result]]]  # Recommended per element, best first
 
 
 Plan = Generator[list[MeleeSearch], list[MeleeBuild], MeleeBuilds]
@@ -97,12 +97,15 @@ def stored(found: MeleeBuilds) -> stored_melee.MeleeWeaponBuilds:
             status=r.status,
             evaluations=r.evaluations,
             forma=forma.stored_forma(b.forma),
+            budget_capped=r.budget_capped,
         )
 
     rows = [
-        stored_melee.MeleeElementRow(mode=mode, element=e, rank=i + 1, searched=rounded(score))
+        stored_melee.MeleeElementRow(
+            mode=mode, element=e, rank=i + 1, searched=rounded(r.score), recommended=searched(r)
+        )
         for mode, ranked_ in found.elements.items()
-        for i, (e, score) in enumerate(ranked_)
+        for i, (e, r) in enumerate(ranked_)
     ]
     return stored_melee.MeleeWeaponBuilds(
         weapon=found.weapon,
@@ -134,7 +137,7 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
     first = [MeleeSearch(m, e) for m in modes(weapon) for e in rolls]
     recs = yield first
     tops: dict[Mode, MeleeBuild] = {}
-    rows: dict[Mode, list[tuple[DamageType, float]]] = {}
+    rows: dict[Mode, list[tuple[DamageType, Result]]] = {}
     for mode in modes(weapon):
         found = [b for b in recs if b.search.mode == mode]
         if rolls == [None]:
@@ -143,7 +146,7 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
         by = {b.search.bonus: b for b in found}
         order = ranked(weapon, [Ranked(e, b.result) for e, b in by.items() if e is not None])
         tops[mode] = by[order[0].element]
-        rows[mode] = [(r.element, r.recommended.score) for r in order]
+        rows[mode] = [(r.element, r.recommended) for r in order]
     rest = yield [
         MeleeSearch(m, tops[m].search.bonus, f, single_target=f is None)
         for m in modes(weapon)
@@ -155,8 +158,16 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
     return MeleeBuilds(weapon.unique_name, weapon.slug, builds, rows)
 
 
-def run(data: GameData, weapon: MeleeWeapon, task: MeleeSearch, budget: int) -> MeleeBuild:
-    """One search and its forma layout."""
+def run(
+    data: GameData,
+    weapon: MeleeWeapon,
+    task: MeleeSearch,
+    budget: int,
+    kept: SearchedBuild | None = None,
+    seeds: Sequence[SearchedBuild] = (),
+) -> MeleeBuild:
+    """One search and its forma layout; `kept`: a stored build for the result gate (G108);
+    `seeds`: builds the search climbs from first (G119)."""
     if task.single_target:
         data = single_target(data)
     enemies = [e for e in data.enemies if task.faction is None or e.faction == task.faction]
@@ -170,7 +181,8 @@ def run(data: GameData, weapon: MeleeWeapon, task: MeleeSearch, budget: int) -> 
         return objective(build_loadout(data, weapon, task.mode, regular, exilus, picks, task.bonus))
 
     mods = combat_mods(data, weapon, task.faction)
-    found = search(mods, score, budget, [arcane_options(data, weapon), *perk_options(weapon)])
+    slots = [arcane_options(data, weapon), *perk_options(weapon)]
+    found = settle(mods, score, budget, slots, (), kept, seeds)
     return MeleeBuild(
         task, found, melee_forma(weapon, found.mods, found.exilus), weapon.polarities is None
     )

@@ -22,6 +22,9 @@ class CalcRequest(ApiModel):
     single_target: bool = Field(
         False, description="score as the Single-target build: Galvanized kill stacks at 0"
     )
+    frame: bool = Field(
+        False, description="score as the frame build: Warframe-state perk conditions met"
+    )
 
 
 class Source(ApiModel):

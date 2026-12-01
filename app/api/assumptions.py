@@ -99,13 +99,19 @@ def assumptions(
     if c.needs_kills:
         text = "Needs kills, at max stacks in combat: " + ", ".join(c.needs_kills)
         out.append(Assumption(id="needs_kills", text=text))
+    if c.needs_casts:
+        text = (
+            "Needs ability casts, at max stacks in combat (a cast at least once per buff "
+            "duration): " + ", ".join(c.needs_casts)
+        )
+        out.append(Assumption(id="needs_casts", text=text))
     if c.held:
         text = "Conditional buffs in combat (stacks held, or share of shots or time): " + ", ".join(
             f"{name} {stacks:.3g}/{top}" for name, stacks, top in c.held
         )
         out.append(Assumption(id="held_stacks", text=text))
     if c.inactive:
-        text = "Never active in combat (needs melee kills, ability casts or headshots): "
+        text = "Never active in combat (needs melee kills or headshots): "
         out.append(Assumption(id="inactive_conditions", text=text + ", ".join(c.inactive)))
     out += not_counted(e.not_modelled)
     if e.aoe_parts:

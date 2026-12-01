@@ -44,3 +44,15 @@ def test_serve_sample_serves_the_sample_release(monkeypatch: pytest.MonkeyPatch)
     cli.main(["serve"])
     cli.main(["serve", "--sample"])
     assert served == [ROOT / "cache/releases", ROOT / "cache/sample/releases"]
+
+
+def test_predict_share_needs_bonus(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        cli.main(["predict", "Soma Prime", "--share", "0.5"])
+    assert "--share needs --bonus" in capsys.readouterr().err
+
+
+def test_predict_rejects_unknown_bonus(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        cli.main(["predict", "Soma Prime", "--bonus", "fire"])
+    assert "invalid" in capsys.readouterr().err

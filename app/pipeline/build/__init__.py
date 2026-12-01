@@ -78,6 +78,23 @@ class Dataset:
     auras_changed: list[str]  # aura rows left out: DE's aura changed or is gone (G91)
 
 
+def build_enemies(
+    raw_dir: Path, reference_dir: Path, titles: dict[str, str], level: int | None = None
+) -> tuple[list[Enemy], list[FactionModifiers]]:
+    """Representative enemies at `reference/enemies.json`'s level, or at `level`."""
+    table = reference(reference_dir / "enemies.json")
+    if level is not None:
+        table = {**table, "level": level}
+    return enemies.build(
+        table,
+        reference(reference_dir / "enemy_scaling.json"),
+        wiki_enemies.load(raw_dir / "wiki"),
+        wiki_damage_types.load(raw_dir / "wiki"),
+        (raw_dir / "wiki/Enemy_Body_Parts.wikitext").read_text(encoding="utf-8").splitlines(),
+        titles,
+    )
+
+
 def build(raw_dir: Path, reference_dir: Path, established: Established | None = None) -> Dataset:
     """`established` guns and arcanes must build; new ones with incomplete data are excluded
     with a reason (U7/U8). None: every entry must build."""
@@ -152,14 +169,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     gun_list, blast_missing = blasts.apply(
         reference(reference_dir / blasts.FILE), gun_list, perks, gun_gaps.ids
     )
-    enemy_list, factions = enemies.build(
-        reference(reference_dir / "enemies.json"),
-        reference(reference_dir / "enemy_scaling.json"),
-        wiki_enemies.load(raw_dir / "wiki"),
-        wiki_damage_types.load(raw_dir / "wiki"),
-        (raw_dir / "wiki/Enemy_Body_Parts.wikitext").read_text(encoding="utf-8").splitlines(),
-        titles,
-    )
+    enemy_list, factions = build_enemies(raw_dir, reference_dir, titles)
     rules = status_rules.build(reference(reference_dir / status_rules.FILE), titles)
     shards = archon_shards.build(reference(reference_dir / archon_shards.FILE), titles)
     aura_list, auras_changed = auras.build(

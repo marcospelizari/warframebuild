@@ -7,10 +7,10 @@ import pytest
 
 from app.domain.effects import DamageType
 from app.gamedata import store
-from app.pipeline.build import build
+from app.pipeline.build import build, build_enemies
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
-from app.pipeline.sources import wiki_damage_types
+from app.pipeline.sources import wiki_damage_types, wiki_local
 
 ROOT = Path(__file__).resolve().parents[2]
 LANCER = "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer"
@@ -117,3 +117,11 @@ def test_committed_enemies_match_the_table() -> None:
         assert (e.head.model_dump() if e.head else None) == row["head"], e.name
     factions = {f.faction for f in data.factions}
     assert {e.faction for e in data.enemies} <= factions
+
+
+def test_enemies_at_another_level(paths: Paths) -> None:
+    titles = {p.stem: p.title for p in wiki_local.pages(paths.reference)}
+    enemies, _ = build_enemies(paths.raw, paths.reference, titles, 220)
+    lancer = next(e for e in enemies if e.name == "Lancer")
+    assert lancer.level == 220
+    assert lancer.health == pytest.approx(100 * (1 + 10.7332 * 219**0.72) * 2.5, rel=1e-5)

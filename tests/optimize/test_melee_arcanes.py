@@ -17,7 +17,7 @@ from app.optimize.melee_loadout import melee_loadout, swing
 from app.optimize.scoring import arcane_options
 
 TOP = 12.0  # combo multiplier of normal-attack builds (Melee_Combo:88)
-NEVER_ACTIVE = ("Melee Exposure", "Melee Retaliation", "Melee Animosity")
+NEVER_ACTIVE = ("Melee Retaliation", "Melee Animosity")
 
 
 def _weapon(data: GameData, name: str) -> MeleeWeapon:
@@ -168,6 +168,20 @@ def test_never_active_arcanes_are_offered_but_score_nothing(gamedata: GameData) 
         lo = build_loadout(gamedata, w, "normal", mods, None, (_arcane(gamedata, name),))
         assert rank(lo) == plain
         assert name in resolve(lo, False).inactive
+
+
+def test_melee_exposure_held_at_max_with_ability_casts(gamedata: GameData) -> None:
+    """+60% Corrosive per ability cast, up to 240% (Arcane_Enhancement:1833-1837): casts hold
+    it at 4 stacks, like kill stacks (G106), and the page lists it."""
+    w = _weapon(gamedata, "Skana Prime")
+    mods = _mods(gamedata, "Pressure Point")
+    plain = resolve(build_loadout(gamedata, w, "normal", mods, None, ()), False)
+    lo = build_loadout(gamedata, w, "normal", mods, None, (_arcane(gamedata, "Melee Exposure"),))
+    res = resolve(lo, False)
+    assert res.needs_casts == ("Melee Exposure",)
+    corrosive = res.shot.hits[0].damage[DamageType.CORROSIVE]
+    # 240% of the modded base, quantized to 1/32 of the base per type (within 1%)
+    assert corrosive == pytest.approx(2.4 * sum(plain.shot.hits[0].damage.values()), rel=0.01)
 
 
 def test_search_picks_a_modelled_arcane_never_a_never_active_one(gamedata: GameData) -> None:

@@ -48,6 +48,20 @@ def test_adding_bonus_survives_a_zero_damage_multiplier() -> None:
     assert boosted.modded_base == pytest.approx(80)
 
 
+def test_adding_ignores_incarnon_base_damage() -> None:
+    """Saved Condition_Overload_(Mechanic), Math: adding CO-like bonuses ignore base damage
+    increases from Incarnon Genesis Evolutions. 12 base + Fortress Salvo +12 with +80%:
+    24 x 1 + 12 x 0.8 = 33.6; multiplying keeps the full base: 24 x 1.8."""
+    base = AttackStats({D.IMPACT: 12}, 0, 1, 0, 1)
+    perk = Effect(stat=Stat.DAMAGE, value=12, operation=Operation.BASE)
+    hit = modded_hit(base, [(perk, 12)])
+    assert hit.projectile_damage == pytest.approx(24)
+    assert with_direct_bonus(hit, DirectBonus.ADDING, 0.8).projectile_damage == pytest.approx(33.6)
+    assert with_direct_bonus(hit, DirectBonus.MULTIPLYING, 0.8).projectile_damage == pytest.approx(
+        43.2
+    )
+
+
 def test_none_leaves_the_hit_unchanged() -> None:
     base = AttackStats({D.IMPACT: 100}, 0, 1, 0, 1)
     hit = modded_hit(base, [(Effect(stat=Stat.DAMAGE, value=1.65), 1.65)])

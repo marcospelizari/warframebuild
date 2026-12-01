@@ -112,7 +112,6 @@ def test_influence_spreads_on_electricity_procs() -> None:
 @pytest.mark.parametrize(
     ("line", "trigger", "stacks"),
     [
-        (EXPOSURE, Trigger.ON_ABILITY_CAST, 4),
         (RETALIATION, Trigger.WARFRAME_SHIELDS, 14),
         (ANIMOSITY, Trigger.NEXT_HEAVY_ATTACK, 10),
     ],
@@ -123,6 +122,13 @@ def test_never_active_arcanes_parse_with_a_trigger_a_fight_never_meets(
     e = _arcane(line)
     assert (e.when.trigger, e.per.max_stacks) == (trigger, stacks)
     assert e.when.trigger in NEVER
+
+
+def test_exposure_is_held_by_ability_casts() -> None:
+    """Casts are not a never-met trigger (G106): Exposure is held at its 4 stacks."""
+    e = _arcane(EXPOSURE)
+    assert (e.when.trigger, e.per.max_stacks) == (Trigger.ON_ABILITY_CAST, 4)
+    assert e.when.trigger not in NEVER
 
 
 def test_galvanized_reflex_stacks_initial_combo_on_melee_kill() -> None:

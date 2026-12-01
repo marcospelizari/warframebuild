@@ -2,7 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from app.gamedata.models import Arcane, Mod, Weapon
+from app.domain.effects import Effect, Operation, Per, Stat, Support, Trigger, When
+from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.conditions import Resolved, resolve
 from app.optimize.loadout import Loadout, loadout
@@ -139,3 +140,37 @@ def test_head_hit_buff_on_a_body_fight_is_inactive(gamedata: GameData) -> None:
     res = _body(_lo(gamedata, "Rubico Prime", ("Galvanized Scope",)))
     assert res.inactive == ("Galvanized Scope",)
     assert res.held == ()
+
+
+def _with_entry(lo: Loadout, *effects: Effect) -> Loadout:
+    entry = Effects(support=Support.FULL, effects=list(effects), unparsed=[])
+    return replace(lo, named=[*lo.named, ("Test perk", entry)])
+
+
+def test_reload_buff_without_duration_holds_its_stacks(gamedata: GameData) -> None:
+    """Fresh Havoc (G115): "On Reload From Empty: Increase Base Damage by +6. Stacks up to
+    2x", lasting the mission: every reload adds a stack, so the fight holds 2."""
+    lo = _lo(gamedata, "Braton Prime", form="normal")
+    havoc = Effect(
+        stat=Stat.DAMAGE,
+        value=6,
+        operation=Operation.BASE,
+        when=When(trigger=Trigger.ON_RELOAD),
+        per=Per(max_stacks=2),
+    )
+    plain, buffed = _body(lo).shot.hits[0], _body(_with_entry(lo, havoc)).shot.hits[0]
+    assert buffed.base_total == pytest.approx(plain.base_total + 12)
+
+
+def test_on_fire_stacks_follow_the_shot_rate(gamedata: GameData) -> None:
+    """ "On Firing: +5% Multishot. Stacks up to 10x" (no duration): held at 10 stacks."""
+    lo = _lo(gamedata, "Braton Prime", form="normal")
+    fire = Effect(
+        stat=Stat.MULTISHOT,
+        value=0.05,
+        when=When(trigger=Trigger.ON_FIRE),
+        per=Per(max_stacks=10),
+    )
+    res = _body(_with_entry(lo, fire))
+    assert res.held == (("Test perk", 10.0, 10),)
+    assert res.shot.hits[0].multishot == pytest.approx(_body(lo).shot.hits[0].multishot + 0.5)

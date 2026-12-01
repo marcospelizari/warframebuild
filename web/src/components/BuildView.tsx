@@ -17,7 +17,7 @@ import {
   type Target,
   toRequest,
 } from "@/lib/editor";
-import { PRIMER, SINGLE_TARGET } from "@/lib/faction";
+import { FRAME, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 import { trim } from "@/lib/format";
 import { useDebounced } from "@/lib/useDebounced";
 import { BesideBuild } from "./BesideBuild";
@@ -64,7 +64,7 @@ type Props = {
   data: BuildsResponse;
   items: ModList;
   item: WeaponItem | undefined;
-  faction: string | null; // faction name, PRIMER, SINGLE_TARGET, or null = Recommended
+  faction: string | null; // faction name, PRIMER, SINGLE_TARGET, FRAME, or null = Recommended
   code: string | undefined; // ?b= edited build
 };
 
@@ -85,12 +85,20 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
   const primer = faction === PRIMER ? (variant.primer ?? null) : null;
   // G100: the Single-target build, scored without Galvanized kill stacks (also by /calc).
   const single = faction === SINGLE_TARGET ? (variant.single_target ?? null) : null;
-  const versus = faction === PRIMER || faction === SINGLE_TARGET ? null : faction; // a faction build's faction
+  // G118: the frame build, scored with its Warframe conditions met (also by /calc).
+  const frame = faction === FRAME ? (variant.frame ?? null) : null;
+  // a faction build's faction
+  const versus =
+    faction === PRIMER || faction === SINGLE_TARGET || faction === FRAME ? null : faction;
   const base = primer
     ? primer.build
     : (single ??
+      frame ??
       (versus ? variant.factions[versus] : variant.recommended) ??
       variant.recommended);
+  // The frame tab: only when the frame build differs from Recommended.
+  const first = data.variants[0];
+  const frameNeeds = first?.frame && !first.frame_same ? (first.frame_needs ?? []) : [];
   const factions = Object.keys(variant.factions);
 
   const edit = (next: Choices | null) =>
@@ -105,8 +113,8 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
   const settled = settledCode && choices ? decode(settledCode) : null;
   const changed = !!settled && !sameChoices(settled, fromBuild(base.build));
   const calc = useQuery({
-    queryKey: ["calc", slug, settledCode, !!single],
-    queryFn: ({ signal }) => postCalc(toRequest(slug, settled!, !!single), signal),
+    queryKey: ["calc", slug, settledCode, !!single, !!frame],
+    queryFn: ({ signal }) => postCalc(toRequest(slug, settled!, !!single, !!frame), signal),
     enabled: changed,
     placeholderData: keepPreviousData,
     retry: false,
@@ -149,10 +157,11 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
       <BuildTabs
         slug={slug}
         factions={factions}
-        faction={primer ? PRIMER : single ? SINGLE_TARGET : versus}
+        faction={primer ? PRIMER : single ? SINGLE_TARGET : frame ? FRAME : versus}
         level={build.combat.level}
         primer={!!data.variants[0]?.primer}
         single={variant.single_target ? (variant.single_target_same ? "same" : "tab") : null}
+        frame={frame ? (variant.frame_needs ?? []) : frameNeeds}
       />
       <div className="mt-3">
         <ElementSwitch
@@ -190,7 +199,9 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
                   ? "Primer"
                   : single
                     ? "Single-target"
-                    : versus
+                    : frame
+                      ? "With frame condition"
+                      : versus
                       ? `Against ${versus}`
                       : "Recommended"
             }
@@ -227,7 +238,7 @@ export function BuildView({ slug, data, items, item, faction, code }: Props) {
         <BesideBuild
           stored={base}
           metric={primer ? "priming" : "kill speed"}
-          riven={primer || versus ? null : single ? variant.single_target_riven : variant.riven}
+          riven={primer || versus || frame ? null : single ? variant.single_target_riven : variant.riven}
         />
       )}
       {choices && target && target.kind === "arcane" && (

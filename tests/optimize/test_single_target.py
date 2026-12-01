@@ -2,7 +2,8 @@ from app.domain.effects import KILL_TRIGGERS, Stat, Trigger
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.builds import Search, run, weapon_builds
+from app.optimize.build_tasks import Search, run
+from app.optimize.builds import weapon_builds
 from app.optimize.candidates import Slotted, pool
 from app.optimize.melee_builds import build_loadout as melee_loadout
 from app.optimize.melee_builds import melee_score

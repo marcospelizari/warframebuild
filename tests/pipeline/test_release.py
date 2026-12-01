@@ -288,9 +288,11 @@ def test_gun_and_melee_versions_change_apart(tmp_path: Path) -> None:
         f.write("# edit\n")
     assert versions()[0] != gun and versions()[1] == mel
     gun, mel = versions()
-    with (app / "optimize/search.py").open("a") as f:  # shared by both searches
+    search = gamedata_release.search_version(app)  # G108: unchanged by the edits above
+    with (app / "optimize/search/climb.py").open("a") as f:  # shared by both searches
         f.write("# edit\n")
     assert versions()[0] != gun and versions()[1] != mel
+    assert gamedata_release.search_version(app) != search
 
 
 def test_every_weapon_has_its_stored_answer(tmp_path: Path) -> None:

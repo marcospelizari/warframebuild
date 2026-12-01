@@ -16,6 +16,7 @@ from app.domain.archon_shards import ArchonShards
 from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
+from app.gamedata.frame_perks import without_frame
 from app.gamedata.images import PictureKind, picture_name
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.melee_rules import MeleeRules
@@ -58,6 +59,7 @@ class GameData:
     rivens: Rivens
     melee: list[MeleeWeapon]
     melee_rules: MeleeRules
+    frame: bool = False  # Warframe-state perk effects counted as met (frame build, G118)
 
     @cached_property
     def weapon_by_slug(self) -> dict[str, Weapon]:
@@ -74,7 +76,8 @@ class GameData:
 
     @cached_property
     def incarnon_by_id(self) -> dict[str, Incarnon]:
-        return {i.unique_name: i for i in self.incarnon}
+        """Perks as scored: frame-marked effects only when `frame` (G118)."""
+        return {i.unique_name: i if self.frame else without_frame(i) for i in self.incarnon}
 
     @cached_property
     def set_by_id(self) -> dict[str, ModSet]:

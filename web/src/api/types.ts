@@ -372,6 +372,12 @@ export interface components {
              */
             exilus?: string | null;
             /**
+             * Frame
+             * @description score as the frame build: Warframe-state perk conditions met
+             * @default false
+             */
+            frame: boolean;
+            /**
              * Mods
              * @description mod uniqueNames in slot order
              */
@@ -1091,6 +1097,14 @@ export interface components {
             factions: {
                 [key: string]: components["schemas"]["StoredBuild"];
             };
+            frame?: components["schemas"]["StoredBuild"] | null;
+            /** Frame Needs */
+            frame_needs?: string[];
+            /**
+             * Frame Same
+             * @default false
+             */
+            frame_same: boolean;
             max: components["schemas"]["StoredBuild"];
             primer?: components["schemas"]["Primer"] | null;
             recommended: components["schemas"]["StoredBuild"];

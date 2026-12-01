@@ -46,6 +46,8 @@ class Key:
     melee: str = ""  # melee calculator version (G96); "": no melee builds
     answers: str = ""  # gun answer code version (G101 R6)
     melee_answers: str = ""
+    search: str = ""  # search package version (G108); not part of the id
+    improved: str = ""  # build-all --improve (G120): "<budget>:<release improved on>"
 
     @property
     def id(self) -> str:
@@ -54,6 +56,7 @@ class Key:
         text += f"\0melee:{self.melee}" if self.melee else ""
         if self.answers or self.melee_answers:
             text += f"\0answers:{self.answers}:{self.melee_answers}"
+        text += f"\0improved:{self.improved}" if self.improved else ""
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -121,7 +124,7 @@ def publish(
             n, rec = first.primer_numbers, first.recommended.score
             primers[b.slug] = (first.primer.score, n.status_types, rec)
         for v in b.variants:
-            extra = [b for b in (v.primer, v.single_target) if b]
+            extra = [b for b in (v.primer, v.single_target, v.frame) if b]
             for build in (v.max, v.recommended, *v.factions.values(), *extra):
                 statuses[build.status] += 1
                 unplaced += build.forma is None
@@ -139,6 +142,7 @@ def publish(
         "reference_hash": key.reference,
         "calculator_version": key.calculator,
         "answers_version": key.answers,
+        "search_version": key.search,
         "budget": key.budget,
         "rivens": key.rivens,
         "weapons": len(expected),

@@ -13,17 +13,18 @@ from dataclasses import dataclass
 
 from app.domain.effects import Effect, Operation, Trigger, When
 
-# Triggers a fight never produces: no melee, no abilities (checklist, step 4); no Warframe
-# shields, no build mixing normal hits and heavy attacks (G97).
+# Triggers a fight never produces: no melee (checklist, step 4); no Warframe shields, no
+# build mixing normal hits and heavy attacks (G97).
 NEVER = frozenset(
     {
-        Trigger.ON_ABILITY_CAST,
         Trigger.ON_MELEE_KILL,
         Trigger.WARFRAME_SHIELDS,
         Trigger.NEXT_HEAVY_ATTACK,
     }
 )
 KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+# The player casts abilities: their buffs are held at max stacks, like kill stacks (G106).
+CAST = frozenset({Trigger.ON_ABILITY_CAST})
 HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 HEAD_HIT = frozenset({Trigger.ON_HEADSHOT, Trigger.ON_WEAK_POINT_HIT})
 _COLD_EPS = 1e-9  # expected Cold stacks a hair below the threshold still count as reached
@@ -58,6 +59,11 @@ def single_target_kept(e: Effect) -> bool:
     """The effect stays in a Single-target fight: nothing dies there, so kill stacks flagged
     `when.single_target` false are dropped (G100)."""
     return e.when.single_target
+
+
+def frame_kept(e: Effect) -> bool:
+    """The effect needs no Warframe state: counted outside the frame build (G118)."""
+    return e.when.frame is None
 
 
 def steady_stacks(

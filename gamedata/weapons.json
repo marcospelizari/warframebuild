@@ -1102,6 +1102,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -3643,6 +3644,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -3669,6 +3671,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -3695,6 +3698,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -3721,6 +3725,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -9351,6 +9356,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -9473,6 +9479,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -13036,6 +13043,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -14025,6 +14033,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -20620,6 +20629,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -22875,6 +22885,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -24438,6 +24449,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -24926,6 +24938,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -26286,6 +26299,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -33493,6 +33507,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -33937,6 +33952,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",
@@ -34187,6 +34203,7 @@
      "when": {
       "chance": 1.0,
       "duration_s": null,
+      "frame": null,
       "single_target": true,
       "target_cold_stacks": null,
       "trigger": "always",

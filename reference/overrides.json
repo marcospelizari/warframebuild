@@ -132,15 +132,6 @@
       ],
       "verified": "2026-11-19"
     },
-    "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA": {
-      "support": "unsupported",
-      "note": "Sacrificial Pressure: no saved page says whether it shares a family with Pressure Point (as Sacrificial Steel does with True Steel, Sacrificial_Steel:49); counted beside Primed Pressure Point it could overcount, so kept out of the search until the page is saved (PLAN G102)",
-      "text": [
-        "+110% Melee Damage",
-        "x1.33 Damage to Sentients"
-      ],
-      "verified": "2026-11-19"
-    },
     "/Lotus/Upgrades/Mods/Shotgun/WeaponFireIterationsSPMod": {
       "single_target": false,
       "text": [

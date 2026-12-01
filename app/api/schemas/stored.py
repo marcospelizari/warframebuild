@@ -2,6 +2,8 @@
 
 from typing import Literal
 
+from pydantic import Field
+
 from app.api.schemas.base import ApiModel
 from app.api.schemas.build import Build, WeaponRef
 from app.domain.effects import DamageType, Support
@@ -76,6 +78,13 @@ class VariantBuilds(ApiModel):
     # Same mods, exilus, arcane and perks as `recommended`: the page shows no Single-target tab.
     single_target_same: bool = False
     single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
+    # G118: the Recommended search with Warframe-state perk conditions met, scored that way
+    # (/calc with frame); None for a gun without such a perk and in releases before it.
+    frame: StoredBuild | None = None
+    frame_same: bool = False  # same picks as `recommended`
+    frame_needs: list[str] = Field(
+        default_factory=list
+    )  # conditions the frame build's perks rely on
 
 
 class ElementChoice(ApiModel):

@@ -120,6 +120,7 @@ def tree_hash(folder: Path, pattern: str) -> str:
     return digest.hexdigest()[:16]
 
 
+SEARCH = "optimize/search"  # the search package: its behaviour, apart from the scores (G108)
 GUN_SEARCH = "app.optimize.builds"  # entry point of the gun search (build-all, sample)
 MELEE_SEARCH = "app.optimize.melee_builds"  # entry point of the melee search (G96)
 GUN_ANSWERS = "app.api.builds_response"  # code that makes a gun's stored answer (R6)
@@ -136,6 +137,12 @@ def calculator_version(app_dir: Path, entry: str = GUN_SEARCH) -> str:
         digest.update(path.relative_to(app_dir).as_posix().encode() + b"\0")
         digest.update(path.read_bytes() + b"\0")
     return digest.hexdigest()[:16]
+
+
+def search_version(app_dir: Path) -> str:
+    """G108: hash of the search package's sources; a change searches every weapon again,
+    any other calculator change goes through the result gate."""
+    return tree_hash(app_dir / SEARCH, "*.py")
 
 
 def _closure(app_dir: Path, entry: str) -> set[Path]:

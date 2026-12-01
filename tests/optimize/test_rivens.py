@@ -57,7 +57,7 @@ def test_capacity_does_not_hide_the_advice(gamedata: GameData) -> None:
     """A full build (every slot, capacity used) still gets traits ranked: the riven is
     scored in the weakest slot without a capacity check (G95)."""
     weapon = _weapon(gamedata, "Soma Prime")
-    recommended = best_combat(gamedata, weapon, None, None, 2000)
+    recommended = best_combat(gamedata, weapon, None, None, 8000)
     assert len(recommended.mods) == 8
     assert advise(gamedata, weapon, recommended) is not None
 
@@ -66,7 +66,7 @@ def test_the_riven_takes_the_slot_that_costs_least(gamedata: GameData) -> None:
     """A full build frees the slot of the mod whose removal costs least; every trait is
     then scored in that one slot, so traits that lose to that mod still get an order."""
     weapon = _weapon(gamedata, "Soma Prime")
-    recommended = best_combat(gamedata, weapon, None, None, 2000)
+    recommended = best_combat(gamedata, weapon, None, None, 8000)
     advice = advise(gamedata, weapon, recommended)
     assert advice is not None and advice.replaces in recommended.mods
     assert len(advice.positives) >= 6

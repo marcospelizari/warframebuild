@@ -25,8 +25,9 @@ SHARED = ("enemies", "factions", "reference_head", "status_rules")
 PER_GUN = frozenset({"weapons", "mods", "arcanes", "incarnon", "archon_shards", "auras"})
 WITH_RIVENS = "rivens"  # hashed only when build-all runs the riven advice (G95)
 HASHED = PER_GUN | set(SHARED) | {WITH_RIVENS}
-# provenance, name joins; melee weapons and rules: melee's own key
-NOT_READ = frozenset({"meta", "joins", "melee", "melee_rules"})
+# provenance, name joins; melee weapons and rules: melee's own key; `frame`: a view switch,
+# off on loaded data (the frame perk effects are hashed with `incarnon`)
+NOT_READ = frozenset({"meta", "joins", "melee", "melee_rules", "frame"})
 # Pictures are not search inputs: a new picture must not rebuild a gun.
 _SKIP = {"texture_location"}
 
@@ -37,13 +38,14 @@ def gun_keys(data: GameData, calculator: str, budget: int, rivens: bool = False)
     shared = digest([calculator, budget, *(dumped(getattr(data, f)) for f in SHARED), *extra])
     sets = {s.unique_name: s for s in data.mods.sets}
     keys = {}
+    stored = {i.unique_name: i for i in data.incarnon}  # frame-marked effects kept (G118)
     for gun in data.weapons:
         mods = sorted((m for m in data.mods.mods if fits(gun, m)), key=lambda m: m.unique_name)
         used_sets = sorted({m.mod_set for m in mods if m.mod_set})
         arcanes = sorted(
             (a for a in data.arcanes if arcane_fits(gun, a)), key=lambda a: a.unique_name
         )
-        incarnon = data.incarnon_by_id.get(gun.unique_name)
+        incarnon = stored.get(gun.unique_name)
         shards = {
             shard.value: [dumped(b) for b in buffs if gun.category.value in b.weapons]
             for shard, buffs in sorted(data.archon_shards.buffs.items())

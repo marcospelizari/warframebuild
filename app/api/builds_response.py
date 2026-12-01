@@ -22,6 +22,7 @@ from app.gamedata.builds import RivenAdvice as StoredRiven
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.candidates import unmodelled
+from app.optimize.frame_build import frame_conditions
 from app.optimize.primer import assumptions
 from app.optimize.single_target import same_picks
 
@@ -32,7 +33,9 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
     weapon = data.weapon_by_slug[slug]
     aura_names = {a.unique_name: a.name for a in data.auras.auras}
 
-    def scored(b: Stored, element: DamageType | None, single: bool = False) -> StoredBuild:
+    def scored(
+        b: Stored, element: DamageType | None, single: bool = False, frame: bool = False
+    ) -> StoredBuild:
         choices = CalcRequest(
             weapon=slug,
             mods=b.mods,
@@ -41,6 +44,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
             perks=b.perks,
             bonus_element=element,
             single_target=single,
+            frame=frame,
         )
         return StoredBuild(
             status=b.status,
@@ -64,7 +68,7 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
         release=release.id,
         dataset_hash=release.dataset_hash,
         weapon=weapon_ref(weapon),
-        elements=[ElementChoice(**r.model_dump()) for r in stored.elements],
+        elements=[ElementChoice(**r.model_dump(exclude={"recommended"})) for r in stored.elements],
         variants=[
             VariantBuilds(
                 element=v.element,
@@ -80,11 +84,13 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
                 if v.single_target
                 else None,
                 single_target_same=v.single_target is not None
-                and same_picks(v.single_target, v.recommended)
-                and sorted(v.single_target.perks) == sorted(v.recommended.perks),
+                and _same(v.single_target, v.recommended),
                 single_target_riven=_riven(data, v.single_target_riven)
                 if v.single_target_riven
                 else None,
+                frame=scored(v.frame, v.element, frame=True) if v.frame else None,
+                frame_same=v.frame is not None and _same(v.frame, v.recommended),
+                frame_needs=frame_conditions(data, weapon, v.frame.perks) if v.frame else [],
             )
             for v in stored.variants
         ],
@@ -100,6 +106,10 @@ def expand(data: GameData, release: Release, slug: str) -> bytes:
         ],
     )
     return out.model_dump_json().encode()
+
+
+def _same(a: Stored, b: Stored) -> bool:
+    return same_picks(a, b) and sorted(a.perks) == sorted(b.perks)
 
 
 def _primer(build: StoredBuild, n: PrimerNumbers) -> Primer:

@@ -18,6 +18,11 @@ _HEADERS: dict[str, Trigger] = {
     "on burst headshots": Trigger.ON_HEADSHOT,
     "on weak point kill": Trigger.ON_WEAK_POINT_KILL,
     "on reload": Trigger.ON_RELOAD,
+    # Sustained fire reloads only from empty (G72 clock), so these are every reload.
+    "on reload from empty": Trigger.ON_RELOAD,
+    "on reload from empty magazine": Trigger.ON_RELOAD,
+    "on fire": Trigger.ON_FIRE,
+    "on firing": Trigger.ON_FIRE,
     "on ability cast": Trigger.ON_ABILITY_CAST,
     "on melee kill": Trigger.ON_MELEE_KILL,
     "on melee hit": Trigger.ON_HIT,

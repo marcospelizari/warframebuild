@@ -1,3 +1,5 @@
+import pytest
+
 from app.domain.effects import Operation, Stat, Support, Trigger
 from app.parse.incarnon import met_conditions, parse_perk
 
@@ -66,3 +68,144 @@ def test_melee_range_line() -> None:
         (Stat.RANGE, 0.5, Operation.ADD)
     ]
     assert parse_perk(["+0.5 Range"], [])[0].support == Support.UNSUPPORTED
+
+
+def test_plain_wordings_add_to_the_base() -> None:
+    """Saved Incarnon:771-772 (Commodore's Fortune raises base crit chance), :996-997
+    (Elemental Balance adds base status per projectile), Critical_Hit:235-237 (Critical
+    Parallel's +x joins the base multiplier); Atomos "+24 Damage" on base 29 is x1.83 in
+    game (G115)."""
+    parsed, _ = parse_perk(
+        [
+            "Increase Critical Chance by +19%.",
+            "Increase Status Chance by +20%.",
+            "Increase Critical Damage Multiplier by +0.4x.",
+            "Increase Damage by +24.",
+            "Increase Base Status by +10% per projectile.",
+            "+1 Base Multishot.",
+        ],
+        [],
+    )
+    assert parsed.support == Support.FULL
+    assert [(e.stat, e.value, e.operation) for e in parsed.effects] == [
+        (Stat.CRITICAL_CHANCE, 0.19, Operation.BASE),
+        (Stat.STATUS_CHANCE, 0.2, Operation.BASE),
+        (Stat.CRITICAL_DAMAGE, 0.4, Operation.BASE),
+        (Stat.DAMAGE, 24.0, Operation.BASE),
+        (Stat.STATUS_CHANCE, 0.1, Operation.BASE),
+        (Stat.MULTISHOT, 1.0, Operation.BASE),
+    ]
+
+
+def test_percent_damage_without_base_is_not_base_damage() -> None:
+    parsed, _ = parse_perk(["Increase Damage by +30% if enemy has less than half health."], [])
+    assert not any(e.operation == Operation.BASE for e in parsed.effects)
+    assert parsed.support != Support.FULL
+
+
+def test_incarnon_utility_lines_change_no_damage() -> None:
+    parsed, _ = parse_perk(
+        [
+            "Increase Base Ammo Capacity to 160",
+            "+50% Magazine Reloaded per second when Holstered.",
+            "Headshots Build +50% more Incarnon Transmutation charge.",
+        ],
+        [],
+    )
+    assert (parsed.effects, parsed.unparsed) == ([], [])
+
+
+def test_incarnon_form_line_replaces_the_normal_line_of_that_stat() -> None:
+    """Ballistica Prime Elemental Balance: +18% per projectile (normal form) and +72% for
+    Incarnon Form; the perk acts in form only, so only the +72% counts."""
+    parsed, form = parse_perk(
+        [
+            "Increase Base Status by +18% per projectile.",
+            "Increase Base Status by +72% for Incarnon Form.",
+        ],
+        [],
+    )
+    assert form == "incarnon"
+    assert [(e.stat, e.value) for e in parsed.effects] == [(Stat.STATUS_CHANCE, 0.72)]
+
+
+def test_reload_from_empty_and_firing_headers() -> None:
+    """Sustained fire reloads only from empty (G72), so "On Reload From Empty" is every
+    reload; "On Firing" stacks per shot fired."""
+    parsed, _ = parse_perk(
+        [
+            "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x.",
+            "On Firing: +5% Multishot. Stacks up to 10x.",
+        ],
+        [],
+    )
+    assert parsed.support == Support.FULL
+    assert [(e.when.trigger, e.per.max_stacks) for e in parsed.effects] == [
+        (Trigger.ON_RELOAD, 2),
+        (Trigger.ON_FIRE, 10),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("line", "cond", "stat", "value"),
+    [
+        ("With Overshields: Increase Base Damage by +40.", "Overshields", Stat.DAMAGE, 40.0),
+        ("With Overshields: Increase Damage by +50.", "Overshields", Stat.DAMAGE, 50.0),
+        (
+            "With Energy Max Over 700: Increase Critical Damage Multiplier by +0.5x.",
+            "Energy Max Over 700",
+            Stat.CRITICAL_DAMAGE,
+            0.5,
+        ),
+        (
+            "With Channeled Ability active: +70% Fire Rate.",
+            "Channeled Ability active",
+            Stat.FIRE_RATE,
+            0.7,
+        ),
+        (
+            "With Sprint Speed 1.2 or Higher: +80% Fire Rate.",
+            "Sprint Speed 1.2 or Higher",
+            Stat.FIRE_RATE,
+            0.8,
+        ),
+        ("With Armor Over 450: +80% Multishot.", "Armor Over 450", Stat.MULTISHOT, 0.8),
+    ],
+)
+def test_frame_state_lines_parse_marked_with_their_condition(
+    line: str, cond: str, stat: Stat, value: float
+) -> None:
+    """G118: Warframe-state lines give effects marked `when.frame`, otherwise as unmarked."""
+    parsed, _ = parse_perk([line], [])
+    assert parsed.support == Support.FULL
+    [e] = parsed.effects
+    assert (e.stat, e.value, e.when.frame, e.when.trigger) == (stat, value, cond, Trigger.ALWAYS)
+
+
+def test_frame_line_with_two_stats_marks_both() -> None:
+    parsed, _ = parse_perk(
+        ["With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency"], []
+    )
+    assert [(e.stat, e.when.frame) for e in parsed.effects] == [
+        (Stat.DAMAGE, "Channeled Ability active"),
+        (Stat.AMMO_EFFICIENCY, "Channeled Ability active"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "On Shield Break: +50% Fire Rate.",  # target state, not the Warframe's
+        "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x.",
+        "With Channeled Ability Active: +3 Punch Through, +40% Accuracy.",
+    ],
+)
+def test_other_conditions_and_unmodelled_frame_lines_stay_unparsed(line: str) -> None:
+    parsed, _ = parse_perk([line], [])
+    assert parsed.effects == [] and parsed.unparsed == [line]
+
+
+def test_melee_perks_get_no_frame_marker() -> None:
+    """Melee keeps its own met conditions (G99 Q6); frame lines there stay as before."""
+    parsed, _ = parse_perk(["With Armor over 450: +80% Finisher Damage."], [], melee=True)
+    assert all(e.when.frame is None for e in parsed.effects)

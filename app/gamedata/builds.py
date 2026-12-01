@@ -43,6 +43,18 @@ class AuraGain(Model):
     score: float  # the build's score with this aura
 
 
+class SearchedBuild(Model):
+    """A searched build without its derived numbers: what the result gate re-scores (G108)."""
+
+    mods: list[str]  # uniqueNames, slot order
+    exilus: str | None
+    arcane: str | None  # uniqueName
+    perks: list[str]  # names, one per chosen EVO tier
+    status: Literal["optimal", "best_found"]
+    evaluations: int
+    budget_capped: bool = False
+
+
 class Build(Model):
     mods: list[str]  # uniqueNames, slot order
     exilus: str | None
@@ -60,6 +72,8 @@ class Build(Model):
     shards: ShardAdvice | None = None  # None in releases made before G91
     # Every aura that fits the gun, best first (G91, optimize.auras); None: before G91.
     auras: list[AuraGain] | None = None
+    # G108: its search ended at the evaluation budget; False before G108 (unknown).
+    budget_capped: bool = False
 
 
 class PrimerNumbers(Model):
@@ -106,6 +120,9 @@ class Variant(Model):
     # G100: Recommended searched without Galvanized kill stacks; None before it.
     single_target: Build | None = None
     single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
+    # G118: Recommended searched with Warframe-state perk effects met; element 1 of a gun
+    # with such a perk only, None otherwise and before it.
+    frame: Build | None = None
 
 
 class ElementRow(Model):
@@ -114,6 +131,7 @@ class ElementRow(Model):
     searched: float  # Recommended score of the full search with this element (G85)
     what_if: float  # element 1's Recommended mods with this element (G15)
     optimized: bool
+    recommended: SearchedBuild | None = None  # that search's build (G108); None before G108
 
 
 class WeaponBuilds(Model):
