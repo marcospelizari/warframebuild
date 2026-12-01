@@ -56,6 +56,28 @@ def _same_tree(a: Path, b: Path) -> bool:
     return not mismatch and not errors and all(_same_tree(a / d, b / d) for d in cmp.common_dirs)
 
 
+def test_shards_resumed_together_give_the_unsharded_release(tmp_path: Path) -> None:
+    """GitHub build-all (wiki buildAll_10 §6): each shard searches its share on its own
+    machine; their kept builds put together resume into the release a single run makes."""
+    whole = _paths(tmp_path, "whole", FIXTURE_GAMEDATA)
+    build_all.run(whole, workers=2, budget=1, answer=ANSWER)
+    merged = _paths(tmp_path, "merged", FIXTURE_GAMEDATA)
+    merged.releases.mkdir()
+    for i in range(3):
+        part = _paths(tmp_path, f"shard{i}", FIXTURE_GAMEDATA)
+        lines = build_all.run(part, workers=2, budget=1, answer=ANSWER, shard=(i, 3))
+        assert lines[0].startswith(f"shard {i}/3 of release ")
+        assert current(part.releases) is None  # no release on a shard
+        shutil.copytree(part.releases, merged.releases, dirs_exist_ok=True)
+    plan = build_all.run(merged, budget=1, answer=ANSWER, plan=True)
+    assert plan[-1] == "todo=0"
+    build_all.run(merged, workers=2, budget=1, answer=ANSWER)
+    a, b = current(whole.releases), current(merged.releases)
+    assert a is not None and b is not None
+    assert a.name == b.name
+    assert _same_tree(a, b)
+
+
 def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
     """E3/G16, across worker counts; budget 1 and the fixture guns keep it quick (the shard
     advice scores every build whatever the budget)."""

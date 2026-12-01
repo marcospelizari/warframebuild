@@ -85,6 +85,15 @@ Builds are kept between releases:
   them.
 - **Reseed**: `build-all --reseed` searches every gun again with no gate, seeded with its
   stored builds, so a build the gate would keep can still leave a local optimum.
+- **Weird-build check**: before a new release becomes current, its builds are compared with
+  the release it replaces. A score that moves far more than the others of its build kind, a
+  crowd kill rate the crowd model cannot reach (more than the target and the enemies around
+  it), or a score that turns zero or non-finite stops the run until reviewed. `wfb sample`
+  runs the same check on a small test set of guns before a full build.
+- **Sharded build**: `build-all --shard I/N` searches one share of the weapons and keeps its
+  builds for a later run to resume, so the search can run on many machines (a GitHub
+  Actions workflow on the public mirror, 20 jobs); the release is then put together and
+  published locally.
 
 The budget is 20,000 evaluations per combat build, sized so a full `build-all` stays within
 one overnight run on a 6-core laptop; the combat evaluator uses numpy. Measurements and the

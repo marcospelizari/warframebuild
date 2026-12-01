@@ -62,6 +62,8 @@ def run(
     reseed: bool = False,
     against: Path | None = None,
     accept: bool = False,
+    shard: tuple[int, int] | None = None,
+    plan: bool = False,
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
     `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
@@ -69,7 +71,9 @@ def run(
     every gun with stored builds again from all of them. Before the new release becomes
     current its builds are checked for weird builds (`flags`) against the current release
     of `against` (a releases folder; default: this run's previous release); a flag stops the
-    run (`flags.Flagged`, the next run resumes), unless `accept`."""
+    run (`flags.Flagged`, the next run resumes), unless `accept`. `shard` (i, n): search only
+    every n-th weapon from the i-th, keep them for a later run to resume (no release; wiki
+    buildAll_10 §6). `plan`: stop before any search and report the count to search."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -100,6 +104,10 @@ def run(
         todo = slowest_first(data, sorted({*guns.searched, *melee.searched, *gated}))
         done = {s: b for s, b in resume.take(paths.releases, key.id, previous).items() if s in todo}
         todo = [s for s in todo if s not in done]
+        if plan:
+            return [f"release {key.id}: {len(todo)} to gate or search", f"todo={len(todo)}"]
+        if shard is not None:
+            todo = todo[shard[0] :: shard[1]]
         workers = workers or os.cpu_count() or 1
         copied = sorted(guns.copied | melee.copied)
         capped = sum(stored.capped(b) for b in gated.values())
@@ -133,7 +141,10 @@ def run(
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
             lambda temp: accepted.extend(flags.of_release(temp, baseline, accept)),
+            resume.keep(paths.releases, key.id) if shard else None,
         )
+        if shard:
+            return [f"shard {shard[0]}/{shard[1]} of release {key.id}: kept in {folder}"]
         resume.clear(paths.releases)
     minutes = (time.monotonic() - started) / 60
     gate = ", ".join(f"{n} {o}" for o, n in sorted(outcomes.items()))
@@ -206,7 +217,9 @@ def _publish(
     improve: tuple[set[str], int],
     reseed: set[str],
     check: Callable[[Path], None],
+    keep: Callable[[Iterator[Stored]], Path] | None,
 ) -> Path:
+    """`keep`: consumes the searched weapons instead of publishing (a shard)."""
     guns, melee = keys
 
     def publish(searched: Iterator[Stored]) -> Path:
@@ -232,7 +245,7 @@ def _publish(
         todo,
         workers,
         budget,
-        publish,
+        publish if keep is None else (lambda searched: keep(map(report, searched))),
         rivens=key.rivens,
         gated=report.gated,
         tally=report.tally,

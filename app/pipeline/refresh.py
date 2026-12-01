@@ -235,3 +235,23 @@ def load_previous(gamedata: Path) -> tuple[store.GameData | None, str | None]:
 
 def _record(f: SourceFile) -> SourceRecord:
     return SourceRecord(path=f.path, url=f.url, retrieved=f.retrieved, sha256_16=f.sha256_16)
+
+
+def check_lines(paths: Paths, *, offline: bool) -> list[str]:
+    """`wfb check`: after a game update, what changed upstream and what to re-check."""
+    current, error = load_previous(paths.gamedata)
+    if current is None:
+        raise RuntimeError(error or "no gamedata/ yet: run `uv run wfb refresh`")
+    meta = current.meta
+    changes = None if offline else check.source_changes(PoliteClient(), meta.sources)
+    lines = check.source_lines(changes)
+    rows = reference_rows.reference_rows(paths.reference)
+    lines += reference_rows.stale_lines(
+        reference_rows.stale_rows(rows, meta.changed_on), meta.changed_on
+    )
+    lines += check.wiki_lines(paths.raw, paths.reference)
+    lines += check.export_plus_lines(paths.raw)
+    lines += [f"no builds for {e.name}: {e.reason}" for e in meta.excluded_weapons]  # U7
+    if changes:
+        lines.append("next: `uv run wfb refresh`, then re-check the rows it lists")
+    return lines

@@ -1,0 +1,88 @@
+# Build-all on GitHub's runners (wiki buildAll_10 §6): 20 shard jobs search the weapons whose
+# search inputs changed; scripts/build-all.sh on the PC downloads their builds, publishes the
+# release (answers with the local images, weird-build flags) and uploads it back as the
+# next run's input (release asset `release.tar.gz` of the `build-data` tag).
+name: build-all
+
+on:
+  push:
+    branches: [master]
+    paths: ["app/**", "gamedata/**", "reference/**"]
+  workflow_dispatch:
+    inputs:
+      reseed:
+        description: "search every gun again from its builds (after a game update)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-all
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.13.7"
+  SHARDS: 20
+  FLAGS: ${{ inputs.reseed && '--reseed' || '' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install "uv==$UV_VERSION"
+      - name: previous release
+        run: |
+          mkdir -p cache
+          if gh release download build-data -p release.tar.gz -D "$RUNNER_TEMP"; then
+            tar -xzf "$RUNNER_TEMP/release.tar.gz" -C cache
+          else
+            echo "no previous release: every weapon is searched"
+          fi
+      - id: plan
+        run: |
+          uv run --frozen wfb build-all --plan $FLAGS | tee plan.txt
+          grep -m1 '^todo=' plan.txt >> "$GITHUB_OUTPUT"
+
+  shard:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: true
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install "uv==$UV_VERSION"
+      - name: previous release
+        run: |
+          mkdir -p cache
+          if gh release download build-data -p release.tar.gz -D "$RUNNER_TEMP"; then
+            tar -xzf "$RUNNER_TEMP/release.tar.gz" -C cache
+          fi
+      - name: cores
+        run: nproc && lscpu | grep -E 'Model name|MHz'
+      - name: search this shard
+        env:
+          UV_PROJECT_ENVIRONMENT: .venv-pypy
+        run: |
+          uv python install pypy3.12
+          uv run --frozen --python pypy3.12 wfb build-all --workers "$(nproc)" \
+            --shard "${{ matrix.i }}/$SHARDS" $FLAGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.i }}
+          path: |
+            cache/releases/.*.tmp/
+            cache/releases/.*.resume/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
