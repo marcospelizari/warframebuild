@@ -103,6 +103,15 @@ def test_incarnon_build_with_perks(client: TestClient) -> None:
     assert build["arsenal"]["multishot"] == 8
 
 
+def test_incarnon_form_states_its_charges(client: TestClient) -> None:
+    def main(slug: str) -> str:
+        shown = client.post("/api/calc", json={"weapon": slug}).json()["assumptions"]
+        return str(next(a["text"] for a in shown if a["id"] == "main_attack"))
+
+    assert "its own charges are the magazine (200," in main("soma-prime")
+    assert "magazine and reload of the normal form" in main("onos")
+
+
 def test_perk_for_the_other_form_is_named(client: TestClient) -> None:
     body = {"weapon": "torid", "perks": ["Extended Volley"]}
     texts = [a["text"] for a in client.post("/api/calc", json=body).json()["assumptions"]]

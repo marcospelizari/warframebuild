@@ -60,6 +60,7 @@ class GameData:
     melee: list[MeleeWeapon]
     melee_rules: MeleeRules
     frame: bool = False  # Warframe-state perk effects counted as met (frame build, G118)
+    single_target: bool = False  # one-target fights, no crowd damage (Single-target, G100)
 
     @cached_property
     def weapon_by_slug(self) -> dict[str, Weapon]:

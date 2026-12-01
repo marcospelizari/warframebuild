@@ -68,6 +68,8 @@ class Attack(Model):
     # headshot factor (Cernos Prime 0.5 -> x1.5; saved Enemy_Body_Parts, Notes).
     extra_headshot: float | None = None
     parent: str | None = None  # wiki AttackParentIndex: the attack this blast belongs to
+    # Wiki IncarnonCharges: the Incarnon Form's own ammunition (saved Incarnon:184).
+    incarnon_charges: Annotated[int, Field(ge=1)] | None = None
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon) when this attack is a
     # beam: its own Held trigger, or the gun's when the attack has none; None = not a beam.
     beam_ramp_start: Fraction | None = None
@@ -141,6 +143,8 @@ class Weapon(Model):
     reload_replaces_shot: bool
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon); HELD trigger only.
     beam_ramp_start: Fraction | None
+    # A full charge fires the whole magazine as one volley (Angstrum; fire_overrides.json).
+    full_charge_volley: bool = False
     bonus_element: BonusElement | None  # saved <Family>_Weapons pages
     headshot: list[Headshot] = []  # forms aimed at heads (reference/headshot.json)
     # The primary fire's AoE attacks (names in `attacks`), for the primer's radius and the
@@ -149,6 +153,10 @@ class Weapon(Model):
     # The primary-fire attacks the primer fires when DE's summary is another mode (Epitaph:
     # the uncharged shot, not the charged one); [] = the scored shot (reference/blasts.json).
     primer_shot: list[str] = []
+    # The normal-form shot's parts, each with its own attack stats: the first attack and its
+    # AoE children when DE's summary damage is their sum (pipeline.build.shot_parts);
+    # [] = DE's summary as one part.
+    shot_parts: list[str] = []
     # Highest zoom level's bonus (wiki module Zoom, saved Sniper_Rifle); applies while aiming.
     zoom: Effects | None = None
 

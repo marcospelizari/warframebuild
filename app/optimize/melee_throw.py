@@ -67,6 +67,10 @@ class ThrowLoadout:
         return MELEE_KILLS
 
     @property
+    def fight_start(self) -> bool:
+        return False
+
+    @property
     def beam_ramp_start(self) -> float | None:
         return None
 

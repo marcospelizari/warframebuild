@@ -25,6 +25,16 @@
   "wfcd_name": "Komorex"
  },
  {
+  "de_name": "Angstrum",
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+  "wfcd_name": "Angstrum"
+ },
+ {
+  "de_name": "Prisma Angstrum",
+  "unique_name": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum",
+  "wfcd_name": "Prisma Angstrum"
+ },
+ {
   "de_name": "Kuva Hind",
   "unique_name": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
   "wfcd_name": "Kuva Hind"

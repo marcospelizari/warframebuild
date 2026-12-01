@@ -11,7 +11,7 @@ from app.domain.status import blast_proc, expected_procs, proc_shares
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.combat import Horizon, Key, _key, combat, timeline
+from app.optimize.combat import Horizon, Key, combat, group_key, timeline
 from app.optimize.loadout import BuildError, Loadout, loadout
 
 
@@ -277,5 +277,5 @@ def test_early_stop_gives_the_full_timeline_outcomes(
 
 def _keys(enemies: list[Enemy], lo: Loadout) -> set[Key]:
     """Every timeline group key `combat` can use for `lo`, Bane dropped or not."""
-    keys = {_key(lo, e) for e in enemies}
+    keys = {group_key(lo, e) for e in enemies}
     return keys | {(head, None) for head, _ in keys}

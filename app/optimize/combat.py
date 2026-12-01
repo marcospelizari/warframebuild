@@ -28,7 +28,12 @@ from app.optimize.timeline import Timeline
 @dataclass(frozen=True)
 class EnemyResult:
     enemy: Enemy
-    outcome: Outcome
+    outcome: Outcome  # the target's own fight
+    crowd: float | None = None  # cost with area damage on the enemies around; None: one target
+
+    @property
+    def cost(self) -> float:
+        return self.outcome.cost if self.crowd is None else self.crowd
 
 
 @dataclass(frozen=True)
@@ -46,11 +51,11 @@ class Combat:
 
 def timeline(lo: Shooter, enemy: Enemy, rules: StatusRules) -> list[Event]:
     """Damage events of `lo` against `enemy` (before its faction modifiers and defences)."""
-    head, bane = _key(lo, enemy)
+    head, bane = group_key(lo, enemy)
     return Timeline(lo, resolve(lo, head is not None), head, bane, rules).events()
 
 
-def _key(lo: Shooter, enemy: Enemy) -> tuple[Head | None, Faction | None]:
+def group_key(lo: Shooter, enemy: Enemy) -> tuple[Head | None, Faction | None]:
     head = enemy.head if lo.mark is not None else None
     return (Head(head.multiplier, head.critical) if head else None, enemy.bane)
 
@@ -82,7 +87,7 @@ def combat(
     resolved: dict[bool, Resolved] = {}
     groups: dict[Key, list[int]] = {}
     for i, e in enumerate(enemies):
-        key = _key(lo, e)
+        key = group_key(lo, e)
         on_head = key[0] is not None
         if on_head not in resolved:
             resolved[on_head] = resolve(lo, on_head)
@@ -96,7 +101,7 @@ def combat(
         groups.setdefault(key, []).append(i)
     outcomes: dict[int, Outcome] = {}
     for key, members in groups.items():
-        targets = {i: _target(enemies[i], modifiers[enemies[i].faction]) for i in members}
+        targets = {i: fight_target(enemies[i], modifiers[enemies[i].faction]) for i in members}
 
         def make(until: float, key: Key = key) -> Timeline:
             return Timeline(lo, resolved[key[0] is not None], *key, rules, until=until)
@@ -108,16 +113,18 @@ def combat(
             )
         outcomes |= found
     results = [EnemyResult(e, outcomes[i]) for i, e in enumerate(enemies)]
+    aimed = lo.mark is not None
+    return combined(results, resolved.get(aimed) or resolve(lo, aimed))
+
+
+def combined(results: list[EnemyResult], conditions: Resolved) -> Combat:
+    """Geometric mean cost per faction, then over the factions."""
     by_faction: dict[str, list[float]] = {}
     for r in results:
-        by_faction.setdefault(r.enemy.faction, []).append(r.outcome.cost)
+        by_faction.setdefault(r.enemy.faction, []).append(r.cost)
     scores = {f: geometric_mean(c) for f, c in sorted(by_faction.items())}
-    aimed = lo.mark is not None
     return Combat(
-        results,
-        scores,
-        geometric_mean(list(scores.values())) if scores else 0.0,
-        resolved.get(aimed) or resolve(lo, aimed),
+        results, scores, geometric_mean(list(scores.values())) if scores else 0.0, conditions
     )
 
 
@@ -133,7 +140,7 @@ def _fight(
         short = make(until)
         if len(short.times) < 2:
             break
-        events, last = short.events(), short.times[-1]
+        events, last = short.events(), short.last_shot
         rest = []
         for i in alive:
             o = fight(events, targets[i])
@@ -148,7 +155,7 @@ def _fight(
     return out
 
 
-def _target(e: Enemy, mods: dict[DamageType, float]) -> Target:
+def fight_target(e: Enemy, mods: dict[DamageType, float]) -> Target:
     return Target(
         health=e.health,
         shield=e.shield,

@@ -6,9 +6,11 @@ the buff duration resets" (saved Primary_Merciless:36, Galvanized_Aptitude:45): 
 arriving faster than the duration never lose a stack, slower ones hold a share of one.
 Stacks "removed all at once" when they time out give the same expected value (saved
 Arcane_Enhancement:1392, 1452, 1731; Cascadia_Flare:55; Split_Flights:61-62). Incarnon
-perks: the rule is assumed.
+perks: the rule is assumed. Stacks a reload resets (Blazing Barrel, its icon
+GainMultishotOnFireResetOnReload) build up again over each magazine.
 """
 
+import math
 from dataclasses import dataclass
 
 from app.domain.effects import Effect, Operation, Trigger, When
@@ -78,6 +80,12 @@ def steady_stacks(
         return float(max_stacks)
     held = grants * duration_s
     return float(max_stacks) if held >= 1 else held
+
+
+def magazine_stacks(per_shot: float, shots: int, max_stacks: int) -> float:
+    """Mean stacks over a magazine's shots when every reload resets them: shot k fires with
+    the k stacks the shots before it granted (`per_shot` each), capped at `max_stacks`."""
+    return math.fsum(min(k * per_shot, max_stacks) for k in range(shots)) / shots
 
 
 def reload_uptime(duration_s: float | None, cycle_s: float | None) -> float:

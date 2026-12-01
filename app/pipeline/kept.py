@@ -30,6 +30,16 @@ def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:
     return row.recommended if recommended and row else None
 
 
+def gun_builds(stored: WeaponBuilds) -> list[SearchedBuild]:
+    """Every searched build in `stored`, once each, in file order."""
+    out: list[SearchedBuild] = []
+    for v in stored.variants:
+        for b in (v.recommended, v.max, v.primer, v.single_target, v.frame, *v.factions.values()):
+            if (s := _of(b)) is not None and s not in out:
+                out.append(s)
+    return out
+
+
 def melee_kept(stored: MeleeWeaponBuilds, task: MeleeSearch) -> SearchedBuild | None:
     for b in stored.builds:
         if (b.mode, b.element, b.faction, b.single_target) == (

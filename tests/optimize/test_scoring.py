@@ -1,6 +1,13 @@
-from app.gamedata.models import Arcane, Perk, Weapon
+from collections.abc import Sequence
+from math import comb
+
+import pytest
+
+from app.domain.effects import DamageType
+from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
-from app.optimize.scoring import best_combat, choices, combat_mods
+from app.optimize import scoring
+from app.optimize.scoring import best_combat, best_max, choices, combat_mods
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -29,7 +36,7 @@ def test_choice_slots_hold_the_arcane_and_one_per_evo_tier(gamedata: GameData) -
         assert all(isinstance(p, Perk) and p.effects.support != "unsupported" for p in tier[1:])
     names = {p.name for t in tiers for p in t[1:] if p}
     assert "Fortifying Bloodshed" in names  # partial: its +10 Base Damage counts (G102)
-    assert "Fresh Havoc" not in names  # unsupported (R6)
+    assert "Fresh Havoc" in names  # on-reload stacks (G115)
     assert "Kinetic Battle" not in names  # no damage effects
 
 
@@ -42,3 +49,27 @@ def test_combat_search_runs_within_its_budget(gamedata: GameData) -> None:
     assert result.status == "best_found"
     assert result.evaluations == 30
     assert result.score > 0
+
+
+def test_max_search_climbs_from_each_element_pair(
+    gamedata: GameData, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[Sequence[Sequence[Mod]]] = []
+
+    def spy(*args: object) -> None:
+        starts = args[6]
+        assert isinstance(starts, list)
+        seen.append(starts)
+
+    monkeypatch.setattr(scoring, "_search", spy)
+    best_max(gamedata, _weapon(gamedata, "Soma Prime"))
+    (starts,) = seen
+    pairs = [frozenset(e.damage_type for m in s for e in m.effects.effects) for s in starts]
+    assert pairs and all(len(p) == 2 for p in pairs)
+    assert frozenset().union(*pairs) == {
+        DamageType.HEAT,
+        DamageType.COLD,
+        DamageType.TOXIN,
+        DamageType.ELECTRICITY,
+    }
+    assert len(set(pairs)) == len(pairs) == comb(4, 2)  # every pair once

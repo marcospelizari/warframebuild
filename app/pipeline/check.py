@@ -114,6 +114,19 @@ def blast_gap_lines(dataset: Dataset) -> list[str]:
     ]
 
 
+def split_gap_lines(dataset: Dataset) -> list[str]:
+    """Guns whose first attack has child attacks the normal-form shot keeps inside DE's
+    summary: the summary is not their sum, or a child is not AoE."""
+    names = sorted(dataset.split_left)
+    if not names:
+        return []
+    return [
+        "child attacks scored inside DE's summary (summary damage is not the attacks' sum, "
+        "or a child is not AoE; shot not split into parts):",
+        f"  weapons ({len(names)}): {_names(names)}",
+    ]
+
+
 def aura_lines(dataset: Dataset) -> list[str]:
     """Aura rows left out: DE's aura text changed or the aura is gone (G91)."""
     if not dataset.auras_changed:
@@ -138,6 +151,24 @@ def incarnon_gap_lines(dataset: Dataset) -> list[str]:
     return [
         "Incarnon attack but no saved perks (save the weapon's page; a native Incarnon gun's "
         f'page also gets a reference/wiki_pages.json row with feeds "{NATIVE_FEED}"):',
+        f"  weapons ({len(names)}): {_names(names)}",
+    ]
+
+
+def charge_gap_lines(dataset: Dataset) -> list[str]:
+    """Incarnon guns whose form's first attack has no IncarnonCharges in the saved wiki
+    weapon modules: the form keeps the normal magazine and reload."""
+    attacks = {w.unique_name: {a.name: a for a in w.attacks} for w in dataset.weapons}
+    names = sorted(
+        i.name
+        for i in dataset.incarnon
+        if attacks[i.unique_name][i.attacks[0]].incarnon_charges is None
+    )
+    if not names:
+        return []
+    return [
+        "Incarnon Form with no IncarnonCharges in the saved wiki weapon modules (form uses the "
+        "normal magazine and reload; re-save the modules):",
         f"  weapons ({len(names)}): {_names(names)}",
     ]
 

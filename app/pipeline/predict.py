@@ -13,7 +13,7 @@ from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize import combat
 from app.optimize.candidates import Slotted
-from app.optimize.evaluate import evaluate_loadout
+from app.optimize.evaluate import Evaluation, evaluate_loadout
 from app.optimize.loadout import BuildError, Loadout, check, loadout
 from app.optimize.shot import Form
 from app.pipeline.build import build_enemies
@@ -131,13 +131,24 @@ def _arsenal(lo: Loadout) -> list[str]:
         f"critical damage: {h.critical_multiplier:.1f}x",
         f"status: {h.status_chance:.1%}",
         f"multishot: {h.multishot:.1f}",
-        f"fire rate: {ev.fire_rate:.2f}",
+        *_fire_rate(ev),
         f"magazine: {ev.magazine:g}" if ev.magazine is not None else "magazine: -",
         f"reload: {ev.reload_time:.2f} s",
     ]
     if ev.bonus_element:
         lines.insert(0, f"bonus {ev.bonus_element[0].value}: {ev.bonus_element[1]:.1%}")
     return lines
+
+
+def _fire_rate(ev: Evaluation) -> list[str]:
+    """Charge guns: charge time and the Fire Rate stat, as the arsenal shows them; then the
+    shots/s they give."""
+    if ev.charge_time is None or ev.fire_rate_stat is None:
+        return [f"fire rate: {ev.fire_rate:.2f}"]
+    return [
+        f"charge time: {ev.charge_time:.2f} s",
+        f"fire rate: {ev.fire_rate_stat:.2f} ({ev.fire_rate:.2f} shots/s with the charge)",
+    ]
 
 
 def find_mod(data: GameData, weapon: Slotted, name: str) -> Mod:

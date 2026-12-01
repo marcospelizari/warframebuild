@@ -126,7 +126,7 @@ def _weapon(
             status_chance=d["procChance"],
             fire_rate=fire_rate(d, data),
             multishot=d["multishot"],
-            magazine_size=_magazine(d, data),
+            magazine_size=_magazine(d, data, fire.magazine_size(d["uniqueName"])),
             reload_time=fire.reload_time(d["uniqueName"], d["reloadTime"]),
             mastery_req=d["masteryReq"],
             riven_disposition=d["omegaAttenuation"],
@@ -158,6 +158,7 @@ def _weapon(
             no_reload=fire.no_reload(d["uniqueName"]),
             reload_replaces_shot=fire.reload_replaces_shot(d["uniqueName"]),
             beam_ramp_start=fire.beam_start(d["uniqueName"], d["name"], d["trigger"]),
+            full_charge_volley=fire.full_charge_volley(d["uniqueName"], d["name"], d["trigger"]),
             bonus_element=None,
         )
     except ValidationError as error:
@@ -207,9 +208,11 @@ def slugify(name: str) -> str:
     return _SLUG.sub("-", name.lower()).strip("-")
 
 
-def _magazine(d: dict[str, Any], data: WeaponData | None) -> int | None:
-    """DE magazine size, else the wiki module's (0 there = no magazine -> None). Unknown
-    fails the refresh: treating it as "no magazine" would mean "never reloads"."""
+def _magazine(d: dict[str, Any], data: WeaponData | None, override: int | None) -> int | None:
+    """fire_overrides.json's size, else DE's, else the wiki module's (0 there = no magazine
+    -> None). Unknown fails the refresh: "no magazine" would mean "never reloads"."""
+    if override is not None:
+        return override
     size = d.get("magazineSize")
     if size is not None:
         return int(size)

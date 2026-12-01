@@ -13,6 +13,14 @@
    "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray"
   },
   {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Angstrum.png!00_KvY1RwLZumh9TgK9rD3Kng",
+   "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher"
+  },
+  {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/PrismaAngstrum.png!00_aU1OhbSUy7dGpCLojWRjHw",
+   "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum"
+  },
+  {
    "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/CrpSentAmalgPistol.png!00_yvOfaejZJbkOER0JqEsd2Q",
    "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol"
   },

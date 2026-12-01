@@ -16,8 +16,9 @@ from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import forma
 from app.optimize.candidates import Slotted, arcane_fits, counted, pool
-from app.optimize.combat import Horizon, combat
+from app.optimize.combat import Combat, Horizon, combat
 from app.optimize.conditions import resolve
+from app.optimize.crowd import crowd_combat
 from app.optimize.gate import settle
 from app.optimize.loadout import Loadout, loadout
 from app.optimize.primer import primed
@@ -75,10 +76,19 @@ def enemies_ranked(data: GameData, enemies: Sequence[Enemy]) -> Ranked:
     horizon = Horizon()  # early stop: same outcomes, less timeline made
 
     def ranked(lo: Loadout) -> tuple[float, float]:
-        c = combat(lo, fought, data.factions, data.status_rules, horizon)
+        c = combat_of(data, lo, fought, horizon)
         return 1 / c.score, c.overkill
 
     return ranked
+
+
+def combat_of(
+    data: GameData, lo: Loadout, enemies: list[Enemy], horizon: Horizon | None = None
+) -> Combat:
+    """The combat score's fights: over a crowd, one target on Single-target data (G100)."""
+    if data.single_target:
+        return combat(lo, enemies, data.factions, data.status_rules, horizon)
+    return crowd_combat(lo, enemies, data.factions, data.status_rules, horizon)
 
 
 def primer_objective(data: GameData, enemies: Sequence[Enemy] | None = None) -> Objective:
@@ -129,6 +139,11 @@ def element_starts(mods: Sequence[Mod]) -> list[list[Mod]]:
     ]
 
 
+def pair_starts(mods: Sequence[Mod]) -> list[list[Mod]]:
+    """`element_starts` of exactly two elements: the search starts for one combined element."""
+    return [s for s in element_starts(mods) if len(s) == 2]
+
+
 def best_max(
     data: GameData,
     weapon: Weapon,
@@ -137,11 +152,13 @@ def best_max(
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
 ) -> Result:
-    """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15)."""
+    """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15). Climbs from each pair of
+    element mods too, as `best_combat`."""
     mods = [
         m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if not _bane(m)
     ]  # no faction: no use
-    return _search(data, weapon, mods, untied(max_objective(data)), bonus, budget, (), kept, seeds)
+    objective = untied(max_objective(data))
+    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
 
 
 def best_combat(
@@ -158,8 +175,7 @@ def best_combat(
     both halves are on (G49, G119); single moves add the rest."""
     objective = combat_ranked(data, faction)
     mods = combat_mods(data, weapon, faction)
-    starts = [s for s in element_starts(mods) if len(s) == 2]
-    return _search(data, weapon, mods, objective, bonus, budget, starts, kept, seeds)
+    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
 
 
 def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mod]:

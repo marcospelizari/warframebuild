@@ -4,19 +4,29 @@ from collections.abc import Sequence
 
 from app.api.schemas.build import Assumption, Combat, Source
 from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
-from app.domain.effects import Support
+from app.domain.effects import DamageType, Support
+from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
 from app.optimize.conditions import Resolved
 from app.optimize.evaluate import Evaluation
+from app.optimize.primer import DENSITY, MAX_PRIMED
 
 WIKI = "https://wiki.warframe.com/w/"
 
 MAIN_ATTACK = {
     "normal": "Charge and burst from the first listed attack",
-    "incarnon": "Incarnon Form; magazine and reload of the normal form",
+    "incarnon": "Incarnon Form; magazine and reload of the normal form (no charge count known)",
 }
+# Saved Incarnon:184 own ammunition, magazine refilled at the end, :1113 not magazine mods;
+# Laetum:42 reverts when spent; Multishot:6 no extra ammo per projectile.
+CHARGES = (
+    "Incarnon Form; its own charges are the magazine ({:g}, magazine mods do not change them), "
+    "one per ammo cost of a shot, multishot free; no reload; each fight starts with full "
+    "charges; once they are spent the gun reverts at once to its normal form, with a full "
+    "magazine, the perks of that form and the procs already on the target"
+)
 
 
 def assumptions(
@@ -25,8 +35,10 @@ def assumptions(
     fights: Combat,
     conditions: Resolved,
     enemies: Sequence[Enemy],
+    crowd: StatusRules | None = None,
 ) -> list[Assumption]:
-    """`enemies`: the representative enemies, whose `bane` says which faction mods hit them."""
+    """`enemies`: the representative enemies, whose `bane` says which faction mods hit them;
+    `crowd`: the status rules when the combat score counts area damage around each target."""
     hit = ", ".join(sorted({x.faction for x in enemies if x.bane is not None}))
     unhit = ", ".join(sorted({x.faction for x in enemies if x.bane is None}))
     out = [
@@ -46,7 +58,11 @@ def assumptions(
             ),
             source=Source(kind="wiki", url=WIKI + "Galvanized_Aptitude"),
         ),
-        Assumption(id="main_attack", text=MAIN_ATTACK[e.form]),
+        Assumption(
+            id="main_attack",
+            text=CHARGES.format(e.magazine) if e.charges else MAIN_ATTACK[e.form],
+            source=source("Incarnon") if e.charges else None,
+        ),
         Assumption(id="direct_only", text="DPS figures: direct hits on the body; no DoT or Blast"),
         Assumption(
             id="combat",
@@ -115,7 +131,24 @@ def assumptions(
         out.append(Assumption(id="inactive_conditions", text=text + ", ".join(c.inactive)))
     out += not_counted(e.not_modelled)
     if e.aoe_parts:
-        out.append(Assumption(id="aoe_full", text="AoE parts at full damage, no falloff"))
+        out.append(
+            Assumption(id="aoe_full", text="AoE parts at full damage on the target, no falloff")
+        )
+    if crowd:
+        out.append(
+            Assumption(
+                id="crowd",
+                text=(
+                    f"Combat over a crowd: 1 enemy per {1 / DENSITY:g} m² around each target, at "
+                    f"most {MAX_PRIMED:g} per area, take AoE parts (linear falloff), Gas and "
+                    f"Electricity ticks ({crowd.area_ticks[DamageType.GAS]:g} m) and Blast "
+                    f"detonations ({crowd.blast.radius_m:g} m); the cost is the time per kill "
+                    "over target and crowd"
+                ),
+                value=DENSITY,
+                source=Source(kind="wiki", url=WIKI + "Gas_Damage"),
+            )
+        )
     if e.note:
         out.append(Assumption(id="incarnon_note", text=e.note))
     if e.inactive_perks:

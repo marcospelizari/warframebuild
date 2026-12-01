@@ -32,6 +32,7 @@ from app.pipeline import (
     workers,
 )
 from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
+from app.pipeline.kept import gun_kept as kept_build
 from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths as RefreshPaths
@@ -469,3 +470,55 @@ def test_improve_also_takes_gated_weapons(tmp_path: Path) -> None:
     before, after = _scores(first), _scores(second)
     assert all(after[k] >= before[k] * (1 - 1e-9) for k in before)
     assert any(after[k] > before[k] for k in before)
+
+
+def test_reseed_searches_every_gun_again_and_never_lowers_a_build(tmp_path: Path) -> None:
+    """buildAll_09: nothing changed; `reseed` searches every gun again with no gate, each
+    search seeded with the gun's stored builds, into a new release; melee is copied."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app")
+    build_all.run(paths, workers=2, budget=1, answer=ANSWER)
+    first = current(paths.releases)
+    assert first is not None
+    lines: list[str] = []
+    summary = build_all.run(
+        paths, workers=2, budget=1, progress=lines.append, answer=ANSWER, reseed=True
+    )
+    second = current(paths.releases)
+    assert second is not None and second != first
+    assert "reseed (guns searched again from their builds): 1" in lines[0]
+    assert "1 reseeded, 0 copied), 1 melee (0 searched, 0 gated, 1 copied)" in summary[0]
+    assert "reseed: " in lines[1] and "; gate:" not in summary[0]
+    before, after = _scores(first), _scores(second)
+    assert before.keys() == after.keys()
+    assert all(after[k] >= before[k] * (1 - 1e-9) for k in before)
+
+
+def test_a_reseeded_search_starts_from_its_own_build_then_the_gun_s_others(
+    tmp_path: Path,
+) -> None:
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ())
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app")
+    build_all.run(paths, workers=2, budget=300, answer=ANSWER)
+    first = current(paths.releases)
+    assert first is not None
+    builds = stored.read(first, "lex-prime")
+    seen = search_pool._Seen({}, {"lex-prime": builds}, {}, {}, set(), 0, {"lex-prime"})
+    task = Search("combat", None, "Grineer")
+    budget, kept, seeds = seen.job("lex-prime", task, 20)
+    own = kept_build(builds, task)
+    assert (budget, kept) == (20, None)
+    assert own is not None and seeds[0] == own
+    assert len(seeds) > 1 and own not in seeds[1:] and len(set(map(repr, seeds))) == len(seeds)
+
+
+def test_reseed_takes_copied_gated_and_searched_guns_with_stored_builds(tmp_path: Path) -> None:
+    (tmp_path / "builds").mkdir()
+    for s in ("kept", "gated", "changed"):
+        (tmp_path / "builds" / f"{s}.json").write_text("{}")
+    guns = triage.Triage({"kept"}, {"gated"}, {"changed": "game data changed", "new": "new"})
+    stored.to_reseed(tmp_path, guns)
+    assert guns.reseeded == {"kept", "gated", "changed"}
+    assert (guns.copied, guns.gated, guns.searched) == (set(), set(), {"new": "new"})

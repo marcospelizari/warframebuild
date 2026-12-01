@@ -11,8 +11,10 @@ changed only through calculator code goes through the result gate (G108, `triage
 beats them. Every other search climbs first from the weapon's builds in the current release
 (G119), so a data change never loses a better stored build. `improve`: an unchanged or gated
 weapon with builds that ended at the budget is searched on instead, each such build from
-itself with that budget (never ending below it), its other builds gated (G120). A stopped
-run's finished weapons are reused by the next run of the same release (G121, `resume`).
+itself with that budget (never ending below it), its other builds gated (G120). `reseed`:
+every gun with stored builds is searched again with no gate, each search seeded with the
+gun's stored builds (wiki buildAll_09). A stopped run's finished weapons are reused by
+the next run of the same release (G121, `resume`).
 """
 
 import dataclasses
@@ -57,10 +59,12 @@ def run(
     *,
     answer: Answer,
     improve: int | None = None,
+    reseed: bool = False,
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
     `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
-    the budget for searching on capped builds of unchanged weapons (G120)."""
+    the budget for searching on capped builds of unchanged weapons (G120). `reseed`: search
+    every gun with stored builds again from all of them."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
         data = load(paths.gamedata)
@@ -82,7 +86,11 @@ def run(
         if improve and previous is not None:
             stored.to_improve(previous, guns, melee)
             key = dataclasses.replace(key, improved=f"{improve}:{previous.name}")
-        gated = stored.builds(previous, guns.gated | guns.improved, melee.gated | melee.improved)
+        if reseed and previous is not None:
+            stored.to_reseed(previous, guns)
+            key = dataclasses.replace(key, reseeded=previous.name)
+        held = guns.gated | guns.improved | guns.reseeded
+        gated = stored.builds(previous, held, melee.gated | melee.improved)
         seeds = stored.seeds(previous, guns, melee)
         todo = slowest_first(data, sorted({*guns.searched, *melee.searched, *gated}))
         done = {s: b for s, b in resume.take(paths.releases, key.id, previous).items() if s in todo}
@@ -101,7 +109,7 @@ def run(
         )
         tally: dict[str, search_pool.Tally] = {}
         outcomes: Counter[str] = Counter()
-        report = _Report(len(todo), started, progress, gated, tally, outcomes)
+        report = _Report(len(todo), started, progress, gated, tally, outcomes, guns.reseeded)
         kept = itertools.chain(stored.kept(previous, guns.copied, copied), done.values())
         folder = _publish(
             paths,
@@ -116,13 +124,16 @@ def run(
             answer,
             seeds,
             (guns.improved | melee.improved, improve or 0),
+            guns.reseeded,
         )
         resume.clear(paths.releases)
     minutes = (time.monotonic() - started) / 60
     gate = ", ".join(f"{n} {o}" for o, n in sorted(outcomes.items()))
     return [
         f"release {key.id}: {len(keys)} guns ({len(guns.searched)} searched, "
-        f"{len(guns.gated)} gated, {_improved(guns, improve)}{len(guns.copied)} copied), "
+        f"{len(guns.gated)} gated, {_improved(guns, improve)}"
+        + (f"{len(guns.reseeded)} reseeded, " if reseed else "")
+        + f"{len(guns.copied)} copied), "
         f"{len(mkeys)} melee ({len(melee.searched)} searched, {len(melee.gated)} gated, "
         f"{_improved(melee, improve)}{len(melee.copied)} copied), budget {budget}"
         + (f", improve budget {improve}" if improve else "")
@@ -184,6 +195,7 @@ def _publish(
     answer: Answer,
     seeds: dict[str, list[Stored]],
     improve: tuple[set[str], int],
+    reseed: set[str],
 ) -> Path:
     guns, melee = keys
 
@@ -215,6 +227,7 @@ def _publish(
         tally=report.tally,
         seeds=seeds,
         improve=improve,
+        reseed=reseed,
     )
 
 
@@ -228,13 +241,17 @@ class _Report:
     gated: dict[str, Stored]
     tally: dict[str, search_pool.Tally]
     outcomes: Counter[str]
+    reseeded: set[str] = field(default_factory=set)  # searched, not gated
     done: list[int] = field(default_factory=lambda: [0])
 
     def __call__(self, b: Stored) -> Stored:
         self.done[0] += 1
         minutes = (time.monotonic() - self.started) / 60
         line = f"{self.done[0]}/{self.total} {b.slug}"
-        if b.slug in self.gated:
+        if b.slug in self.reseeded:
+            t = self.tally.get(b.slug, search_pool.Tally())
+            line += f" reseed: {t.searched} searched, {t.evaluations} evaluations"
+        elif b.slug in self.gated:
             t = self.tally.get(b.slug, search_pool.Tally())
             outcome = _outcome(self.gated[b.slug], b, t)
             self.outcomes[outcome] += 1

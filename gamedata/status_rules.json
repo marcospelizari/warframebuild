@@ -1,21 +1,26 @@
 {
  "types": {
   "blast": {
+   "area_radius_m": null,
    "blast": {
     "cap": 10,
     "proc": 0.3,
-    "radial": 10.0
+    "radial": 10.0,
+    "radius_m": 5.0
    },
    "dot": null,
    "duration_s": 1.5,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "cold": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": {
     "cap": 9,
     "first": 0.1,
@@ -23,10 +28,12 @@
    }
   },
   "corrosive": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 8.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": {
     "cap": 10,
     "first": 0.26,
@@ -34,6 +41,7 @@
    }
   },
   "electricity": {
+   "area_radius_m": 3.0,
    "blast": null,
    "dot": {
     "coefficient": 0.5,
@@ -41,9 +49,11 @@
    },
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "gas": {
+   "area_radius_m": 3.0,
    "blast": null,
    "dot": {
     "coefficient": 0.5,
@@ -51,9 +61,11 @@
    },
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": 10,
    "stacking": null
   },
   "heat": {
+   "area_radius_m": null,
    "blast": null,
    "dot": {
     "coefficient": 0.5,
@@ -70,20 +82,25 @@
      0.5
     ]
    },
+   "instances_max": null,
    "stacking": null
   },
   "impact": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "magnetic": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": {
     "cap": 10,
     "first": 1.0,
@@ -91,10 +108,12 @@
    }
   },
   "puncture": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 10.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": {
     "cap": 5,
     "first": 0.05,
@@ -102,13 +121,16 @@
    }
   },
   "radiation": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 12.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "slash": {
+   "area_radius_m": null,
    "blast": null,
    "dot": {
     "coefficient": 0.35,
@@ -116,16 +138,20 @@
    },
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "tau": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 8.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "toxin": {
+   "area_radius_m": null,
    "blast": null,
    "dot": {
     "coefficient": 0.5,
@@ -133,13 +159,16 @@
    },
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   },
   "viral": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 6.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": {
     "cap": 10,
     "first": 1.0,
@@ -147,10 +176,12 @@
    }
   },
   "void": {
+   "area_radius_m": null,
    "blast": null,
    "dot": null,
    "duration_s": 3.0,
    "heat_strip": null,
+   "instances_max": null,
    "stacking": null
   }
  }

@@ -62,3 +62,19 @@ def test_every_type_and_each_mechanic_where_the_model_uses_it(rules: StatusRules
     types[D.SLASH] = types[D.SLASH].model_copy(update={"stacking": rules.stacking(D.VIRAL)})
     with pytest.raises(ValidationError, match="stacking only"):
         StatusRules.model_validate({"types": {t: r.model_dump() for t, r in types.items()}})
+
+
+def test_area_rules(rules: StatusRules) -> None:
+    """Gas cloud and Tesla Chain 3 m (Gas_Damage:15, :20; Electricity_Damage:18), at most 10 Gas
+    instances (Gas_Damage:44), Blast detonation 5 m (Blast_Damage:23, :63)."""
+    assert rules.area_ticks == {D.GAS: 3.0, D.ELECTRICITY: 3.0}
+    assert rules.instances_max == {D.GAS: 10}
+    assert rules.blast.radius_m == 5.0
+
+
+def test_area_rules_need_an_unpooled_dot(rules: StatusRules) -> None:
+    for t in (D.HEAT, D.IMPACT):
+        types = dict(rules.types)
+        types[t] = types[t].model_copy(update={"area_radius_m": 3.0})
+        with pytest.raises(ValidationError, match="unpooled dot"):
+            StatusRules.model_validate({"types": {k: r.model_dump() for k, r in types.items()}})

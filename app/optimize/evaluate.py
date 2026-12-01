@@ -7,24 +7,26 @@ zoom bonus, and headshot-triggered effects at 0 and at max stacks (PLAN G70).
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.domain.effects import DamageType, Support
-from app.domain.fire_rate import shooting_share
+from app.domain.fire_rate import charge_time, shooting_share
 from app.domain.headshot import Head
-from app.domain.hit import ModdedHit
+from app.domain.hit import ModdedHit, modded_hit
 from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
 from app.optimize.head import AOE, HEAD_TRIGGERS, head_burst
-from app.optimize.loadout import ZOOM, Loadout, loadout
+from app.optimize.loadout import ZOOM, Loadout, loadout, summary_stats
 from app.optimize.shot import Form
 
 
 @dataclass(frozen=True)
 class Evaluation:
-    hit: ModdedHit  # first part of the shot
+    hit: ModdedHit  # first part of the shot; DE's summary for a split normal-form shot
     form: Form
     perks: list[str]
     fire_rate: float  # effective, shots/s
+    fire_rate_stat: float | None  # modded Fire Rate stat; None = no delay between shots
+    charge_time: float | None  # modded, of the whole shot (a volley: all its rockets)
     magazine: float | None
     reload_time: float
     direct_burst_dps: float
@@ -40,6 +42,7 @@ class Evaluation:
     # Burst DPS on `head` with headshot-triggered effects at 0 and at max stacks.
     head_burst_dps: tuple[float, float] | None = None
     head_triggered: tuple[str, ...] = ()  # entries whose headshot-triggered effects count
+    charges: bool = False  # `magazine` is the Incarnon Form's own charges, no reload
 
 
 def evaluate(
@@ -73,11 +76,19 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
     if lo.mark and weapon.zoom and weapon.zoom.support != Support.FULL:
         named.append((ZOOM, weapon.zoom))  # the zoom belongs to every form aimed at heads
     parts, mark, picked = lo.parts, lo.mark, lo.picked
+    hit = body.hits[0]
+    if lo.form == "normal" and weapon.shot_parts:  # the arsenal shows DE's summary
+        hit = modded_hit(summary_stats(weapon), lo.body_bonuses(), lo.bonus_element)
+        hit = replace(hit, multishot=hit.multishot * body.rockets)  # the volley's rockets
     return Evaluation(
-        hit=body.hits[0],
+        hit=hit,
         form=lo.form,
         perks=[p.name for p in picked],
         fire_rate=body.rate,
+        fire_rate_stat=None
+        if body.firing.fire_rate is None
+        else body.firing.fire_rate * body.rate_factor,
+        charge_time=charge_time(body.firing, body.rate_factor),
         magazine=body.magazine,
         reload_time=body.firing.reload_time,
         direct_burst_dps=burst,
@@ -94,4 +105,5 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         headshot=mark,
         head_burst_dps=head_dps,
         head_triggered=triggered,
+        charges=body.charges,
     )

@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -228,3 +229,24 @@ def test_status_rule_rows_are_listed_with_their_wiki_pages(paths: Paths) -> None
     assert feeding == cited
     text = "\n".join(check.wiki_lines(paths.raw, paths.reference))
     assert "status_rules.json" in text
+
+
+def test_incarnon_forms_without_charges_are_listed(paths: Paths) -> None:
+    """The fixture modules list neither Incarnon gun: both keep the normal magazine."""
+    data = build(paths.raw, paths.reference)
+    assert check.charge_gap_lines(data)[1] == "  weapons (2): Laetum, Lex Prime"
+    first = {i.unique_name: i.attacks[0] for i in data.incarnon}
+    charged = [
+        w.model_copy(
+            update={
+                "attacks": [
+                    a.model_copy(update={"incarnon_charges": 216})
+                    if w.name == "Laetum" and a.name == first[w.unique_name]
+                    else a
+                    for a in w.attacks
+                ]
+            }
+        )
+        for w in data.weapons
+    ]
+    assert check.charge_gap_lines(replace(data, weapons=charged))[1] == "  weapons (1): Lex Prime"

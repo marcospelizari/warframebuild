@@ -7,7 +7,13 @@ from app.domain.crit import non_crit_chance
 from app.domain.effects import DamageType, Effect, Trigger
 from app.domain.headshot import Head
 from app.domain.hit import ModdedHit
-from app.domain.status import boosted, chance_of_at_least_one, combined_chance, proc_shares
+from app.domain.status import (
+    boosted,
+    chance_of_at_least_one,
+    combined_chance,
+    no_proc_chance,
+    proc_shares,
+)
 from app.gamedata.models import Attack, Headshot
 from app.optimize.head import head_args
 from app.optimize.shot import Shot, own_procs
@@ -75,3 +81,25 @@ def part_procs(
         on_crit[dt] = first * hit.multishot
         normal[dt] = normal.get(dt, 0.0) + (both - first) * hit.multishot
     return Procs(normal, on_crit, hit.crit_only_ratio(head, flat=flat))
+
+
+def per_shot(owns: Sequence[Procs]) -> dict[DamageType, float]:
+    """Expected procs of each type per shot, over its parts."""
+    out: dict[DamageType, float] = {}
+    for own in owns:
+        for dt, p in own.total.items():
+            out[dt] = out.get(dt, 0.0) + p
+    return out
+
+
+def missed_per_shot(hits: Sequence[ModdedHit], owns: Sequence[Procs]) -> dict[DamageType, float]:
+    """Chance a shot applies no proc of each type: every projectile of every part misses."""
+    out: dict[DamageType, float] = {}
+    for hit, own in zip(hits, owns, strict=True):
+        shares = proc_shares(hit.damage)
+        for dt, p in own.total.items():
+            miss = no_proc_chance(
+                p, hit.multishot, status_chance=hit.status_chance, share=shares.get(dt, 0.0)
+            )
+            out[dt] = out.get(dt, 1.0) * miss
+    return out

@@ -3,8 +3,8 @@
 **Pick a gun. Get the build that kills fastest, and see why.**
 
 warframeBuild is a free, non-commercial fan site for Warframe players. It works out the
-best mods for every primary and secondary weapon in the game, so you can spend your time
-playing instead of doing spreadsheet math.
+best mods for every primary, secondary and melee weapon in the game, so you can spend your
+time playing instead of doing spreadsheet math.
 
 ## Why it exists
 
@@ -18,6 +18,18 @@ Build guides usually give you one build and ask you to trust it. Damage calculat
 the numbers, but you have to know which build to try. warframeBuild does the searching for
 you. It tries the mod combinations, scores each one in simulated Steel Path fights, keeps
 the fastest, and shows you how it got there.
+
+## What we aim for
+
+- **The right build, not a popular one.** Every build is found by search and scored with the
+  game's own damage rules, so it stands on the numbers, not on who recommended it.
+- **Builds you can trust in a real mission.** The rules are checked against the game: the
+  arsenal screen and recorded Simulacrum fights. Where the site and the game disagree, the
+  model is fixed, not the single build.
+- **Always up to date.** After each game update every weapon is worked out again, starting
+  from the builds it had, so a build never gets worse because of an update.
+- **No black box.** Every build shows what each mod is worth, how long each enemy takes to
+  die, and every assumption behind the numbers.
 
 ## What you get for each gun
 
@@ -37,6 +49,12 @@ the fastest, and shows you how it got there.
   with a link.
 - **A primer build**, for guns that are good at spreading status effects: fire it for a
   moment, then switch to your main weapon, which hits the primed enemies harder.
+- **A build with a frame condition**, for Incarnon guns whose evolutions pay only while your
+  Warframe meets a condition (Overshields, high Energy): shown beside the normal build, which
+  is the one the tier list uses.
+
+Melee weapons get the same Recommended, Single-target and faction builds, with their stance
+modes and Incarnon evolutions.
 
 The **Tier List** ranks every gun by how fast its Recommended or Single-target build kills. The **Updates**
 page shows what changed after each game update.
@@ -48,6 +66,11 @@ faction, with real armor, shields and faction weaknesses. The score is the avera
 takes to kill them, counting status damage over time and reloads. A faction build is scored
 on that faction's enemies; the Recommended build is scored on all of them, with each
 faction counting equally.
+
+Steel Path enemies come in groups, so a Recommended or faction build also counts the damage
+that reaches the enemies around its target: Gas clouds, Electricity chains, Blast
+detonations and explosions, at an assumed Steel Path crowd density. A Single-target build is
+scored on one enemy only.
 
 The damage rules follow the [WARFRAME Wiki](https://wiki.warframe.com) and are checked
 against numbers read in the game's arsenal and Simulacrum.
@@ -65,8 +88,8 @@ against numbers read in the game's arsenal and Simulacrum.
 
 ## Scope
 
-Primary and secondary weapons only, for now. Warframe abilities, companions and rivens are
-not part of the builds yet. Melee and Warframes may come later.
+Primary, secondary and melee weapons. Warframe abilities, companions and rivens are not
+part of the builds yet. Warframes may come later.
 
 ## Status
 

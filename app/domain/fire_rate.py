@@ -27,6 +27,9 @@ class Firing:
     reload_time: float  # modded
     no_reload: bool  # Epitaph
     reload_replaces_shot: bool  # Vectis
+    # Incarnon Form: `magazine` is its own charges, no reload; its shots end when they are
+    # spent and the gun reverts to its normal form (saved Incarnon:184, Laetum:42).
+    ends_when_empty: bool = False
 
 
 def charge_time(f: Firing, rate_factor: float) -> float | None:
@@ -37,6 +40,15 @@ def charge_time(f: Firing, rate_factor: float) -> float | None:
     if rate_factor <= 0:
         return CHARGE_CAP * f.charge_time
     return min(f.charge_time / rate_factor, CHARGE_CAP * f.charge_time)
+
+
+def full_charge_volley(charge_time: float, magazine: float) -> tuple[int, float]:
+    """(rockets, base charge time) of a full charge that fires the whole magazine: one rocket
+    per base charge, as many as the magazine holds, magazine mods included (saved
+    Prisma_Angstrum:16, :51-52; Fire_Rate:111 "0.20/0.60 sec single/3 rocket(s), scales with
+    magazine size"). Fire-rate mods then divide the whole charge (Fire_Rate:24)."""
+    rockets = max(1, math.floor(magazine + 1e-9))
+    return rockets, charge_time * rockets
 
 
 def effective_fire_rate(f: Firing, rate_factor: float) -> float:
@@ -66,10 +78,18 @@ def shots_per_magazine(f: Firing) -> int | None:
     return max(1, math.floor(f.magazine / f.ammo_cost + 1e-9))
 
 
+def charge_shots(f: Firing) -> int | None:
+    """Shots the Incarnon charges hold: a charge per ammo cost of a shot, multishot free
+    (saved Multishot:6); None = no charges or shots cost none."""
+    if f.magazine is None or f.ammo_cost <= 0:
+        return None
+    return max(1, math.floor(f.magazine / f.ammo_cost + 1e-9))
+
+
 def reload_cycle(f: Firing, effective_rate: float) -> float | None:
     """Seconds from one reload to the next; None = never reloads."""
     shots = shots_per_magazine(f)
-    if shots is None or effective_rate <= 0:
+    if shots is None or effective_rate <= 0 or f.ends_when_empty:
         return None
     if f.bow and f.charge_time:
         return 1 / effective_rate  # the bow formula already holds the reload
@@ -81,6 +101,8 @@ def shooting_share(f: Firing, effective_rate: float) -> float:
     """Share of time spent shooting: sustained DPS = burst DPS x this."""
     if f.no_reload or f.magazine is None or f.ammo_cost <= 0 or (f.bow and f.charge_time):
         return 1.0  # no reload, or the bow formula already holds it
+    if f.ends_when_empty:
+        return 1.0  # no reload while the charges last
     shots = f.magazine / f.ammo_cost
     if shots <= 0:
         return 0.0
@@ -93,13 +115,14 @@ def shooting_share(f: Firing, effective_rate: float) -> float:
 def shot_times(f: Firing, rate_factor: float, until: float) -> list[float]:
     """When each shot lands (PLAN G72): at the end of its own cycle, the first at one
     interval, or at the charge time for charge weapons and bows; an empty magazine adds the
-    reload (Vectis: in place of one interval)."""
+    reload (Vectis: in place of one interval); spent Incarnon charges end the shots."""
     effective_rate = effective_fire_rate(f, rate_factor)
     if effective_rate <= 0:
         return []
     interval = 1 / effective_rate
     first = charge_time(f, rate_factor) or interval
     per_mag = 0 if f.bow and f.charge_time else shots_per_magazine(f) or 0
+    last = charge_shots(f) if f.ends_when_empty else None
     out: list[float] = []
     base, k = first - interval, 0  # one interval before this magazine's first shot
     while True:
@@ -107,7 +130,7 @@ def shot_times(f: Firing, rate_factor: float, until: float) -> list[float]:
             base = out[-1] + f.reload_time - (interval if f.reload_replaces_shot else 0.0)
             k = 0
         t = base + (k + 1) / effective_rate  # no drift: 70 shots at 7/s end at 10.0 exactly
-        if t > until:
+        if t > until or len(out) == last:
             return out
         out.append(t)
         k += 1

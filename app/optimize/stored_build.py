@@ -11,9 +11,14 @@ from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize import auras, shards
-from app.optimize.combat import combat
 from app.optimize.forma import forma_layout, stored_forma
-from app.optimize.scoring import Objective, build_loadout, enemies_objective, max_objective
+from app.optimize.scoring import (
+    Objective,
+    build_loadout,
+    combat_of,
+    enemies_objective,
+    max_objective,
+)
 from app.optimize.search import Option, Result, rounded
 
 Status = Literal["optimal", "best_found", "what_if"]
@@ -39,8 +44,8 @@ def stored_build(
     scored = list(data.enemies if enemies is None else enemies)
     against = against or partial(max_objective, data)
     if enemies is not None:
-        fought = combat(lo, scored, data.factions, data.status_rules).enemies
-        costs = {x.enemy.unique_name: rounded(x.outcome.cost) for x in fought}
+        fought = combat_of(data, lo, scored).enemies
+        costs = {x.enemy.unique_name: rounded(x.cost) for x in fought}
         against = partial(enemies_objective, data)
     objective = against(scored)
     arcane = r.picks[0] if r.picks else None

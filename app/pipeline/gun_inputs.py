@@ -25,9 +25,9 @@ SHARED = ("enemies", "factions", "reference_head", "status_rules")
 PER_GUN = frozenset({"weapons", "mods", "arcanes", "incarnon", "archon_shards", "auras"})
 WITH_RIVENS = "rivens"  # hashed only when build-all runs the riven advice (G95)
 HASHED = PER_GUN | set(SHARED) | {WITH_RIVENS}
-# provenance, name joins; melee weapons and rules: melee's own key; `frame`: a view switch,
-# off on loaded data (the frame perk effects are hashed with `incarnon`)
-NOT_READ = frozenset({"meta", "joins", "melee", "melee_rules", "frame"})
+# provenance, name joins; melee weapons and rules: melee's own key; `frame`, `single_target`:
+# view switches, off on loaded data (the frame perk effects are hashed with `incarnon`)
+NOT_READ = frozenset({"meta", "joins", "melee", "melee_rules", "frame", "single_target"})
 # Pictures are not search inputs: a new picture must not rebuild a gun.
 _SKIP = {"texture_location"}
 

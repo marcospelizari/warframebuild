@@ -2,9 +2,11 @@
 Incarnon Form shot parts from reference/main_attack.json (`hits`: a part landing more than
 once per shot is listed that many times)."""
 
+import re
 from collections import defaultdict
 from typing import Any
 
+from app.domain.effects import Parsed, Trigger
 from app.gamedata.models import Incarnon, Perk, Weapon
 from app.parse.incarnon import parse_perk
 from app.pipeline.build.effects import Overrides
@@ -14,6 +16,20 @@ from app.pipeline.errors import DataGap, RefreshError
 from app.pipeline.sources.wiki_incarnon import FORM_TIER, RawPerk
 
 FILE = "main_attack.json"
+# In a perk's icon name: its stacks are lost on reload (Stug GainMultishotOnFireResetOnReload,
+# Strun MultishotIncreasesOnEachShotResetsOnReload; saved Incarnon_Evolutions:3429, :3525).
+RESETS_ON_RELOAD = re.compile(r"Resets?OnReload")
+
+
+def reset_on_reload(parsed: Parsed) -> Parsed:
+    """The perk's stacking effects marked as lost on every reload."""
+    effects = [
+        e.model_copy(update={"when": e.when.model_copy(update={"resets_on_reload": True})})
+        if e.when.trigger not in (Trigger.ALWAYS, Trigger.ON_RELOAD)
+        else e
+        for e in parsed.effects
+    ]
+    return Parsed(effects=effects, unparsed=parsed.unparsed)
 
 
 def build(
@@ -27,6 +43,8 @@ def build(
         if gun is None or r.tier == FORM_TIER:
             continue
         parsed, form = parse_perk(r.lines, r.notes)
+        if RESETS_ON_RELOAD.search(r.icon):
+            parsed = reset_on_reload(parsed)
         text = r.lines + r.notes
         effects = overrides.apply(f"{gun.unique_name}#{r.name}", parsed, text)
         perks[gun.unique_name].append(

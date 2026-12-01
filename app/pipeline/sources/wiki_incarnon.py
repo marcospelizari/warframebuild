@@ -25,6 +25,7 @@ _BLOCK = re.compile(
 _NATIVE_TABLE = re.compile(r"===\s*Evolutions\s*===.*?\n(\{\|.*?\n\|\})", re.S)
 _VARIANT = re.compile(r"^!.*\{\{Weapon\|([^|}]+)")
 _TIER = re.compile(r"^!.*EVO\s*(\d)")
+_ICON = re.compile(r"\[\[File:([^|\].(]+)")
 _CELL = re.compile(r"^\|(?![-}+])\s*(?:(?P<attrs>[^|\[{]*=[^|\[{]*)\|)?(?P<body>.*)$")
 _COLSPAN = re.compile(r'colspan="?(\d+)')
 _VALUE = re.compile(r"\b([XYZ]) = ([^<\n]+)", re.I)
@@ -41,6 +42,7 @@ class RawPerk:
     name: str
     lines: list[str]
     notes: list[str]
+    icon: str = ""  # the name cell's icon file ("GainMultishotOnFireResetOnReload")
 
 
 def native_stems(pages: list[Page]) -> list[str]:
@@ -98,6 +100,8 @@ def _table(block: str, body: str, single: str | None) -> list[RawPerk]:
         if tier < FORM_TIER or len(cells) < 2:
             continue
         name, desc = clean(cells[0][1]), cells[1][1]
+        file = _ICON.search(cells[0][1])
+        icon = file.group(1) if file else ""
         values: list[dict[str, str]] = []
         rest = cells[2:]
         if not single:
@@ -113,7 +117,7 @@ def _table(block: str, body: str, single: str | None) -> list[RawPerk]:
         for i, weapon in enumerate(variants):
             filled = _fill(desc, values[i] if values else {})
             lines = _stat_bullets(filled) if tier == FORM_TIER else _bullets(filled)
-            out.append(RawPerk(str(weapon), tier, name, lines, notes))
+            out.append(RawPerk(str(weapon), tier, name, lines, notes, icon))
     return out
 
 

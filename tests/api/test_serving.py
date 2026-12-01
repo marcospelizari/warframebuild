@@ -109,3 +109,22 @@ def test_the_running_app_picks_up_a_new_release(
         ):
             assert time.monotonic() < deadline, "new release never served"
             time.sleep(0.05)
+
+
+@pytest.mark.parametrize(
+    ("header", "gzip_ok"),
+    [
+        ("gzip", True),
+        ("gzip, deflate, br", True),
+        ("br;q=1.0, gzip;q=0.8", True),
+        ("gzip;q=0", False),
+        ("gzip; q=0.0, *", False),
+        ("*", True),
+        ("*;q=0", False),
+        ("identity", False),
+        ("", False),
+        ("gzip;q=bad", False),
+    ],
+)
+def test_gzip_only_when_the_client_accepts_it(header: str, gzip_ok: bool) -> None:
+    assert serving.accepts_gzip(header) is gzip_ok

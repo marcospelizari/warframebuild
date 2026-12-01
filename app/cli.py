@@ -89,11 +89,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also search riven advice beside each Recommended build (slower; off by default)",
     )
-    every.add_argument(
+    once = every.add_mutually_exclusive_group()
+    once.add_argument(
         "--improve",
         type=_positive,
         metavar="BUDGET",
         help="search on from builds that ended at the budget, with this budget (G120)",
+    )
+    once.add_argument(
+        "--reseed", action="store_true", help="search every gun again from its builds, no gate"
     )
     smp = sub.add_parser(
         "sample",
@@ -187,6 +191,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.rivens,
                 answer=Answers(IMG),
                 improve=args.improve,
+                reseed=args.reseed,
             ),
             "build-all failed, current release unchanged",
         )

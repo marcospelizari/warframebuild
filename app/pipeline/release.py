@@ -48,6 +48,7 @@ class Key:
     melee_answers: str = ""
     search: str = ""  # search package version (G108); not part of the id
     improved: str = ""  # build-all --improve (G120): "<budget>:<release improved on>"
+    reseeded: str = ""  # build-all --reseed: the release whose builds seeded it
 
     @property
     def id(self) -> str:
@@ -57,6 +58,7 @@ class Key:
         if self.answers or self.melee_answers:
             text += f"\0answers:{self.answers}:{self.melee_answers}"
         text += f"\0improved:{self.improved}" if self.improved else ""
+        text += f"\0reseeded:{self.reseeded}" if self.reseeded else ""
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 

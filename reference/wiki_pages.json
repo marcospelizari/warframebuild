@@ -250,7 +250,8 @@
       "title": "Electricity_Damage",
       "impact": "high",
       "feeds": [
-        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)",
+        "status area radius and instance cap (status_rules.json)"
       ]
     },
     "Enemy_Body_Parts": {
@@ -363,7 +364,8 @@
       "title": "Gas_Damage",
       "impact": "high",
       "feeds": [
-        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)",
+        "status area radius and instance cap (status_rules.json)"
       ]
     },
     "Glaive_(Weapon_Type)": {
