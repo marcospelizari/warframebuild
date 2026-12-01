@@ -1,0 +1,193 @@
+"""Weird-build flags (wiki buildAll_10 §2): builds whose numbers look like a model error, so a
+run stops before its release is used. Rules, per build kind (Max, Recommended, faction,
+Single-target, Primer, frame; melee per mode):
+
+1. score change against the previous release over `CHANGE` times the kind's median change,
+   up or down;
+2. a gun crowd build (Recommended, faction, frame) re-scored: its kill rate over the crowd
+   over MAX_PRIMED times the same build's on the target alone, which the crowd model cannot
+   reach (`crowd_ratio`, G128);
+3. score not finite and positive, where it was before (or the build is new): a score that
+   stays 0 is not flagged on every run.
+"""
+
+import math
+import statistics
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from app.domain.effects import DamageType
+from app.gamedata.builds import Build, WeaponBuilds
+from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.store import GameData, load
+from app.optimize.combat import Combat, combined
+from app.optimize.crowd import crowd_combat
+from app.optimize.loadout import loadout
+from app.optimize.primer import MAX_PRIMED
+from app.pipeline import stored
+from app.pipeline.search_pool import Stored
+
+CHANGE = 4.0
+Ratio = Callable[[WeaponBuilds, DamageType | None, str | None, Build], float]
+
+
+class Flagged(RuntimeError):
+    """A run stopped on weird builds; `--accept-flags` runs it on after review."""
+
+    def __init__(self, found: list["Flag"]) -> None:
+        lines = "\n".join(f.line() for f in found)
+        super().__init__(
+            f"{len(found)} weird builds (wiki buildAll_10 §2), review them, then run again with "
+            f"--accept-flags if they are real:\n{lines}"
+        )
+        self.found = found
+
+
+@dataclass(frozen=True)
+class Row:
+    """One build's numbers: `kind` groups builds for the medians; `label` names the build."""
+
+    slug: str
+    label: str
+    kind: str
+    score: float
+    ratio: float | None = None  # crowd / one-target kill rate (`crowd_ratio`); None: not scored
+
+
+@dataclass(frozen=True)
+class Flag:
+    slug: str
+    label: str
+    rule: int
+    detail: str
+
+    def line(self) -> str:
+        return f"{self.slug} {self.label}: rule {self.rule}, {self.detail}"
+
+
+def rows(stored: Stored, ratio: Ratio | None = None) -> Iterator[Row]:
+    """`ratio`: re-scores each gun crowd build for rule 2 (None: no rule 2)."""
+    if isinstance(stored, MeleeWeaponBuilds):
+        yield from _melee(stored)
+    else:
+        yield from _guns(stored, ratio)
+
+
+def _guns(w: WeaponBuilds, ratio: Ratio | None) -> Iterator[Row]:
+    for v in w.variants:
+        at = v.element.value if v.element else "-"
+        crowd: list[tuple[str, str, str | None, Build]] = [
+            ("recommended", "Recommended", None, v.recommended)
+        ]
+        crowd += [("faction", f, f, b) for f, b in sorted(v.factions.items())]
+        if v.frame is not None:
+            crowd.append(("frame", "frame", None, v.frame))
+        yield Row(w.slug, f"{at} Max", "max", v.max.score)
+        for kind, name, faction, b in crowd:
+            r = ratio(w, v.element, faction, b) if ratio else None
+            yield Row(w.slug, f"{at} {name}", kind, b.score, r)
+        if v.single_target is not None:
+            yield Row(w.slug, f"{at} Single-target", "single_target", v.single_target.score)
+        if v.primer is not None:
+            yield Row(w.slug, f"{at} Primer", "primer", v.primer.score)
+
+
+def _melee(w: MeleeWeaponBuilds) -> Iterator[Row]:
+    for b in w.builds:
+        at = f"{b.mode} {b.element.value if b.element else '-'}"
+        if b.single_target:
+            yield Row(w.slug, f"{at} Single-target", "melee_single_target", b.score)
+        elif b.faction is None:
+            yield Row(w.slug, f"{at} Recommended", "melee_recommended", b.score)
+        else:
+            yield Row(w.slug, f"{at} {b.faction}", "melee_faction", b.score)
+
+
+def crowd_ratio(c: Combat) -> float:
+    """`crowd_combat`'s kill rate over the crowd / on the target alone, same loadout: at most
+    MAX_PRIMED, the target and the enemies around it, each group dying at most once per
+    target fight (G128)."""
+    own = combined([replace(r, crowd=None) for r in c.enemies], c.conditions)
+    return own.score / c.score
+
+
+def crowd_ratios(data: GameData) -> Ratio:
+    """Rule 2's re-score of a stored gun build over its enemies (every one, or its
+    faction's)."""
+
+    def ratio(w: WeaponBuilds, bonus: DamageType | None, faction: str | None, b: Build) -> float:
+        weapon = data.weapon_by_slug[w.slug]
+        lo = loadout(
+            weapon,
+            [data.mod_by_id[m] for m in b.mods],
+            bonus,
+            data.incarnon_by_id.get(weapon.unique_name),
+            b.perks,
+            arcane=data.arcane_by_id[b.arcane] if b.arcane else None,
+            sets=data.set_by_id,
+            exilus=data.mod_by_id[b.exilus] if b.exilus else None,
+        )
+        enemies = [e for e in data.enemies if faction is None or e.faction == faction]
+        return crowd_ratio(crowd_combat(lo, enemies, data.factions, data.status_rules))
+
+    return ratio
+
+
+def flags(
+    new: Iterable[Stored], old: Mapping[str, Stored], ratio: Ratio | None = None
+) -> list[Flag]:
+    """Every flag on `new`'s builds; `old`: the previous release's builds by slug (rule 1
+    skips builds it does not have); `ratio`: rule 2's re-score (`crowd_ratios`)."""
+    now = [r for s in new for r in rows(s, ratio)]
+    return check(now, {(r.slug, r.label): r.score for s in old.values() for r in rows(s)})
+
+
+def check(now: list[Row], before: Mapping[tuple[str, str], float]) -> list[Flag]:
+    """`flags` on rows; `before`: the previous score by (slug, label)."""
+    out = [
+        Flag(r.slug, r.label, 3, f"score {r.score}")
+        for r in now
+        if not _sane(r.score) and _sane(before.get((r.slug, r.label), 1.0))
+    ]
+    sane = [r for r in now if _sane(r.score)]
+    change: dict[str, list[tuple[Row, float]]] = defaultdict(list)
+    for r in sane:
+        b = before.get((r.slug, r.label))
+        if b is not None and _sane(b):
+            change[r.kind].append((r, r.score / b))
+    for kind, pairs in sorted(change.items()):
+        median = statistics.median(x for _, x in pairs)
+        for r, x in pairs:
+            if x > CHANGE * median or x < median / CHANGE:
+                detail = f"x{x:.3g} against the previous release, {kind} median x{median:.3g}"
+                out.append(Flag(r.slug, r.label, 1, detail))
+    for r in sane:
+        if r.ratio is not None and r.ratio > MAX_PRIMED * (1 + 1e-9):
+            detail = f"crowd kill rate x{r.ratio:.3g} the one-target rate, above {MAX_PRIMED:g}"
+            out.append(Flag(r.slug, r.label, 2, detail))
+    return sorted(out, key=lambda f: (f.slug, f.label, f.rule))
+
+
+def _sane(score: float) -> bool:
+    return math.isfinite(score) and score > 0
+
+
+def of_release(folder: Path, baseline: Path | None, accept: bool) -> list[Flag]:
+    """A written release's flags against `baseline`; `Flagged` on any, unless `accept`."""
+    if baseline is None:
+        return []
+    new = stored.every(folder)
+    ratio = crowd_ratios(load(folder / "gamedata"))
+    found = flags(new.values(), stored.every(baseline, set(new)), ratio)
+    if found and not accept:
+        raise Flagged(found)
+    return found
+
+
+def lines(found: list[Flag], baseline: Path | None) -> list[str]:
+    if baseline is None:
+        return []
+    head = f"weird-build flags against {baseline.name}: {len(found)}"
+    return [head, *(f"accepted: {f.line()}" for f in found)]

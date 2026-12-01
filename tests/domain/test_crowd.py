@@ -28,6 +28,11 @@ def test_crowd_cost_adds_kill_rates() -> None:
     assert crowd_cost(2.0, [(0.0, 1.0)]) == pytest.approx(2.0)
 
 
+def test_a_group_killed_before_the_target_counts_once_per_target_fight() -> None:
+    # PLAN G128: ring of 8.8 cleared at 0.157 s, target fight 2.0 s: 9.8 kills per 2.0 s
+    assert crowd_cost(2.0, [(8.8, 0.157)]) == pytest.approx(2.0 / 9.8)
+
+
 def test_kept_share_caps_live_instances() -> None:
     assert kept_share(4.0, 10) == 1.0
     assert kept_share(20.0, 10) == pytest.approx(0.5)

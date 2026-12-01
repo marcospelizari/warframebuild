@@ -9,11 +9,13 @@ leaves other ids' folders alone; every one is removed once a release is publishe
 """
 
 import shutil
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE
+from app.pipeline.publish import dump
 from app.pipeline.search_pool import Stored
 
 FOLDERS: tuple[tuple[str, type[WeaponBuilds] | type[MeleeWeaponBuilds]], ...] = (
@@ -59,3 +61,18 @@ def _stash(temp: Path, folder: Path) -> None:
             (folder / name).mkdir(parents=True, exist_ok=True)
         for f in files:
             f.replace(folder / name / f.name)
+
+
+def keep(releases: Path, rid: str) -> Callable[[Iterator[Stored]], Path]:
+    """A shard's consumer (`build-all --shard`): each finished weapon's builds into the run's
+    `.<rid>.tmp`, as a stopped run leaves them, for a later run of the release to resume."""
+    temp = releases / f".{rid}.tmp"
+
+    def write(builds: Iterator[Stored]) -> Path:
+        for b in builds:
+            folder = temp / (MELEE if isinstance(b, MeleeWeaponBuilds) else "builds")
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / f"{b.slug}.json").write_bytes(dump(b))
+        return temp
+
+    return write

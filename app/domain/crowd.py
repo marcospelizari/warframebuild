@@ -34,6 +34,8 @@ def _integral(start: float, end: float, reduction: float, r: float) -> float:
 
 def crowd_cost(own: float, around: Sequence[tuple[float, float]]) -> float:
     """Cost per kill over a crowd: the target's own cost, plus (enemies, cost) of each group
-    around it taking only area damage, as kill rates that add up: 1 / (1/own + sum n/cost)."""
-    rate = 1 / own + math.fsum(n / c for n, c in around if n > 0)
+    around it taking only area damage, as kill rates that add up. A group dies at most once
+    per target fight, no fresh group before the next target (PLAN G128):
+    1 / (1/own + sum n/max(cost, own))."""
+    rate = 1 / own + math.fsum(n / max(c, own) for n, c in around if n > 0)
     return 1 / rate

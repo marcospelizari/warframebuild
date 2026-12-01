@@ -17,17 +17,14 @@ from app.domain.effects import DamageType
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import (
     build_all,
-    check,
     fixtures,
     frozen_data,
     predict,
     predict_melee,
-    reference_rows,
     refresh,
     sample,
     update,
 )
-from app.pipeline.sources.http import PoliteClient
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,6 +41,13 @@ def _positive(text: str) -> int:
     if value < 1:
         raise argparse.ArgumentTypeError(f"must be 1 or more, got {value}")
     return value
+
+
+def _shard(text: str) -> tuple[int, int]:
+    i, _, n = text.partition("/")
+    if not (i.isdigit() and n.isdigit() and int(i) < int(n)):
+        raise argparse.ArgumentTypeError(f"expected I/N with 0 <= I < N, got {text}")
+    return int(i), int(n)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -80,15 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     every = sub.add_parser(
         "build-all", help="precompute every gun's and melee weapon's builds into a new release"
     )
-    every.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    every.add_argument(
-        "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
-    )
-    every.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(every, budget=True)
     once = every.add_mutually_exclusive_group()
     once.add_argument(
         "--improve",
@@ -99,30 +95,21 @@ def main(argv: list[str] | None = None) -> int:
     once.add_argument(
         "--reseed", action="store_true", help="search every gun again from its builds, no gate"
     )
+    every.add_argument(
+        "--shard", type=_shard, metavar="I/N", help="search every N-th weapon from the I-th only"
+    )
+    every.add_argument("--plan", action="store_true", help="print the count to search; no search")
     smp = sub.add_parser(
         "sample",
-        help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
-        "(minutes, not hours)",
+        help="build-all of the 8-gun test set and 3 melee into cache/sample/, checked for "
+        "weird builds against the current release (stops on a flag)",
     )
-    smp.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    smp.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(smp, budget=False)
     upd = sub.add_parser(
         "update", help="after a game update: refresh, build-all (changed guns only), what needs you"
     )
     upd.add_argument("--offline", action="store_true", help="use files already in cache/raw/")
-    upd.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
-    upd.add_argument(
-        "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
-    )
-    upd.add_argument(
-        "--rivens",
-        action="store_true",
-        help="also search riven advice beside each Recommended build (slower; off by default)",
-    )
+    _run_options(upd, budget=True)
     pre = sub.add_parser(
         "predict", help="in-game test prediction: arsenal and Start/Stacked time to kill (TESTS)"
     )
@@ -168,7 +155,10 @@ def main(argv: list[str] | None = None) -> int:
             "refresh failed, gamedata/ unchanged",
         )
     elif args.command == "check":
-        return _guarded(lambda: run_check(offline=args.offline), "check failed")
+        return _guarded(
+            lambda: refresh.check_lines(refresh.Paths.project(ROOT), offline=args.offline),
+            "check failed",
+        )
     elif args.command == "sample":
         return _guarded(
             lambda: sample.run(
@@ -178,6 +168,8 @@ def main(argv: list[str] | None = None) -> int:
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
                 answer=Answers(IMG),
+                against=RELEASES,
+                accept=args.accept_flags,
             ),
             "sample failed",
         )
@@ -192,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
                 answer=Answers(IMG),
                 improve=args.improve,
                 reseed=args.reseed,
+                accept=args.accept_flags,
+                shard=args.shard,
+                plan=args.plan,
             ),
             "build-all failed, current release unchanged",
         )
@@ -206,6 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
                 answer=Answers(IMG),
+                accept=args.accept_flags,
             ),
             "update failed",
         )
@@ -217,6 +213,21 @@ def main(argv: list[str] | None = None) -> int:
         fixtures.write(ROOT / "cache/raw", ROOT / "tests/fixtures/raw")
         frozen_data.write(ROOT / "gamedata", ROOT / "tests/fixtures/gamedata")
     return 0
+
+
+def _run_options(p: argparse.ArgumentParser, *, budget: bool) -> None:
+    """Options of the commands that run build-all."""
+    p.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
+    if budget:
+        p.add_argument(
+            "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
+        )
+    p.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
+    p.add_argument("--accept-flags", action="store_true", help="publish past weird-build flags")
 
 
 def _predict(args: argparse.Namespace) -> int:
@@ -274,26 +285,6 @@ def _guarded(task: Callable[[], list[str]], failure: str) -> int:
         return 1
     print("\n".join(lines))
     return 0
-
-
-def run_check(*, offline: bool) -> list[str]:
-    paths = refresh.Paths.project(ROOT)
-    current, error = refresh.load_previous(paths.gamedata)
-    if current is None:
-        raise RuntimeError(error or "no gamedata/ yet: run `uv run wfb refresh`")
-    meta = current.meta
-    changes = None if offline else check.source_changes(PoliteClient(), meta.sources)
-    lines = check.source_lines(changes)
-    rows = reference_rows.reference_rows(paths.reference)
-    lines += reference_rows.stale_lines(
-        reference_rows.stale_rows(rows, meta.changed_on), meta.changed_on
-    )
-    lines += check.wiki_lines(paths.raw, paths.reference)
-    lines += check.export_plus_lines(paths.raw)
-    lines += [f"no builds for {e.name}: {e.reason}" for e in meta.excluded_weapons]  # U7
-    if changes:
-        lines.append("next: `uv run wfb refresh`, then re-check the rows it lists")
-    return lines
 
 
 if __name__ == "__main__":

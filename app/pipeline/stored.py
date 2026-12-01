@@ -72,6 +72,18 @@ def capped(stored: Stored) -> int:
     )
 
 
+def every(folder: Path, slugs: set[str] | None = None) -> dict[str, Stored]:
+    """A release's builds by slug, guns and melee; `slugs`: only these."""
+    out: dict[str, Stored] = {}
+    for p in sorted((folder / "builds").glob("*.json")):
+        if slugs is None or p.stem in slugs:
+            out[p.stem] = read(folder, p.stem)
+    for p in sorted((folder / MELEE).glob("*.json")):
+        if slugs is None or p.stem in slugs:
+            out[p.stem] = read_melee(folder, p.stem)
+    return out
+
+
 def read(previous: Path, slug: str) -> WeaponBuilds:
     return WeaponBuilds.model_validate_json((previous / "builds" / f"{slug}.json").read_bytes())
 
