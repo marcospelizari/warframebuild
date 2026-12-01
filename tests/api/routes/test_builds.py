@@ -1,19 +1,23 @@
 import json
 import shutil
-import time
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api import jobs
 from app.api.app import SERVED_CODE, create_app
 from app.api.rate_limit import RateLimit
-from app.gamedata.release import Release, current
+from app.gamedata.builds import WeaponBuilds
+from app.gamedata.release import current
 from app.gamedata.store import GameData
+from app.optimize.builds import weapon_builds
 from app.optimize.search import rounded
+from app.pipeline import release
+from tests.conftest import ANSWER, Built, running_key
 from tests.test_layers import ALLOWED
+
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture
@@ -115,7 +119,7 @@ def test_unloadable_release_serves_gamedata_without_builds(tmp_path: Path, relea
     assert folder is not None
     (folder / "gamedata/meta.json").write_text('{"schema_version": 0}')
     with TestClient(create_app(web_dist=tmp_path, releases=broken)) as client:
-        assert client.get("/api/health").status_code == 200
+        assert client.get("/api/health").status_code == 503
         response = client.get("/api/weapons/soma-prime/builds")
         assert (response.status_code, response.json()["code"]) == (503, "no_release")
 
@@ -134,7 +138,9 @@ def test_release_from_other_calculator_code_is_not_served(tmp_path: Path, releas
         response = client.get("/api/weapons/soma-prime/builds")
         assert (response.status_code, response.json()["code"]) == (503, "no_release")
     with TestClient(create_app(web_dist=tmp_path, releases=releases)) as client:
-        assert client.get("/api/health").json()["release"] == current(releases).name  # type: ignore[union-attr]
+        health = client.get("/api/health")
+        assert health.status_code == 200 and health.json()["status"] == "ok"
+        assert health.json()["release"] == current(releases).name  # type: ignore[union-attr]
 
 
 def test_pruned_release_answers_503(tmp_path: Path, gamedata: GameData, releases: Path) -> None:
@@ -143,7 +149,7 @@ def test_pruned_release_answers_503(tmp_path: Path, gamedata: GameData, releases
     client = TestClient(create_app(web_dist=tmp_path, data=gamedata, releases=moved))
     folder = current(moved)
     assert folder is not None
-    shutil.rmtree(folder / "builds")  # what pruning does to a running server's release
+    shutil.rmtree(folder)  # what pruning does to a running server's release
     response = client.get("/api/weapons/soma-prime/builds")
     assert (response.status_code, response.json()["code"]) == (503, "release_gone")
 
@@ -157,26 +163,32 @@ def test_stored_and_calc_layouts_agree(client: TestClient) -> None:
     )
 
 
-def test_every_variant_carries_its_primer_build(client: TestClient, releases: Path) -> None:
-    """G49: the Primer build with its numbers and how they were counted."""
-    for slug in ("soma-prime", "kuva-hind"):
-        body = client.get(f"/api/weapons/{slug}/builds").json()
-        for variant in body["variants"]:
-            primer = variant["primer"]
-            assert primer["boost"] >= 1 and primer["enemies"] >= 1
-            assert primer["build"]["status"] in ("optimal", "best_found")
-            assert primer["assumptions"]
+def test_only_good_primers_carry_their_primer_build(
+    tmp_path: Path, gamedata: GameData, releases: Path, soma_primer: Path
+) -> None:
+    """G49: a good primer's variants carry the Primer build with its numbers and how they
+    were counted; other guns get none, so their page has no Primer tab."""
     folder = current(releases)
     assert folder is not None and (folder / "primers.json").is_file()
-    good = set(json.loads((folder / "primers.json").read_text())["good"])
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=soma_primer)
+    client = TestClient(app)
     body = client.get("/api/weapons/soma-prime/builds").json()
-    assert body["good_primer"] == ("soma-prime" in good)
+    assert body["good_primer"]
+    for variant in body["variants"]:
+        primer = variant["primer"]
+        assert primer["boost"] >= 1 and primer["enemies"] >= 1
+        assert primer["build"]["status"] in ("optimal", "best_found")
+        assert primer["assumptions"]
+        assert primer["build"]["auras"] == []  # G91: no aura on the Primer build
+    other = client.get("/api/weapons/kuva-hind/builds").json()
+    assert not other["good_primer"]
+    assert all(v["primer"] is None for v in other["variants"])
     items = {w["slug"]: w for w in client.get("/api/weapons").json()["weapons"]}
-    assert all(items[s]["good_primer"] == (s in good) for s in ("soma-prime", "kuva-hind"))
+    assert items["soma-prime"]["good_primer"] and not items["kuva-hind"]["good_primer"]
 
 
 def test_builds_carry_shard_and_aura_advice(client: TestClient) -> None:
-    """G91: shard steps and fitting auras with their names; the Primer build gets no aura."""
+    """G91: shard steps and fitting auras with their names."""
     variant = client.get("/api/weapons/soma-prime/builds").json()["variants"][0]
     recommended = variant["recommended"]
     steps = recommended["shards"]["normal"]
@@ -186,28 +198,90 @@ def test_builds_carry_shard_and_aura_advice(client: TestClient) -> None:
     names = [a["name"] for a in auras]
     assert "Corrosive Projection" in names and "Rifle Amp" in names
     assert [a["score"] for a in auras] == sorted((a["score"] for a in auras), reverse=True)
-    assert variant["primer"]["build"]["auras"] == []
 
 
-def test_a_slow_fill_is_kept_for_the_retry(
-    tmp_path: Path, gamedata: GameData, releases: Path, monkeypatch: pytest.MonkeyPatch
+def test_riven_advice_is_served_only_from_a_riven_release(
+    tmp_path: Path, gamedata: GameData, client: TestClient
 ) -> None:
-    """R8: the request gives up at the runner's timeout; the fill goes on and the retry
-    gets its answer instead of starting the work again."""
-    calls: list[str] = []
-    real = jobs.builds
+    """G95: a release built without --rivens has none; one built with it serves the
+    traits to look for, as names and as game text at the average roll."""
+    assert client.get("/api/weapons/soma-prime/builds").json()["variants"][0]["riven"] is None
+    weapon = gamedata.weapon_by_slug["lex-prime"]
+    stored = weapon_builds(gamedata, weapon, 20, rivens=True)
+    folder = tmp_path / "riven-releases"
+    key = running_key(gamedata.meta.dataset_hash, 20, rivens=True)
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
+    )
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
+    app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
+    riven = TestClient(app).get("/api/weapons/lex-prime/builds").json()["variants"][0]["riven"]
+    assert riven["riven_type"] == "Pistol"
+    best = riven["positives"][0]
+    assert best["score"] > riven["slot_free"]
+    assert "|val|" not in best["name"] and best["name"] in best["text"]
+    assert all(n["value"] < 0 for n in riven["negatives"])
 
-    def slow(release: Release, slug: str) -> jobs.Outcome:
-        calls.append(slug)
-        time.sleep(0.5)
-        return real(release, slug)
 
-    monkeypatch.setattr(jobs, "builds", slow)
-    app = create_app(web_dist=tmp_path, data=gamedata, releases=releases)
-    with TestClient(app) as client:
-        app.state.served.runner.timeout = 0.1
-        first = client.get("/api/weapons/soma-prime/builds")
-        assert (first.status_code, first.json()["code"]) == (503, "timeout")
-        time.sleep(1.0)
-        assert client.get("/api/weapons/soma-prime/builds").status_code == 200
-    assert calls == ["soma-prime"]
+def test_single_target_build_is_scored_without_galvanized_stacks(client: TestClient) -> None:
+    """G100: stored score = its re-scored build (E8); /calc with single_target agrees."""
+    for slug in ("soma-prime", "kuva-hind"):
+        for variant in client.get(f"/api/weapons/{slug}/builds").json()["variants"]:
+            single = variant["single_target"]
+            assert rounded(1 / single["build"]["combat"]["score"]) == single["score"]
+            b = single["build"]
+            body = {
+                "weapon": slug,
+                "mods": [s["mod"] for s in b["slots"] if s["mod"]],
+                "exilus": b["exilus"]["mod"] if b["exilus"] else None,
+                "arcane": b["arcane"]["unique_name"] if b["arcane"] else None,
+                "perks": b["perks"],
+                "bonus_element": variant["element"],
+                "single_target": True,
+            }
+            calc = client.post("/api/calc", json=body).json()
+            assert rounded(1 / calc["combat"]["score"]) == single["score"]
+
+
+def _published(tmp_path: Path, gamedata: GameData, stored: WeaponBuilds) -> TestClient:
+    folder = tmp_path / "st-releases"
+    key = running_key(gamedata.meta.dataset_hash, 20)
+    weapon = gamedata.weapon_by_slug[stored.slug]
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
+    )
+    app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
+    app.state.rate_limit = RateLimit(rate=1e9, burst=10**9)
+    return TestClient(app)
+
+
+@pytest.mark.parametrize("differs", [False, True])
+def test_single_target_same_marks_a_build_equal_to_recommended(
+    tmp_path: Path, gamedata: GameData, built: Built, differs: bool
+) -> None:
+    """The page hides the Single-target tab when it picks the Recommended build's mods,
+    exilus, arcane and perks (in any slot order)."""
+    stored = built("Soma Prime", 20)
+    v = stored.variants[0]
+    rec = v.recommended
+    assert rec.mods
+    mods = rec.mods[1:] if differs else list(reversed(rec.mods))
+    single = rec.model_copy(update={"mods": mods, "score": rec.score / 2})
+    variant = v.model_copy(update={"single_target": single})
+    edited = stored.model_copy(update={"variants": [variant]})
+    body = _published(tmp_path, gamedata, edited).get("/api/weapons/soma-prime/builds").json()
+    shown = body["variants"][0]
+    assert shown["single_target_same"] is not differs
+    assert shown["single_target"]["score"] == single.score
+
+
+def test_old_release_has_no_single_target(tmp_path: Path, gamedata: GameData, built: Built) -> None:
+    stored = built("Soma Prime", 20)
+    old = stored.variants[0].model_copy(update={"single_target": None})
+    body = (
+        _published(tmp_path, gamedata, stored.model_copy(update={"variants": [old]}))
+        .get("/api/weapons/soma-prime/builds")
+        .json()
+    )
+    assert body["variants"][0]["single_target"] is None
+    assert body["variants"][0]["single_target_same"] is False

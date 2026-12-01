@@ -41,7 +41,8 @@ export function showChoices(build: Build, c: Choices, items: ModList): Build {
   };
 }
 
-export function toRequest(weapon: string, c: Choices): CalcRequest {
+/** `singleTarget`: an edit of the Single-target build, scored the same way (G100). */
+export function toRequest(weapon: string, c: Choices, singleTarget = false): CalcRequest {
   return {
     weapon,
     mods: c.mods,
@@ -49,6 +50,7 @@ export function toRequest(weapon: string, c: Choices): CalcRequest {
     arcane: c.arcane,
     perks: c.perks,
     bonus_element: c.element,
+    single_target: singleTarget,
   };
 }
 

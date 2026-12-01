@@ -77,6 +77,84 @@
   "codexSecret": true,
   "drops": [
    {
+    "chance": 6.25,
+    "location": "Mocking Whisper",
+    "rarity": "Uncommon",
+    "type": "Melee Influence"
+   },
+   {
+    "chance": 6.25,
+    "location": "Scathing Whisper",
+    "rarity": "Uncommon",
+    "type": "Melee Influence"
+   },
+   {
+    "chance": 6.25,
+    "location": "The Fragmented Suzerain",
+    "rarity": "Uncommon",
+    "type": "Melee Influence"
+   }
+  ],
+  "imageName": "ArcaneProjectionCZ.png",
+  "introduced": {
+   "aliases": [
+    "35",
+    "35.0",
+    "Whispers in the Wall"
+   ],
+   "date": "2023-12-13",
+   "name": "Update 35.0",
+   "parent": "35.0",
+   "url": "https://wiki.warframe.com/w/Update_35%23Update_35.0"
+  },
+  "levelStats": [
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 10m for 3s. Cannot refresh while active."
+    ]
+   },
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 12m for 6s. Cannot refresh while active."
+    ]
+   },
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 14m for 9s. Cannot refresh while active."
+    ]
+   },
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 16m for 12s. Cannot refresh while active."
+    ]
+   },
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 18m for 15s. Cannot refresh while active."
+    ]
+   },
+   {
+    "stats": [
+     "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active."
+    ]
+   }
+  ],
+  "masterable": false,
+  "name": "Melee Influence",
+  "rarity": "Rare",
+  "releaseDate": "2023-12-13",
+  "tradable": true,
+  "type": "Melee Arcane",
+  "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+  "wikiAvailable": true,
+  "wikiaThumbnail": "https://wiki.warframe.com/images/MeleeInfluence.png?55bfb",
+  "wikiaUrl": "https://wiki.warframe.com/w/Melee_Influence"
+ },
+ {
+  "category": "Arcanes",
+  "codexSecret": true,
+  "drops": [
+   {
     "chance": 16.67,
     "location": "Angst (Level 0 - 100)",
     "rarity": "Uncommon",

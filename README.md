@@ -23,6 +23,8 @@ the fastest, and shows you how it got there.
 
 - **A Recommended build**: one build you can leave equipped for everything, without swapping
   mods every mission.
+- **A Single-target build**, for boss fights where nothing dies: Galvanized mods get no kill
+  stacks. Shown when it differs from Recommended.
 - **A build for each faction**: Grineer, Corpus, Infested, Corrupted, Sentient, The Murmur,
   Scaldra and Techrot, each tuned to how that faction takes damage.
 - **The complete setup**: the mods in slot order, the exilus mod, the arcane, Incarnon
@@ -36,7 +38,7 @@ the fastest, and shows you how it got there.
 - **A primer build**, for guns that are good at spreading status effects: fire it for a
   moment, then switch to your main weapon, which hits the primed enemies harder.
 
-The **Tier List** ranks every gun by how fast its Recommended build kills. The **Updates**
+The **Tier List** ranks every gun by how fast its Recommended or Single-target build kills. The **Updates**
 page shows what changed after each game update.
 
 ## How it decides

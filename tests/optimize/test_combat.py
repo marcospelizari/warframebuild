@@ -11,8 +11,8 @@ from app.domain.status import blast_proc, expected_procs, proc_shares
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.combat import combat, timeline
-from app.optimize.loadout import Loadout, loadout
+from app.optimize.combat import Horizon, Key, _key, combat, timeline
+from app.optimize.loadout import BuildError, Loadout, loadout
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -215,3 +215,67 @@ def test_bow_slowed_past_minus_100_percent_still_fires(gamedata: GameData) -> No
     assert (
         timeline(loadout(lenz, mods), gamedata.enemies[0], gamedata.status_rules) == []
     )  # 1st shot at 12 s > cap
+
+
+MOD_SETS = [  # each gun keeps the mods that fit it
+    (),
+    (
+        "Serration",
+        "Split Chamber",
+        "Point Strike",
+        "Vital Sense",
+        "Hornet Strike",
+        "Lethal Torrent",
+    ),
+    # Heat, Blast, Galvanized status bonus
+    ("Hellfire", "Cryo Rounds", "Galvanized Aptitude", "Hammer Shot"),
+    ("Primed Heated Charge", "Primed Convulsion", "Galvanized Shot", "Pistol Pestilence"),
+    # Viral, Corrosive, bleed
+    ("Infected Clip", "Malignant Force", "High Voltage", "Rifle Aptitude", "Pathogen Rounds"),
+    # Bane (with and without a faction multiplier on the hit)
+    ("Bane of Grineer", "Thermite Rounds", "Stormbringer", "Galvanized Chamber"),
+    ("Primed Bane of Corpus", "Expel Grineer", "Heated Charge", "Jolt", "Galvanized Diffusion"),
+]
+
+
+def _fitting(data: GameData, weapon: Weapon, names: tuple[str, ...]) -> list[Mod]:
+    fits = []
+    for m in _mods(data, *names):
+        try:
+            loadout(weapon, [m])
+        except BuildError:
+            continue
+        fits.append(m)
+    return fits
+
+
+@pytest.mark.parametrize("mods", MOD_SETS)
+def test_early_stop_gives_the_full_timeline_outcomes(
+    gamedata: GameData, mods: tuple[str, ...]
+) -> None:
+    """Early stop and Bane-neutral sharing change no outcome, not even in the last bit: every
+    gun (beams, bows, snipers on heads, launchers, Incarnon forms), with the horizon guessed
+    far too short (every retry), about right, and learnt from the evaluation before."""
+    rules, factions = gamedata.status_rules, gamedata.factions
+    enemies = [  # weaker copies die early: most outcomes then come from short timelines
+        e.model_copy(update={"health": e.health * f, "shield": e.shield * f, "armor": e.armor * f})
+        for f in (1.0, 0.1, 0.01)
+        for e in gamedata.enemies
+    ]
+    for weapon in gamedata.weapons:
+        incarnon = gamedata.incarnon_by_id.get(weapon.unique_name)
+        lo = loadout(weapon, _fitting(gamedata, weapon, mods), None, incarnon)
+        full = combat(lo, enemies, factions, rules)
+        learnt = Horizon()
+        for horizon in (Horizon(dict.fromkeys(_keys(enemies, lo), 0.01)), learnt, learnt):
+            early = combat(lo, enemies, factions, rules, horizon)
+            assert [r.outcome for r in early.enemies] == [r.outcome for r in full.enemies], (
+                weapon.name
+            )
+            assert (early.score, early.factions) == (full.score, full.factions)
+
+
+def _keys(enemies: list[Enemy], lo: Loadout) -> set[Key]:
+    """Every timeline group key `combat` can use for `lo`, Bane dropped or not."""
+    keys = {_key(lo, e) for e in enemies}
+    return keys | {(head, None) for head, _ in keys}

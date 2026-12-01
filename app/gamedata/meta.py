@@ -22,7 +22,7 @@ class SourceRecord(Model):
 
 
 class Meta(Model):
-    schema_version: Literal[26] = 26
+    schema_version: Literal[35] = 35
     dataset_hash: str
     # Newest content update named in the data (WFCD `introduced`); a label only:
     # DE publishes no update name, and hotfixes without new items do not change it.
@@ -32,6 +32,7 @@ class Meta(Model):
     sources: list[SourceRecord]
     counts: dict[str, int]
     excluded_weapons: list[Exclusion]
+    excluded_melee: list[Exclusion]  # no row in the wiki melee module (G96)
     denied_mods: dict[str, int] = Field(description="denied gun mods per mod_filter rule")
 
 

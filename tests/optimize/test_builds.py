@@ -1,6 +1,7 @@
 from app.domain.effects import Stat
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
+from app.optimize.builds import weapon_builds
 from app.optimize.candidates import pool
 from app.optimize.scoring import (
     best_primer,
@@ -126,3 +127,19 @@ def test_primer_starts_cover_every_element_combination(gamedata: GameData) -> No
     assert [len(s) for s in starts] == sorted((len(s) for s in starts), reverse=True)
     kinds = [{e.damage_type for m in s for e in m.effects.effects} for s in starts]
     assert all(len(k) == len(s) for k, s in zip(kinds, starts, strict=True))  # one per element
+
+
+def test_riven_advice_only_with_the_flag(gamedata: GameData) -> None:
+    """G95: off by default; on, element 1's variant carries it, beside its Recommended."""
+    lex = _weapon(gamedata, "Lex Prime")
+    assert weapon_builds(gamedata, lex, BUDGET).variants[0].riven is None
+    riven = weapon_builds(gamedata, lex, BUDGET, rivens=True).variants[0].riven
+    assert riven is not None and riven.riven_type == "Pistol"
+    assert riven.positives and riven.negatives
+    assert riven.positives[0].score > riven.slot_free
+
+
+def test_progenitor_gun_gets_riven_advice_for_element_1_only(gamedata: GameData) -> None:
+    hind = weapon_builds(gamedata, _weapon(gamedata, "Kuva Hind"), BUDGET, rivens=True)
+    assert hind.variants[0].riven is not None
+    assert all(v.riven is None for v in hind.variants[1:])

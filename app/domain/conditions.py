@@ -9,13 +9,55 @@ Arcane_Enhancement:1392, 1452, 1731; Cascadia_Flare:55; Split_Flights:61-62). In
 perks: the rule is assumed.
 """
 
-from app.domain.effects import Operation, Trigger
+from dataclasses import dataclass
 
-# Triggers a fight never produces: no melee, no abilities (checklist, step 4).
-NEVER = frozenset({Trigger.ON_ABILITY_CAST, Trigger.ON_MELEE_KILL})
+from app.domain.effects import Effect, Operation, Trigger, When
+
+# Triggers a fight never produces: no melee, no abilities (checklist, step 4); no Warframe
+# shields, no build mixing normal hits and heavy attacks (G97).
+NEVER = frozenset(
+    {
+        Trigger.ON_ABILITY_CAST,
+        Trigger.ON_MELEE_KILL,
+        Trigger.WARFRAME_SHIELDS,
+        Trigger.NEXT_HEAVY_ATTACK,
+    }
+)
 KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 HEAD_HIT = frozenset({Trigger.ON_HEADSHOT, Trigger.ON_WEAK_POINT_HIT})
+_COLD_EPS = 1e-9  # expected Cold stacks a hair below the threshold still count as reached
+
+
+@dataclass(frozen=True)
+class FightState:
+    """What the fight gives an effect's `when`.
+
+    `full`: triggers held at max stacks (kills, head hits); `rated`: triggers whose stacks
+    follow the build's trigger rates; `cold_stacks`: Cold stacks on the target, None before
+    the timeline (target conditions are then left to it)."""
+
+    aiming: bool = False
+    full: frozenset[Trigger] = frozenset()
+    rated: frozenset[Trigger] = frozenset()
+    cold_stacks: float | None = None
+
+
+def applies(e: Effect | When, s: FightState) -> bool:
+    """The effect (or its `when` part) is on in this fight state."""
+    w = e.when if isinstance(e, Effect) else e
+    if w.while_aiming and not s.aiming:
+        return False
+    need = w.target_cold_stacks
+    if need is not None and s.cold_stacks is not None and s.cold_stacks < need - _COLD_EPS:
+        return False
+    return w.trigger == Trigger.ALWAYS or w.trigger in s.full or w.trigger in s.rated
+
+
+def single_target_kept(e: Effect) -> bool:
+    """The effect stays in a Single-target fight: nothing dies there, so kill stacks flagged
+    `when.single_target` false are dropped (G100)."""
+    return e.when.single_target
 
 
 def steady_stacks(

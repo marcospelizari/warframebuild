@@ -1,7 +1,15 @@
 import pytest
 
-from app.domain.conditions import first_shot_share, reload_uptime, steady_stacks, value_at
-from app.domain.effects import Operation
+from app.domain.conditions import (
+    FightState,
+    applies,
+    first_shot_share,
+    reload_uptime,
+    single_target_kept,
+    steady_stacks,
+    value_at,
+)
+from app.domain.effects import Effect, Operation, Stat, Trigger, When
 
 
 def test_stacks_hold_at_max_when_triggers_outpace_the_timeout() -> None:
@@ -38,3 +46,32 @@ def test_value_at_stacks() -> None:
     assert value_at(0.3, Operation.STACKING_MULTIPLY, 12) == pytest.approx(3.6)
     # Primed Chamber x2 on one shot in five = x1.2 on average.
     assert value_at(2.0, Operation.MULTIPLY, 0.2) == pytest.approx(1.2)
+
+
+def test_single_target_drops_only_flagged_kill_stacks() -> None:
+    """G100: effects flagged `when.single_target` false (Galvanized kill stacks, set by
+    reference/overrides.json); never always-on ones, never unflagged kill stacks."""
+    flagged = Effect(
+        stat=Stat.MULTISHOT, value=0.3, when=When(trigger=Trigger.ON_KILL, single_target=False)
+    )
+    on_kill = Effect(stat=Stat.MULTISHOT, value=0.3, when=When(trigger=Trigger.ON_KILL))
+    always = Effect(stat=Stat.MULTISHOT, value=0.8)
+    assert not single_target_kept(flagged)
+    assert single_target_kept(on_kill)
+    assert single_target_kept(always)
+    with pytest.raises(ValueError, match="single_target false only on kill triggers"):
+        When(single_target=False)
+
+
+def test_applies_by_trigger_aiming_and_target() -> None:
+    aimed = Effect(stat=Stat.DAMAGE, value=0.3, when=When(while_aiming=True))
+    on_kill = Effect(stat=Stat.DAMAGE, value=0.3, when=When(trigger=Trigger.ON_KILL))
+    on_hit = Effect(stat=Stat.DAMAGE, value=0.3, when=When(trigger=Trigger.ON_HIT))
+    frozen = When(target_cold_stacks=10)
+    assert not applies(aimed, FightState()) and applies(aimed, FightState(aiming=True))
+    assert applies(on_kill, FightState(full=frozenset({Trigger.ON_KILL})))
+    assert not applies(on_kill, FightState(rated=frozenset({Trigger.ON_HIT})))
+    assert applies(on_hit, FightState(rated=frozenset({Trigger.ON_HIT})))
+    assert applies(frozen, FightState())  # target unknown before the timeline
+    assert not applies(frozen, FightState(cold_stacks=9.5))
+    assert applies(frozen, FightState(cold_stacks=10 - 1e-12))

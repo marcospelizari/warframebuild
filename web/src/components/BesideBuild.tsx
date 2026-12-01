@@ -1,7 +1,8 @@
 import { useState } from "react";
-import type { StoredBuild } from "@/api/client";
+import type { BuildsResponse, StoredBuild } from "@/api/client";
 import { trim } from "@/lib/format";
 import s from "./BesideBuild.module.css";
+import { RivenCard } from "./RivenCard";
 import u from "./ui.module.css";
 
 type Advice = NonNullable<StoredBuild["shards"]>;
@@ -25,16 +26,17 @@ function pct(gained: number, base: number): string {
 type Props = {
   stored: StoredBuild;
   metric: string; // what the percentages measure, e.g. "kill speed"
+  riven?: BuildsResponse["variants"][number]["riven"]; // Recommended only (G95)
 };
 
 /** G91: suggestions that are not part of the build (shards, aura), under the build. */
-export function BesideBuild({ stored, metric }: Props) {
+export function BesideBuild({ stored, metric, riven }: Props) {
   const [tauforged, setTauforged] = useState(false);
   const advice = stored.shards;
   const auras = stored.auras;
   const base = stored.score;
   // Releases made before G91; a score of 0 (Primer) gives no percentages.
-  if ((!advice && !auras?.length) || base <= 0) return null;
+  if ((!advice && !auras?.length && !riven) || base <= 0) return null;
   const steps = advice ? (tauforged ? advice.tauforged : advice.normal) : [];
   const last = steps.at(-1);
 
@@ -110,6 +112,7 @@ export function BesideBuild({ stored, metric }: Props) {
             )}
           </div>
         )}
+        {riven && <RivenCard advice={riven} pct={pct} />}
         {!!auras?.length && (
           <div className={s.card}>
             <h3 className="m-0 font-display text-xl font-normal">Aura</h3>

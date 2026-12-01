@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.effects import Effect, Parsed, Support
+from app.domain.effects import KILL_TRIGGERS, Effect, Parsed, Support
 from app.gamedata.models import Effects
 from app.parse.effects import parse
 from app.pipeline.build.inputs import require_verified
@@ -24,9 +24,10 @@ class SwitchedOff:
 
 class Overrides:
     """reference/overrides.json: per uniqueName, `effects` replace the parsed ones;
-    `support` / `note` adjust the status. Every entry must be used by the refresh and
-    name the text it was written for; when that text changed, the entry is switched off
-    and the parsed effects stand (G90 U2)."""
+    `support` / `note` adjust the status; `single_target: false` turns the entry's
+    kill-triggered effects off in a Single-target fight (G100). Every entry must be used
+    by the refresh and name the text it was written for; when that text changed, the entry
+    is switched off and the parsed effects stand (G90 U2)."""
 
     def __init__(self, data: dict[str, Any]) -> None:
         self._entries: dict[str, dict[str, Any]] = data.get("entries", {})
@@ -34,9 +35,11 @@ class Overrides:
         self._missing_text: dict[str, list[str]] = {}
         self.switched_off: list[SwitchedOff] = []
 
-    def effects(self, unique_name: str, stats: list[str], description: str = "") -> Effects:
+    def effects(
+        self, unique_name: str, stats: list[str], description: str = "", melee: bool = False
+    ) -> Effects:
         text = ([description] if description else []) + list(stats)
-        return self.apply(unique_name, parse(stats, description), text)
+        return self.apply(unique_name, parse(stats, description, melee), text)
 
     def apply(self, unique_name: str, parsed: Parsed, text: list[str]) -> Effects:
         """Parsed effects, replaced or adjusted by the entry for `unique_name` if any."""
@@ -59,9 +62,16 @@ class Overrides:
             else:
                 # `support: full` alone = reviewed: the leftover text changes no damage.
                 unparsed = [] if support == Support.FULL else parsed.unparsed
+            if effects is None:
+                effects = parsed.effects
+            single = entry.get("single_target", True)
+            if not isinstance(single, bool):
+                raise ValueError("single_target must be true or false")
+            if not single:
+                effects = _off_in_single_target(effects)
             return Effects(
                 support=support,
-                effects=effects if effects is not None else parsed.effects,
+                effects=effects,
                 unparsed=unparsed,
                 requires_trigger=entry.get("requires_trigger", parsed.requires_trigger),
                 note=entry.get("note"),
@@ -86,9 +96,26 @@ class Overrides:
             )
 
 
+def _off_in_single_target(effects: list[Effect]) -> list[Effect]:
+    out = [
+        e.model_copy(update={"when": e.when.model_copy(update={"single_target": False})})
+        if e.when.trigger in KILL_TRIGGERS
+        else e
+        for e in effects
+    ]
+    if out == effects:
+        raise ValueError("single_target: no kill-triggered effect to turn off")
+    return out
+
+
 def set_bonuses(stats: list[str]) -> list[Effects]:
     """One Effects per equipped piece count (sets are not overridden)."""
-    return [_stored(parse([text])) for text in stats]
+    return [parsed([text]) for text in stats]
+
+
+def parsed(stats: list[str]) -> Effects:
+    """Effects of text no override applies to (set bonuses, riven traits)."""
+    return _stored(parse(stats))
 
 
 def _stored(parsed: Parsed) -> Effects:

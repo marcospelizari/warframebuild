@@ -1,0 +1,406 @@
+{
+  "about": "Each Incarnon melee weapon's own Incarnon Form mechanic (PLAN G99 Q2), one row per weapon (refresh fails on a missing or stray row): `scoring` scored (the mechanic is in the score), stats (no mechanic of its own: the form's EVO1 stats are counted, as for every weapon) or not_counted; `text` is shown on the weapon page. Scoring fields: `slam` (a slam build through the form), `slam_efficiency` (Heavy Attack Efficiency on heavy slams), `slam_field` (a damage field per heavy slam), `finisher` (stuns from `stun_perk` and finishers over `radius`), `converts` (weapon damage type conversion). `to_check`: values or rules without a saved source or not yet checked in game. `source` = saved wiki page:line.",
+  "weapons": {
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon": {
+      "name": "Obex",
+      "scoring": "scored",
+      "mechanic": "Finishers in Incarnon Form deal their damage in a 12 m radius, no falloff; EVO2 Balanced Stagger: 20% chance to stun enemies hit by a Neutral Combo, opening them to finishers.",
+      "text": "Finisher loop counted in the Normal build when Balanced Stagger is chosen: normal attacks are the Neutral Combo, each enemy hit is stunned at 20% and takes one finisher (8x modded weapon damage, elemental mods at half, with the stealth damage bonus, Finisher damage: no armor), dealt to every enemy within 12 m; each finisher costs its animation time (2 s, placeholder until timed in game). Combo multiplier, Bane mods and melee arcanes not counted on the finisher.",
+      "finisher": {
+        "stun_perk": "Balanced Stagger",
+        "stun_chance": 0.2,
+        "radius": 12,
+        "multiplier": 8,
+        "stealth_per_rank": 0.2,
+        "element_share": 0.5,
+        "attack_speed_cap": 1.5,
+        "time_s": 2.0,
+        "damage_perks": {
+          "Armored Finisher": 0.8
+        }
+      },
+      "note": "Strong with finisher abilities (e.g. Ash Blade Storm), not counted: builds use the weapon alone.",
+      "to_check": [
+        "finisher time_s 2.0: placeholder, no saved source (Simulacrum: Prisma Obex Neutral Combo for 30 s, count stuns and finishers, time one finisher)",
+        "stealth damage bonus on stunned enemies counted (Finisher:219, :229): the Simulacrum gives it only with Enemy AI on (Finisher:115)",
+        "finisher crit as 1 + stealth bonus + crit chance x crit multiplier (Finisher:112), Sparring front finisher 8x (Finisher:306; the back finisher parts add to 7x)",
+        "every stunned enemy takes one finisher; Armored Finisher (+80%) shares EVO2 with Balanced Stagger, so it never meets a counted stun"
+      ],
+      "source": [
+        "Incarnon_Evolutions:2772",
+        "Incarnon_Evolutions:2778",
+        "Incarnon_Evolutions:2786",
+        "Incarnon_Evolutions:2794",
+        "Finisher:14",
+        "Finisher:102",
+        "Finisher:109-112",
+        "Finisher:219",
+        "Finisher:229",
+        "Finisher:306",
+        "Damage:363"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex": {
+      "name": "Prisma Obex",
+      "scoring": "scored",
+      "mechanic": "Finishers in Incarnon Form deal their damage in a 12 m radius, no falloff; EVO2 Balanced Stagger: 20% chance to stun enemies hit by a Neutral Combo, opening them to finishers.",
+      "text": "Finisher loop counted in the Normal build when Balanced Stagger is chosen: normal attacks are the Neutral Combo, each enemy hit is stunned at 20% and takes one finisher (8x modded weapon damage, elemental mods at half, with the stealth damage bonus, Finisher damage: no armor), dealt to every enemy within 12 m; each finisher costs its animation time (2 s, placeholder until timed in game). Combo multiplier, Bane mods and melee arcanes not counted on the finisher.",
+      "finisher": {
+        "stun_perk": "Balanced Stagger",
+        "stun_chance": 0.2,
+        "radius": 12,
+        "multiplier": 8,
+        "stealth_per_rank": 0.2,
+        "element_share": 0.5,
+        "attack_speed_cap": 1.5,
+        "time_s": 2.0,
+        "damage_perks": {
+          "Armored Finisher": 0.8
+        }
+      },
+      "note": "Strong with finisher abilities (e.g. Ash Blade Storm), not counted: builds use the weapon alone.",
+      "to_check": [
+        "finisher time_s 2.0: placeholder, no saved source (Simulacrum: Prisma Obex Neutral Combo for 30 s, count stuns and finishers, time one finisher)",
+        "stealth damage bonus on stunned enemies counted (Finisher:219, :229): the Simulacrum gives it only with Enemy AI on (Finisher:115)",
+        "finisher crit as 1 + stealth bonus + crit chance x crit multiplier (Finisher:112), Sparring front finisher 8x (Finisher:306; the back finisher parts add to 7x)",
+        "every stunned enemy takes one finisher; Armored Finisher (+80%) shares EVO2 with Balanced Stagger, so it never meets a counted stun"
+      ],
+      "source": [
+        "Incarnon_Evolutions:2772",
+        "Incarnon_Evolutions:2778",
+        "Incarnon_Evolutions:2786",
+        "Incarnon_Evolutions:2794",
+        "Finisher:14",
+        "Finisher:102",
+        "Finisher:109-112",
+        "Finisher:219",
+        "Finisher:229",
+        "Finisher:306",
+        "Damage:363"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield": {
+      "name": "Ack & Brunt",
+      "scoring": "not_counted",
+      "mechanic": "Aerial and slide attacks send a spectral axe: 149 damage on contact, then a 303 Heat explosion in 5 m with a forced Impact status.",
+      "text": "Not counted: aerial and slide attacks are not modelled (builds swing normal attacks and slam).",
+      "source": [
+        "Incarnon_Evolutions:19",
+        "Incarnon_Evolutions:25-31"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/MK1Series/MK1Bo": {
+      "name": "MK1-Bo",
+      "scoring": "stats",
+      "mechanic": "Increases Range and Heavy Attack Efficiency.",
+      "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted.",
+      "source": [
+        "Incarnon_Evolutions:459-462"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/MK1Series/MK1Furax": {
+      "name": "MK1-Furax",
+      "scoring": "scored",
+      "mechanic": "Heavy Slams receive 90% Heavy Attack Efficiency and leave a Heat field: 50 damage per second for 7 s, 5 m, 0% crit, 50% status.",
+      "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted.",
+      "slam": true,
+      "slam_efficiency": 0.9,
+      "slam_field": {
+        "damage_type": "heat",
+        "damage_per_s": 50,
+        "duration_s": 7,
+        "radius": 5,
+        "status_chance": 0.5
+      },
+      "to_check": [
+        "overlapping fields from successive slams: counted as one field at a time (the page does not say they stack)"
+      ],
+      "source": [
+        "Incarnon_Evolutions:1699",
+        "Incarnon_Evolutions:1705-1712"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Syndicates/NewLoka/Melee/NLMagistar": {
+      "name": "Sancti Magistar",
+      "scoring": "stats",
+      "mechanic": "Increases Initial Combo and Heavy Attack Wind Up Speed.",
+      "text": "No mechanic of its own: the form's Initial Combo is counted; wind-up changes no counted attack (heavy slams have none).",
+      "source": [
+        "Incarnon_Evolutions:2510-2513",
+        "Melee:709"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Axe/DualInfestedAxesWeapon": {
+      "name": "Dual Ichor",
+      "scoring": "not_counted",
+      "mechanic": "Kills create a Toxin field: 350 damage, 7 s, 4 m, 0% crit, 50% status; fields from field kills chain.",
+      "text": "Not counted: fields start from kills, and a fight ends at its kill (no kill chain over a crowd is modelled).",
+      "source": [
+        "Incarnon_Evolutions:1515",
+        "Incarnon_Evolutions:1521-1534"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Dagger/CeramicDagger": {
+      "name": "Ceramic Dagger",
+      "scoring": "not_counted",
+      "mechanic": "Heavy Attacks fire 2 spectral daggers that explode for Heat damage with a forced Impact status.",
+      "text": "Not counted: the page gives no dagger damage, and heavy attacks other than slams are not modelled.",
+      "source": [
+        "Incarnon_Evolutions:1015",
+        "Incarnon_Evolutions:1021-1026"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Fist/Fist": {
+      "name": "Furax",
+      "scoring": "scored",
+      "mechanic": "Heavy Slams receive 90% Heavy Attack Efficiency and leave a Heat field: 50 damage per second for 7 s, 5 m, 0% crit, 50% status.",
+      "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted.",
+      "slam": true,
+      "slam_efficiency": 0.9,
+      "slam_field": {
+        "damage_type": "heat",
+        "damage_per_s": 50,
+        "duration_s": 7,
+        "radius": 5,
+        "status_chance": 0.5
+      },
+      "to_check": [
+        "overlapping fields from successive slams: counted as one field at a time (the page does not say they stack)"
+      ],
+      "source": [
+        "Incarnon_Evolutions:1699",
+        "Incarnon_Evolutions:1705-1712"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Fist/FuraxWraith": {
+      "name": "Furax Wraith",
+      "scoring": "scored",
+      "mechanic": "Heavy Slams receive 90% Heavy Attack Efficiency and leave a Heat field: 50 damage per second for 7 s, 5 m, 0% crit, 50% status.",
+      "text": "Slam weapon through its form: heavy slams keep 90% of the combo (Heavy Attack Efficiency) and leave a Heat field, 50 per second over 5 m, with melee damage, elemental and faction mods; not the combo multiplier, Slam Damage or Range. One field at a time is counted; Melee Influence from the field is not counted.",
+      "slam": true,
+      "slam_efficiency": 0.9,
+      "slam_field": {
+        "damage_type": "heat",
+        "damage_per_s": 50,
+        "duration_s": 7,
+        "radius": 5,
+        "status_chance": 0.5
+      },
+      "to_check": [
+        "overlapping fields from successive slams: counted as one field at a time (the page does not say they stack)"
+      ],
+      "source": [
+        "Incarnon_Evolutions:1699",
+        "Incarnon_Evolutions:1705-1712"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer": {
+      "name": "Sibear",
+      "scoring": "scored",
+      "mechanic": "Heavy Slams create a Cold blast radius and a slowing field over the slam's radius for 4 s; +50% Heavy Attack Wind Up.",
+      "text": "Slam weapon through its form (slam build). The Cold blast and the 4 s slowing field are not counted: the page gives no damage; heavy slams have no wind-up, so the wind-up bonus changes nothing.",
+      "slam": true,
+      "source": [
+        "Incarnon_Evolutions:3047-3049",
+        "Incarnon_Evolutions:3054",
+        "Melee:709"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword": {
+      "name": "Skana",
+      "scoring": "not_counted",
+      "mechanic": "Stuns enemies within 10 m when the form activates and after Finishers.",
+      "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form).",
+      "source": [
+        "Incarnon_Evolutions:3227",
+        "Incarnon_Evolutions:3233"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime": {
+      "name": "Skana Prime",
+      "scoring": "not_counted",
+      "mechanic": "Stuns enemies within 10 m when the form activates and after Finishers.",
+      "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form).",
+      "source": [
+        "Incarnon_Evolutions:3227",
+        "Incarnon_Evolutions:3233"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon": {
+      "name": "Magistar",
+      "scoring": "stats",
+      "mechanic": "Increases Initial Combo and Heavy Attack Wind Up Speed.",
+      "text": "No mechanic of its own: the form's Initial Combo is counted; wind-up changes no counted attack (heavy slams have none).",
+      "source": [
+        "Incarnon_Evolutions:2510-2513",
+        "Melee:709"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe": {
+      "name": "Anku",
+      "scoring": "not_counted",
+      "mechanic": "Successful slide attacks grant +3 Range and forced Slash status on all attacks for 6 s.",
+      "text": "Not counted: slide attacks are not modelled, so the buff is never started.",
+      "source": [
+        "Incarnon_Evolutions:194",
+        "Incarnon_Evolutions:200"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Scythe/StalkerScytheWeapon": {
+      "name": "Hate",
+      "scoring": "not_counted",
+      "mechanic": "Forward and Neutral Combos launch a spectral blade that explodes for Heat damage in 3 m.",
+      "text": "Not counted: the page gives no blade damage.",
+      "source": [
+        "Incarnon_Evolutions:2053",
+        "Incarnon_Evolutions:2059-2066"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Staff/PrimeBo/PrimeBoWeapon": {
+      "name": "Bo Prime",
+      "scoring": "stats",
+      "mechanic": "Increases Range and Heavy Attack Efficiency.",
+      "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted.",
+      "source": [
+        "Incarnon_Evolutions:459-462"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Staff/Staff": {
+      "name": "Bo",
+      "scoring": "stats",
+      "mechanic": "Increases Range and Heavy Attack Efficiency.",
+      "text": "No mechanic of its own: the form's Range and Heavy Attack Efficiency are counted.",
+      "source": [
+        "Incarnon_Evolutions:459-462"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass": {
+      "name": "Nami Solo",
+      "scoring": "stats",
+      "mechanic": "Greatly increases Range.",
+      "text": "No mechanic of its own: the form's Range is counted.",
+      "source": [
+        "Incarnon_Evolutions:2687-2688"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/PRapier/DestrezaPrime": {
+      "name": "Destreza Prime",
+      "scoring": "not_counted",
+      "mechanic": "Heavy Attacks summon 5 spectral rapiers; +10% Puncture damage per Heavy Attack kill, up to 300%.",
+      "text": "Not counted: the page gives no rapier damage, and heavy attacks other than slams are not modelled (no heavy-attack kills).",
+      "source": [
+        "Incarnon_Evolutions:1349-1356"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/PrimeOkina/PrimeOkina": {
+      "name": "Okina Prime",
+      "scoring": "not_counted",
+      "mechanic": "Kills create daggers that seek an enemy within 15 m, apply 10 Cold stacks, then explode in 4 m for 1 Cold stack.",
+      "text": "Not counted: daggers start from kills and the page gives no damage.",
+      "source": [
+        "Incarnon_Evolutions:2859",
+        "Incarnon_Evolutions:2865-2873"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/TennoSai/TennoSais": {
+      "name": "Okina",
+      "scoring": "not_counted",
+      "mechanic": "Kills create daggers that seek an enemy within 15 m, apply 10 Cold stacks, then explode in 4 m for 1 Cold stack.",
+      "text": "Not counted: daggers start from kills and the page gives no damage.",
+      "source": [
+        "Incarnon_Evolutions:2859",
+        "Incarnon_Evolutions:2865-2873"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier": {
+      "name": "Destreza",
+      "scoring": "not_counted",
+      "mechanic": "Heavy Attacks summon 5 spectral rapiers; +10% Puncture damage per Heavy Attack kill, up to 300%.",
+      "text": "Not counted: the page gives no rapier damage, and heavy attacks other than slams are not modelled (no heavy-attack kills).",
+      "source": [
+        "Incarnon_Evolutions:1349-1356"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Melee/Dagger/ZarimanDaggerWeapon": {
+      "name": "Innodem",
+      "scoring": "not_counted",
+      "mechanic": "+3 Range, +40% Attack Speed; aim glide melee attacks launch 360 Radiation projectiles; finishers grant damage reduction.",
+      "text": "The form's Range and Attack Speed are counted. Not counted: aim glide attacks are not modelled, and damage reduction is defence.",
+      "source": [
+        "Innodem:13-19"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Melee/HeavyScythe/ZarimanHeavyScythe/ZarimanHeavyScytheWeapon": {
+      "name": "Thalys",
+      "scoring": "not_counted",
+      "mechanic": "+3 Range, +40% Attack Speed; normal attacks embed a shard; each new shard makes the other shards deal 75% of base damage to their hosts.",
+      "text": "The form's Range and Attack Speed are counted. Not counted: shard damage depends on how many other enemies carry shards over time (no crowd sequence is modelled).",
+      "source": [
+        "Thalys:12-14",
+        "Thalys:47",
+        "Thalys:51-56"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Melee/Tonfas/ZarimanTonfaWeapon": {
+      "name": "Praedos",
+      "scoring": "stats",
+      "mechanic": "+3 Range, +40% Attack Speed.",
+      "text": "No mechanic of its own: the form's Range and Attack Speed are counted.",
+      "source": [
+        "Praedos:13-14"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon": {
+      "name": "Ruvox",
+      "scoring": "scored",
+      "mechanic": "Heavy Slams impale enemies within 8 m on Void spikes; 100% of Impact damage converted to Puncture.",
+      "text": "Counted: Impact damage converted to Puncture on normal attacks. Not counted: the Void spike impale (a crowd-control hold, no damage stated).",
+      "converts": {
+        "impact": "puncture"
+      },
+      "source": [
+        "Ruvox:51",
+        "Ruvox:54",
+        "Ruvox:56"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/VoidTrader/PrismaSkana": {
+      "name": "Prisma Skana",
+      "scoring": "not_counted",
+      "mechanic": "Stuns enemies within 10 m when the form activates and after Finishers.",
+      "text": "Not counted: a stun deals no damage, and entering the form is not counted (always in form).",
+      "source": [
+        "Incarnon_Evolutions:3227",
+        "Incarnon_Evolutions:3233"
+      ],
+      "verified": "2026-11-19"
+    }
+  }
+}

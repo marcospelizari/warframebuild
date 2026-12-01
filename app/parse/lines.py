@@ -11,16 +11,21 @@ from app.domain.effects import (
     Faction,
     FireRateBoost,
     Operation,
+    Per,
     Stat,
     Trigger,
+    When,
 )
 from app.domain.status_rules import CAPPED
+from app.parse.melee_lines import STACK_UNIT, melee_effects
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
 
 # Stat name in DE text -> (stat, damage_type). Longest names first in the regex.
 _STATS: dict[str, tuple[Stat, DamageType | None]] = {
     "damage": (Stat.DAMAGE, None),
+    "melee damage": (Stat.DAMAGE, None),  # Pressure Point: base damage, melee wording
+    "attack speed": (Stat.FIRE_RATE, None),  # melee attack speed is DE fireRate (G96)
     "multishot": (Stat.MULTISHOT, None),
     "fire rate": (Stat.FIRE_RATE, None),
     "critical chance": (Stat.CRITICAL_CHANCE, None),
@@ -53,7 +58,7 @@ _SIMPLE = re.compile(
     rf"(?:Gain )?{_NUM}(?P<pct>%)? (?P<stats>{_ONE_STAT}(?: and {_ONE_STAT}){{0,3}})"
     r"(?P<bows> \(x2 for Bows\))?(?P<aim> when Aiming)?"
     r"(?: for (?P<dur>\d{1,3}(?:\.\d{1,2})?)s)?\.?"
-    r"(?: Stacks up to (?:(?P<stacks>\d{1,3})x|(?P<cap>\d{1,4})%)\.?)?",
+    rf"(?: Stacks up to (?:(?P<stacks>\d{{1,3}}){STACK_UNIT}|(?P<cap>\d{{1,4}})%)\.?)?",
     re.IGNORECASE,
 )
 _FACTION = re.compile(
@@ -76,7 +81,8 @@ _PROC_ON_STATUS = re.compile(
 # to 2x." (under "On Kill:")
 _PER_STATUS_TYPE = re.compile(
     rf"{_NUM}% Direct Damage per Status Type affecting the target"
-    r"(?: for (?P<dur>\d{1,3}(?:\.\d{1,2})?)s)?\.?(?: Stacks up to (?P<stacks>\d{1,3})x\.?)?",
+    r"(?: for (?P<dur>\d{1,3}(?:\.\d{1,2})?)s)?\.?"
+    rf"(?: Stacks up to (?P<stacks>\d{{1,3}}){STACK_UNIT}\.?)?",
     re.IGNORECASE,
 )
 _SET_CRIT_UPGRADE = re.compile(
@@ -91,7 +97,9 @@ _LOCKED = re.compile(r"(?P<stat>Multishot|Fire Rate) cannot be modified\.?", re.
 REQUIRES = re.compile(r"Only compatible with (?P<trigger>Semi-Auto) Trigger\.?", re.IGNORECASE)
 TRIGGER_NAMES = {"semi-auto": "SEMI"}
 # "Stacks up to 12x." or a cap on the total: "Stacks up to 480%." (12% per stack -> 40)
-STACKS = re.compile(r"Stacks up to (?:(?P<stacks>\d{1,3})x|(?P<cap>\d{1,4})%)\.?", re.IGNORECASE)
+STACKS = re.compile(
+    rf"Stacks up to (?:(?P<stacks>\d{{1,3}}){STACK_UNIT}|(?P<cap>\d{{1,4}})%)\.?", re.IGNORECASE
+)
 
 
 @dataclass
@@ -101,10 +109,23 @@ class Context:
     trigger_damage_type: DamageType | None = None
     lines: list[str] = field(default_factory=list)
 
+    def when(self, *, while_aiming: bool = False, duration_s: float | None = None) -> When:
+        """The group's condition, with a line's own aiming and duration."""
+        assert self.trigger is not None
+        return When(
+            trigger=self.trigger,
+            trigger_damage_type=self.trigger_damage_type,
+            while_aiming=while_aiming,
+            duration_s=duration_s,
+        )
 
-def line_effects(line: str, ctx: Context) -> list[Effect] | None:
-    """Effects of one line, [] for nothing, None when not understood."""
+
+def line_effects(line: str, ctx: Context, melee: bool = False) -> list[Effect] | None:
+    """Effects of one line, [] for nothing, None when not understood. `melee`: melee-only
+    lines count (a gun's "+8 Range" is its beam's reach, not modelled)."""
     assert ctx.trigger is not None
+    if melee and (found := melee_effects(line, ctx.when())) is not None:
+        return found
     if m := _FACTION.fullmatch(line):
         if m["faction"].lower() not in Faction.__members__.values():
             return None  # new faction: unparsed, never full
@@ -114,8 +135,7 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
                 value=float(m["value"]),
                 operation=Operation.MULTIPLY,
                 faction=Faction(m["faction"].lower()),
-                trigger=ctx.trigger,
-                trigger_damage_type=ctx.trigger_damage_type,
+                when=ctx.when(),
             )
         ]
     if m := _FIRST_SHOT.fullmatch(line):
@@ -126,7 +146,7 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
                 stat=Stat.DAMAGE,
                 value=1 + _pct(m["value"]),
                 operation=Operation.MULTIPLY,
-                trigger=Trigger.FIRST_SHOT,
+                when=When(trigger=Trigger.FIRST_SHOT),
             )
         ]
     if m := _PROC_ON_CRIT.fullmatch(line):
@@ -139,7 +159,7 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
                 value=_pct(m["value"]),
                 operation=Operation.ADD,
                 damage_type=DamageType(name),
-                trigger=Trigger.ON_CRIT,
+                when=When(trigger=Trigger.ON_CRIT),
             )
         ]
     if m := _PROC_ON_STATUS.fullmatch(line):
@@ -158,8 +178,7 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
                 value=_pct(m["value"]),
                 operation=Operation.ADD,
                 damage_type=DamageType(name),
-                trigger=Trigger.ON_STATUS,
-                trigger_damage_type=DamageType(source),
+                when=When(trigger=Trigger.ON_STATUS, trigger_damage_type=DamageType(source)),
                 fire_rate_boost=boost,
             )
         ]
@@ -168,11 +187,8 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
             Effect(
                 stat=Stat.DIRECT_DAMAGE,
                 value=_pct(m["value"]),
-                per_status_type=True,
-                trigger=ctx.trigger,
-                trigger_damage_type=ctx.trigger_damage_type,
-                duration_s=float(m["dur"]) if m["dur"] else None,
-                max_stacks=int(m["stacks"]) if m["stacks"] else 1,
+                when=ctx.when(duration_s=float(m["dur"]) if m["dur"] else None),
+                per=Per(status_type=True, max_stacks=int(m["stacks"]) if m["stacks"] else 1),
             )
         ]
     if m := _SET_CRIT_UPGRADE.fullmatch(line):
@@ -189,8 +205,7 @@ def line_effects(line: str, ctx: Context) -> list[Effect] | None:
                 value=float(m["value"]),
                 operation=Operation.ADD,
                 damage_type=DamageType(name),
-                trigger=ctx.trigger,
-                trigger_damage_type=ctx.trigger_damage_type,
+                when=ctx.when(),
             )
         ]
     if m := _LOCKED.fullmatch(line):
@@ -232,12 +247,9 @@ def _simple_list(line: str, ctx: Context) -> list[Effect] | None:
                     value=1 + value if separate else value,
                     operation=Operation.MULTIPLY if separate else Operation.STACKING_MULTIPLY,
                     damage_type=damage,
-                    while_aiming=aiming,
-                    duration_s=float(dur) if dur else None,
-                    max_stacks=stacks or 1,
                     class_values={"Bow": value * 2} if m["bows"] else {},
-                    trigger=ctx.trigger,
-                    trigger_damage_type=ctx.trigger_damage_type,
+                    when=ctx.when(while_aiming=aiming, duration_s=float(dur) if dur else None),
+                    per=Per(max_stacks=stacks or 1),
                 )
             )
     return effects

@@ -57,11 +57,11 @@ def part_procs(
         if e.damage_type is None:
             continue
         value = boosted(e.value, e.fire_rate_boost, rate)
-        if e.trigger == Trigger.ON_CRIT:
+        if e.when.trigger == Trigger.ON_CRIT:
             p = value * (1 - non_crit_chance(hit.crit_chance(head, flat=flat)))
             crit.setdefault(e.damage_type, []).append(p)
             continue
-        on = e.trigger_damage_type
+        on = e.when.trigger_damage_type
         if on in guaranteed:
             met = 1.0
         else:

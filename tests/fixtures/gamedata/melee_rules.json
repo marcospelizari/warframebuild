@@ -1,0 +1,33 @@
+{
+ "arcanes": {
+  "spread_faction_hits": 2,
+  "spread_types": [
+   "heat",
+   "cold",
+   "electricity",
+   "toxin",
+   "blast",
+   "corrosive",
+   "gas",
+   "magnetic",
+   "radiation",
+   "viral"
+  ]
+ },
+ "combo": {
+  "efficiency_cap": 0.9,
+  "heavy_only": true,
+  "hits_per_tier": 20,
+  "max_multiplier": 12.0,
+  "regen_per_s": 40.0
+ },
+ "glaive_throw": {
+  "throw_forced_proc": "impact"
+ },
+ "heavy_slam": {
+  "cycle_s": 1.0,
+  "damage_multiplier": 3.0,
+  "damage_type": "blast",
+  "edge_damage": 0.7
+ }
+}

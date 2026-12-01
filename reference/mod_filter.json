@@ -1,5 +1,5 @@
 {
-  "about": "Gun mods are chosen by uniqueName, never by name (G11/G31). A rule denies a mod when its uniqueName contains `path_contains`, unless its name starts with `unless_name_starts`. `allow` lists mods kept regardless (`id` = uniqueName), each with its reason. Refresh fails on a gun-mod name still duplicated after filtering.",
+  "about": "Gun mods are chosen by uniqueName, never by name (G11/G31). A rule denies a mod when its uniqueName contains `path_contains`, unless its name starts with one of `unless_name_starts`. `allow` lists mods kept regardless (`id` = uniqueName), each with its reason. Refresh fails on a gun-mod name still duplicated after filtering.",
   "rules": [
     {
       "id": "beginner",
@@ -16,8 +16,8 @@
     {
       "id": "expert",
       "path_contains": "/Expert/",
-      "unless_name_starts": "Primed",
-      "reason": "non-Primed /Expert/ copy with higher values; not in the game or on the wiki (in-game check, 2026-11-07)",
+      "unless_name_starts": ["Primed", "Galvanized"],
+      "reason": "non-Primed /Expert/ copy with higher values; not in the game or on the wiki (in-game check, 2026-11-07); melee Galvanized mods also live under /Melee/Expert/ (Galvanized_Mods, arsenal Bo Prime 2026-11-17)",
       "verified": "2026-11-08"
     },
     {
@@ -25,6 +25,12 @@
       "path_contains": "/PvPMods/",
       "reason": "Conclave (PvP) mod; cannot be equipped outside Conclave",
       "verified": "2026-11-08"
+    },
+    {
+      "id": "pressure-point-heavy-kill",
+      "path_contains": "/Melee/WeaponMeleeDamageOnHeavyKillMod",
+      "reason": "second 'Pressure Point' entry (rank 10, +200% Melee Damage, +120% combo count chance); the saved Melee_Mods page (:394) lists one Pressure Point; to confirm in game: the equippable one is rank 5, +120% Melee Damage (G96)",
+      "verified": "2026-11-16"
     }
   ],
   "allow": [

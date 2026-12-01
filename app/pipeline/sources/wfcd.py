@@ -2,7 +2,7 @@
 
 from app.domain.direct_bonus import DirectBonus
 from app.domain.polarity import Polarity
-from app.gamedata.models import Category
+from app.gamedata.models import ModCategory
 from app.pipeline.sources import Fetched
 from app.pipeline.sources.http import PoliteClient
 
@@ -16,15 +16,19 @@ POLARITIES: dict[str, Polarity] = {
     "madurai": Polarity.MADURAI,
     "naramon": Polarity.NARAMON,
     "vazarin": Polarity.VAZARIN,
+    "zenurik": Polarity.ZENURIK,
+    "unairu": Polarity.UNAIRU,
+    "umbra": Polarity.UMBRA,
     "aura": Polarity.ANY,
     "universal": Polarity.ANY,
 }
 
-GUN_ARCANE_TYPES: dict[str, tuple[Category, str | None]] = {
-    "Primary Arcane": (Category.PRIMARY, None),
-    "Shotgun Arcane": (Category.PRIMARY, "Shotgun"),
-    "Bow Arcane": (Category.PRIMARY, "Bow"),
-    "Secondary Arcane": (Category.SECONDARY, None),
+WEAPON_ARCANE_TYPES: dict[str, tuple[ModCategory, str | None]] = {
+    "Primary Arcane": (ModCategory.PRIMARY, None),
+    "Shotgun Arcane": (ModCategory.PRIMARY, "Shotgun"),
+    "Bow Arcane": (ModCategory.PRIMARY, "Bow"),
+    "Secondary Arcane": (ModCategory.SECONDARY, None),
+    "Melee Arcane": (ModCategory.MELEE, None),  # G96
 }
 # Known types that never go on a gun; any other type fails the refresh.
 OTHER_ARCANE_TYPES = frozenset(
@@ -32,7 +36,6 @@ OTHER_ARCANE_TYPES = frozenset(
         "Warframe Arcane",
         "Operator Arcane",
         "Amp Arcane",
-        "Melee Arcane",
         "Zaw Arcane",
         "Kitgun Arcane",
         "Arcane",

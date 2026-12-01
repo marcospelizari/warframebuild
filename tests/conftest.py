@@ -5,10 +5,15 @@ from pathlib import Path
 
 import pytest
 
+from app.api.answers import Answers
+from app.api.app import IMG
 from app.domain.status_rules import StatusRules
+from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
+from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData, load
 from app.optimize.builds import weapon_builds
+from app.pipeline import release
 from app.pipeline.refresh import Paths
 from app.pipeline.sources import wiki_incarnon, wiki_local
 
@@ -17,6 +22,71 @@ FIXTURE_RAW = ROOT / "tests/fixtures/raw"
 # Saved wiki copies stay private (G23): tests use this hand-written module in the format
 # of Module:Weapons/data/<slot>, with the values of the saved pages for a few guns.
 MODULE_STUBS = {
+    # Rows of the saved melee module for the fixture melee weapons (G96); Tenet Exec has no
+    # Polarities field (unknown in the module); Glaive Prime keeps its throw attacks.
+    "Module_Weapons_data_melee": """return {
+\t["Glaive Prime"] = {
+\t\tAttacks = {
+\t\t\t{
+\t\t\t\tAttackName = "Throw",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Impact = 27, Puncture = 27, Slash = 126 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact", "Slash" },
+\t\t\t\tShotType = "Thrown",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t\t{
+\t\t\t\tAttackName = "Throw Bounce Explosion",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Blast = 296 },
+\t\t\t\tFalloff = { EndRange = 4.8, Reduction = 0.4, StartRange = 0 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact" },
+\t\t\t\tShotType = "AoE",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t\t{
+\t\t\t\tAttackName = "Throw Recall Explosion",
+\t\t\t\tCritChance = 0.24,
+\t\t\t\tCritMultiplier = 2.2,
+\t\t\t\tDamage = { Blast = 592 },
+\t\t\t\tFalloff = { EndRange = 4.8, Reduction = 0, StartRange = 0 },
+\t\t\t\tFireRate = 1.25,
+\t\t\t\tForcedProcs = { "Impact", "Slash" },
+\t\t\t\tShotType = "AoE",
+\t\t\t\tStatusChance = 0.32,
+\t\t\t},
+\t\t},
+\t\tClass = "Glaive",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
+\t\tPolarities = { "Madurai", "Naramon" },
+\t\tStancePolarity = "Naramon",
+\t\tTraits = { "Prime", "Vaulted" },
+\t},
+\t["Skana Prime"] = {
+\t\tClass = "Sword",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
+\t\tPolarities = { "Madurai", "Naramon" },
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Prime", "Vaulted", "Founder" },
+\t},
+\t["Skiajati"] = {
+\t\tClass = "Nikana",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
+\t\tPolarities = { "Umbra", "Umbra" },
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Tenno" },
+\t},
+\t["Tenet Exec"] = {
+\t\tClass = "Heavy Blade",
+\t\tInternalName = "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
+\t\tStancePolarity = "Madurai",
+\t\tTraits = { "Corpus", "Tenet" },
+\t},
+}""",
     "Module_Weapons_data_primary": """return {
 \t["Lanka"] = {
 \t\tAttacks = {
@@ -123,6 +193,14 @@ def _family_page(gun: str) -> str:
 NATIVE_STUB = "===Evolutions===\n{|\n|}\n"
 LAETUM_STUB = """===Evolutions===
 {| class="wikitable"
+! rowspan="2" | EVO4
+| '''Elemental Excess'''
+|
+* '''+20%''' [[Status Chance]]
+* '''-10%''' [[Critical Chance]]
+|
+* Bonuses are added after mods as a flat value.
+|-
 ! rowspan="3" | EVO5
 | '''Devouring Attrition'''
 |
@@ -192,6 +270,7 @@ def paths(tmp_path: Path) -> Paths:
     _keep_fixture_guns(raw, reference / "weapon_tags.json")
     _keep_fixture_guns(raw, reference / "blasts.json")
     _keep_rows(reference / "main_attack.json", {"Lex Prime", "Laetum"})
+    _keep_rows(reference / "melee_incarnon.json", set())  # no Incarnon melee in the fixtures
     _keep_overrides(raw, reference / "overrides.json", {"ZarimanHeavyPistol", "PrimeLex"})
     _keep_enemies(reference / "enemies.json")
     _keep_auras(raw, reference / "aura_buffs.json")
@@ -215,18 +294,23 @@ def _keep_rows(table: Path, names: set[str]) -> None:
 
 
 def _keep_overrides(raw: Path, table: Path, perk_guns: set[str]) -> None:
-    """Zoom entries for fixture guns; perk entries only for the guns the stub pages cover."""
+    """Zoom entries for fixture guns; perk entries only for the guns the stub pages cover; mod
+    and arcane entries only for those in the fixture DE files."""
     guns = {
         w["uniqueName"]
         for name in ("Primary.json", "Secondary.json")
         for w in json.loads((raw / "wfcd" / name).read_text())
     }
+    upgrades = "".join(
+        (raw / "de" / name).read_text()
+        for name in ("ExportUpgrades_en.json", "ExportRelicArcane_en.json")
+    )
     data = json.loads(table.read_text())
 
     def keep(key: str) -> bool:
         uid, _, part = key.partition("#")
         if not part:
-            return True
+            return f'"{uid}"' in upgrades
         if part == "zoom":
             return uid in guns
         return uid.rsplit("/", 1)[-1] in perk_guns
@@ -269,6 +353,30 @@ def _keep_fixture_guns(raw: Path, table: Path) -> None:
 
 
 Built = Callable[[str, int], WeaponBuilds]
+ANSWER = Answers(IMG)  # stored /builds answers as `wfb build-all` makes them (G101 R6)
+
+
+def stub_answer(data: GameData, served: Release, kind: AnswerKind, slug: str) -> bytes:
+    """For made-up weapons: only what release validation reads."""
+    return json.dumps({"release": served.id, "weapon": {"slug": slug}}).encode()
+
+
+def running_key(
+    dataset: str, budget: int, rivens: bool = False, melee: bool = False
+) -> release.Key:
+    """A release key of this checkout's code, so the app serves the release."""
+    app = gamedata_release.APP
+    version = gamedata_release.calculator_version
+    return release.Key(
+        dataset,
+        "ref",
+        version(app),
+        budget,
+        rivens,
+        version(app, gamedata_release.MELEE_SEARCH) if melee else "",
+        version(app, gamedata_release.GUN_ANSWERS),
+        version(app, gamedata_release.MELEE_ANSWERS),
+    )
 
 
 @pytest.fixture(scope="session")

@@ -1,0 +1,2544 @@
+{
+ "max_rank": 8,
+ "scale": 10.0,
+ "shapes": [
+  {
+   "bonus": 2,
+   "bonus_factor": 0.99,
+   "curse": 0,
+   "curse_factor": 0.0
+  },
+  {
+   "bonus": 2,
+   "bonus_factor": 1.2375,
+   "curse": 1,
+   "curse_factor": -0.495
+  },
+  {
+   "bonus": 3,
+   "bonus_factor": 0.75,
+   "curse": 0,
+   "curse_factor": 0.0
+  },
+  {
+   "bonus": 3,
+   "bonus_factor": 0.9375,
+   "curse": 1,
+   "curse_factor": -0.75
+  }
+ ],
+ "types": [
+  {
+   "base_drain": 10,
+   "compat_class": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
+   "compatibility_tags": [],
+   "incompatibility_tags": [
+    "SENTINEL_WEAPON"
+   ],
+   "name": "Rifle",
+   "traits": [
+    {
+     "coefficient": 0.01333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "puncture",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponArmorPiercingDamageMod",
+     "text": "|val|% Puncture"
+    },
+    {
+     "coefficient": 0.016666001,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritChanceMod",
+     "text": "|val|% Critical Chance"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritDamageMod",
+     "text": "|val|% Critical Damage"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "electricity",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponElectricityDamageMod",
+     "text": "|val|% Electricity"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "heat",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireDamageMod",
+     "text": "|val|% Heat"
+    },
+    {
+     "coefficient": 0.00667,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {
+         "Bow": 2.0
+        },
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "fire_rate",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireRateMod",
+     "text": "|val|% Fire Rate (x2 for Bows)"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "cold",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFreezeDamageMod",
+     "text": "|val|% Cold"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "impact",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponImpactDamageMod",
+     "text": "|val|% Impact"
+    },
+    {
+     "coefficient": 0.01111,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_duration",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProcTimeMod",
+     "text": "|val|% Status Duration"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "slash",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponSlashDamageMod",
+     "text": "|val|% Slash"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponStunChanceMod",
+     "text": "|val|% Status Chance"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "toxin",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponToxinDamageMod",
+     "text": "|val|% Toxin"
+    },
+    {
+     "coefficient": 0.0055499999,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponAmmoMaxMod",
+     "text": "|val|% Ammo Maximum"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "magazine_capacity",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponClipMaxMod",
+     "text": "|val|% Magazine Capacity"
+    },
+    {
+     "coefficient": 0.018333299,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponDamageAmountMod",
+     "text": "|val|% Damage"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "multishot",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireIterationsMod",
+     "text": "|val|% Multishot"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProjectileSpeedMod",
+     "text": "|val|% Projectile Speed"
+    },
+    {
+     "coefficient": 0.029999999,
+     "curse": false,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponPunctureDepthMod",
+     "text": "|val| Punch Through"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponRecoilReductionMod",
+     "text": "|val|% Weapon Recoil"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "reload_speed",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponReloadSpeedMod",
+     "text": "|val|% Reload Speed"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "corpus",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageCorpus",
+     "text": "|val| Damage to Corpus"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "grineer",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageGrineer",
+     "text": "|val| Damage to Grineer"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "infested",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageInfested",
+     "text": "|val| Damage to Infested"
+    },
+    {
+     "coefficient": 0.006666,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponZoomFovMod",
+     "text": "|val|% Zoom"
+    }
+   ]
+  },
+  {
+   "base_drain": 10,
+   "compat_class": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
+   "compatibility_tags": [],
+   "incompatibility_tags": [
+    "SENTINEL_WEAPON"
+   ],
+   "name": "Shotgun",
+   "traits": [
+    {
+     "coefficient": 0.01333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "puncture",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponArmorPiercingDamageMod",
+     "text": "|val|% Puncture"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritChanceMod",
+     "text": "|val|% Critical Chance"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritDamageMod",
+     "text": "|val|% Critical Damage"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "electricity",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponElectricityDamageMod",
+     "text": "|val|% Electricity"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "heat",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireDamageMod",
+     "text": "|val|% Heat"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {
+         "Bow": 2.0
+        },
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "fire_rate",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireRateMod",
+     "text": "|val|% Fire Rate (x2 for Bows)"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "cold",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFreezeDamageMod",
+     "text": "|val|% Cold"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "impact",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponImpactDamageMod",
+     "text": "|val|% Impact"
+    },
+    {
+     "coefficient": 0.01111,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_duration",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProcTimeMod",
+     "text": "|val|% Status Duration"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "slash",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponSlashDamageMod",
+     "text": "|val|% Slash"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponStunChanceMod",
+     "text": "|val|% Status Chance"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "toxin",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponToxinDamageMod",
+     "text": "|val|% Toxin"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponAmmoMaxMod",
+     "text": "|val|% Ammo Maximum"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "magazine_capacity",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponClipMaxMod",
+     "text": "|val|% Magazine Capacity"
+    },
+    {
+     "coefficient": 0.018300001,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponDamageAmountMod",
+     "text": "|val|% Damage"
+    },
+    {
+     "coefficient": 0.0133,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "multishot",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireIterationsMod",
+     "text": "|val|% Multishot"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProjectileSpeedMod",
+     "text": "|val|% Projectile Speed"
+    },
+    {
+     "coefficient": 0.029999999,
+     "curse": false,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponPunctureDepthMod",
+     "text": "|val| Punch Through"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponRecoilReductionMod",
+     "text": "|val|% Weapon Recoil"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "reload_speed",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponReloadSpeedMod",
+     "text": "|val|% Reload Speed"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "corpus",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageCorpus",
+     "text": "|val| Damage to Corpus"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "grineer",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageGrineer",
+     "text": "|val| Damage to Grineer"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "infested",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageInfested",
+     "text": "|val| Damage to Infested"
+    },
+    {
+     "coefficient": 0.0046660001,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponZoomFovMod",
+     "text": "|val|% Zoom"
+    }
+   ]
+  },
+  {
+   "base_drain": 10,
+   "compat_class": "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
+   "compatibility_tags": [],
+   "incompatibility_tags": [
+    "SENTINEL_WEAPON"
+   ],
+   "name": "Pistol",
+   "traits": [
+    {
+     "coefficient": 0.01333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "puncture",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponArmorPiercingDamageMod",
+     "text": "|val|% Puncture"
+    },
+    {
+     "coefficient": 0.016666001,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritChanceMod",
+     "text": "|val|% Critical Chance"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "critical_damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponCritDamageMod",
+     "text": "|val|% Critical Damage"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "electricity",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponElectricityDamageMod",
+     "text": "|val|% Electricity"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "heat",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireDamageMod",
+     "text": "|val|% Heat"
+    },
+    {
+     "coefficient": 0.0082999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "fire_rate",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireRateMod",
+     "text": "|val|% Fire Rate"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "cold",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFreezeDamageMod",
+     "text": "|val|% Cold"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "impact",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponImpactDamageMod",
+     "text": "|val|% Impact"
+    },
+    {
+     "coefficient": 0.01111,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_duration",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProcTimeMod",
+     "text": "|val|% Status Duration"
+    },
+    {
+     "coefficient": 0.013333,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "slash",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "physical",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponSlashDamageMod",
+     "text": "|val|% Slash"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "status_chance",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponStunChanceMod",
+     "text": "|val|% Status Chance"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": false,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": "toxin",
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "element",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponToxinDamageMod",
+     "text": "|val|% Toxin"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponAmmoMaxMod",
+     "text": "|val|% Ammo Maximum"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "magazine_capacity",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponClipMaxMod",
+     "text": "|val|% Magazine Capacity"
+    },
+    {
+     "coefficient": 0.0244,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "damage",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponDamageAmountMod",
+     "text": "|val|% Damage"
+    },
+    {
+     "coefficient": 0.0133,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "multishot",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFireIterationsMod",
+     "text": "|val|% Multishot"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponProjectileSpeedMod",
+     "text": "|val|% Projectile Speed"
+    },
+    {
+     "coefficient": 0.029999999,
+     "curse": false,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponPunctureDepthMod",
+     "text": "|val| Punch Through"
+    },
+    {
+     "coefficient": 0.0099999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponRecoilReductionMod",
+     "text": "|val|% Weapon Recoil"
+    },
+    {
+     "coefficient": 0.0055550002,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": null,
+        "fire_rate_boost": null,
+        "operation": "stacking_multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "reload_speed",
+        "value": 1.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponReloadSpeedMod",
+     "text": "|val|% Reload Speed"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "corpus",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageCorpus",
+     "text": "|val| Damage to Corpus"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "grineer",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageGrineer",
+     "text": "|val| Damage to Grineer"
+    },
+    {
+     "coefficient": 0.0049999999,
+     "curse": true,
+     "effects": {
+      "effects": [
+       {
+        "class_values": {},
+        "damage_type": null,
+        "faction": "infested",
+        "fire_rate_boost": null,
+        "operation": "multiply",
+        "per": {
+         "cap": null,
+         "combo": false,
+         "decimals": null,
+         "max_stacks": 1,
+         "status_chance": null,
+         "status_type": false
+        },
+        "stat": "faction_damage",
+        "value": 2.0,
+        "when": {
+         "chance": 1.0,
+         "duration_s": null,
+         "single_target": true,
+         "target_cold_stacks": null,
+         "trigger": "always",
+         "trigger_damage_type": null,
+         "while_aiming": false
+        }
+       }
+      ],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponFactionDamageInfested",
+     "text": "|val| Damage to Infested"
+    },
+    {
+     "coefficient": 0.0088999998,
+     "curse": true,
+     "effects": {
+      "effects": [],
+      "note": null,
+      "requires_trigger": null,
+      "support": "full",
+      "unparsed": []
+     },
+     "tag": "WeaponZoomFovMod",
+     "text": "|val|% Zoom"
+    }
+   ]
+  }
+ ]
+}

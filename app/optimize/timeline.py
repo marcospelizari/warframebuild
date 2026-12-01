@@ -26,12 +26,13 @@ from app.domain.status import (
     dot_ticks,
     heat_ticks,
     no_proc_chance,
+    proc_shares,
 )
 from app.domain.status_rules import StatusRules
 from app.optimize.conditions import Resolved
 from app.optimize.head import AOE, head_args
-from app.optimize.loadout import Loadout
 from app.optimize.procs import part_procs
+from app.optimize.shooter import Shooter
 
 HEAT = DamageType.HEAT
 TIME_EPS = 1e-6  # s
@@ -47,7 +48,7 @@ class Debuffs:
 
 @dataclass
 class Timeline:
-    lo: Loadout
+    lo: Shooter
     res: Resolved
     head: Head | None
     bane: Faction | None
@@ -76,7 +77,7 @@ class Timeline:
         self.procs = self._procs_per_shot()
         self.missed = self._missed_per_shot()
         self.duration = 1 + self.shot.hits[0].status_duration if self.shot.hits else 1.0
-        self.heat_starts = self._heat_starts()
+        self.heat_sparse, self.heat_starts = self._heat_starts()
         stacking = self.rules.stacking
         self.debuff_rules = tuple(
             stacking(t) for t in (DamageType.CORROSIVE, DamageType.VIRAL, DamageType.MAGNETIC)
@@ -87,7 +88,7 @@ class Timeline:
             return []
         hits, parts = self.shot.hits, self.lo.parts
         first = self.lo.parts[0][1]
-        ramp = first.beam_ramp_start if first else self.lo.weapon.beam_ramp_start
+        ramp = first.beam_ramp_start if first else self.lo.beam_ramp_start
         level, last = ramp or 1.0, 0.0  # beam damage share; time of the previous shot
         interval = 1 / self.shot.rate
         duration, procs = self.duration, self.procs
@@ -112,19 +113,20 @@ class Timeline:
                 if direct:
                     combo_hits += hit.multishot
                 on_head = self.head if args is not None else None
-                factor = hit.hit_factor(
+                target_add, target = hit.target_bonus(chill)
+                factor = (self._combo(combo_hits) if direct else 1.0) * hit.hit_factor(
                     self.bane,
                     on_head,
                     flat=bool(args and args.flat),
                     extra_bonus=args.extra_bonus if args else 0.0,
                     extra_factor=args.extra_factor if args else 0.0,
                     chance_add=puncture.value(punct) if direct else 0.0,
-                    damage_add=cold.value(chill) if direct else 0.0,
-                ) * (self._combo(combo_hits) if direct else 1.0)
+                    damage_add=(cold.value(chill) if direct else 0.0) + target_add,
+                )
                 if ramp is not None:
                     factor *= level  # one target from the first tick (V10)
-                for dt, v in hit.damage.items():
-                    self._add(t, dt, v * hit.multishot * factor)
+                for dt, v in hit.damage.items():  # the target factor scales the hit, not DoT
+                    self._add(t, dt, v * hit.multishot * factor * target, cinematic=hit.cinematic)
                 seed = dot_seed(hit.modded_base, factor)  # Bane already in `factor`
                 bane = hit.faction_multiplier.get(self.bane, 1.0) if self.bane else 1.0
                 for dt, p, ratio in own.seeded():
@@ -163,12 +165,16 @@ class Timeline:
         """Chance a shot applies no proc of each type: every projectile of every part misses."""
         out: dict[DamageType, float] = {}
         for hit, own in zip(self.shot.hits, self.own, strict=True):
+            shares = proc_shares(hit.damage)
             for dt, p in own.total.items():
-                out[dt] = out.get(dt, 1.0) * no_proc_chance(p, hit.multishot)
+                miss = no_proc_chance(
+                    p, hit.multishot, status_chance=hit.status_chance, share=shares.get(dt, 0.0)
+                )
+                out[dt] = out.get(dt, 1.0) * miss
         return out
 
     def _combo(self, hits: float) -> float:
-        minimum = self.lo.weapon.sniper_combo_min
+        minimum = self.lo.sniper_combo_min
         if not minimum or self.lo.mark is None:
             return 1.0  # sniper combo builds only while scoped (Sniper_Rifle)
         return sniper_combo_multiplier(math.floor(hits + 1e-9), minimum)
@@ -204,10 +210,12 @@ class Timeline:
             for dt, miss in self.missed.items()
         )
 
-    def _add(self, t: float, dt: DamageType, v: float, *, slash: bool = False) -> None:
+    def _add(
+        self, t: float, dt: DamageType, v: float, *, slash: bool = False, cinematic: bool = False
+    ) -> None:
         if t > CAP_S or not v:
             return
-        unarmored = slash and dt == DamageType.SLASH  # bleed: Cinematic damage
+        unarmored = cinematic or (slash and dt == DamageType.SLASH)  # bleed: Cinematic damage
         table = self.unarmored if unarmored else self.armored
         key = round(t / TIME_EPS)  # events this close are one (float drift in sums)
         self.exact.setdefault(key, t)
@@ -258,16 +266,18 @@ class Timeline:
             1 + magnetic.value(m),
         )
 
-    def _heat_starts(self) -> list[float]:
-        """When a burn starts: the shot where expected Heat procs reach one; when they come
-        further apart than the burn lasts, also each later shot that reaches the next one."""
+    def _heat_starts(self) -> tuple[bool, list[float]]:
+        """Whether Heat is sparse (procs further apart than a burn lasts), and when a burn
+        starts: the shot where expected Heat procs reach one; when sparse, also each later
+        shot that reaches the next one."""
         p = self.procs.get(HEAT, 0.0)
         if not p or not self.times:
-            return []
+            return False, []
         life = self.window[HEAT] * self.duration
         gap = (self.times[1] - self.times[0]) / p if len(self.times) > 1 else life
         landed = [i for i in range(len(self.times)) if _whole((i + 1) * p) > _whole(i * p)]
-        return [self.times[i] for i in (landed if gap > life else landed[:1])]
+        sparse = gap > life
+        return sparse, [self.times[i] for i in (landed if sparse else landed[:1])]
 
     def _heat_strip(self, t: float) -> float:
         """Heat's armor strip at `t`: ramps up from the burn's start, holds while it burns,
@@ -279,7 +289,7 @@ class Timeline:
     def _burn_strip(self, i: int, t: float) -> float:
         burning, strips, duration = self.heat_starts[i], self.rules.heat_strip, self.duration
         life = self.window[HEAT] * duration
-        end = (self.times[-1] if len(self.heat_starts) == 1 else burning) + life
+        end = (burning if self.heat_sparse else self.times[-1]) + life
         if t <= end:
             return strips.strip(t - burning, duration - 1)
         return strips.after_burn(strips.strip(end - burning, duration - 1), t - end)

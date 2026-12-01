@@ -1,28 +1,20 @@
-import type { ReactNode } from "react";
 import type { Build, DamageType, Forma, PerkTier } from "@/api/client";
 import { compact, trim } from "@/lib/format";
-import { damageIcon } from "./art";
+import { Capacity, cap, Icon, ProgenitorBonus, Row } from "./ArsenalParts";
 import s from "./StatsPanel.module.css";
 
 const PHYSICAL: DamageType[] = ["puncture", "slash", "impact"];
-const EVO = ["", "I", "II", "III", "IV", "V"]; // game names of the Incarnon tiers
-const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function Icon({ type, className, alt = "" }: { type: DamageType; className?: string; alt?: string }) {
-  const src = damageIcon(type);
-  return src ? <img className={className} src={src} alt={alt} /> : null;
-}
-
-function Row({ k, v, total = false }: { k: ReactNode; v: string; total?: boolean }) {
-  return (
-    <div className={total ? `${s.ar} ${s.tot}` : s.ar}>
-      <dt>{k}</dt>
-      <dd>{v}</dd>
-    </div>
+/** Arsenal order: physical first, then the rest by value. */
+export function arsenalOrder(damage: Partial<Record<DamageType, number>>): [DamageType, number][] {
+  const rank = (t: DamageType) => PHYSICAL.indexOf(t) + 1 || 9;
+  return (Object.entries(damage) as [DamageType, number][]).sort(
+    ([x, vx], [y, vy]) => rank(x) - rank(y) || vy - vx,
   );
 }
+const EVO = ["", "I", "II", "III", "IV", "V"]; // game names of the Incarnon tiers
 
-function DamageName({ type, parts }: { type: DamageType; parts: DamageType[] | undefined }) {
+export function DamageName({ type, parts }: { type: DamageType; parts: DamageType[] | undefined }) {
   const [first, second] = parts ?? [];
   return (
     <>
@@ -57,37 +49,16 @@ export function StatsPanel({ build, forma, baseline = null, pending = false, tie
   const a = build.arsenal;
   const tierOf = (perk: string) =>
     tiers.find((t) => t.options.some((o) => o.name === perk))?.tier;
-  const rank = (t: DamageType) => PHYSICAL.indexOf(t) + 1 || 9;
-  const damage = (Object.entries(a.damage) as [DamageType, number][]).sort(
-    ([x, vx], [y, vy]) => rank(x) - rank(y) || vy - vx,
-  );
+  const damage = arsenalOrder(a.damage);
   const bonus = build.bonus_element;
-  const usedPct = pending ? 0 : forma ? Math.min(100, (forma.used / forma.capacity) * 100) : 100;
   return (
     <aside
       aria-label="Arsenal stats of this build"
       aria-busy={pending}
       className={pending ? `${s.panel} opacity-50` : s.panel}
     >
-      {bonus && (
-        <>
-          <div className={s.pgb}>
-            <Icon type={bonus.damage_type} className={s.di} />
-            <strong>
-              +{Math.round(bonus.share * 100)}% {cap(bonus.damage_type)}
-            </strong>
-            <span>Progenitor bonus</span>
-          </div>
-          <p className={s.note}>Every stat and kill time on this page includes this bonus.</p>
-        </>
-      )}
-      <div className={s.cap}>
-        <span>CAPACITY</span>
-        <span>{pending ? "…" : forma ? `${forma.used}/${forma.capacity}` : "Does not fit"}</span>
-      </div>
-      <div className={s.bar} aria-hidden="true">
-        <div style={{ width: `${usedPct}%`, background: forma ? undefined : "#e0735f" }} />
-      </div>
+      {bonus && <ProgenitorBonus bonus={bonus} />}
+      <Capacity forma={forma} pending={pending} />
       <div className={s.ars}>
         {build.perks.length > 0 && (
           <>

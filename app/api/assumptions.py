@@ -4,8 +4,10 @@ from collections.abc import Sequence
 
 from app.api.schemas.build import Assumption, Combat, Source
 from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
+from app.domain.effects import Support
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Weapon
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.models import Effects, Perk, Weapon
 from app.optimize.conditions import Resolved
 from app.optimize.evaluate import Evaluation
 
@@ -105,9 +107,7 @@ def assumptions(
     if c.inactive:
         text = "Never active in combat (needs melee kills, ability casts or headshots): "
         out.append(Assumption(id="inactive_conditions", text=text + ", ".join(c.inactive)))
-    if e.not_modelled:
-        text = "Effects not modelled yet: " + ", ".join(e.not_modelled)
-        out.append(Assumption(id="not_modelled", text=text))
+    out += not_counted(e.not_modelled)
     if e.aoe_parts:
         out.append(Assumption(id="aoe_full", text="AoE parts at full damage, no falloff"))
     if e.note:
@@ -132,5 +132,40 @@ def assumptions(
     return out
 
 
+def not_counted(entries: Sequence[tuple[str, Effects]]) -> list[Assumption]:
+    """Build entries partly or not modelled: their parsed effects count, the listed text does
+    not (R6, G102)."""
+    shown = [
+        f"{name}: {', '.join(t.rstrip('.') for t in e.unparsed) or 'its effect'}"
+        for name, e in entries
+        if e.support != Support.FULL
+    ]
+    if not shown:
+        return []
+    text = "Not counted (the rest of these entries counts): " + "; ".join(shown)
+    return [Assumption(id="not_modelled", text=text)]
+
+
 def source(title: str | None) -> Source | None:
     return Source(kind="wiki", url=WIKI + title) if title else None
+
+
+def incarnon_melee(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[Assumption]:
+    """A melee build in Incarnon Form (PLAN G99 Q3, Q6; entry: Incarnon:186): its steady
+    state and the perk conditions counted as met."""
+    ev = weapon.evolutions
+    if ev is None:
+        return []
+    text = (
+        "Always in Incarnon Form, as mid-mission: entering it (combo, then a heavy attack) "
+        "is not counted. Counted: the form's own stats and the chosen evolutions"
+    )
+    out = [Assumption(id="incarnon_form", text=text, source=source("Incarnon"))]
+    out.append(Assumption(id="incarnon_mechanic", text=ev.mechanic.text))
+    if ev.mechanic.note:
+        out.append(Assumption(id="incarnon_mechanic_note", text=ev.mechanic.note))
+    met = [f"{p.name} ({', '.join(ev.met[p.name])})" for p in perks if p.name in ev.met]
+    if met:
+        text = "Evolution conditions counted as met: " + ", ".join(met)
+        out.append(Assumption(id="incarnon_met", text=text))
+    return out

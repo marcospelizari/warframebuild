@@ -97,3 +97,26 @@ test("a build with the same mods in a new slot order says so", async () => {
   fireEvent.click(within(card).getByText("Builds (1 gun)"));
   expect(within(card).getByText("new slot order (element combinations)")).toBeInTheDocument();
 });
+
+test("same game text with a new uncalculated line shows that line, not a text change", async () => {
+  const [update] = body.updates;
+  const stug = {
+    key: "/Stug#Overcharge Blast",
+    kind: "perk" as const,
+    name: "Stug: Overcharge Blast",
+    change: "changed" as const,
+    before: ["same text"],
+    after: ["same text"],
+    support_before: "partial" as const,
+    support_after: "partial" as const,
+    unparsed: ["a", "b"],
+    unparsed_before: ["a"],
+  };
+  answer({ ...body, updates: [{ ...update!, entries: [stug] }] });
+  renderPage(UpdatesPage);
+  const card = await screen.findByRole("article", { name: "20 Nov 2026" });
+  fireEvent.click(within(card).getByText("Text changes (1)"));
+  expect(within(card).getByText(/Game text unchanged/)).toBeInTheDocument();
+  expect(within(card).getByText("b")).toBeInTheDocument();
+  expect(within(card).queryByText("same text")).not.toBeInTheDocument();
+});

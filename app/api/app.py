@@ -20,7 +20,7 @@ from starlette.types import Scope
 
 from app.api import errors, headers, pages, serving
 from app.api.rate_limit import RateLimit
-from app.api.routes import builds, calc, img, mods, sitemap, tiers, updates, weapons
+from app.api.routes import builds, calc, img, melee, mods, sitemap, tiers, updates, weapons
 from app.gamedata.release import Release, open_current
 from app.gamedata.store import GameData, load
 
@@ -44,7 +44,7 @@ NOT_PAGES = frozenset({"api", "img", "assets"})
 class Health(BaseModel):
     status: str
     version: str
-    release: str | None  # the release served; None: no builds (503 on /builds)
+    release: str | None  # the release served; None: no builds (503 here and on /builds)
 
 
 class SpaFiles(StaticFiles):
@@ -119,16 +119,22 @@ def create_app(
     app.include_router(builds.router)
     app.include_router(weapons.router)
     app.include_router(tiers.router)
+    app.include_router(melee.router)
     app.include_router(mods.router)
     app.include_router(img.router)
     app.include_router(updates.router)
     app.include_router(sitemap.router)
 
-    @app.get("/api/health")
-    def health() -> Health:
+    @app.get("/api/health", responses={503: {"model": Health}})
+    def health(response: Response) -> Health:
+        """503 `degraded` while no release is served: every /builds answer is a 503 then."""
         current = app.state.served.release if app.state.served else None
+        if current is None:
+            response.status_code = 503
         return Health(
-            status="ok", version=version("warframebuild"), release=current.id if current else None
+            status="ok" if current else "degraded",
+            version=version("warframebuild"),
+            release=current.id if current else None,
         )
 
     if web_dist.is_dir():

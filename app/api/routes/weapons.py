@@ -46,6 +46,7 @@ def _list(
     needle = q.casefold()
     return WeaponList(
         dataset_hash=data.meta.dataset_hash,
+        level=data.enemy_level,
         weapons=[
             WeaponItem(
                 slug=w.slug,

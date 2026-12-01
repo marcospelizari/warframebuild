@@ -1,8 +1,11 @@
 import dataclasses
 import filecmp
+import gzip
+import hashlib
 import json
 import multiprocessing
 import os
+import shutil
 import time
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
@@ -10,14 +13,24 @@ from pathlib import Path
 
 import pytest
 
-from app.gamedata.release import current
+from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
 from app.optimize.builds import Search
 from app.optimize.candidates import fits
-from app.pipeline import build_all, refresh, release, search_pool
-from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ
+from app.pipeline import (
+    build_all,
+    frozen_data,
+    melee_inputs,
+    refresh,
+    release,
+    search_pool,
+    workers,
+)
+from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
+from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths as RefreshPaths
+from tests.conftest import ANSWER
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_GAMEDATA = ROOT / "tests/fixtures/gamedata"
@@ -43,17 +56,25 @@ def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
     one, two = _paths(tmp_path, "one", FIXTURE_GAMEDATA), _paths(tmp_path, "two", FIXTURE_GAMEDATA)
     seed = os.environ.get("PYTHONHASHSEED")
     lines: list[str] = []
-    build_all.run(one, workers=2, budget=1, progress=lines.append)
-    build_all.run(two, workers=3, budget=1)
+    build_all.run(one, workers=2, budget=1, progress=lines.append, answer=ANSWER)
+    build_all.run(two, workers=3, budget=1, answer=ANSWER)
     a, b = current(one.releases), current(two.releases)
     assert a is not None and b is not None
     assert a.name == b.name
     assert _same_tree(a, b)
-    guns = {w.slug for w in load(FIXTURE_GAMEDATA).weapons}
+    data = load(FIXTURE_GAMEDATA)
+    guns, melee = {w.slug for w in data.weapons}, {w.slug for w in data.melee}
     assert {p.stem for p in (a / "builds").glob("*.json")} == guns
+    assert {p.stem for p in (a / "melee").glob("*.json")} == melee
+    served = open_current(one.releases)  # answers made on the workers = made here (R6)
+    assert served is not None
+    for kind, slugs in (("guns", guns), ("melee", melee)):
+        for slug in slugs:
+            stored = gzip.decompress(served.answer(kind, slug))  # type: ignore[arg-type]
+            assert stored == ANSWER(data, served, kind, slug)  # type: ignore[arg-type]
     assert os.environ.get("PYTHONHASHSEED") == seed  # set for the workers only
     assert lines[0].startswith("build-all: ") and "2 workers" in lines[0]  # before any gun
-    assert len(lines) == 1 + len(guns)
+    assert len(lines) == 1 + len(guns) + len(melee)
 
 
 def test_a_held_lock_fails_before_any_work(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -66,7 +87,7 @@ def test_a_held_lock_fails_before_any_work(tmp_path: Path, monkeypatch: pytest.M
 
     monkeypatch.setattr(build_all, "load", no_work)
     with pytest.raises(StoreError, match="another build-all"):
-        build_all.run(paths, workers=1, budget=1)
+        build_all.run(paths, workers=1, budget=1, answer=ANSWER)
 
 
 def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -86,7 +107,7 @@ def test_stop_kills_running_guns_at_once() -> None:
         assert time.monotonic() < deadline, "worker never started"
         time.sleep(0.05)
     started = time.monotonic()
-    search_pool._stop(pool)
+    workers.stop(pool)
     with pytest.raises(BrokenProcessPool):
         job.result(timeout=10)
     assert time.monotonic() - started < 10
@@ -98,7 +119,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied."""
     refresh.run(paths, offline=True, fetch_images=False)
     inc = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "inc", ROOT / "app")
-    build_all.run(inc, workers=2, budget=1)
+    build_all.run(inc, workers=2, budget=1, answer=ANSWER)
 
     upgrades = paths.raw / "de/ExportUpgrades_en.json"
     data = json.loads(upgrades.read_text())
@@ -108,7 +129,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     refresh.run(paths, offline=True, fetch_images=False)
 
     lines: list[str] = []
-    summary = build_all.run(inc, workers=2, budget=1, progress=lines.append)
+    summary = build_all.run(inc, workers=2, budget=1, progress=lines.append, answer=ANSWER)
     searched = {line.split()[1] for line in lines[1:]}
     gamedata = load(paths.gamedata)
     mod = next(m for m in gamedata.mods.mods if m.unique_name == HORNET)
@@ -120,7 +141,7 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     )
 
     full = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "full", ROOT / "app")
-    build_all.run(full, workers=2, budget=1)
+    build_all.run(full, workers=2, budget=1, answer=ANSWER)
     a, b = current(inc.releases), current(full.releases)
     assert a is not None and b is not None and a.name == b.name
     assert _same_tree(a / "builds", b / "builds")
@@ -143,7 +164,125 @@ def test_every_gamedata_field_is_hashed_or_never_read() -> None:
     assert not HASHED & NOT_READ
 
 
+def test_every_gamedata_field_is_in_the_melee_key_or_never_read() -> None:
+    fields = {f.name for f in dataclasses.fields(GameData)}
+    assert fields == melee_inputs.HASHED | melee_inputs.NOT_READ
+    assert not melee_inputs.HASHED & melee_inputs.NOT_READ
+
+
+def test_gun_and_melee_rows_key_only_their_class(gamedata: GameData) -> None:
+    """A melee weapon row rebuilds only that weapon; a gun row rebuilds no melee."""
+    guns, melee = gun_keys(gamedata, "v", 1), melee_keys(gamedata, "m", 1)
+    skana = next(w for w in gamedata.melee if w.name == "Skana Prime")
+    changed = [
+        w.model_copy(update={"range": w.range + 1}) if w is skana else w for w in gamedata.melee
+    ]
+    edited = dataclasses.replace(gamedata, melee=changed)
+    assert gun_keys(edited, "v", 1) == guns
+    after = melee_keys(edited, "m", 1)
+    assert {s for s in after if after[s] != melee[s]} == {skana.slug}
+    lenz = gamedata.weapons[0]
+    weapons = [lenz.model_copy(update={"critical_chance": 0.9}), *gamedata.weapons[1:]]
+    assert melee_keys(dataclasses.replace(gamedata, weapons=weapons), "m", 1) == melee
+    assert melee_keys(gamedata, "other", 1) != melee  # the melee calculator version
+
+
+def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> None:
+    """Finding 4 end to end: hashed sources are a copy of `app`; an edit to a melee module
+    re-searches the melee only, an edit to a gun-only module the guns only."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    app = tmp_path / "app"
+    shutil.copytree(ROOT / "app", app, ignore=shutil.ignore_patterns("__pycache__"))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", app)
+
+    def searched() -> set[str]:
+        lines: list[str] = []
+        build_all.run(paths, workers=2, budget=1, progress=lines.append, answer=ANSWER)
+        return {line.split()[1] for line in lines[1:]}
+
+    assert searched() == {"lex-prime", "skana-prime"}
+    assert searched() == set()  # nothing changed: both copied
+    first = current(paths.releases)
+    with (app / "optimize/melee_slam.py").open("a") as f:
+        f.write("# edit\n")
+    assert searched() == {"skana-prime"}
+    second = current(paths.releases)
+    assert first is not None and second is not None and first != second
+    assert _same_tree(first / "builds", second / "builds")
+    with (app / "optimize/builds.py").open("a") as f:
+        f.write("# edit\n")
+    assert searched() == {"lex-prime"}
+    third = current(paths.releases)
+    assert third is not None and _same_tree(second / "melee", third / "melee")
+
+
 def test_slowest_guns_start_first(gamedata: GameData) -> None:
     """A bonus-element gun searches every element: started last, it ran alone at the end."""
     order = build_all.slowest_first(gamedata, ["braton-prime", "soma-prime", "kuva-hind", "lenz"])
     assert order == ["kuva-hind", "braton-prime", "soma-prime", "lenz"]
+
+
+def test_riven_data_is_hashed_only_with_the_flag(gamedata: GameData) -> None:
+    """G95: without --rivens a riven data change rebuilds no gun; with it, every gun."""
+    t = gamedata.rivens.types[0]
+    changed = dataclasses.replace(
+        gamedata,
+        rivens=gamedata.rivens.model_copy(
+            update={"types": [t.model_copy(update={"base_drain": 11}), *gamedata.rivens.types[1:]]}
+        ),
+    )
+    off = gun_keys(gamedata, "v", 1)
+    assert gun_keys(changed, "v", 1) == off
+    on = gun_keys(gamedata, "v", 1, rivens=True)
+    assert on != off and gun_keys(changed, "v", 1, rivens=True) != on
+
+
+def test_a_riven_release_has_its_own_id() -> None:
+    plain = release.Key("d", "r", "c", 1)
+    text = "\0".join(["d", "r", "c", "1"])
+    assert plain.id == hashlib.sha256(text.encode()).hexdigest()[:16]  # ids made before G95
+    assert release.Key("d", "r", "c", 1, rivens=True).id != plain.id
+
+
+def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime", "Hek"))
+    paths = _paths(tmp_path, "releases", gamedata)
+    build_all.run(paths, workers=2, budget=4, rivens=True, answer=ANSWER)
+    folder = current(paths.releases)
+    assert folder is not None
+    assert json.loads((folder / "manifest.json").read_text())["rivens"] is True
+    for slug in ("lex-prime", "hek"):
+        stored = json.loads((folder / "builds" / f"{slug}.json").read_text())
+        assert stored["variants"][0]["riven"] is not None
+
+
+def test_rows_that_cannot_apply_to_a_gun_leave_its_key_alone(gamedata: GameData) -> None:
+    """Finding 4: shared tables are filtered per gun, so a melee aura row or a secondary-only
+    shard buff rebuilds no primary gun."""
+    before = gun_keys(gamedata, "v", 1)
+    aura = gamedata.auras.auras[0].model_copy(
+        update={"unique_name": "/Melee/Aura", "weapon_types": ["Sword"]}
+    )
+    melee = dataclasses.replace(
+        gamedata, auras=gamedata.auras.model_copy(update={"auras": [*gamedata.auras.auras, aura]})
+    )
+    assert gun_keys(melee, "v", 1) == before
+    shard, buffs = next(
+        (s, b)
+        for s, b in gamedata.archon_shards.buffs.items()
+        if any(x.weapons == ["secondary"] for x in b)
+    )
+    changed = [
+        b.model_copy(update={"tauforged": b.tauforged + 1}) if b.weapons == ["secondary"] else b
+        for b in buffs
+    ]
+    shards = gamedata.archon_shards.model_copy(
+        update={"buffs": {**gamedata.archon_shards.buffs, shard: changed}}
+    )
+    after = gun_keys(dataclasses.replace(gamedata, archon_shards=shards), "v", 1)
+    category = {w.slug: w.category.value for w in gamedata.weapons}
+    assert {s for s in after if after[s] != before[s]} == {
+        s for s, c in category.items() if c == "secondary"
+    }

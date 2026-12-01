@@ -2,9 +2,10 @@
 
 A gun's key hashes everything its search reads: the gun, every mod and arcane that fits it
 (with the sets of those mods), its Incarnon perks, the enemies, faction modifiers, the
-reference head, the status rules, the Archon Shards and the auras, plus the calculator version and
-the budget. A gun whose key matches the current release's copies its builds from there;
-any other gun is searched again.
+reference head, the status rules, the Archon Shard buffs and auras that can apply to it,
+with `--rivens` the riven traits, plus the calculator version and the budget. A gun whose
+key matches the current release's copies its builds from there; any other gun is searched
+again.
 """
 
 import hashlib
@@ -19,16 +20,21 @@ from app.optimize.candidates import arcane_fits, fits
 INPUTS = "inputs.json"
 # GameData fields: read whole by every gun's search (hashed whole), filtered per gun below,
 # or never read by the search. A test fails when a new field is in none of them.
-SHARED = ("enemies", "factions", "reference_head", "status_rules", "archon_shards", "auras")
-PER_GUN = frozenset({"weapons", "mods", "arcanes", "incarnon"})
-HASHED = PER_GUN | set(SHARED)
-NOT_READ = frozenset({"meta", "joins"})  # provenance and name joins
+SHARED = ("enemies", "factions", "reference_head", "status_rules")
+# Filtered to what can apply to the gun, like mods: a melee-only row rebuilds no gun.
+PER_GUN = frozenset({"weapons", "mods", "arcanes", "incarnon", "archon_shards", "auras"})
+WITH_RIVENS = "rivens"  # hashed only when build-all runs the riven advice (G95)
+HASHED = PER_GUN | set(SHARED) | {WITH_RIVENS}
+# provenance, name joins; melee weapons and rules: melee's own key
+NOT_READ = frozenset({"meta", "joins", "melee", "melee_rules"})
 # Pictures are not search inputs: a new picture must not rebuild a gun.
 _SKIP = {"texture_location"}
 
 
-def gun_keys(data: GameData, calculator: str, budget: int) -> dict[str, str]:
-    shared = _digest([calculator, budget, *(_dump(getattr(data, f)) for f in SHARED)])
+def gun_keys(data: GameData, calculator: str, budget: int, rivens: bool = False) -> dict[str, str]:
+    """`rivens` False: the riven data is not read, so it is not hashed either."""
+    extra = [WITH_RIVENS, dumped(data.rivens)] if rivens else []
+    shared = digest([calculator, budget, *(dumped(getattr(data, f)) for f in SHARED), *extra])
     sets = {s.unique_name: s for s in data.mods.sets}
     keys = {}
     for gun in data.weapons:
@@ -38,25 +44,31 @@ def gun_keys(data: GameData, calculator: str, budget: int) -> dict[str, str]:
             (a for a in data.arcanes if arcane_fits(gun, a)), key=lambda a: a.unique_name
         )
         incarnon = data.incarnon_by_id.get(gun.unique_name)
-        keys[gun.slug] = _digest(
+        shards = {
+            shard.value: [dumped(b) for b in buffs if gun.category.value in b.weapons]
+            for shard, buffs in sorted(data.archon_shards.buffs.items())
+        }
+        keys[gun.slug] = digest(
             [
                 shared,
-                _dump(gun),
-                _dump(mods),
-                _dump([sets[s] for s in used_sets if s in sets]),
-                _dump(arcanes),
-                _dump(incarnon) if incarnon else None,
+                dumped(gun),
+                dumped(mods),
+                dumped([sets[s] for s in used_sets if s in sets]),
+                dumped(arcanes),
+                dumped(incarnon) if incarnon else None,
+                shards,
+                dumped(data.auras.for_weapon(gun.weapon_type)),
             ]
         )
     return keys
 
 
-def _dump(value: BaseModel | Sequence[BaseModel]) -> object:
+def dumped(value: BaseModel | Sequence[BaseModel]) -> object:
     if isinstance(value, BaseModel):
         return value.model_dump(mode="json", exclude=_SKIP & set(type(value).model_fields))
-    return [_dump(v) for v in value]
+    return [dumped(v) for v in value]
 
 
-def _digest(parts: list[object]) -> str:
+def digest(parts: list[object]) -> str:
     text = json.dumps(parts, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(text.encode()).hexdigest()[:16]

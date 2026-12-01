@@ -1,8 +1,6 @@
-import { useState } from "react";
 import type { Category, WeaponItem } from "@/api/client";
 import { browse, NO_FILTERS, typesIn } from "@/lib/gun-filter";
-import b from "./GunBrowser.module.css";
-import { GunTile } from "./GunTile";
+import { type BrowseFilters, type BrowserProps, FilterRow, Tiles } from "./BrowseParts";
 import u from "./ui.module.css";
 
 const LIMIT = 30;
@@ -12,19 +10,13 @@ const TABS: [Category, string, string][] = [
 ];
 
 /** "All guns": Primary / Secondary tabs, type and kind filters, picture tiles. */
-export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
-  const [tab, setTab] = useState<Category>("primary");
-  const [filters, setFilters] = useState(NO_FILTERS);
-  const [all, setAll] = useState(false);
+export function GunBrowser({ weapons, view, onView }: BrowserProps<WeaponItem>) {
+  const { slot: tab, filters, all } = view;
   const list = weapons ?? [];
   const kept = browse(list, { tab, ...filters });
-  const shown = all ? kept : kept.slice(0, LIMIT);
   const inTab = list.filter((w) => w.category === tab).length;
   const plural = TABS.find(([id]) => id === tab)?.[2];
-  const set = (change: Partial<typeof NO_FILTERS>) => {
-    setFilters({ ...filters, ...change });
-    setAll(false);
-  };
+  const set = (change: Partial<BrowseFilters>) => onView({ filters: { ...filters, ...change }, all: false });
   return (
     <section id="browse" aria-labelledby="hb" className="pt-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -38,11 +30,7 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
               className={u.tab}
               type="button"
               aria-pressed={tab === id}
-              onClick={() => {
-                setTab(id);
-                setFilters({ ...filters, type: "all" });
-                setAll(false);
-              }}
+              onClick={() => onView({ slot: id, filters: { ...filters, type: "all" }, all: false })}
             >
               {label}{" "}
               <span className="font-sans text-sm text-muted">
@@ -52,63 +40,21 @@ export function GunBrowser({ weapons }: { weapons: WeaponItem[] | undefined }) {
           ))}
         </div>
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Weapon type" className="flex flex-wrap gap-1.5">
-          {["all", ...typesIn(list, tab)].map((t) => (
-            <button
-              key={t}
-              className={u.chip}
-              type="button"
-              aria-pressed={filters.type === t}
-              onClick={() => set({ type: t })}
-            >
-              {t === "all" ? "All types" : t}
-            </button>
-          ))}
-        </div>
-        <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-line sm:block" />
-        <button
-          className={u.chip}
-          type="button"
-          aria-pressed={filters.incarnon}
-          onClick={() => set({ incarnon: !filters.incarnon })}
-        >
-          Incarnon
-        </button>
-        <button
-          className={u.chip}
-          type="button"
-          aria-pressed={filters.progenitor}
-          onClick={() => set({ progenitor: !filters.progenitor })}
-        >
-          Kuva, Tenet or Coda
-        </button>
-        <span className="ml-auto text-sm text-muted" aria-live="polite">
-          {weapons ? `${kept.length} of ${inTab} ${plural}` : "Loading guns…"}
-        </span>
-      </div>
-      {weapons && kept.length === 0 && (
-        <p className="mt-7 mb-0 text-soft">
-          No gun matches these filters.{" "}
-          <button className={u.lnk} type="button" onClick={() => set(NO_FILTERS)}>
-            Clear filters
-          </button>
-        </p>
-      )}
-      <ul className={b.grid}>
-        {shown.map((w) => (
-          <li key={w.slug}>
-            <GunTile gun={w} />
-          </li>
-        ))}
-      </ul>
-      {!all && kept.length > LIMIT && (
-        <div className="mt-6 flex justify-center">
-          <button className={u.act} type="button" onClick={() => setAll(true)}>
-            Show all {kept.length} guns
-          </button>
-        </div>
-      )}
+      <FilterRow
+        types={typesIn(list, tab)}
+        filters={filters}
+        onChange={set}
+        count={weapons ? `${kept.length} of ${inTab} ${plural}` : "Loading guns…"}
+      />
+      <Tiles
+        loaded={!!weapons}
+        kept={kept}
+        limit={LIMIT}
+        all={all}
+        onAll={() => onView({ all: true })}
+        onClear={() => set(NO_FILTERS)}
+        noun={{ one: "gun", many: "guns" }}
+      />
     </section>
   );
 }

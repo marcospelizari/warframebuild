@@ -9,13 +9,14 @@ from collections.abc import Callable
 from typing import Any
 
 from app.api.build_response import build_response
-from app.api.builds_response import expand
 from app.api.errors import ApiFailure
+from app.api.melee_tiers import melee_tier_list
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
 from app.api.schemas.build import CalcRequest
+from app.api.schemas.tiers import TierBuild
 from app.api.tiers_response import tier_list
 from app.gamedata.models import Category
-from app.gamedata.release import Release
+from app.gamedata.release import Release, StaleRelease
 from app.gamedata.store import GameData, load
 
 Outcome = tuple[bytes, None] | tuple[None, tuple[int, str, str, str | None]]
@@ -44,18 +45,24 @@ def calc(body: str) -> Outcome:
     return built.model_dump_json().encode(), None
 
 
-def builds(release: Release, slug: str) -> Outcome:
+def tiers(release: Release, category: Category, build: TierBuild = "recommended") -> Outcome:
     try:
-        return expand(_worker_data(), release, slug), None
+        return tier_list(_worker_data(), release, category, build), None
     except FileNotFoundError:  # a later build-all pruned this server's release
         return None, (503, "release_gone", "builds were replaced, try again", None)
 
 
-def tiers(release: Release, category: Category) -> Outcome:
+GONE = (503, "release_gone", "builds were replaced, try again", None)
+MELEE_STALE = (503, "melee_rebuilding", "melee builds are being rebuilt", None)
+
+
+def melee_tiers(release: Release, build: TierBuild = "recommended") -> Outcome:
     try:
-        return tier_list(_worker_data(), release, category), None
-    except FileNotFoundError:  # a later build-all pruned this server's release
-        return None, (503, "release_gone", "builds were replaced, try again", None)
+        return melee_tier_list(_worker_data(), release, build), None
+    except FileNotFoundError:
+        return None, GONE
+    except StaleRelease:
+        return None, MELEE_STALE
 
 
 async def run(

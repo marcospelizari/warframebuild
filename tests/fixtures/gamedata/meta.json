@@ -1,36 +1,66 @@
 {
- "changed_on": "2026-11-13",
+ "changed_on": "2026-11-20",
  "counts": {
-  "arcanes": 34,
-  "arcanes_full": 13,
+  "arcanes": 46,
+  "arcanes_full": 20,
+  "arcanes_melee": 12,
   "arcanes_partial": 0,
   "arcanes_primary": 16,
   "arcanes_secondary": 18,
-  "arcanes_unsupported": 21,
+  "arcanes_unsupported": 26,
   "enemies": 16,
+  "excluded_melee": 4,
   "excluded_weapons": 2,
   "factions": 14,
   "incarnon_weapons": 69,
-  "mod_sets": 10,
-  "mods": 328,
-  "mods_full": 243,
-  "mods_partial": 19,
-  "mods_unsupported": 66,
-  "perks_full": 316,
-  "perks_partial": 106,
+  "melee_weapons": 221,
+  "mod_sets": 18,
+  "mods": 473,
+  "mods_full": 323,
+  "mods_partial": 36,
+  "mods_unsupported": 114,
+  "perks_full": 322,
+  "perks_partial": 100,
   "perks_unsupported": 146,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "e5806e2f976fc904",
+ "dataset_hash": "a71fa998a233915a",
  "denied_mods": {
-  "beginner": 60,
-  "conclave": 70,
-  "expert": 42,
-  "intermediate": 15,
-  "no-level-stats": 4
+  "beginner": 80,
+  "conclave": 83,
+  "expert": 57,
+  "intermediate": 21,
+  "no-level-stats": 7,
+  "pressure-point-heavy-kill": 1
  },
+ "excluded_melee": [
+  {
+   "name": "Quassus Prime",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/PrimeQuassus/PrimeQuassusWeapon"
+  },
+  {
+   "name": "Dark Split-Sword",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DarkSword/DarkSwordDaggerHybridWeapon"
+  },
+  {
+   "name": "Kuva Ghoulsaw",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw"
+  },
+  {
+   "name": "Corufell Prime",
+   "pending": false,
+   "reason": "not in the saved export-plus (mod classes and tags unknown): re-save it",
+   "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon"
+  }
+ ],
  "excluded_weapons": [
   {
    "name": "Sirocco",
@@ -45,43 +75,43 @@
    "unique_name": "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire"
   }
  ],
- "fetched": "2026-11-12",
+ "fetched": "2026-11-17",
  "game_update": "Update 44.0",
- "schema_version": 26,
+ "schema_version": 35,
  "sources": [
   {
    "path": "de/ExportManifest.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "55b7a52c2f0709ae",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_y10Y6QId+-io-dCB3GMEmg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "3475b6fbd4bd6364",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A"
   },
   {
    "path": "de/ExportSentinels_en.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "f4c6fcc19c4b6e1b",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_8iGr2T9MTskXt5zeKEVNmQ"
   },
   {
    "path": "de/ExportUpgrades_en.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "df5c898b3e4b8574",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA"
   },
   {
    "path": "de/ExportWeapons_en.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "c40c2bc40f770d0f",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_Lp7tYn3OPr4R3amRyHcSaA"
   },
   {
    "path": "de/index_en.txt.lzma",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "4a6e4acee99be6d0",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
@@ -99,19 +129,19 @@
   },
   {
    "path": "wfcd/Arcanes.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "72d67360bdce45b9",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Arcanes.json"
   },
   {
    "path": "wfcd/Primary.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "d31b5a542ef06708",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Primary.json"
   },
   {
    "path": "wfcd/Secondary.json",
-   "retrieved": "2026-11-12",
+   "retrieved": "2026-11-17",
    "sha256_16": "c5adaa44161e4990",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
@@ -132,6 +162,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "3e588d19deb320e8",
    "url": "https://wiki.warframe.com/w/Arcane_Enhancement"
+  },
+  {
+   "path": "wiki/Archgun.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "3412be745e4d1a3d",
+   "url": "https://wiki.warframe.com/w/Archgun"
   },
   {
    "path": "wiki/Archon_Shard.wikitext",
@@ -176,10 +212,22 @@
    "url": "https://wiki.warframe.com/w/Battalyst"
   },
   {
+   "path": "wiki/Berserker_Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "5d08e78aa2546052",
+   "url": "https://wiki.warframe.com/w/Berserker_Fury"
+  },
+  {
    "path": "wiki/Blast_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "845574f25c4dc4a5",
    "url": "https://wiki.warframe.com/w/Blast_Damage"
+  },
+  {
+   "path": "wiki/Blood_Rush.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "b81fb34c3551ef0c",
+   "url": "https://wiki.warframe.com/w/Blood_Rush"
   },
   {
    "path": "wiki/Bow.wikitext",
@@ -204,6 +252,12 @@
    "retrieved": "2026-11-07",
    "sha256_16": "0d0f96d5e5506e65",
    "url": "https://wiki.warframe.com/w/Damage/Calculation"
+  },
+  {
+   "path": "wiki/Cascadia_Empowered.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "0ffaf3bc59bf4210",
+   "url": "https://wiki.warframe.com/w/Cascadia_Empowered"
   },
   {
    "path": "wiki/Cascadia_Flare.wikitext",
@@ -246,6 +300,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "dfe2f68e3e142f3f",
    "url": "https://wiki.warframe.com/w/Conculyst"
+  },
+  {
+   "path": "wiki/Condition_Overload.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "434149e9837d4f90",
+   "url": "https://wiki.warframe.com/w/Condition_Overload"
   },
   {
    "path": "wiki/Condition_Overload_(Mechanic).wikitext",
@@ -326,6 +386,12 @@
    "url": "https://wiki.warframe.com/w/Damage_Falloff"
   },
   {
+   "path": "wiki/Damage_Reduction.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "cd9f65679df61a21",
+   "url": "https://wiki.warframe.com/w/Damage_Reduction"
+  },
+  {
    "path": "wiki/Damage_Type_Modifier.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "bfc2a1369088437c",
@@ -404,16 +470,52 @@
    "url": "https://wiki.warframe.com/w/Felarx"
   },
   {
+   "path": "wiki/Finisher.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "5ede39b71c97189a",
+   "url": "https://wiki.warframe.com/w/Finisher"
+  },
+  {
+   "path": "wiki/Finishing_Touch.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "4349934b230bade2",
+   "url": "https://wiki.warframe.com/w/Finishing_Touch"
+  },
+  {
    "path": "wiki/Fire_Rate.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "80e2b859aed5a0ca",
    "url": "https://wiki.warframe.com/w/Fire_Rate"
   },
   {
+   "path": "wiki/Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "f394577764226842",
+   "url": "https://wiki.warframe.com/w/Fury"
+  },
+  {
    "path": "wiki/Galvanized_Aptitude.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "f3af4c8853a56255",
    "url": "https://wiki.warframe.com/w/Galvanized_Aptitude"
+  },
+  {
+   "path": "wiki/Galvanized_Elementalist.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "a35bf85d6534516b",
+   "url": "https://wiki.warframe.com/w/Galvanized_Elementalist"
+  },
+  {
+   "path": "wiki/Galvanized_Mods.wikitext",
+   "retrieved": "2026-11-15",
+   "sha256_16": "8665698ff94b7bd0",
+   "url": "https://wiki.warframe.com/w/Galvanized_Mods"
+  },
+  {
+   "path": "wiki/Galvanized_Reflex.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "00573a2b49eb61e5",
+   "url": "https://wiki.warframe.com/w/Galvanized_Reflex"
   },
   {
    "path": "wiki/Galvanized_Savvy.wikitext",
@@ -428,10 +530,34 @@
    "url": "https://wiki.warframe.com/w/Galvanized_Shot"
   },
   {
+   "path": "wiki/Galvanized_Steel.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "5bf9d04b02b6ecc7",
+   "url": "https://wiki.warframe.com/w/Galvanized_Steel"
+  },
+  {
    "path": "wiki/Gas_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "205d92fca58c0cc0",
    "url": "https://wiki.warframe.com/w/Gas_Damage"
+  },
+  {
+   "path": "wiki/Gladiator_Set.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "6dab7a44e7922a7d",
+   "url": "https://wiki.warframe.com/w/Gladiator_Set"
+  },
+  {
+   "path": "wiki/Glaive_(Weapon_Type).wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "ad68167a236d7115",
+   "url": "https://wiki.warframe.com/w/Glaive_(Weapon_Type)"
+  },
+  {
+   "path": "wiki/Glaive_Prime.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "3eaef58062423ad6",
+   "url": "https://wiki.warframe.com/w/Glaive_Prime"
   },
   {
    "path": "wiki/Grineer.wikitext",
@@ -450,6 +576,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "0980a5fba65a7c3c",
    "url": "https://wiki.warframe.com/w/Heavy_Gunner"
+  },
+  {
+   "path": "wiki/Hit_Points.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "403bbf1f1d3d33a1",
+   "url": "https://wiki.warframe.com/w/Hit_Points"
   },
   {
    "path": "wiki/Hunter_Munitions.wikitext",
@@ -492,6 +624,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "2e53f5002763e1a9",
    "url": "https://wiki.warframe.com/w/Internal_Bleeding"
+  },
+  {
+   "path": "wiki/Killing_Blow.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "768b2111bc9f1d16",
+   "url": "https://wiki.warframe.com/w/Killing_Blow"
   },
   {
    "path": "wiki/Komorex.wikitext",
@@ -548,10 +686,70 @@
    "url": "https://wiki.warframe.com/w/Magnetic_Damage"
   },
   {
+   "path": "wiki/Melee.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "b6feaca9b764d178",
+   "url": "https://wiki.warframe.com/w/Melee"
+  },
+  {
+   "path": "wiki/Melee_Animosity.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "c608dcc9f4c93910",
+   "url": "https://wiki.warframe.com/w/Melee_Animosity"
+  },
+  {
+   "path": "wiki/Melee_Careen.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "3b8d277df6e194d3",
+   "url": "https://wiki.warframe.com/w/Melee_Careen"
+  },
+  {
+   "path": "wiki/Melee_Combo.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "0bff358fea22d748",
+   "url": "https://wiki.warframe.com/w/Melee_Combo"
+  },
+  {
+   "path": "wiki/Melee_Crescendo.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "dfb420c5db1c8691",
+   "url": "https://wiki.warframe.com/w/Melee_Crescendo"
+  },
+  {
+   "path": "wiki/Melee_Doughty.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "eeabed813ed20b26",
+   "url": "https://wiki.warframe.com/w/Melee_Doughty"
+  },
+  {
+   "path": "wiki/Melee_Duplicate.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "b394d056e1ef9d5c",
+   "url": "https://wiki.warframe.com/w/Melee_Duplicate"
+  },
+  {
+   "path": "wiki/Melee_Exposure.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "adbb6c3a801b335c",
+   "url": "https://wiki.warframe.com/w/Melee_Exposure"
+  },
+  {
+   "path": "wiki/Melee_Influence.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "43ff5249509c5af5",
+   "url": "https://wiki.warframe.com/w/Melee_Influence"
+  },
+  {
    "path": "wiki/Melee_Mods.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "b2dfe079320134e8",
    "url": "https://wiki.warframe.com/w/Melee_Mods"
+  },
+  {
+   "path": "wiki/Melee_Retaliation.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "d76b3fbe5d78e361",
+   "url": "https://wiki.warframe.com/w/Melee_Retaliation"
   },
   {
    "path": "wiki/Mod.wikitext",
@@ -674,6 +872,12 @@
    "url": "https://wiki.warframe.com/w/Onos"
   },
   {
+   "path": "wiki/Overguard.wikitext",
+   "retrieved": "2026-11-14",
+   "sha256_16": "b33cd3bd869c2bd9",
+   "url": "https://wiki.warframe.com/w/Overguard"
+  },
+  {
    "path": "wiki/Overview_Table.wikitext",
    "retrieved": "2026-11-07",
    "sha256_16": "f460701c6d9acf4a",
@@ -720,6 +924,18 @@
    "retrieved": "2026-11-10",
    "sha256_16": "617977ba87ae126e",
    "url": "https://wiki.warframe.com/w/Primary_Mods"
+  },
+  {
+   "path": "wiki/Primary_Plated_Round.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "2e3b35a52218a503",
+   "url": "https://wiki.warframe.com/w/Primary_Plated_Round"
+  },
+  {
+   "path": "wiki/Primed_Fury.wikitext",
+   "retrieved": "2026-11-17",
+   "sha256_16": "0893aa0f48fe2891",
+   "url": "https://wiki.warframe.com/w/Primed_Fury"
   },
   {
    "path": "wiki/Priming.wikitext",
@@ -770,6 +986,12 @@
    "url": "https://wiki.warframe.com/w/Ruvox"
   },
   {
+   "path": "wiki/Sacrificial_Steel.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "05b062f81a213191",
+   "url": "https://wiki.warframe.com/w/Sacrificial_Steel"
+  },
+  {
    "path": "wiki/Scaldra.wikitext",
    "retrieved": "2026-11-07",
    "sha256_16": "1c652d5e34076ad3",
@@ -788,10 +1010,34 @@
    "url": "https://wiki.warframe.com/w/Scaldra_Jaeger"
   },
   {
+   "path": "wiki/Secondary_Encumber.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "7741854841a3adc0",
+   "url": "https://wiki.warframe.com/w/Secondary_Encumber"
+  },
+  {
+   "path": "wiki/Secondary_Enervate.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "58a5f2d7ded5700a",
+   "url": "https://wiki.warframe.com/w/Secondary_Enervate"
+  },
+  {
+   "path": "wiki/Secondary_Irradiate.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "f354139897f044c2",
+   "url": "https://wiki.warframe.com/w/Secondary_Irradiate"
+  },
+  {
    "path": "wiki/Secondary_Merciless.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "c8445a2dccf86964",
    "url": "https://wiki.warframe.com/w/Secondary_Merciless"
+  },
+  {
+   "path": "wiki/Secondary_Shiver.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "a8dab1d0f1eada22",
+   "url": "https://wiki.warframe.com/w/Secondary_Shiver"
   },
   {
    "path": "wiki/Sentient.wikitext",
@@ -840,6 +1086,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "e44af9336ec9a19e",
    "url": "https://wiki.warframe.com/w/Split_Flights"
+  },
+  {
+   "path": "wiki/Stance.wikitext",
+   "retrieved": "2026-11-19",
+   "sha256_16": "9cc6ce5e131febd4",
+   "url": "https://wiki.warframe.com/w/Stance"
   },
   {
    "path": "wiki/Status_Effect.wikitext",
@@ -936,6 +1188,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "c00ee339305fdfba",
    "url": "https://wiki.warframe.com/w/Weapons"
+  },
+  {
+   "path": "wiki/Weeping_Wounds.wikitext",
+   "retrieved": "2026-11-16",
+   "sha256_16": "8d3fdcebe1a6cf08",
+   "url": "https://wiki.warframe.com/w/Weeping_Wounds"
   },
   {
    "path": "wiki/Worthy_Comradery.wikitext",

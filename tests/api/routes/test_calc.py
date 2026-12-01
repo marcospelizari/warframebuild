@@ -81,9 +81,10 @@ def test_startup_loads_committed_gamedata(tmp_path: Path) -> None:
 
 
 def test_unmodelled_effects_are_listed(client: TestClient, gamedata: GameData) -> None:
+    """G102: the page states what a partial mod leaves out, from the data."""
     body = {"weapon": "vulkar-wraith", "mods": [_id(gamedata, "Lasting Purity")]}
-    ids = {a["id"] for a in client.post("/api/calc", json=body).json()["assumptions"]}
-    assert "not_modelled" in ids
+    shown = {a["id"]: a["text"] for a in client.post("/api/calc", json=body).json()["assumptions"]}
+    assert "Lasting Purity: +1 'Purity'" in shown["not_modelled"]
 
 
 def test_invalid_json_has_no_field(client: TestClient) -> None:
@@ -297,3 +298,22 @@ def test_combined_elements_carry_their_parts(client: TestClient, gamedata: GameD
     assert "viral" in arsenal["damage"]
     assert arsenal["combined"] == {"viral": ["cold", "toxin"]}
     assert build["forma"] is not None and build["forma"]["used"] <= build["forma"]["capacity"]
+
+
+def test_single_target_scores_galvanized_mods_without_kill_stacks(
+    client: TestClient, gamedata: GameData
+) -> None:
+    """G100: the flag scores as the Single-target build; other kill stacks are kept."""
+    mods = [_id(gamedata, "Galvanized Aptitude"), _id(gamedata, "Serration")]
+
+    def cost(names: list[str], single: bool) -> float:
+        body = {"weapon": "soma-prime", "mods": names, "single_target": single}
+        response = client.post("/api/calc", json=body)
+        assert response.status_code == 200
+        return float(response.json()["combat"]["score"])
+
+    assert cost(mods, True) > cost(mods, False)
+    plain = [_id(gamedata, "Serration")]
+    assert cost(plain, True) == cost(plain, False)
+    response = client.post("/api/calc", json={"weapon": "soma-prime", "single_target": [1]})
+    assert (response.status_code, response.json()["field"]) == (422, "single_target")

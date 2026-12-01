@@ -64,3 +64,41 @@ test("a build scoring 0 (Primer): no percentages, no section", () => {
   const { container } = render(<BesideBuild stored={{ ...advised, score: 0 }} metric="priming" />);
   expect(container).toBeEmptyDOMElement();
 });
+
+const riven = {
+  riven_type: "Rifle",
+  replaces: "Vital Sense",
+  slot_free: 1,
+  positives: [
+    { tag: "CC", name: "Critical Chance", text: "+222.7% Critical Chance", value: 2.227, score: 1.2 },
+    { tag: "CD", name: "Critical Damage", text: "+178.2% Critical Damage", value: 1.782, score: 1.1 },
+  ],
+  negatives: [
+    { tag: "ZM", name: "Zoom", text: "-59.4% Zoom", value: -0.594, score: 1.2 },
+    { tag: "MS", name: "Multishot", text: "-59.4% Multishot", value: -0.594, score: 1.08 },
+  ],
+};
+
+test("riven: traits to look for best first, then the negatives that hurt least", () => {
+  render(<BesideBuild stored={stored} metric="kill speed" riven={riven} />);
+  const card = screen.getByRole("heading", { name: "Riven" }).parentElement!.parentElement!;
+  expect(card).toHaveTextContent("Rifle riven");
+  expect(card).toHaveTextContent("on an average riven in place of Vital Sense");
+  expect(card).toHaveTextContent("Where: in place of Vital Sense, the mod that costs least.");
+  expect(card).toHaveTextContent("Slot order matters only for elements");
+  const traits = within(card).getByRole("list", { name: "Traits to look for" });
+  expect(within(traits).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+    "Critical Chance+20%",
+    "Critical Damage+10%",
+  ]);
+  const negatives = within(card).getByRole("list", { name: "Negatives that hurt least" });
+  expect(within(negatives).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+    "−Zoomno loss",
+    "−Multishot−10.0%",
+  ]);
+});
+
+test("no riven advice (release built without --rivens): no riven card", () => {
+  render(<BesideBuild stored={advised} metric="kill speed" riven={null} />);
+  expect(screen.queryByRole("heading", { name: "Riven" })).not.toBeInTheDocument();
+});

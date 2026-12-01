@@ -12,6 +12,7 @@ from app.domain.effects import DamageType
 from app.domain.elements import ELEMENTS
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
+from app.optimize.candidates import Slotted
 from app.optimize.scoring import Objective, build_loadout
 from app.optimize.search import Result, rounded
 
@@ -24,13 +25,13 @@ class Ranked:
     recommended: Result  # full Recommended search with this element
 
 
-def elements(weapon: Weapon) -> list[DamageType]:
+def elements(weapon: Slotted) -> list[DamageType]:
     """Elemental bonuses the gun can roll, in its listed order (Impact left out)."""
     rolls = weapon.bonus_element.elements if weapon.bonus_element else []
     return [e for e in rolls if e in ELEMENTS]
 
 
-def ranked(weapon: Weapon, found: list[Ranked]) -> list[Ranked]:
+def ranked(weapon: Slotted, found: list[Ranked]) -> list[Ranked]:
     """Best Recommended score first; ties keep the gun's listed element order."""
     order = {e: i for i, e in enumerate(elements(weapon))}
     return sorted(found, key=lambda r: (-rounded(r.recommended.score), order[r.element]))

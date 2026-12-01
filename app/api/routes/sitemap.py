@@ -1,5 +1,6 @@
 """GET /robots.txt and /sitemap.xml (PLAN G88): the home page, the tier lists (G92), every
-gun's page and good primers' Primer pages (G49), dated by the served game data."""
+gun's page, good primers' Primer pages (G49) and melee pages (G98), dated by the served game
+data."""
 
 from html import escape
 
@@ -24,11 +25,12 @@ def sitemap(request: Request) -> Response:
     data = now.data
     origin, date = site(request), data.meta.fetched
     good = now.release.good_primers if now.release else frozenset()
-    paths = ["/", "/about", *(f"/tier-list/{c.value}" for c in Category)]
+    paths = ["/", "/about", *(f"/tier-list/{c.value}" for c in Category), "/tier-list/melee"]
     for w in sorted(data.weapons, key=lambda w: w.slug):
         paths.append(f"/w/{w.slug}")
         if w.slug in good:  # a good primer's Primer tab (G49)
             paths.append(f"/w/{w.slug}/{PRIMER}")
+    paths += [f"/w/{m.slug}" for m in sorted(data.melee, key=lambda m: m.slug)]  # G98
     urls = "".join(
         f"<url><loc>{escape(origin + p)}</loc><lastmod>{date}</lastmod></url>\n" for p in paths
     )

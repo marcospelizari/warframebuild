@@ -51,6 +51,13 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
+    "Blood_Rush": {
+      "title": "Blood_Rush",
+      "impact": "low",
+      "feeds": [
+        "critical chance per combo multiplier (melee M-c3, G96)"
+      ]
+    },
     "Bow": {
       "title": "Bow",
       "impact": "high",
@@ -123,6 +130,13 @@
       "impact": "medium",
       "feeds": [
         "representative Sentient enemy (enemies.json, step 8)"
+      ]
+    },
+    "Condition_Overload": {
+      "title": "Condition_Overload",
+      "impact": "low",
+      "feeds": [
+        "melee Condition Overload: adds with damage mods, not on slams or glaive explosions, on the thrown glaive (G96)"
       ]
     },
     "Condition_Overload_(Mechanic)": {
@@ -289,6 +303,13 @@
         "native Incarnon perks (step 6)"
       ]
     },
+    "Finisher": {
+      "title": "Finisher",
+      "impact": "medium",
+      "feeds": [
+        "Obex finisher loop: multiplier, stealth bonus, animation speed (melee_incarnon.json, G99)"
+      ]
+    },
     "Fire_Rate": {
       "title": "Fire_Rate",
       "impact": "high",
@@ -301,6 +322,20 @@
       "impact": "high",
       "feeds": [
         "per-status direct-damage bonus, not on AoE (step 4)"
+      ]
+    },
+    "Galvanized_Elementalist": {
+      "title": "Galvanized_Elementalist",
+      "impact": "medium",
+      "feeds": [
+        "mod family: not with Melee Elementalist (reference/mod_families.json)"
+      ]
+    },
+    "Galvanized_Reflex": {
+      "title": "Galvanized_Reflex",
+      "impact": "medium",
+      "feeds": [
+        "mod family: not with Reflex Coil (reference/mod_families.json)"
       ]
     },
     "Galvanized_Savvy": {
@@ -317,11 +352,32 @@
         "per-status direct-damage bonus, not on AoE (step 4)"
       ]
     },
+    "Galvanized_Steel": {
+      "title": "Galvanized_Steel",
+      "impact": "medium",
+      "feeds": [
+        "mod family: variant of True Steel (already joined by DE name)"
+      ]
+    },
     "Gas_Damage": {
       "title": "Gas_Damage",
       "impact": "high",
       "feeds": [
         "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+      ]
+    },
+    "Glaive_(Weapon_Type)": {
+      "title": "Glaive_(Weapon_Type)",
+      "impact": "low",
+      "feeds": [
+        "glaive throw: guaranteed Impact on the thrown hit, explosion is a heavy attack (melee_rules.json, G96)"
+      ]
+    },
+    "Glaive_Prime": {
+      "title": "Glaive_Prime",
+      "impact": "low",
+      "feeds": [
+        "glaive explosion: the recall explosion, no falloff, no Condition Overload, radius not changed by Range (G96)"
       ]
     },
     "Grineer": {
@@ -448,6 +504,77 @@
         "status durations, stacks, DoT, Heat strip, Blast (status_rules.json, U13)"
       ]
     },
+    "Melee": {
+      "title": "Melee",
+      "impact": "medium",
+      "feeds": [
+        "melee follow-through and combo counter rules (G96)",
+        "heavy slam damage, element and falloff (melee_rules.json, G96)"
+      ]
+    },
+    "Melee_Animosity": {
+      "title": "Melee_Animosity",
+      "impact": "low",
+      "feeds": [
+        "Melee Animosity: never active, no build mixes normal hits and heavy attacks (G97)"
+      ]
+    },
+    "Melee_Careen": {
+      "title": "Melee_Careen",
+      "impact": "medium",
+      "feeds": [
+        "Melee Careen: damage and critical damage against frozen targets, 10 Cold stacks (overrides.json, melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Combo": {
+      "title": "Melee_Combo",
+      "impact": "medium",
+      "feeds": [
+        "combo multiplier per hit count, Initial Combo regeneration, Heavy Attack Efficiency (melee_rules.json, G96)"
+      ]
+    },
+    "Melee_Doughty": {
+      "title": "Melee_Doughty",
+      "impact": "medium",
+      "feeds": [
+        "Melee Doughty: critical multiplier from Puncture status chance, rounding and cap (melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Duplicate": {
+      "title": "Melee_Duplicate",
+      "impact": "medium",
+      "feeds": [
+        "Melee Duplicate: tier-1 crits strike a second time (G97)"
+      ]
+    },
+    "Melee_Exposure": {
+      "title": "Melee_Exposure",
+      "impact": "low",
+      "feeds": [
+        "Melee Exposure: never active, ability cast (G97)"
+      ]
+    },
+    "Melee_Influence": {
+      "title": "Melee_Influence",
+      "impact": "medium",
+      "feeds": [
+        "Melee Influence: spread elements and faction factor (melee_rules.json, G97)"
+      ]
+    },
+    "Melee_Mods": {
+      "title": "Melee_Mods",
+      "impact": "low",
+      "feeds": [
+        "weapon_classes.json melee rows (G96)"
+      ]
+    },
+    "Melee_Retaliation": {
+      "title": "Melee_Retaliation",
+      "impact": "low",
+      "feeds": [
+        "Melee Retaliation: never active, Warframe shields (G97)"
+      ]
+    },
     "Mod": {
       "title": "Mod",
       "impact": "high",
@@ -556,7 +683,7 @@
       "impact": "low",
       "format": "lua",
       "feeds": [
-        "melee weapons (later; not read yet)"
+        "melee.json: class, polarities, native Incarnon (G96)"
       ]
     },
     "Module_Weapons_data_primary": {
@@ -686,7 +813,7 @@
       "title": "Riven_Mods",
       "impact": "low",
       "feeds": [
-        "riven_factors.json (M2)"
+        "rivens.json (step 14, G95)"
       ]
     },
     "Ruvox": {
@@ -880,6 +1007,13 @@
       "impact": "high",
       "feeds": [
         "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+      ]
+    },
+    "Weeping_Wounds": {
+      "title": "Weeping_Wounds",
+      "impact": "low",
+      "feeds": [
+        "status chance per combo multiplier (melee M-c3, G96)"
       ]
     },
     "Worthy_Comradery": {

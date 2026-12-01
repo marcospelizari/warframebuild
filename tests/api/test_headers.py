@@ -76,7 +76,7 @@ def test_large_answers_are_compressed(client: TestClient) -> None:
     assert response.headers["content-encoding"] == "gzip"
 
 
-def test_robots_and_sitemap_name_every_gun_and_tier_page(
+def test_robots_and_sitemap_name_every_weapon_and_tier_page(
     tmp_path: Path, gamedata: GameData
 ) -> None:
     client = TestClient(
@@ -90,7 +90,8 @@ def test_robots_and_sitemap_name_every_gun_and_tier_page(
     assert "<loc>https://example.org/w/soma-prime</loc>" in sitemap.text
     assert "<loc>https://example.org/tier-list/primary</loc>" in sitemap.text
     assert "<loc>https://example.org/about</loc>" in sitemap.text
-    assert sitemap.text.count("<url>") == 4 + len(gamedata.weapons)  # home, about, 2 tier lists
+    # home, about, 3 tier lists, every gun and melee page (G98)
+    assert sitemap.text.count("<url>") == 5 + len(gamedata.weapons) + len(gamedata.melee)
 
 
 def test_list_answers_are_kept_and_building_them_is_rate_limited(
@@ -130,5 +131,6 @@ def test_a_public_server_answers_only_its_own_host(tmp_path: Path) -> None:
     app = create_app(web_dist=tmp_path, releases=tmp_path, public_origin="https://example.org")
     client = TestClient(app, base_url="https://evil.test")
     assert client.get("/api/health").status_code == 400
-    assert TestClient(app, base_url="https://example.org").get("/api/health").status_code == 200
-    assert TestClient(app, base_url="http://127.0.0.1:8000").get("/api/health").status_code == 200
+    # Host allowed: 503 only because tmp_path holds no release.
+    assert TestClient(app, base_url="https://example.org").get("/api/health").status_code == 503
+    assert TestClient(app, base_url="http://127.0.0.1:8000").get("/api/health").status_code == 503

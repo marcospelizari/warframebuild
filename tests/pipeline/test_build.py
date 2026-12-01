@@ -4,11 +4,13 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType, Stat, Support, Trigger
-from app.gamedata.models import Category, Weapon
+from app.domain.effects import DamageType, Operation, Stat, Support, Trigger
+from app.gamedata.models import ModCategory, Weapon
+from app.gamedata.store import load
 from app.pipeline.build import build
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
+from tests.conftest import ROOT
 
 
 def test_weapons_join_and_exclusions(paths: Paths) -> None:
@@ -155,12 +157,12 @@ def test_hunter_munitions_text_names_slash(paths: Paths) -> None:
 def test_gun_arcanes_get_their_slot_from_wfcd(paths: Paths) -> None:
     arcanes = {a.name: a for a in build(paths.raw, paths.reference).arcanes}
     assert (arcanes["Primary Merciless"].category, arcanes["Primary Merciless"].weapon_type) == (
-        Category.PRIMARY,
+        ModCategory.PRIMARY,
         None,
     )
-    assert arcanes["Secondary Deadhead"].category == Category.SECONDARY
+    assert arcanes["Secondary Deadhead"].category == ModCategory.SECONDARY
     assert (arcanes["Shotgun Vendetta"].category, arcanes["Shotgun Vendetta"].weapon_type) == (
-        Category.PRIMARY,
+        ModCategory.PRIMARY,
         "Shotgun",
     )
     assert "Arcane Energize" not in arcanes  # Warframe arcane
@@ -240,7 +242,7 @@ def test_mod_keeps_de_description(paths: Paths) -> None:
 def test_untyped_gun_mod_gets_category_from_compat_name(paths: Paths) -> None:
     """Review 4 P2: DE files Sniper Ammo Mutation under type `---`."""
     mods = {m.name: m for m in build(paths.raw, paths.reference).mods}
-    assert mods["Sniper Ammo Mutation"].category == Category.PRIMARY
+    assert mods["Sniper Ammo Mutation"].category == ModCategory.PRIMARY
     assert "/Intermediate/" not in mods["Sniper Ammo Mutation"].unique_name
 
 
@@ -293,15 +295,34 @@ def test_override_replaces_parsed_effects(paths: Paths) -> None:
                 "note": "test",
                 "text": VENDETTA_TEXT,
                 "effects": [
-                    {"stat": "multishot", "value": 1.8, "trigger": "on_kill", "duration_s": 15}
+                    {
+                        "stat": "multishot",
+                        "value": 1.8,
+                        "when": {"trigger": "on_kill", "duration_s": 15},
+                    }
                 ],
             }
         },
     )
     arcane = next(a for a in build(paths.raw, paths.reference).arcanes if a.unique_name == uid)
     assert arcane.effects.support == Support.FULL and arcane.effects.unparsed == []
-    assert arcane.effects.effects[0].trigger == Trigger.ON_KILL
+    assert arcane.effects.effects[0].when.trigger == Trigger.ON_KILL
     assert arcane.effects.note == "test"
+
+
+def test_override_turns_kill_stacks_off_in_single_target(paths: Paths) -> None:
+    """G100: `single_target: false` flags the entry's kill-triggered effects only."""
+    effects: list[dict[str, Any]] = [
+        {"stat": "multishot", "value": 1.2, "when": {"trigger": "on_kill"}},
+        {"stat": "damage", "value": 0.3},
+    ]
+    entry = {"verified": "2026-11-19", "text": VENDETTA_TEXT, "single_target": False}
+    _override(paths, {VENDETTA: {**entry, "effects": effects}})
+    arcane = next(a for a in build(paths.raw, paths.reference).arcanes if a.unique_name == VENDETTA)
+    assert [e.when.single_target for e in arcane.effects.effects] == [False, True]
+    _override(paths, {VENDETTA: {**entry, "effects": effects[1:]}})
+    with pytest.raises(RefreshError, match="no kill-triggered effect"):
+        build(paths.raw, paths.reference)
 
 
 def test_override_with_changed_text_is_switched_off(paths: Paths) -> None:
@@ -312,7 +333,7 @@ def test_override_with_changed_text_is_switched_off(paths: Paths) -> None:
             VENDETTA: {
                 "name": "Shotgun Vendetta",
                 "verified": "2026-11-08",
-                "effects": [{"stat": "multishot", "value": 1.2, "trigger": "on_kill"}],
+                "effects": [{"stat": "multishot", "value": 1.2, "when": {"trigger": "on_kill"}}],
                 "text": ["+120% Multishot on kill (old text)"],
             }
         },
@@ -574,7 +595,7 @@ def test_incarnon_perks_join_guns(paths: Paths) -> None:
 def test_laetum_non_crit_perks_carry_their_conditions(paths: Paths) -> None:
     data = build(paths.raw, paths.reference)
     laetum = next(i for i in data.incarnon if i.name == "Laetum")
-    triggers = {p.name: p.effects.effects[0].trigger for p in laetum.perks}
+    triggers = {p.name: p.effects.effects[0].when.trigger for p in laetum.perks if p.tier == 5}
     assert triggers == {
         "Devouring Attrition": Trigger.ON_NONCRIT,
         "Overwhelming Attrition": Trigger.ON_NONCRIT_NO_STATUS,
@@ -605,3 +626,64 @@ def test_bad_main_attack_row_fails(paths: Paths, change: dict[str, Any]) -> None
 def test_fixture_overrides_match_their_text(paths: Paths) -> None:
     """Guard: a stub page that drifts from the real text would silently switch overrides off."""
     assert build(paths.raw, paths.reference).overrides_off == []
+
+
+def test_expert_rule_keeps_primed_and_galvanized() -> None:
+    """Melee Galvanized mods live under /Melee/Expert/ (Galvanized Steel in the arsenal)."""
+    from app.pipeline.build.mods import _deny_rule
+
+    rules = json.loads((Path(__file__).parents[2] / "reference/mod_filter.json").read_text())
+    expert = "/Lotus/Upgrades/Mods/Melee/Expert/"
+    assert (
+        _deny_rule(
+            {"uniqueName": expert + "WeaponCritChanceSPMod", "name": "Galvanized Steel"},
+            rules["rules"],
+        )
+        is None
+    )
+    assert (
+        _deny_rule(
+            {"uniqueName": expert + "WeaponCritChanceModExpert", "name": "True Steel"},
+            rules["rules"],
+        )
+        == "expert"
+    )
+
+
+def test_committed_overrides_of_partial_items() -> None:
+    """G102: partial items whose parsed part would overcount stay out (unsupported); the
+    flat-after-mods EVO4 perks are flat `add` effects (G105); Split
+    Flights' "(Non-AOE Bows)" is its fit rule (Split_Flights:47-56); Spring-Loaded Blade is
+    full since its Range counts in the swing too (G104)."""
+    data = load(ROOT / "gamedata")
+    mods = {m.name: m.effects for m in data.mods.mods}
+    assert mods["Split Flights"].support == Support.FULL
+    assert mods["Spring-Loaded Blade"].support == Support.FULL
+    for name in ("Meticulous Aim", "Sacrificial Pressure"):
+        assert mods[name].support == Support.UNSUPPORTED, name
+    perks = {
+        (i.unique_name.rsplit("/", 1)[-1], p.name): p.effects
+        for i in data.incarnon
+        for p in i.perks
+    }
+    # G105: flat after mods (Felarx:124, :139; Phenmor:107, :121; Laetum:126; Onos:129);
+    # Felarx status divided by its base multishot of 4 (Felarx:125, :140).
+    flat = {
+        ("ZarimanPumpShotgun", "Brutal Edge"): {"critical_chance": 0.1, "status_chance": 0.025},
+        ("ZarimanPumpShotgun", "Racking Wrath"): {"critical_chance": -0.1, "status_chance": 0.05},
+        ("ZarimanSemiAutoRifle", "Survivor's Edge"): {"critical_chance": 0.1, "status_chance": 0.1},
+        ("ZarimanSemiAutoRifle", "Elemental Excess"): {
+            "critical_chance": -0.1,
+            "status_chance": 0.2,
+        },
+        ("ZarimanHeavyPistol", "Elemental Excess"): {"critical_chance": -0.1, "status_chance": 0.2},
+        ("EntratiWristGunWeapon", "Elemental Excess"): {
+            "critical_chance": -0.1,
+            "status_chance": 0.2,
+        },
+    }
+    for key, values in flat.items():
+        effects = perks[key]
+        assert effects.support == Support.FULL, key
+        assert all(e.operation == Operation.ADD for e in effects.effects), key
+        assert {e.stat.value: e.value for e in effects.effects} == values, key

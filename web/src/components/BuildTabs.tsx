@@ -1,24 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { factionSlug, PRIMER } from "@/lib/faction";
+import { factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 import u from "./ui.module.css";
 
 type Props = {
   slug: string;
   factions: string[];
-  faction: string | null; // a faction name, PRIMER, or null = Recommended
+  faction: string | null; // a faction name, PRIMER, SINGLE_TARGET, or null = Recommended
   level: number;
   primer: boolean; // the gun has a Primer build
+  // G100: "tab" when the Single-target build differs from Recommended, "same" when
+  // Recommended is also the Single-target build, null when there is none.
+  single?: "tab" | "same" | null;
+  mode?: string; // melee: the mode tab, kept across build links
 };
 
-/** Recommended / Faction builds / Primer as links: every build has its own URL (G88). */
-export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
+/** Recommended / Single-target / Faction builds / Primer as links: every build has its own
+ * URL (G88). */
+export function BuildTabs({ slug, factions, faction, level, primer, single = null, mode }: Props) {
+  const search = mode ? { mode } : undefined;
   const first = factions[0];
   const isPrimer = faction === PRIMER;
+  const isSingle = faction === SINGLE_TARGET;
+  const isFaction = faction !== null && !isPrimer && !isSingle;
   const note = isPrimer
     ? "Fire it for a moment to spread statuses, then switch to your main weapon: its hits do more damage on the primed enemies."
-    : faction === null
-      ? `One build to keep equipped: the fastest average kill against level ${level} Steel Path enemies of all ${factions.length} factions.`
-      : `The fastest kills against level ${level} Steel Path ${faction} enemies. Swap to it for missions against that faction.`;
+    : isSingle
+      ? "For boss fights, where nothing dies: Galvanized mods get no kill stacks. Other kill bonuses and the enemies hit at once count as in Recommended."
+      : faction === null
+        ? `One build to keep equipped: the fastest ${mode ? "kill per enemy hit" : "average kill"} against level ${level} Steel Path enemies of all ${factions.length} factions.${single === "same" ? " Also the best Single-target build, for bosses where Galvanized mods get no kill stacks." : ""}`
+        : `The fastest kills against level ${level} Steel Path ${faction} enemies. Swap to it for missions against that faction.`;
   return (
     <>
       <nav
@@ -30,18 +40,32 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
           className={u.tab}
           to="/w/$slug"
           params={{ slug }}
+          search={search}
           activeOptions={{ exact: true }}
           aria-current={faction === null ? "page" : undefined}
         >
           Recommended
         </Link>
+        {(single === "tab" || isSingle) && (
+          <Link
+            resetScroll={false}
+            className={u.tab}
+            to="/w/$slug/$faction"
+            params={{ slug, faction: SINGLE_TARGET }}
+            search={search}
+            aria-current={isSingle ? "page" : undefined}
+          >
+            Single-target
+          </Link>
+        )}
         {first && (
           <Link
             resetScroll={false}
             className={u.tab}
             to="/w/$slug/$faction"
-            params={{ slug, faction: factionSlug(faction && !isPrimer ? faction : first) }}
-            aria-current={faction !== null && !isPrimer ? "page" : undefined}
+            params={{ slug, faction: factionSlug(isFaction ? faction : first) }}
+            search={search}
+            aria-current={isFaction ? "page" : undefined}
           >
             Faction builds
           </Link>
@@ -61,7 +85,7 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
       <p className="mx-auto mt-3 mb-0 max-w-[72ch] text-center text-[15px] leading-normal text-soft">
         {note}
       </p>
-      {faction !== null && !isPrimer && (
+      {isFaction && (
         <nav aria-label="Faction" className="mt-3 flex flex-wrap justify-center gap-1.5">
           {factions.map((f) => (
             <Link
@@ -70,6 +94,7 @@ export function BuildTabs({ slug, factions, faction, level, primer }: Props) {
               className={`${u.chip} inline-flex items-center no-underline`}
               to="/w/$slug/$faction"
               params={{ slug, faction: factionSlug(f) }}
+              search={search}
               aria-current={f === faction ? "page" : undefined}
             >
               {f}

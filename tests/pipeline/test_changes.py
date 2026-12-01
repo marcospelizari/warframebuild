@@ -3,8 +3,10 @@ from pathlib import Path
 
 from app.domain.effects import Support
 from app.gamedata.changes import SNAPSHOT, Change, Changes, Kind, Shown, Snapshot, read_changes
+from app.gamedata.updates import Update
 from app.pipeline import changes, reference_rows
 from app.pipeline.refresh import Paths, run
+from app.pipeline.updates import summary
 
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
 PH_LINE = "[PH] +1 max Puncture stacks"
@@ -142,6 +144,41 @@ def test_perk_change_touches_its_gun() -> None:
     )
     assert diff.changed["perks"] == ["Laetum: X"]
     assert diff.ids == {"/Gun#X", "/Gun"}
+
+
+def test_parser_only_change_is_a_calculator_change() -> None:
+    """R5: same game text, one more unparsed line: not a game change on the Updates page."""
+
+    def stug(unparsed: list[str]) -> Snapshot:
+        shown = Shown(
+            kind=Kind.PERK,
+            name="Stug: Overcharge Blast",
+            lines=["same text"],
+            support=Support.PARTIAL,
+            unparsed=unparsed,
+        )
+        return Snapshot(entries={"/Stug#Overcharge Blast": shown})
+
+    (entry,) = changes.compare(stug(["a"]), stug(["a", "b"]))
+    assert not entry.text_changed
+    assert (entry.unparsed_before, entry.unparsed) == (["a"], ["a", "b"])
+    found = Changes(from_hash="a", to_hash="b", sources_changed=False, entries=[entry])
+    md = changes.report_markdown(found, "2026-11-16", [])
+    assert "Game text unchanged" in md and "+ b" in md
+    update = Update(
+        kind="calculator",
+        release="r",
+        date="2026-11-16",
+        game_update=None,
+        summary=[],
+        entries=[entry],
+        guns=[],
+        unavailable=[],
+    )
+    assert summary(update) == [
+        "Builds changed by our calculation, not by the game.",
+        "Same game text, now read differently by our calculator: Stug: Overcharge Blast.",
+    ]
 
 
 def test_mod_field_change_without_text_change_is_listed(paths: Paths) -> None:

@@ -8,6 +8,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
+
 from app.domain.effects import Support
 from app.gamedata.models import Model
 
@@ -55,6 +57,14 @@ class EntryChange(Model):
     support_before: Support | None
     support_after: Support | None
     unparsed: list[str]  # after the change
+    unparsed_before: list[str] = Field(
+        default_factory=list
+    )  # absent in releases made before 2026-11-16
+
+    @property
+    def text_changed(self) -> bool:
+        """False: same game text, only our parsing of it changed (a calculator change)."""
+        return self.change != Change.CHANGED or self.before != self.after
 
     @property
     def support_dropped(self) -> bool:

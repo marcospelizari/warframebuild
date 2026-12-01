@@ -6,8 +6,8 @@ const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Icon, name between ornaments, one meta line, Edit / copy-link buttons (canvas F-Weapon v46). */
 type Props = {
-  weapon: WeaponRef;
-  item: WeaponItem | undefined;
+  weapon: Pick<WeaponRef, "name" | "weapon_type"> & { category?: WeaponRef["category"] };
+  item: Pick<WeaponItem, "image" | "mastery" | "incarnon"> | undefined;
   good?: boolean; // a good primer (G49)
   onEdit?: () => void;
 };
@@ -15,7 +15,8 @@ type Props = {
 export function WeaponHeader({ weapon, item, good = false, onEdit }: Props) {
   const [copied, setCopied] = useState<"no" | "yes" | "failed">("no");
   const meta = [
-    `${cap(weapon.category)} ${weapon.weapon_type.toLowerCase()}`,
+    // melee: the class alone ("Sword")
+    weapon.category ? `${cap(weapon.category)} ${weapon.weapon_type.toLowerCase()}` : weapon.weapon_type,
     item ? `mastery rank ${item.mastery}` : null,
     item?.incarnon ? "Incarnon" : null,
   ].filter(Boolean);

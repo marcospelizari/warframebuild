@@ -4,6 +4,7 @@ from app.domain.effects import Support
 from app.domain.headshot import Head
 from app.gamedata.models import Effects, Mod
 from app.gamedata.store import GameData
+from app.optimize import search as search_module
 from app.optimize.loadout import loadout
 from app.optimize.scoring import max_score
 from app.optimize.search import Option, Result, rounded, search
@@ -146,3 +147,40 @@ def test_equal_scores_go_to_the_higher_tie_break() -> None:
         return (1.0, 0.5 if names == {"b"} else 0.0) if len(names) == 1 else (0.0, 0.0)
 
     assert [m.name for m in search(mods, score, 5_000).mods] == ["b"]
+
+
+def test_joint_move_reaches_an_option_that_pays_only_beside_a_mod(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """G102: an arcane that needs a mod it triggers on (Melee Influence and an Electricity
+    mod): the arcane alone and the mod alone each score less, so one-move steps stop."""
+
+    class Pick:
+        def __init__(self, name: str) -> None:
+            self.name = name
+
+    doughty, influence = Pick("doughty"), Pick("influence")
+    mods = [
+        Mod.model_construct(unique_name=n, name=n, family=None, exilus=False, effects=NONE)
+        for n in ("shock", *(f"f{i}" for i in range(9)))
+    ]
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        names = {m.name for m in regular}
+        fillers = sum(1 + int(n[1:]) / 100 for n in names if n.startswith("f"))
+        shock = "shock" in names
+        arcane = 2.0 if picks[0] is doughty else 4.0 * shock  # influence: only with shock
+        return fillers + 0.5 * shock + arcane, 0.0
+
+    slots = [[doughty, influence]]
+    best = search(mods, score, 20_000, slots)
+    assert best.status == "optimal" and best.picks == (influence,)
+    found = search(mods, score, 3_000, slots)  # below the exhaustive size: a local climb
+    assert found.status == "best_found"
+    assert found.picks == (influence,) and "shock" in {m.name for m in found.mods}
+    assert rounded(found.score) == rounded(best.score)
+    monkeypatch.setattr(search_module, "JOINT_MOVES", 0)  # one-move steps only
+    plain = search(mods, score, 3_000, slots)
+    assert plain.picks == (doughty,) and plain.score < found.score

@@ -4,12 +4,12 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.gamedata.models import Arcane
+from app.gamedata.models import Arcane, ModCategory
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.errors import DataGap, RefreshError
 from app.pipeline.sources.de_text import clean_levels
-from app.pipeline.sources.wfcd import GUN_ARCANE_TYPES, OTHER_ARCANE_TYPES
+from app.pipeline.sources.wfcd import OTHER_ARCANE_TYPES, WEAPON_ARCANE_TYPES
 
 ARCANE_PREFIX = "/Lotus/Upgrades/CosmeticEnhancers/"
 
@@ -32,14 +32,14 @@ def build(
         if uid in seen:
             duplicates.add(uid)
         seen.add(uid)
-        if kind in GUN_ARCANE_TYPES:
+        if kind in WEAPON_ARCANE_TYPES:
             slots[uid] = kind
         elif kind not in OTHER_ARCANE_TYPES:
             unknown.add(kind)
     if unknown:
         raise RefreshError(
             f"unknown WFCD arcane types {sorted(map(str, unknown))}: add them to "
-            "GUN_ARCANE_TYPES or OTHER_ARCANE_TYPES in app/pipeline/sources/wfcd.py"
+            "WEAPON_ARCANE_TYPES or OTHER_ARCANE_TYPES in app/pipeline/sources/wfcd.py"
         )
     if duplicates:
         raise RefreshError(f"arcanes listed twice in WFCD Arcanes.json: {sorted(duplicates)}")
@@ -60,7 +60,7 @@ def build(
 
 
 def _arcane(a: dict[str, Any], kind: str, overrides: Overrides, texture: str | None) -> Arcane:
-    category, weapon_type = GUN_ARCANE_TYPES[kind]
+    category, weapon_type = WEAPON_ARCANE_TYPES[kind]
     levels = clean_levels(a["levelStats"])
     return Arcane(
         unique_name=a["uniqueName"],
@@ -69,6 +69,6 @@ def _arcane(a: dict[str, Any], kind: str, overrides: Overrides, texture: str | N
         weapon_type=weapon_type,
         rarity=a.get("rarity"),
         level_stats=levels,
-        effects=overrides.effects(a["uniqueName"], levels[-1]),
+        effects=overrides.effects(a["uniqueName"], levels[-1], melee=category == ModCategory.MELEE),
         texture_location=texture,
     )

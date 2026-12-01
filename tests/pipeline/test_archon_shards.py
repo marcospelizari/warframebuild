@@ -33,7 +33,7 @@ def test_the_table_builds_from_the_saved_page(paths: Paths) -> None:
         (lambda t: t["shards"].pop("amber"), "one row per colour"),
         (lambda t: t["shards"]["crimson"].pop("verified"), "keys must be"),
         (lambda t: t["shards"]["crimson"]["buffs"][0].update(source=["Nope:1"]), "saved page"),
-        (lambda t: t["shards"]["crimson"]["buffs"][0].update(weapons=["melee"]), "crimson"),
+        (lambda t: t["shards"]["crimson"]["buffs"][0].update(weapons=["archgun"]), "crimson"),
     ],
 )
 def test_bad_rows_stop_the_refresh(paths: Paths, change: Any, error: str) -> None:

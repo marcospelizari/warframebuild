@@ -15,20 +15,30 @@
   {
    "armor_kept": 1.0,
    "effect": {
-    "chance": 1.0,
     "class_values": {},
     "damage_type": null,
-    "duration_s": null,
     "faction": null,
     "fire_rate_boost": null,
-    "max_stacks": 1,
     "operation": "stacking_multiply",
-    "per_status_type": false,
+    "per": {
+     "cap": null,
+     "combo": false,
+     "decimals": null,
+     "max_stacks": 1,
+     "status_chance": null,
+     "status_type": false
+    },
     "stat": "damage",
-    "trigger": "always",
-    "trigger_damage_type": null,
     "value": 0.525,
-    "while_aiming": false
+    "when": {
+     "chance": 1.0,
+     "duration_s": null,
+     "single_target": true,
+     "target_cold_stacks": null,
+     "trigger": "always",
+     "trigger_damage_type": null,
+     "while_aiming": false
+    }
    },
    "name": "Dead Eye",
    "shield_kept": 1.0,
@@ -45,20 +55,30 @@
   {
    "armor_kept": 1.0,
    "effect": {
-    "chance": 1.0,
     "class_values": {},
     "damage_type": null,
-    "duration_s": null,
     "faction": null,
     "fire_rate_boost": null,
-    "max_stacks": 1,
     "operation": "stacking_multiply",
-    "per_status_type": false,
+    "per": {
+     "cap": null,
+     "combo": false,
+     "decimals": null,
+     "max_stacks": 1,
+     "status_chance": null,
+     "status_type": false
+    },
     "stat": "damage",
-    "trigger": "always",
-    "trigger_damage_type": null,
     "value": 0.27,
-    "while_aiming": false
+    "when": {
+     "chance": 1.0,
+     "duration_s": null,
+     "single_target": true,
+     "target_cold_stacks": null,
+     "trigger": "always",
+     "trigger_damage_type": null,
+     "while_aiming": false
+    }
    },
    "name": "Pistol Amp",
    "shield_kept": 1.0,
@@ -77,20 +97,30 @@
   {
    "armor_kept": 1.0,
    "effect": {
-    "chance": 1.0,
     "class_values": {},
     "damage_type": null,
-    "duration_s": null,
     "faction": null,
     "fire_rate_boost": null,
-    "max_stacks": 1,
     "operation": "stacking_multiply",
-    "per_status_type": false,
+    "per": {
+     "cap": null,
+     "combo": false,
+     "decimals": null,
+     "max_stacks": 1,
+     "status_chance": null,
+     "status_type": false
+    },
     "stat": "damage",
-    "trigger": "always",
-    "trigger_damage_type": null,
     "value": 0.27,
-    "while_aiming": false
+    "when": {
+     "chance": 1.0,
+     "duration_s": null,
+     "single_target": true,
+     "target_cold_stacks": null,
+     "trigger": "always",
+     "trigger_damage_type": null,
+     "while_aiming": false
+    }
    },
    "name": "Rifle Amp",
    "shield_kept": 1.0,
@@ -120,20 +150,30 @@
   {
    "armor_kept": 1.0,
    "effect": {
-    "chance": 1.0,
     "class_values": {},
     "damage_type": null,
-    "duration_s": null,
     "faction": null,
     "fire_rate_boost": null,
-    "max_stacks": 1,
     "operation": "stacking_multiply",
-    "per_status_type": false,
+    "per": {
+     "cap": null,
+     "combo": false,
+     "decimals": null,
+     "max_stacks": 1,
+     "status_chance": null,
+     "status_type": false
+    },
     "stat": "damage",
-    "trigger": "always",
-    "trigger_damage_type": null,
     "value": 0.18,
-    "while_aiming": false
+    "when": {
+     "chance": 1.0,
+     "duration_s": null,
+     "single_target": true,
+     "target_cold_stacks": null,
+     "trigger": "always",
+     "trigger_damage_type": null,
+     "while_aiming": false
+    }
    },
    "name": "Shotgun Amp",
    "shield_kept": 1.0,
@@ -149,20 +189,30 @@
   {
    "armor_kept": 1.0,
    "effect": {
-    "chance": 1.0,
     "class_values": {},
     "damage_type": null,
-    "duration_s": null,
     "faction": null,
     "fire_rate_boost": null,
-    "max_stacks": 1,
     "operation": "stacking_multiply",
-    "per_status_type": false,
+    "per": {
+     "cap": null,
+     "combo": false,
+     "decimals": null,
+     "max_stacks": 1,
+     "status_chance": null,
+     "status_type": false
+    },
     "stat": "weak_point_critical_chance",
-    "trigger": "always",
-    "trigger_damage_type": null,
     "value": 0.75,
-    "while_aiming": false
+    "when": {
+     "chance": 1.0,
+     "duration_s": null,
+     "single_target": true,
+     "target_cold_stacks": null,
+     "trigger": "always",
+     "trigger_damage_type": null,
+     "while_aiming": false
+    }
    },
    "name": "Worthy Comradery",
    "shield_kept": 1.0,

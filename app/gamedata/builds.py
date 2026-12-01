@@ -72,6 +72,28 @@ class PrimerNumbers(Model):
     status_types: float  # different status types kept up on the target
 
 
+class RivenRoll(Model):
+    tag: str  # DE trait tag
+    text: str  # game text, `|val|` where the value goes
+    value: float  # signed; percentages as shares, faction damage x(1 + value)
+
+
+class RivenScore(Model):
+    roll: RivenRoll  # the trait, at the average roll of a 2 positive + 1 negative riven
+    score: float  # the Recommended build with the riven in its free slot (no capacity)
+
+
+class RivenAdvice(Model):
+    """Riven traits to look for beside the Recommended build (G95, optimize.rivens);
+    `wfb build-all --rivens` only."""
+
+    riven_type: str  # Rifle, Shotgun, Pistol
+    replaces: str | None  # uniqueName of the mod whose slot the riven takes; None: empty slot
+    slot_free: float  # the Recommended build's score with that slot empty
+    positives: list[RivenScore]  # traits that add to the score, best first
+    negatives: list[RivenScore]  # beside the best positive, least harmful first
+
+
 class Variant(Model):
     element: DamageType | None  # progenitor bonus; None: the gun has none
     max: Build
@@ -80,6 +102,10 @@ class Variant(Model):
     denominators: dict[str, float]  # per enemy: its faction build's cost (G35)
     primer: Build | None = None  # G49; None in releases made before it
     primer_numbers: PrimerNumbers | None = None
+    riven: RivenAdvice | None = None  # element 1 only, with --rivens (G95)
+    # G100: Recommended searched without Galvanized kill stacks; None before it.
+    single_target: Build | None = None
+    single_target_riven: RivenAdvice | None = None  # as `riven`, beside `single_target`
 
 
 class ElementRow(Model):

@@ -1,9 +1,11 @@
+import dataclasses
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
+from app.api.pages import weapon_meta
 from app.gamedata.store import GameData
 
 INDEX = """<!doctype html><html><head>
@@ -37,12 +39,19 @@ def test_faction_page_names_the_faction(client: TestClient) -> None:
     assert 'href="http://testserver/w/soma-prime/the-murmur"' in page
 
 
-def test_primer_page_has_its_own_title_and_numbers(client: TestClient) -> None:
+def test_primer_page_has_its_own_title_and_numbers(
+    tmp_path: Path, gamedata: GameData, soma_primer: Path
+) -> None:
+    (tmp_path / "web").mkdir()
+    (tmp_path / "web/index.html").write_text(INDEX)
+    app = create_app(web_dist=tmp_path / "web", data=gamedata, releases=soma_primer)
+    client = TestClient(app)
     page = client.get("/w/soma-prime/primer")
     assert page.status_code == 200
     assert "<title>Soma Prime primer build: status mods | warframeBuild</title>" in page.text
     assert "follow-up hits do" in page.text
     assert 'href="http://testserver/w/soma-prime/primer"' in page.text
+    assert client.get("/w/kuva-hind/primer").status_code == 404  # not a good primer
 
 
 def test_edited_build_is_not_indexed_and_points_to_the_plain_page(client: TestClient) -> None:
@@ -116,8 +125,27 @@ def test_tier_list_pages_carry_their_own_title(client: TestClient) -> None:
 
 
 def test_unknown_tier_list_is_the_app_page_with_a_404(client: TestClient) -> None:
-    """An old or shared link (e.g. a future melee list) gets HTML, not a JSON error."""
-    response = client.get("/tier-list/melee")
+    """An old or shared link gets HTML, not a JSON error."""
+    response = client.get("/tier-list/archguns")
     assert response.status_code == 404
     assert response.headers["content-type"].startswith("text/html")
     assert "<title>Page not found | warframeBuild</title>" in response.text
+
+
+def test_enemy_level_comes_from_the_enemy_data(gamedata: GameData) -> None:
+    """Rule 2: the level in page text is read from enemies.json, never written in code."""
+    enemies = [e.model_copy(update={"level": 130}) for e in gamedata.enemies]
+    data = dataclasses.replace(gamedata, enemies=enemies)
+    meta = weapon_meta(data, None, data.weapon_by_slug["lex-prime"], None)
+    assert (
+        meta is not None and meta.description == "Calculated against level 130 Steel Path enemies."
+    )
+
+
+def test_single_target_page_has_its_own_title(client: TestClient) -> None:
+    """G100: /w/<slug>/single-target, as the app's Single-target tab."""
+    page = client.get("/w/soma-prime/single-target")
+    assert page.status_code == 200
+    assert "<title>Soma Prime single-target build | warframeBuild</title>" in page.text
+    assert "without Galvanized kill stacks" in page.text
+    assert 'href="http://testserver/w/soma-prime/single-target"' in page.text

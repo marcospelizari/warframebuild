@@ -8,6 +8,7 @@ from app.gamedata.store import load
 from app.gamedata.updates import read_updates
 from app.pipeline import release
 from app.pipeline.refresh import Paths, run
+from tests.conftest import stub_answer
 
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
 SERRATION = "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod"
@@ -40,7 +41,9 @@ def _publish(releases: Path, gamedata: Path, calc: str, gun: WeaponBuilds, day: 
     reference = releases.parent / "reference"
     reference.mkdir(exist_ok=True)
     key = release.Key(load(gamedata).meta.dataset_hash, "ref", calc, 1)
-    return release.publish(releases, key, gamedata, reference, [gun], {gun.slug}, today=day)
+    return release.publish(
+        releases, key, gamedata, reference, [gun], {gun.slug}, today=day, answer=stub_answer
+    )
 
 
 def _hornet_ph(paths: Paths) -> None:

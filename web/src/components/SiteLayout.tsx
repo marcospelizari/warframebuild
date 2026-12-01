@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { getData } from "@/api/client";
+import { getData, getMelee, getWeapons } from "@/api/client";
 import { dateLabel } from "@/lib/format";
 import { SOURCE_URL } from "@/routes/About";
+import { GunSearch } from "./GunSearch";
 
 /** U4: which game data the builds come from, so an old date is visible on every page. */
 function DataLine() {
@@ -35,8 +36,16 @@ function usePageFocus() {
   return main;
 }
 
+/** Search from any page; home has its own large box. */
+function HeaderSearch() {
+  const list = useQuery({ queryKey: ["weapons"], queryFn: getWeapons });
+  const melee = useQuery({ queryKey: ["melee"], queryFn: getMelee });
+  return <GunSearch compact list={list.data} melee={melee.data?.weapons} />;
+}
+
 export function SiteLayout() {
   const main = usePageFocus();
+  const home = useRouterState({ select: (s) => s.location.pathname === "/" });
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-line">
@@ -48,9 +57,14 @@ export function SiteLayout() {
             <span aria-hidden="true" className="size-[9px] rotate-45 border border-gold" />
             warframeBuild
           </Link>
+          {!home && (
+            <div className="order-last w-full md:order-none md:w-auto md:max-w-[420px] md:flex-1">
+              <HeaderSearch />
+            </div>
+          )}
           <nav aria-label="Main" className="flex gap-6 text-[15px]">
             <Link to="/" hash="browse">
-              All guns
+              All weapons
             </Link>
             <Link to="/tier-list/$category" params={{ category: "primary" }}>
               Tier list

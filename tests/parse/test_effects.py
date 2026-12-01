@@ -9,6 +9,7 @@ from app.domain.effects import (
     Stat,
     Support,
     Trigger,
+    When,
 )
 from app.parse.effects import parse
 
@@ -58,7 +59,7 @@ def test_forced_proc_only_on_triggers_the_timeline_models() -> None:
             stat=Stat.FORCED_PROC,
             value=0.3,
             damage_type=DamageType.SLASH,
-            trigger=Trigger.ON_KILL,
+            when=When(trigger=Trigger.ON_KILL),
         )
 
 
@@ -73,7 +74,7 @@ def test_galvanized_chamber_has_a_kill_stack() -> None:
     assert parsed.support == Support.FULL
     passive, stack = parsed.effects
     assert passive == Effect(stat=Stat.MULTISHOT, value=0.8)
-    assert (stack.trigger, stack.value, stack.duration_s, stack.max_stacks) == (
+    assert (stack.when.trigger, stack.value, stack.when.duration_s, stack.per.max_stacks) == (
         Trigger.ON_KILL,
         0.3,
         20.0,
@@ -90,14 +91,14 @@ def test_primary_merciless_passive_reload_counted_once() -> None:
         ]
     )
     damage, reload = parsed.effects
-    assert (damage.trigger, damage.max_stacks) == (Trigger.ON_KILL, 12)
+    assert (damage.when.trigger, damage.per.max_stacks) == (Trigger.ON_KILL, 12)
     assert reload == Effect(stat=Stat.RELOAD_SPEED, value=0.3)
 
 
 def test_stack_cap_in_percent_becomes_a_count() -> None:
     """Cascadia Flare: "Stacks up to 480%" at 12% per stack = 40 stacks."""
     effect = _one(["On Heat Status Effect:\n+12% Damage for 10s. Stacks up to 480%."])
-    assert (effect.trigger, effect.trigger_damage_type, effect.max_stacks) == (
+    assert (effect.when.trigger, effect.when.trigger_damage_type, effect.per.max_stacks) == (
         Trigger.ON_STATUS,
         DamageType.HEAT,
         40,
@@ -109,7 +110,7 @@ def test_percent_stack_cap_is_per_effect() -> None:
     parsed = parse(
         ["On Kill:\n+12% Damage and +24% Multishot for 10s.\n+1% Fire Rate. Stacks up to 480%."]
     )
-    assert {e.stat: e.max_stacks for e in parsed.effects} == {
+    assert {e.stat: e.per.max_stacks for e in parsed.effects} == {
         Stat.DAMAGE: 40,
         Stat.MULTISHOT: 20,
         Stat.FIRE_RATE: 480,
@@ -135,7 +136,7 @@ def test_two_values_share_duration_and_stacks() -> None:
             "Stacks up to 40x."
         ]
     )
-    assert [(e.stat, e.value, e.duration_s, e.max_stacks) for e in parsed.effects] == [
+    assert [(e.stat, e.value, e.when.duration_s, e.per.max_stacks) for e in parsed.effects] == [
         (Stat.CRITICAL_DAMAGE, 0.03, 12.0, 40),
         (Stat.MULTISHOT, 0.0225, 12.0, 40),
     ]
@@ -148,7 +149,7 @@ def test_bow_value_doubles() -> None:
 
 def test_aiming_buff() -> None:
     effect = _one(["On Weak Point Hit:\n+135% Critical Chance when Aiming for 9s"])
-    assert (effect.trigger, effect.while_aiming, effect.duration_s) == (
+    assert (effect.when.trigger, effect.when.while_aiming, effect.when.duration_s) == (
         Trigger.ON_WEAK_POINT_HIT,
         True,
         9.0,
@@ -167,7 +168,7 @@ def test_faction_mod_multiplies() -> None:
 
 def test_hunter_munitions_forced_slash_on_crit() -> None:
     effect = _one(["+30% chance to apply Slash on Critical"])
-    assert (effect.stat, effect.damage_type, effect.trigger, effect.operation) == (
+    assert (effect.stat, effect.damage_type, effect.when.trigger, effect.operation) == (
         Stat.FORCED_PROC,
         DamageType.SLASH,
         Trigger.ON_CRIT,
@@ -206,7 +207,7 @@ def test_first_shot_damage_is_a_separate_multiplier() -> None:
     """Review R13: saved Calculating_Bonuses lists Primed Chamber as "2x damage on first
     shot" among multiplicative bonuses, so it never adds to Serration."""
     effect = _one(["+100% Damage on first shot in Magazine"])
-    assert (effect.stat, effect.value, effect.operation, effect.trigger) == (
+    assert (effect.stat, effect.value, effect.operation, effect.when.trigger) == (
         Stat.DAMAGE,
         2.0,
         Operation.MULTIPLY,
@@ -217,7 +218,7 @@ def test_first_shot_damage_is_a_separate_multiplier() -> None:
 def test_damage_while_aiming_is_a_separate_multiplier() -> None:
     """Same page: Lasting Purity "1.6x damage on aiming"."""
     parsed = parse(["+60% Damage when Aiming", "+1 'Purity'"])
-    assert [(e.value, e.operation, e.while_aiming) for e in parsed.effects] == [
+    assert [(e.value, e.operation, e.when.while_aiming) for e in parsed.effects] == [
         (1.6, Operation.MULTIPLY, True)
     ]
     assert parsed.support == Support.PARTIAL  # syndicate proc not modelled
@@ -264,7 +265,7 @@ def test_restriction_text_is_kept() -> None:
     )
     assert parsed.support == Support.PARTIAL
     assert parsed.unparsed == ["(Non-AOE Bows)"]
-    assert parsed.effects[0].max_stacks == 4
+    assert parsed.effects[0].per.max_stacks == 4
 
 
 def test_unmodelled_condition_is_never_always_on() -> None:
@@ -294,8 +295,8 @@ def test_internal_bleeding_forced_slash_on_impact_proc() -> None:
     assert parsed.support == Support.FULL
     (effect,) = parsed.effects
     assert effect.stat == Stat.FORCED_PROC and effect.damage_type == DamageType.SLASH
-    assert effect.trigger == Trigger.ON_STATUS
-    assert effect.trigger_damage_type == DamageType.IMPACT
+    assert effect.when.trigger == Trigger.ON_STATUS
+    assert effect.when.trigger_damage_type == DamageType.IMPACT
     assert effect.value == 0.35
     assert effect.fire_rate_boost == FireRateBoost(below=2.5, factor=2)
 
@@ -319,9 +320,9 @@ def test_galvanized_direct_damage_per_status_type() -> None:
     )
     assert parsed.support == Support.FULL
     (effect,) = parsed.effects
-    assert effect.stat == Stat.DIRECT_DAMAGE and effect.per_status_type
-    assert effect.trigger == Trigger.ON_KILL
-    assert (effect.value, effect.duration_s, effect.max_stacks) == (0.4, 14.0, 3)
+    assert effect.stat == Stat.DIRECT_DAMAGE and effect.per.status_type
+    assert effect.when.trigger == Trigger.ON_KILL
+    assert (effect.value, effect.when.duration_s, effect.per.max_stacks) == (0.4, 14.0, 3)
 
 
 def test_max_stacks_line_raises_a_stack_cap() -> None:

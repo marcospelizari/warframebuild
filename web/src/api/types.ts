@@ -45,8 +45,65 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Health */
+        /**
+         * Health
+         * @description 503 `degraded` while no release is served: every /builds answer is a 503 then.
+         */
         get: operations["health_api_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/melee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Melee List
+         * @description Made from the game data: listed even while melee builds are rebuilt.
+         */
+        get: operations["melee_list_api_melee_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/melee/tiers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Melee Tiers */
+        get: operations["melee_tiers_api_melee_tiers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/melee/{slug}/builds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Melee Builds */
+        get: operations["melee_builds_api_melee__slug__builds_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -325,6 +382,12 @@ export interface components {
              */
             perks?: string[];
             /**
+             * Single Target
+             * @description score as the Single-target build: Galvanized kill stacks at 0
+             * @default false
+             */
+            single_target: boolean;
+            /**
              * Weapon
              * @description weapon slug
              */
@@ -332,6 +395,7 @@ export interface components {
         };
         /**
          * Category
+         * @description A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96).
          * @enum {string}
          */
         Category: "primary" | "secondary";
@@ -352,6 +416,19 @@ export interface components {
             level: number;
             /** Score */
             score: number;
+        };
+        /** Crowd */
+        Crowd: {
+            /** Enemies */
+            enemies: number;
+            /** Radius */
+            radius: number | null;
+            /** Reach */
+            reach: number | null;
+            /** Reached */
+            reached: number;
+            /** Share */
+            share: number;
         };
         /**
          * DamageType
@@ -424,6 +501,8 @@ export interface components {
             support_before: components["schemas"]["Support"] | null;
             /** Unparsed */
             unparsed: string[];
+            /** Unparsed Before */
+            unparsed_before?: string[];
         };
         /** ExcludedWeapon */
         ExcludedWeapon: {
@@ -515,6 +594,196 @@ export interface components {
          * @enum {string}
          */
         Kind: "weapon" | "mod" | "arcane" | "perk";
+        /**
+         * MeleeArsenal
+         * @description The arsenal's stat screen for the build's mods: normal attack, combo 1x.
+         */
+        MeleeArsenal: {
+            /** Attack Speed */
+            attack_speed: number;
+            /** Combined */
+            combined: {
+                [key: string]: components["schemas"]["DamageType"][];
+            };
+            /** Critical Chance */
+            critical_chance: number;
+            /** Critical Multiplier */
+            critical_multiplier: number;
+            /** Damage */
+            damage: {
+                [key: string]: number;
+            };
+            /** Form */
+            form: boolean;
+            /** Range */
+            range: number;
+            /** Status Chance */
+            status_chance: number;
+            /** Total Damage */
+            total_damage: number;
+        };
+        /**
+         * MeleeBuild
+         * @description A stored melee build, re-scored by the melee code for its kills and crowd.
+         */
+        MeleeBuild: {
+            arcane: components["schemas"]["ArcaneRef"] | null;
+            arsenal: components["schemas"]["MeleeArsenal"];
+            /** Assumptions */
+            assumptions: components["schemas"]["Assumption"][];
+            bonus_element: components["schemas"]["BonusElement"] | null;
+            combat: components["schemas"]["Combat"];
+            /** Combo */
+            combo: number;
+            crowd: components["schemas"]["Crowd"];
+            /** Evaluations */
+            evaluations: number;
+            exilus: components["schemas"]["Slot"] | null;
+            /** Faction */
+            faction: string | null;
+            forma: components["schemas"]["Forma"] | null;
+            /** Kill Time */
+            kill_time: number;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "normal" | "slam" | "throw";
+            /** Perks */
+            perks: components["schemas"]["MeleePerk"][];
+            /** Score */
+            score: number;
+            /** Slots */
+            slots: components["schemas"]["Slot"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "optimal" | "best_found";
+        };
+        /** MeleeBuildsResponse */
+        MeleeBuildsResponse: {
+            /** Arcanes */
+            arcanes: components["schemas"]["ArcaneItem"][];
+            /** Dataset Hash */
+            dataset_hash: string;
+            /** Incarnon */
+            incarnon: boolean;
+            /** Modes */
+            modes: components["schemas"]["MeleeModeBuilds"][];
+            /** Mods */
+            mods: components["schemas"]["ModItem"][];
+            /** Polarities Unknown */
+            polarities_unknown: boolean;
+            /** Release */
+            release: string;
+            weapon: components["schemas"]["MeleeRef"];
+        };
+        /** MeleeItem */
+        MeleeItem: {
+            /** Image */
+            image: string | null;
+            /** Incarnon */
+            incarnon: boolean;
+            /** Mastery */
+            mastery: number;
+            /** Modes */
+            modes: ("normal" | "slam" | "throw")[];
+            /** Name */
+            name: string;
+            /** Progenitor */
+            progenitor: boolean;
+            /** Slug */
+            slug: string;
+            /** Weapon Type */
+            weapon_type: string;
+        };
+        /** MeleeList */
+        MeleeList: {
+            /** Dataset Hash */
+            dataset_hash: string;
+            /** Level */
+            level: number;
+            /** Weapons */
+            weapons: components["schemas"]["MeleeItem"][];
+        };
+        /** MeleeModeBuilds */
+        MeleeModeBuilds: {
+            /** Factions */
+            factions: {
+                [key: string]: components["schemas"]["MeleeBuild"];
+            };
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "normal" | "slam" | "throw";
+            recommended: components["schemas"]["MeleeBuild"];
+            single_target?: components["schemas"]["MeleeBuild"] | null;
+            /**
+             * Single Target Same
+             * @default false
+             */
+            single_target_same: boolean;
+        };
+        /** MeleePerk */
+        MeleePerk: {
+            /** Name */
+            name: string;
+            /** Tier */
+            tier: number;
+        };
+        /** MeleeRef */
+        MeleeRef: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Weapon Type */
+            weapon_type: string;
+        };
+        /** MeleeTier */
+        MeleeTier: {
+            /** Name */
+            name: string;
+            /** Up To */
+            up_to: number | null;
+            /** Weapons */
+            weapons: components["schemas"]["MeleeTierRow"][];
+        };
+        /** MeleeTierList */
+        MeleeTierList: {
+            /**
+             * Build
+             * @default recommended
+             * @enum {string}
+             */
+            build: "recommended" | "single_target";
+            /** Factions */
+            factions: number;
+            /** Fastest */
+            fastest: number;
+            /** Level */
+            level: number;
+            /** Release */
+            release: string;
+            /** Tiers */
+            tiers: components["schemas"]["MeleeTier"][];
+        };
+        /** MeleeTierRow */
+        MeleeTierRow: {
+            /** Kill Time */
+            kill_time: number;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "normal" | "slam" | "throw";
+            /** Partial */
+            partial: boolean;
+            /** Slug */
+            slug: string;
+        };
         /** ModItem */
         ModItem: {
             /** Compatible */
@@ -600,7 +869,7 @@ export interface components {
          * Polarity
          * @enum {string}
          */
-        Polarity: "madurai" | "naramon" | "vazarin" | "any";
+        Polarity: "madurai" | "naramon" | "vazarin" | "zenurik" | "unairu" | "umbra" | "any";
         /**
          * Primer
          * @description The Primer build (G49): its score is the extra follow-up damage summed over the
@@ -620,6 +889,37 @@ export interface components {
             radius: number | null;
             /** Status Types */
             status_types: number;
+        };
+        /**
+         * RivenAdvice
+         * @description Riven traits to look for beside the Recommended build (G95): each scored as a riven
+         *     at the average roll, rank 8, in the build's weakest slot (empty, or freed by removing the
+         *     mod that costs least), capacity not checked; only in releases built with --rivens.
+         */
+        RivenAdvice: {
+            /** Negatives */
+            negatives: components["schemas"]["RivenTrait"][];
+            /** Positives */
+            positives: components["schemas"]["RivenTrait"][];
+            /** Replaces */
+            replaces: string | null;
+            /** Riven Type */
+            riven_type: string;
+            /** Slot Free */
+            slot_free: number;
+        };
+        /** RivenTrait */
+        RivenTrait: {
+            /** Name */
+            name: string;
+            /** Score */
+            score: number;
+            /** Tag */
+            tag: string;
+            /** Text */
+            text: string;
+            /** Value */
+            value: number;
         };
         /**
          * Shard
@@ -721,6 +1021,12 @@ export interface components {
         };
         /** TierList */
         TierList: {
+            /**
+             * Build
+             * @default recommended
+             * @enum {string}
+             */
+            build: "recommended" | "single_target";
             category: components["schemas"]["Category"];
             /** Factions */
             factions: number;
@@ -788,6 +1094,14 @@ export interface components {
             max: components["schemas"]["StoredBuild"];
             primer?: components["schemas"]["Primer"] | null;
             recommended: components["schemas"]["StoredBuild"];
+            riven?: components["schemas"]["RivenAdvice"] | null;
+            single_target?: components["schemas"]["StoredBuild"] | null;
+            single_target_riven?: components["schemas"]["RivenAdvice"] | null;
+            /**
+             * Single Target Same
+             * @default false
+             */
+            single_target_same: boolean;
         };
         /** WeaponItem */
         WeaponItem: {
@@ -818,6 +1132,8 @@ export interface components {
             dataset_hash: string;
             /** Excluded */
             excluded: components["schemas"]["ExcludedWeapon"][];
+            /** Level */
+            level: number;
             /** Weapons */
             weapons: components["schemas"]["WeaponItem"][];
         };
@@ -947,6 +1263,160 @@ export interface operations {
                     "application/json": components["schemas"]["Health"];
                 };
             };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    melee_list_api_melee_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeleeList"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    melee_tiers_api_melee_tiers_get: {
+        parameters: {
+            query?: {
+                build?: "recommended" | "single_target";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeleeTierList"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    melee_builds_api_melee__slug__builds_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeleeBuildsResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
         };
     };
     mods_api_mods_get: {
@@ -1000,7 +1470,9 @@ export interface operations {
     };
     tiers_api_tiers__category__get: {
         parameters: {
-            query?: never;
+            query?: {
+                build?: "recommended" | "single_target";
+            };
             header?: never;
             path: {
                 category: components["schemas"]["Category"];

@@ -1,5 +1,29 @@
 {
  "entries": {
+  "/Lotus/Types/Friendly/Pets/CatbrowPetPrecepts/CatbrowSwipePrecept": {
+   "kind": "mod",
+   "lines": [
+    "Strikes 4 additional enemies and increases Attack Range by 2m.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/CatbrowPetMeleeWeapon",
+    "compat_name: Kavat Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Swipe",
+   "support": "unsupported",
+   "unparsed": [
+    "Strikes 4 additional enemies and increases Attack Range by 2m."
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding": {
    "kind": "arcane",
    "lines": [
@@ -12,6 +36,20 @@
    "support": "unsupported",
    "unparsed": [
     "While sliding or aim gliding: Gain 65% ammo efficiency with Dual Pistols."
+   ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill": {
+   "kind": "arcane",
+   "lines": [
+    "On Melee Kill: +210 Armor for 10s",
+    "category: melee",
+    "rarity: UNCOMMON",
+    "weapon_type: -"
+   ],
+   "name": "Melee Fortification",
+   "support": "unsupported",
+   "unparsed": [
+    "+210 Armor for 10s"
    ]
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy": {
@@ -28,6 +66,30 @@
     "Next shot gains a Damage Multiplier for every 200 current Energy, up to x8."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast": {
+   "kind": "arcane",
+   "lines": [
+    "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Exposure",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus": {
+   "kind": "arcane",
+   "lines": [
+    "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Doughty",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour": {
    "kind": "arcane",
    "lines": [
@@ -42,6 +104,46 @@
     "Gain +1% damage for each unit of armor past 1,000, up to a max of +500%."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock": {
+   "kind": "arcane",
+   "lines": [
+    "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Afflictions",
+   "support": "unsupported",
+   "unparsed": [
+    "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks."
+   ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak": {
+   "kind": "arcane",
+   "lines": [
+    "On Shield Break:\n+150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Assimilation",
+   "support": "unsupported",
+   "unparsed": [
+    "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s."
+   ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee": {
+   "kind": "arcane",
+   "lines": [
+    "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Animosity",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot": {
    "kind": "arcane",
    "lines": [
@@ -55,6 +157,30 @@
    "unparsed": [
     "Gain +300% damage on your next shot."
    ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields": {
+   "kind": "arcane",
+   "lines": [
+    "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+    "category: melee",
+    "rarity: UNCOMMON",
+    "weapon_type: -"
+   ],
+   "name": "Melee Retaliation",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread": {
+   "kind": "arcane",
+   "lines": [
+    "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Influence",
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo": {
    "kind": "arcane",
@@ -98,6 +224,20 @@
    "unparsed": [
     "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard.",
     "Deals x8 Extra Damage to Overguard."
+   ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher": {
+   "kind": "arcane",
+   "lines": [
+    "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission",
+    "category: melee",
+    "rarity: LEGENDARY",
+    "weapon_type: -"
+   ],
+   "name": "Melee Crescendo",
+   "support": "unsupported",
+   "unparsed": [
+    "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission"
    ]
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc": {
@@ -206,6 +346,20 @@
     "Cooldown 10s."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill": {
+   "kind": "arcane",
+   "lines": [
+    "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Vortex",
+   "support": "unsupported",
+   "unparsed": [
+    "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius"
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit": {
    "kind": "arcane",
    "lines": [
@@ -219,6 +373,18 @@
    "unparsed": [
     "On hitting enemies afflicted by 10 stacks of Radiation: Deal 180% of the hit damage to enemies within 7m."
    ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits": {
+   "kind": "arcane",
+   "lines": [
+    "On Base Critical Hits: 100% chance for your attack to strike a second time",
+    "category: melee",
+    "rarity: LEGENDARY",
+    "weapon_type: -"
+   ],
+   "name": "Melee Duplicate",
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture": {
    "kind": "arcane",
@@ -409,6 +575,18 @@
     "+24% chance to trigger a second random Status Effect."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll": {
+   "kind": "arcane",
+   "lines": [
+    "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+    "category: melee",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Careen",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed": {
    "kind": "arcane",
    "lines": [
@@ -461,6 +639,159 @@
    "support": "unsupported",
    "unparsed": [
     "Deals +750 Damage matching the Damage Type of the Status Effect"
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/CertainStrike": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai. Opportunities occur every 4 melee hits instead of at random.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Discipline's Merit",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Opportunities occur every 4 melee hits instead of at random."
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/CursedSyndicateEmpoweredHeavyMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai.\nTennokai kills grant an additional 4s Tennokai opportunity and increase Tennokai damage by 120%.\n\nCURSE: Suffer 100 Heat Damage/s for 6s.",
+    "+1 'Truth'",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Truth's Flame",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Tennokai kills grant an additional 4s Tennokai opportunity and increase Tennokai damage by 120%.",
+    "CURSE: Suffer 100 Heat Damage/s for 6s.",
+    "+1 'Truth'"
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/FocusedAttack": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai. Increases opportunity chance by 50% and critical damage by 32% for Tennokai attacks.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Dreamer's Wrath",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Increases opportunity chance by 50% and critical damage by 32% for Tennokai attacks."
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/HeavyAgression": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai. Increases Tennokai damage by 60%.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Master's Edge",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Increases Tennokai damage by 60%."
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/PerfectCondition": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai. Increases status chance by +100% on Tennokai attacks.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Condition's Perfection",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Increases status chance by +100% on Tennokai attacks."
+   ]
+  },
+  "/Lotus/Upgrades/EmpoweredHeavyMelee/PerfectReach": {
+   "kind": "mod",
+   "lines": [
+    "Enables Tennokai. Increases opportunity window to 4.0s and melee range by 3m for Tennokai attacks.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Opportunity's Reach",
+   "support": "unsupported",
+   "unparsed": [
+    "Enables Tennokai.",
+    "Increases opportunity window to 4.0s and melee range by 3m for Tennokai attacks."
    ]
   },
   "/Lotus/Upgrades/Grimoire/FassAuraMod": {
@@ -580,8 +911,7 @@
    "name": "Netra Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/RisStrikeMod": {
@@ -605,8 +935,7 @@
    "name": "Ris Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/VomeStrikeMod": {
@@ -630,8 +959,7 @@
    "name": "Vome Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit.",
-    "Stacks up to 15 times."
+    "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times."
    ]
   },
   "/Lotus/Upgrades/Grimoire/XataStrikeMod": {
@@ -655,8 +983,7 @@
    "name": "Xata Invocation",
    "support": "unsupported",
    "unparsed": [
-    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit.",
-    "Stacks up to 10 times."
+    "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
    ]
   },
   "/Lotus/Upgrades/Mods/Bows/Event/Nightwave/NightwaveStalkerBowAugmentMod": {
@@ -682,6 +1009,81 @@
    "unparsed": [
     "Become invisible for 5 seconds when you strike 3 or more enemies with a single projectile.",
     "Deal 175% more Critical Damage with Dread while invisible."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/DualSource/Melee/CritDamageChargeSpeedMod": {
+   "kind": "mod",
+   "lines": [
+    "+85% Critical Damage",
+    "+60% Heavy Attack Wind Up Speed",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Amalgam Organ Shatter",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/DualSource/Melee/FuraxLauncherMod": {
+   "kind": "mod",
+   "lines": [
+    "+15s Combo Duration\n+45% Fire Rate for Secondary Weapons",
+    "Melee kills Blast and stagger enemies in 15m",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Fist/Fist",
+    "compat_name: Furax",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:ComboDurationMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Amalgam Furax Body Count",
+   "support": "unsupported",
+   "unparsed": [
+    "+45% Fire Rate for Secondary Weapons",
+    "Melee kills Blast and stagger enemies in 15m"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/DualSource/Melee/RipkasShotgunMod": {
+   "kind": "mod",
+   "lines": [
+    "+187% Critical Chance (x2 for Heavy Attacks)",
+    "+20% Reload Speed on Shotguns",
+    "+100% Gore Chance",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
+    "compat_name: Ripkas",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritChanceMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Amalgam Ripkas True Steel",
+   "support": "partial",
+   "unparsed": [
+    "+20% Reload Speed on Shotguns"
    ]
   },
   "/Lotus/Upgrades/Mods/DualSource/Pistol/MultishotDodgeMod": {
@@ -828,6 +1230,1980 @@
     "rarity: RARE"
    ],
    "name": "Amalgam Shotgun Barrage",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelArmourMod": {
+   "kind": "mod",
+   "lines": [
+    "+20 Parry Angle",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: POWER_WEAPON_LITE",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: COMMON"
+   ],
+   "name": "Focused Defense",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelCritsMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Additional Combo Count Chance",
+    "-50% Combo Duration",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: zenurik",
+    "rarity: COMMON"
+   ],
+   "name": "True Punishment",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelFireRateMod": {
+   "kind": "mod",
+   "lines": [
+    "+40% Attack Speed",
+    "+20% Combo Count Chance",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Quickening",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelProcTimeExtendOnHitMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Status Chance on Lifted enemies",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Enduring Affliction",
+   "support": "unsupported",
+   "unparsed": [
+    "+100% Status Chance on Lifted enemies"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelStatusMod": {
+   "kind": "mod",
+   "lines": [
+    "+20% Additional Combo Count Chance on Lifted enemies",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: zenurik",
+    "rarity: COMMON"
+   ],
+   "name": "Enduring Strike",
+   "support": "unsupported",
+   "unparsed": [
+    "+20% Additional Combo Count Chance on Lifted enemies"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Channel/ChannelVampireMod": {
+   "kind": "mod",
+   "lines": [
+    "+20% Life Steal on Heavy Attack",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Life Strike",
+   "support": "unsupported",
+   "unparsed": [
+    "+20% Life Steal on Heavy Attack"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/ComboTimeStatusChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+10s Combo Duration",
+    "+40% Status Chance",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Drifting Contact",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedDamageSpeedMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Melee Damage",
+    "-20% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Spoiled Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedHeavyDamageChargeSpeedMod": {
+   "kind": "mod",
+   "lines": [
+    "+30 Initial Combo",
+    "-50% Combo Duration",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Corrupt Charge",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/ElectEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Electricity",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Voltaic Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/FireEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Heat",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Volcanic Edge",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/FocusEnergyMod": {
+   "kind": "mod",
+   "lines": [
+    "+40% Heavy Attack Efficiency",
+    "+60% Electricity",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Focus Energy",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/IceEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Cold",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Vicious Frost",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/MagneticAttackSpeedMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Magnetic",
+    "+20% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Magnetic Rush",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/PoisonEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Toxin",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Virulent Scourge",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/RadiationEfficiencyMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Radiation",
+    "+40% Heavy Attack Efficiency",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Focus Radon",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Slash",
+    "+80% Puncture",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Rending Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ComboCritChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+40% Critical Chance stacks with Combo Multiplier",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Blood Rush",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ComboDurationMod": {
+   "kind": "mod",
+   "lines": [
+    "+12s Combo Duration",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:ComboDurationMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Body Count",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ComboStatusChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+40% Status Chance per Combo Multiplier",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Weeping Wounds",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/CorpusArena/ProvaCorpusArenaMod": {
+   "kind": "mod",
+   "lines": [
+    "Heavy Attacks electrify nearby enemies for Electricity Damage equal to 80% of weapon damage.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/ClanTech/Energy/ElectroProd",
+    "compat_name: Prova",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Static Discharge",
+   "support": "unsupported",
+   "unparsed": [
+    "Heavy Attacks electrify nearby enemies for Electricity Damage equal to 80% of weapon damage."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveStalkerScytheAugmentMod": {
+   "kind": "mod",
+   "lines": [
+    "When Hate damages enemies inflicted with Heat Status, they become vulnerable to 120% more Status Damage.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Scythe/StalkerScytheWeapon",
+    "compat_name: Hate",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Burning Hate",
+   "support": "unsupported",
+   "unparsed": [
+    "When Hate damages enemies inflicted with Heat Status, they become vulnerable to 120% more Status Damage."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% additional damage matching the target's weakness. Does not combine with other damage types.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
+    "compat_name: Venato",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Sentient Incision",
+   "support": "unsupported",
+   "unparsed": [
+    "+120% additional damage matching the target's weakness.",
+    "Does not combine with other damage types."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/AckBruntNightwatchMod": {
+   "kind": "mod",
+   "lines": [
+    "While blocking, redirect 50% of damage taken by allies within 12m to yourself.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
+    "compat_name: Ack & Brunt",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Electromagnetic Shielding",
+   "support": "unsupported",
+   "unparsed": [
+    "While blocking, redirect 50% of damage taken by allies within 12m to yourself."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/JatKittagNightwatchMod": {
+   "kind": "mod",
+   "lines": [
+    "Enemies explode on death, dealing 300 Blast Damage (+60% Enemy Max Health) in a 6m radius.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
+    "compat_name: Jat Kittag",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Vulcan Blitz",
+   "support": "unsupported",
+   "unparsed": [
+    "Enemies explode on death, dealing 300 Blast Damage (+60% Enemy Max Health) in a 6m radius."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/RipkasNightwatchMod": {
+   "kind": "mod",
+   "lines": [
+    "Increase Finisher Damage by 120% against prone enemies.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
+    "compat_name: Ripkas",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Hunter's Bonesaw",
+   "support": "unsupported",
+   "unparsed": [
+    "Increase Finisher Damage by 120% against prone enemies."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/TwinBasolkNightwatchMod": {
+   "kind": "mod",
+   "lines": [
+    "Heavy attacks now step through the rift to attack enemies up to 25m away",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
+    "compat_name: Twin Basolk",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Rift Strike",
+   "support": "unsupported",
+   "unparsed": [
+    "Heavy attacks now step through the rift to attack enemies up to 25m away"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Event/SlideAttackCritChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+150% Critical Chance for Slide Attack",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, NO_SLIDE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Maiming Strike",
+   "support": "unsupported",
+   "unparsed": [
+    "+150% Critical Chance for Slide Attack"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod": {
+   "kind": "mod",
+   "lines": [
+    "+110% Critical Chance (x2 for Heavy Attacks)",
+    "On Melee Kill:\n+30% Critical Damage for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritChanceMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Steel",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert": {
+   "kind": "mod",
+   "lines": [
+    "+55% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritFireRateBonusMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: NO_ATTACK_SPEED",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Fury",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod": {
+   "kind": "mod",
+   "lines": [
+    "+50% Heavy Attack Efficiency",
+    "On Melee Kill:\n+20 Initial Combo for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponHeavyAttackEfficiencyMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Reflex",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponImpactDamageModExpert": {
+   "kind": "mod",
+   "lines": [
+    "+165% Impact",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponImpactDamageMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Heavy Trauma",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeDamageModExpert": {
+   "kind": "mod",
+   "lines": [
+    "+165% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeDamageMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Pressure Point",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageCorpusExpert": {
+   "kind": "mod",
+   "lines": [
+    "x1.55 Damage to Corpus",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageCorpus",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Smite Corpus",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageCorruptedExpert": {
+   "kind": "mod",
+   "lines": [
+    "x1.55 Damage to Orokin",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageCorrupted",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Smite Orokin",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageGrineerExpert": {
+   "kind": "mod",
+   "lines": [
+    "x1.55 Damage to Grineer",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageGrineer",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Smite Grineer",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageInfestedExpert": {
+   "kind": "mod",
+   "lines": [
+    "x1.55 Damage to Infested",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageInfested",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Smite Infested",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageMurmursExpert": {
+   "kind": "mod",
+   "lines": [
+    "x1.55 Damage to Murmur",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageMurmurs",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Smite The Murmur",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeRangeIncModExpert": {
+   "kind": "mod",
+   "lines": [
+    "+3 Range",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeRangeIncMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Reach",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod": {
+   "kind": "mod",
+   "lines": [
+    "+80% Status Damage",
+    "On Melee Kill:\n+30% Status Chance for 20s. Stacks up to 4x.",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:MeleeStatusDamageDuoMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Galvanized Elementalist",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/Expert/WeaponToxinDamageModExpert": {
+   "kind": "mod",
+   "lines": [
+    "+165% Toxin",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponToxinDamageMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Primed Fever Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Status Damage",
+    "+60% Heavy Attack Wind Up Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:MeleeStatusDamageDuoMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Melee Elementalist",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/MoveSpeedOnChannelKillMod": {
+   "kind": "mod",
+   "lines": [
+    "On Heavy Attack Hit:\n+60% Movement Speed for 15s",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Dispatch Overdrive",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Puncture",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Sundering Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod": {
+   "kind": "mod",
+   "lines": [
+    "Blocking taunts enemies within 15 meters to target you instead of allies.",
+    "+30% Combo Count Chance while Blocking",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Guardian Derision",
+   "support": "unsupported",
+   "unparsed": [
+    "Blocking taunts enemies within 15 meters to target you instead of allies."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Critical Chance (x2 for Heavy Attacks)",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritChanceMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "True Steel",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponCritDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Critical Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Organ Shatter",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod": {
+   "kind": "mod",
+   "lines": [
+    "On Melee Kill:\n+35% Attack Speed for 10s. Stacks up to 2x.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritFireRateBonusMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: NO_ATTACK_SPEED",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Berserker Fury",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponDamageIfVictimProcActive": {
+   "kind": "mod",
+   "lines": [
+    "+80% Melee Damage per Status Type affecting the target",
+    "base_drain: 10",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Condition Overload",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponElectricityDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Electricity",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Shocking Touch",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponEventMeleeImpactDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Impact",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Collision Force",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponEventPunctureDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Puncture",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Auger Strike",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponEventSlashDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Slash",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Buzz Kill",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponFireDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Heat",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Molten Impact",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod": {
+   "kind": "mod",
+   "lines": [
+    "+30% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritFireRateBonusMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: NO_ATTACK_SPEED",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Fury",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponFreezeDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Cold",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: UNCOMMON"
+   ],
+   "name": "North Wind",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveExplodingReflectionDecreaseMod": {
+   "kind": "mod",
+   "lines": [
+    "-4 Bounce",
+    "+3 Blast Radius",
+    "+100% Chance to explode on Bounce (Disables Punch Through)",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Volatile Quick Return",
+   "support": "unsupported",
+   "unparsed": [
+    "-4 Bounce",
+    "+3 Blast Radius",
+    "+100% Chance to explode on Bounce (Disables Punch Through)"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveExplodingReflectionIncreaseMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Chance to explode on Bounce (Disables Punch Through)",
+    "base_drain: 10",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Volatile Rebound",
+   "support": "unsupported",
+   "unparsed": [
+    "+100% Chance to explode on Bounce (Disables Punch Through)"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnKillBuffSecondary": {
+   "kind": "mod",
+   "lines": [
+    "On Melee Kill:\n+100% Reload Speed\n+100% Magazine Capacity for 12s on Secondary Weapon",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Combo Fury",
+   "support": "partial",
+   "unparsed": [
+    "+100% Magazine Capacity for 12s on Secondary Weapon"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnSixKillsBuffSecondary": {
+   "kind": "mod",
+   "lines": [
+    "On 6 Melee Kills within 6s:\n\n+120% Status and Critical Chance for Secondary Weapon for 24s",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Mark of the Beast",
+   "support": "unsupported",
+   "unparsed": [
+    "On 6 Melee Kills within 6s: +120% Status and Critical Chance for Secondary Weapon for 24s"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaivePowerthrowMod": {
+   "kind": "mod",
+   "lines": [
+    "+2 Punch Through",
+    "On Consecutive throw (Max stacks 3):\n+100% Throw Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Power Throw",
+   "support": "unsupported",
+   "unparsed": [
+    "On Consecutive throw (Max stacks 3):",
+    "+100% Throw Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveReflectionDecreaseMod": {
+   "kind": "mod",
+   "lines": [
+    "-4 Bounce",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Quick Return",
+   "support": "unsupported",
+   "unparsed": [
+    "-4 Bounce"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveReflectionIncreaseMod": {
+   "kind": "mod",
+   "lines": [
+    "+4 Bounce",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Rebound",
+   "support": "unsupported",
+   "unparsed": [
+    "+4 Bounce"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveSecondaryHeadshotKillMod": {
+   "kind": "mod",
+   "lines": [
+    "+5s Combo Duration",
+    "On Kill with Secondary Weapon:\nReset Melee Combo Timer",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Combo Killer",
+   "support": "unsupported",
+   "unparsed": [
+    "On Kill with Secondary Weapon: Reset Melee Combo Timer"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveSpeedMod": {
+   "kind": "mod",
+   "lines": [
+    "+180% Projectile Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusGlaiveWeaponBase",
+    "compat_name: Thrown Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Whirlwind",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponHealOnHitEnemyWithProc": {
+   "kind": "mod",
+   "lines": [
+    "Restores 11 Health per Status Type affecting the target",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Healing Return",
+   "support": "unsupported",
+   "unparsed": [
+    "Restores 11 Health per Status Type affecting the target"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponImpactDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Impact",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponImpactDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Heavy Trauma",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeArmorShatterMod": {
+   "kind": "mod",
+   "lines": [
+    "Impact Damage reduces enemy Armor by 6.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: COMMON"
+   ],
+   "name": "Shattering Impact",
+   "support": "unsupported",
+   "unparsed": [
+    "Impact Damage reduces enemy Armor by 6."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Heavy Attack Efficiency",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponHeavyAttackEfficiencyMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Reflex Coil",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeComboChanceFromDot": {
+   "kind": "mod",
+   "lines": [
+    "+100% chance to increase Melee Combo Counter when Slash Status deals damage.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Relentless Combination",
+   "support": "unsupported",
+   "unparsed": [
+    "+100% chance to increase Melee Combo Counter when Slash Status deals damage."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Pressure Point",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageCorpus": {
+   "kind": "mod",
+   "lines": [
+    "x1.3 Damage to Corpus",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageCorpus",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Smite Corpus",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageCorrupted": {
+   "kind": "mod",
+   "lines": [
+    "x1.3 Damage to Orokin",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageCorrupted",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Smite Orokin",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageGrineer": {
+   "kind": "mod",
+   "lines": [
+    "x1.3 Damage to Grineer",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageGrineer",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Smite Grineer",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageInfested": {
+   "kind": "mod",
+   "lines": [
+    "x1.3 Damage to Infested",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageInfested",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Smite Infested",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageMurmurs": {
+   "kind": "mod",
+   "lines": [
+    "x1.3 Damage to Murmur",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeFactionDamageMurmurs",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Smite The Murmur",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFinisherDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Finisher Damage",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, NO_FINISHER, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Finishing Touch",
+   "support": "unsupported",
+   "unparsed": [
+    "+60% Finisher Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeHeavyDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+120% Melee Damage on Heavy Attack",
+    "+60% Heavy Attack Wind Up Speed",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Killing Blow",
+   "support": "unsupported",
+   "unparsed": [
+    "+120% Melee Damage on Heavy Attack"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeRangeIncMod": {
+   "kind": "mod",
+   "lines": [
+    "+1.5 Range",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponMeleeRangeIncMod",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Reach",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeSlamDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+200% Slam Attack Damage",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Seismic Wave",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponMeleeStealthLethalMod": {
+   "kind": "mod",
+   "lines": [
+    "+16 Initial Combo",
+    "+100% Finisher Damage",
+    "base_drain: 10",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LotusDagger",
+    "compat_name: Daggers",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: NO_FINISHER",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Covert Lethality",
+   "support": "partial",
+   "unparsed": [
+    "+100% Finisher Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponPowerDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "Converts 200% of Energy used to up to 200 Bonus Damage on next Melee Attack.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Energy Channel",
+   "support": "unsupported",
+   "unparsed": [
+    "Converts 200% of Energy used to up to 200 Bonus Damage on next Melee Attack."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponProcTimeMod": {
+   "kind": "mod",
+   "lines": [
+    "+110% Status Duration",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Lasting Sting",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Slash",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Jagged Edge",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponStunChanceMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Status Chance",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: COMMON"
+   ],
+   "name": "Melee Prowess",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponToxinDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Toxin",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponToxinDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Fever Strike",
    "support": "full",
    "unparsed": []
   },
@@ -2949,7 +5325,7 @@
     "compat_name: Bow",
     "compatibility_tags: -",
     "exilus: False",
-    "family: -",
+    "family: WeaponFireIterationsMod",
     "fusion_limit: 5",
     "incompatibility_tags: CROSSBOW, CRPBOW, GRNBOW, INFBOW, OMICRUS, POWER_WEAPON",
     "is_utility: False",
@@ -2958,10 +5334,8 @@
     "rarity: RARE"
    ],
    "name": "Split Flights",
-   "support": "partial",
-   "unparsed": [
-    "(Non-AOE Bows)"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedCritRateFireRateRifle": {
    "kind": "mod",
@@ -3468,7 +5842,7 @@
     "rarity: RARE"
    ],
    "name": "Meticulous Aim",
-   "support": "partial",
+   "support": "unsupported",
    "unparsed": [
     "-45% Bodyshot Damage"
    ]
@@ -5529,6 +7903,533 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastBruteConditioningMod": {
+   "kind": "mod",
+   "lines": [
+    "+385% Melee Damage",
+    "Convert all base Physical Damage to Impact Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Brute Conditioning",
+   "support": "partial",
+   "unparsed": [
+    "Convert all base Physical Damage to Impact Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastCullTheWeakMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Melee Damage per Status Type affecting the target",
+    "Non-Critical hits deal +240% damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Cull the Weak",
+   "support": "partial",
+   "unparsed": [
+    "Non-Critical hits deal +240% damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastDisablingConditioningMod": {
+   "kind": "mod",
+   "lines": [
+    "+385% Melee Damage",
+    "Convert all base Physical Damage to Puncture Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Disabling Conditioning",
+   "support": "partial",
+   "unparsed": [
+    "Convert all base Physical Damage to Puncture Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastDrainingBiteMod": {
+   "kind": "mod",
+   "lines": [
+    "100 health stolen each hit per stack of Slash.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Bloodthirst",
+   "support": "unsupported",
+   "unparsed": [
+    "100 health stolen each hit per stack of Slash."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastKnockdownWeaponMod": {
+   "kind": "mod",
+   "lines": [
+    "Melee attacks knock down enemies and apply +4 Impact Status Effects",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Bell Ringer",
+   "support": "unsupported",
+   "unparsed": [
+    "Melee attacks knock down enemies and apply +4 Impact Status Effects"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastMagneticImpactMod": {
+   "kind": "mod",
+   "lines": [
+    "100% Chance to apply a Magnetic status effect when inflicting an Impact status effect",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Magnetic Strike",
+   "support": "unsupported",
+   "unparsed": [
+    "100% Chance to apply a Magnetic status effect when inflicting an Impact status effect"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastPrecisionConditioningMod": {
+   "kind": "mod",
+   "lines": [
+    "+385% Melee Damage",
+    "Convert all base Physical Damage to Slash Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Precision Conditioning",
+   "support": "partial",
+   "unparsed": [
+    "Convert all base Physical Damage to Slash Damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastWeakenedImmunityMod": {
+   "kind": "mod",
+   "lines": [
+    "+50% Status Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: COMMON"
+   ],
+   "name": "Immunity Resistance",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowColdConversionMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Cold",
+    "+330% Status Chance",
+    "Converts all elemental damage from these claws to Cold damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Chilling Claws",
+   "support": "partial",
+   "unparsed": [
+    "Converts all elemental damage from these claws to Cold damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowElectricConversionMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Electricity",
+    "+330% Status Chance",
+    "Converts all elemental damage from these claws to Electricity damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Shocking Claws",
+   "support": "partial",
+   "unparsed": [
+    "Converts all elemental damage from these claws to Electricity damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowHeatConversionMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Heat",
+    "+330% Status Chance",
+    "Converts all elemental damage from these claws to Heat damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Burning Claws",
+   "support": "partial",
+   "unparsed": [
+    "Converts all elemental damage from these claws to Heat damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowToxicConversionMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Toxin",
+    "+330% Status Chance",
+    "Converts all elemental damage from these claws to Toxin damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Sepsis Claws",
+   "support": "partial",
+   "unparsed": [
+    "Converts all elemental damage from these claws to Toxin damage"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowElectEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Electricity",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Shock Collar",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowFireEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Heat",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Flame Gland",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowIceEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Cold",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Frost Jaw",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowMagneticEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Magnetic",
+    "+40% Status Duration",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Magnetic Claws",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowPoisonEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Toxin",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Venom Teeth",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowRadiationEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Radiation",
+    "+80% Critical Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Radon Claws",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowCritMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Critical Chance",
+    "+220% Critical Damage",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: MOA_MOD, SENTINEL_MOD",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Bite",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowMeleeDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+330% Melee Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Maul",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Amar/AmarMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Melee Damage",
+    "+30% Slash",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Dual Daggers",
+    "compatibility_tags: DUAL_DAGGERS_STANCE",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Amar/AmarSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Amar's Contempt",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Ashen/AshenMandibleMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Slash",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Ashen/AshenSetMod",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Carnis Mandible",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Sets/Ashen/AshenStingerMod": {
    "kind": "mod",
    "lines": [
@@ -5596,6 +8497,29 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeBarbsMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Puncture",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSetMod",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Jugulus Barbs",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSpinesMod": {
    "kind": "mod",
    "lines": [
@@ -5619,6 +8543,29 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sets/Boreal/BorealMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Melee Damage",
+    "+60% Status Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Polearms",
+    "compatibility_tags: POLEARMS_STANCE",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Boreal/BorealSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Boreal's Contempt",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Sets/Femur/FemurSpittleMod": {
    "kind": "mod",
    "lines": [
@@ -5639,6 +8586,95 @@
     "rarity: RARE"
    ],
    "name": "Saxum Spittle",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Femur/FemurThoraxMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Impact",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Femur/FemurSetMod",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Saxum Thorax",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorMightMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Critical Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Gladiator Might",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorRushMod": {
+   "kind": "mod",
+   "lines": [
+    "+6s Combo Duration",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "polarity: naramon",
+    "rarity: COMMON"
+   ],
+   "name": "Gladiator Rush",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorViceMod": {
+   "kind": "mod",
+   "lines": [
+    "+30% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Gladiator Vice",
    "support": "full",
    "unparsed": []
   },
@@ -5688,6 +8724,30 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sets/Hunter/CompanionHunterSynergyMod": {
+   "kind": "mod",
+   "lines": [
+    "+30% Primary Weapon Critical Chance added to Companion",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Hunter/HunterSetMod",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Hunter Synergy",
+   "support": "unsupported",
+   "unparsed": [
+    "+30% Primary Weapon Critical Chance added to Companion"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterMunitionsMod": {
    "kind": "mod",
    "lines": [
@@ -5732,6 +8792,54 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sets/Mecha/KubrowMechaOverdriveMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Primary Weapon Status Chance added to Companion",
+    "+90% Status Duration",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/KubrowPetMeleeWeapon",
+    "compat_name: Kubrow Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HELMINTH_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Mecha/MechaSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Mecha Overdrive",
+   "support": "partial",
+   "unparsed": [
+    "+60% Primary Weapon Status Chance added to Companion"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Nira/NiraMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Melee Damage",
+    "+60% Status Chance",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Whips",
+    "compatibility_tags: WHIPS_STANCE",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: POWER_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Nira/NiraSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Nira's Contempt",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModB": {
    "kind": "mod",
    "lines": [
@@ -5754,6 +8862,80 @@
    "support": "unsupported",
    "unparsed": [
     "100% Critical and Status Chance for 4s after landing from a Double or Bullet Jump."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModC": {
+   "kind": "mod",
+   "lines": [
+    "Increase range of aerial melee attacks by +2m.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Raptor/RaptorSetMod",
+    "polarity: madurai",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Motus Impact",
+   "support": "unsupported",
+   "unparsed": [
+    "Increase range of aerial melee attacks by +2m."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA": {
+   "kind": "mod",
+   "lines": [
+    "+110% Melee Damage",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: HOUND_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Sacrificial Pressure",
+   "support": "unsupported",
+   "unparsed": [
+    "x1.33 Damage to Sentients"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB": {
+   "kind": "mod",
+   "lines": [
+    "+220% Critical Chance (x2 for Heavy Attacks)",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: melee:WeaponCritChanceMod",
+    "fusion_limit: 10",
+    "incompatibility_tags: HOUND_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Sacrificial Steel",
+   "support": "partial",
+   "unparsed": [
+    "x1.33 Damage to Sentients"
    ]
   },
   "/Lotus/Upgrades/Mods/Sets/Spider/SpiderModB": {
@@ -5780,6 +8962,80 @@
     "During a Wall Latch gain +120% Status Chance and Critical Chance."
    ]
   },
+  "/Lotus/Upgrades/Mods/Sets/Spider/SpiderModC": {
+   "kind": "mod",
+   "lines": [
+    "Hold Wall Latch for 2s to gain +100% Toxin Damage",
+    "and +50% Status Chance for 20s.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Spider/SpiderSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Proton Snap",
+   "support": "unsupported",
+   "unparsed": [
+    "Hold Wall Latch for 2s to gain +100% Toxin Damage",
+    "and +50% Status Chance for 20s."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Strain/HelminthStrainFeverMod": {
+   "kind": "mod",
+   "lines": [
+    "Helminth Charger gains +40% Damage per Cyst.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Types/Friendly/Pets/BeastWeapons/HelminthPetWeapon",
+    "compat_name: Helminth Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Strain/StrainSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Strain Fever",
+   "support": "unsupported",
+   "unparsed": [
+    "Helminth Charger gains +40% Damage per Cyst."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Strain/MeleeStrainInfectionMod": {
+   "kind": "mod",
+   "lines": [
+    "Melee Attacks gain +20% Critical Damage per Cyst.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Strain/StrainSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Strain Infection",
+   "support": "unsupported",
+   "unparsed": [
+    "Melee Attacks gain +20% Critical Damage per Cyst."
+   ]
+  },
   "/Lotus/Upgrades/Mods/Sets/Synth/PistolSynthChargeMod": {
    "kind": "mod",
    "lines": [
@@ -5803,6 +9059,30 @@
    "unparsed": [
     "+200% Bonus Damage on final shot.",
     "Requires Magazine 6 or higher."
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Tek/MeleeTekGravityMod": {
+   "kind": "mod",
+   "lines": [
+    "Slam Attacks in the Marked Zone pull all enemies within 20m.",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Tek/TekSetMod",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Tek Gravity",
+   "support": "unsupported",
+   "unparsed": [
+    "Slam Attacks in the Marked Zone pull all enemies within 20m."
    ]
   },
   "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteArmamentsMod": {
@@ -7628,6 +10908,56 @@
     "+1 'Truth'"
    ]
   },
+  "/Lotus/Upgrades/Mods/Syndicate/DarkDaggerMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Status Chance",
+    "+1 'Blight'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Dagger/DarkDaggerBase",
+    "compat_name: Dark Dagger",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Gleaming Blight",
+   "support": "partial",
+   "unparsed": [
+    "+1 'Blight'"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/DualCleaversMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Melee Damage",
+    "+1 'Justice'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
+    "compat_name: Dual Cleavers",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Justice Blades",
+   "support": "partial",
+   "unparsed": [
+    "+1 'Justice'"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Syndicate/EmbolistMod": {
    "kind": "mod",
    "lines": [
@@ -7728,6 +11058,56 @@
     "+1 'Justice'"
    ]
   },
+  "/Lotus/Upgrades/Mods/Syndicate/JawSwordMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Melee Damage",
+    "+1 'Truth'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Swords/JawSword/JawLongSword",
+    "compat_name: Jaw Sword",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Blade of Truth",
+   "support": "partial",
+   "unparsed": [
+    "+1 'Truth'"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/KestrelMod": {
+   "kind": "mod",
+   "lines": [
+    "+140% Projectile Speed",
+    "+1 'Entropy'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
+    "compat_name: Kestrel",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Entropy Flight",
+   "support": "unsupported",
+   "unparsed": [
+    "+1 'Entropy'"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Syndicate/KunaiMod": {
    "kind": "mod",
    "lines": [
@@ -7779,6 +11159,53 @@
     "+1 'Sequence'"
    ]
   },
+  "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod": {
+   "kind": "mod",
+   "lines": [
+    "On Status Effect: +1 Range for 24s. Stacks up to 2 times.",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "name": "Spring-Loaded Blade",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/MireMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Toxin",
+    "+1 'Blight'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
+    "compat_name: Mire",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Toxic Blight",
+   "support": "partial",
+   "unparsed": [
+    "+1 'Blight'"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Syndicate/MiterMod": {
    "kind": "mod",
    "lines": [
@@ -7805,6 +11232,36 @@
     "+1 'Justice'"
    ]
   },
+  "/Lotus/Upgrades/Mods/Syndicate/ObexMod": {
+   "kind": "mod",
+   "lines": [
+    "Lethal ground attacks cause enemies to explode dealing +1,000",
+    "(+20% Enemy Max Health) Blast Damage",
+    "in a 10m radius.",
+    "+1 'Entropy'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
+    "compat_name: Obex",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Entropy Detonation",
+   "support": "unsupported",
+   "unparsed": [
+    "Lethal ground attacks cause enemies to explode dealing +1,000",
+    "(+20% Enemy Max Health) Blast Damage",
+    "in a 10m radius.",
+    "+1 'Entropy'"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Syndicate/PantheraMod": {
    "kind": "mod",
    "lines": [
@@ -7828,6 +11285,57 @@
    "support": "unsupported",
    "unparsed": [
     "Secondary Fire mode has a 40% chance to disarm enemies.",
+    "+1 'Purity'"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/SilvaAegisMod": {
+   "kind": "mod",
+   "lines": [
+    "Blocking absorbs 50% of incoming damage, stored as Extra Damage for the next charge attack.",
+    "+1 'Truth'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield",
+    "compat_name: Silva & Aegis",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Avenging Truth",
+   "support": "unsupported",
+   "unparsed": [
+    "Blocking absorbs 50% of incoming damage, stored as Extra Damage for the next charge attack.",
+    "+1 'Truth'"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Syndicate/SkanaMod": {
+   "kind": "mod",
+   "lines": [
+    "+100% Melee Damage",
+    "+1 'Purity'",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+    "compat_name: Skana",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Bright Purity",
+   "support": "partial",
+   "unparsed": [
     "+1 'Purity'"
    ]
   },
@@ -7956,6 +11464,30 @@
    "support": "partial",
    "unparsed": [
     "+1 'Purity'"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarParryMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+96% chance to open enemies to Finisher Attacks after Warframe blocks Melee",
+    "base_drain: 2",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: True",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
+    "is_utility: True",
+    "mod_set: -",
+    "polarity: vazarin",
+    "rarity: COMMON"
+   ],
+   "name": "Parry",
+   "support": "unsupported",
+   "unparsed": [
+    "+96% chance to open enemies to Finisher Attacks after Warframe blocks Melee"
    ]
   },
   "/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary": {
@@ -9064,19 +12596,25 @@
     "status_chance: 0.25",
     "trigger: CHARGE",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: add",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: critical_chance",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: Lanka page: 'The zoom bonus adds a flat +20/30/50 critical chance, applied after mods' (8x zoom: +50)",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -10851,58 +14389,82 @@
     "status_chance: 0.35000002",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: impact",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: physical",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 1.0",
-    "zoom.effects[0].while_aiming: False",
-    "zoom.effects[1].chance: 1.0",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.effects[1].damage_type: puncture",
-    "zoom.effects[1].duration_s: -",
     "zoom.effects[1].faction: -",
     "zoom.effects[1].fire_rate_boost: -",
-    "zoom.effects[1].max_stacks: 1",
     "zoom.effects[1].operation: stacking_multiply",
-    "zoom.effects[1].per_status_type: False",
+    "zoom.effects[1].per.cap: -",
+    "zoom.effects[1].per.combo: False",
+    "zoom.effects[1].per.decimals: -",
+    "zoom.effects[1].per.max_stacks: 1",
+    "zoom.effects[1].per.status_chance: -",
+    "zoom.effects[1].per.status_type: False",
     "zoom.effects[1].stat: physical",
-    "zoom.effects[1].trigger: always",
-    "zoom.effects[1].trigger_damage_type: -",
     "zoom.effects[1].value: 1.0",
-    "zoom.effects[1].while_aiming: False",
-    "zoom.effects[2].chance: 1.0",
+    "zoom.effects[1].when.chance: 1.0",
+    "zoom.effects[1].when.duration_s: -",
+    "zoom.effects[1].when.single_target: True",
+    "zoom.effects[1].when.target_cold_stacks: -",
+    "zoom.effects[1].when.trigger: always",
+    "zoom.effects[1].when.trigger_damage_type: -",
+    "zoom.effects[1].when.while_aiming: False",
     "zoom.effects[2].damage_type: slash",
-    "zoom.effects[2].duration_s: -",
     "zoom.effects[2].faction: -",
     "zoom.effects[2].fire_rate_boost: -",
-    "zoom.effects[2].max_stacks: 1",
     "zoom.effects[2].operation: stacking_multiply",
-    "zoom.effects[2].per_status_type: False",
+    "zoom.effects[2].per.cap: -",
+    "zoom.effects[2].per.combo: False",
+    "zoom.effects[2].per.decimals: -",
+    "zoom.effects[2].per.max_stacks: 1",
+    "zoom.effects[2].per.status_chance: -",
+    "zoom.effects[2].per.status_type: False",
     "zoom.effects[2].stat: physical",
-    "zoom.effects[2].trigger: always",
-    "zoom.effects[2].trigger_damage_type: -",
     "zoom.effects[2].value: 1.0",
-    "zoom.effects[2].while_aiming: False",
-    "zoom.effects[3].chance: 1.0",
+    "zoom.effects[2].when.chance: 1.0",
+    "zoom.effects[2].when.duration_s: -",
+    "zoom.effects[2].when.single_target: True",
+    "zoom.effects[2].when.target_cold_stacks: -",
+    "zoom.effects[2].when.trigger: always",
+    "zoom.effects[2].when.trigger_damage_type: -",
+    "zoom.effects[2].when.while_aiming: False",
     "zoom.effects[3].damage_type: -",
-    "zoom.effects[3].duration_s: -",
     "zoom.effects[3].faction: -",
     "zoom.effects[3].fire_rate_boost: -",
-    "zoom.effects[3].max_stacks: 1",
     "zoom.effects[3].operation: stacking_multiply",
-    "zoom.effects[3].per_status_type: False",
+    "zoom.effects[3].per.cap: -",
+    "zoom.effects[3].per.combo: False",
+    "zoom.effects[3].per.decimals: -",
+    "zoom.effects[3].per.max_stacks: 1",
+    "zoom.effects[3].per.status_chance: -",
+    "zoom.effects[3].per.status_type: False",
     "zoom.effects[3].stat: fire_rate",
-    "zoom.effects[3].trigger: always",
-    "zoom.effects[3].trigger_damage_type: -",
     "zoom.effects[3].value: -0.75",
-    "zoom.effects[3].while_aiming: False",
+    "zoom.effects[3].when.chance: 1.0",
+    "zoom.effects[3].when.duration_s: -",
+    "zoom.effects[3].when.single_target: True",
+    "zoom.effects[3].when.target_cold_stacks: -",
+    "zoom.effects[3].when.trigger: always",
+    "zoom.effects[3].when.trigger_damage_type: -",
+    "zoom.effects[3].when.while_aiming: False",
     "zoom.note: Komorex page, Notes: 3.5x zoom +100% Impact/Puncture/Slash, additive with physical and elemental mods; -75% fire rate, additive with mods",
     "zoom.requires_trigger: -",
     "zoom.support: partial",
@@ -15434,19 +18996,25 @@
     "status_chance: 0.25",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.7",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -15511,19 +19079,25 @@
     "status_chance: 0.25",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.7",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -18559,19 +22133,25 @@
     "status_chance: 0.55000001",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -19253,19 +22833,25 @@
     "status_chance: 0.52999997",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -25494,19 +29080,25 @@
     "status_chance: 0.12",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: critical_damage",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -27356,19 +30948,25 @@
     "status_chance: 0.19999999",
     "trigger: BURST",
     "weapon_type: Rifle",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: critical_damage",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.4",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -28799,19 +32397,25 @@
     "status_chance: 0.30000001",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.6",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -29244,19 +32848,25 @@
     "status_chance: 0.15999997",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: critical_damage",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -30238,19 +33848,25 @@
     "status_chance: 0.15999997",
     "trigger: BURST",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: critical_damage",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.4",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -31144,6 +34760,31 @@
    "support": "partial",
    "unparsed": [
     "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
+   ]
+  },
+  "/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataAugment": {
+   "kind": "mod",
+   "lines": [
+    "When Combo Multiplier reaches 8x, Heavy attacks apply a random Status Effect to enemies hit.",
+    "+330% Melee Damage",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: /Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon",
+    "compat_name: Amanata",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Amanata Pressure",
+   "support": "partial",
+   "unparsed": [
+    "When Combo Multiplier reaches 8x, Heavy attacks apply a random Status Effect to enemies hit."
    ]
   },
   "/Lotus/Weapons/Tenno/Pistol/AutoPistol": {
@@ -38264,19 +41905,25 @@
     "status_chance: 0.12",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -38797,19 +42444,25 @@
     "status_chance: 0.30000001",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -39189,19 +42842,25 @@
     "status_chance: 0.15999997",
     "trigger: SEMI",
     "weapon_type: Sniper",
-    "zoom.effects[0].chance: 1.0",
     "zoom.effects[0].damage_type: -",
-    "zoom.effects[0].duration_s: -",
     "zoom.effects[0].faction: -",
     "zoom.effects[0].fire_rate_boost: -",
-    "zoom.effects[0].max_stacks: 1",
     "zoom.effects[0].operation: stacking_multiply",
-    "zoom.effects[0].per_status_type: False",
+    "zoom.effects[0].per.cap: -",
+    "zoom.effects[0].per.combo: False",
+    "zoom.effects[0].per.decimals: -",
+    "zoom.effects[0].per.max_stacks: 1",
+    "zoom.effects[0].per.status_chance: -",
+    "zoom.effects[0].per.status_type: False",
     "zoom.effects[0].stat: headshot_multiplier",
-    "zoom.effects[0].trigger: always",
-    "zoom.effects[0].trigger_damage_type: -",
     "zoom.effects[0].value: 0.5",
-    "zoom.effects[0].while_aiming: False",
+    "zoom.effects[0].when.chance: 1.0",
+    "zoom.effects[0].when.duration_s: -",
+    "zoom.effects[0].when.single_target: True",
+    "zoom.effects[0].when.target_cold_stacks: -",
+    "zoom.effects[0].when.trigger: always",
+    "zoom.effects[0].when.trigger_damage_type: -",
+    "zoom.effects[0].when.while_aiming: False",
     "zoom.note: -",
     "zoom.requires_trigger: -",
     "zoom.support: full",
@@ -41205,10 +44864,8 @@
     "tier: 4"
    ],
    "name": "Felarx: Brutal Edge",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Devastating Attrition": {
    "kind": "perk",
@@ -41326,10 +44983,8 @@
     "tier: 4"
    ],
    "name": "Felarx: Racking Wrath",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Ruptured Plentitude": {
    "kind": "perk",
@@ -41453,10 +45108,8 @@
     "tier: 4"
    ],
    "name": "Phenmor: Elemental Excess",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Executioner's Fortune": {
    "kind": "perk",
@@ -41561,10 +45214,8 @@
     "tier: 4"
    ],
    "name": "Phenmor: Survivor's Edge",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Swift Deliverance": {
    "kind": "perk",
@@ -41741,10 +45392,8 @@
     "tier: 4"
    ],
    "name": "Laetum: Elemental Excess",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Feather of Justice": {
    "kind": "perk",
@@ -41787,8 +45436,7 @@
    "name": "Laetum: Lethal Rearmament",
    "support": "unsupported",
    "unparsed": [
-    "+30% Reload Speed for 12 seconds.",
-    "Stacks up to 3 times."
+    "+30% Reload Speed for 12 seconds. Stacks up to 3 times."
    ]
   },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Marksman's Hand": {
@@ -41981,8 +45629,7 @@
    "name": "Onos: Devastation Cascade",
    "support": "unsupported",
    "unparsed": [
-    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%.",
-    "Stacks up to 50 times.",
+    "Hitting enemies in Incarnon Form increases the Critical Chance and Critical Damage of the fully charged blast by +5%. Stacks up to 50 times.",
     "Bonuses are additive to mods."
    ]
   },
@@ -41996,10 +45643,8 @@
     "tier: 4"
    ],
    "name": "Onos: Elemental Excess",
-   "support": "partial",
-   "unparsed": [
-    "Bonuses are added after mods as a flat value."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Extended Volley": {
    "kind": "perk",

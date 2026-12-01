@@ -34,10 +34,14 @@ from app.optimize.evaluate import Evaluation, evaluate_loadout
 from app.optimize.forma import forma_layout, stored_forma
 from app.optimize.loadout import MAX_SLOTS, BuildError, loadout
 from app.optimize.scoring import max_score
+from app.optimize.single_target import single_target
 
 
 def build_response(data: GameData, body: CalcRequest) -> Build:
-    """Score `body`'s choices (no search); ApiFailure on an unknown or illegal choice."""
+    """Score `body`'s choices (no search); ApiFailure on an unknown or illegal choice.
+    `single_target`: on the data the Single-target search used (G100)."""
+    if body.single_target:
+        data = single_target(data)
     weapon = data.weapon_by_slug.get(body.weapon)
     if weapon is None:
         raise ApiFailure(404, "unknown_weapon", "no such weapon", "weapon")
@@ -70,7 +74,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
     head = Head(data.reference_head.multiplier, data.reference_head.critical)
     result = evaluate_loadout(lo, head)
     scored = combat.combat(lo, data.enemies, data.factions, data.status_rules)
-    fights = _combat(scored, lo.mark is not None)
+    fights = combat_ref(scored, lo.mark is not None)
     return _build(
         data.meta.dataset_hash,
         weapon,
@@ -93,7 +97,7 @@ def weapon_ref(weapon: Weapon) -> WeaponRef:
     )
 
 
-def _slot(index: int, m: Mod | None) -> Slot:
+def slot_ref(index: int, m: Mod | None) -> Slot:
     return Slot(
         index=index,
         mod=m.unique_name if m else None,
@@ -103,7 +107,7 @@ def _slot(index: int, m: Mod | None) -> Slot:
     )
 
 
-def _combat(c: combat.Combat, aimed: bool) -> Combat:
+def combat_ref(c: combat.Combat, aimed: bool) -> Combat:
     return Combat(
         level=c.enemies[0].enemy.level if c.enemies else 0,
         cap_s=CAP_S,
@@ -139,14 +143,14 @@ def _build(
     enemies: list[Enemy],
 ) -> Build:
     hit = e.hit
-    slots = [_slot(i, m) for i, m in enumerate([*mods, *[None] * (MAX_SLOTS - len(mods))])]
+    slots = [slot_ref(i, m) for i, m in enumerate([*mods, *[None] * (MAX_SLOTS - len(mods))])]
     return Build(
         dataset_hash=dataset_hash,
         weapon=weapon_ref(weapon),
         form=e.form,
         perks=e.perks,
         slots=slots,
-        exilus=_slot(MAX_SLOTS, exilus) if exilus else None,
+        exilus=slot_ref(MAX_SLOTS, exilus) if exilus else None,
         arcane=ArcaneRef(unique_name=arcane.unique_name, name=arcane.name) if arcane else None,
         bonus_element=BonusElement(damage_type=e.bonus_element[0], share=e.bonus_element[1])
         if e.bonus_element

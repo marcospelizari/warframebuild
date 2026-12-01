@@ -39,10 +39,11 @@ def _file(path: Path, cache: dict[str, str] = CACHE_DAY) -> FileResponse:
 @router.get("/img/weapons/{name}", include_in_schema=False)
 def icon(name: str, request: Request) -> FileResponse:
     data: GameData = served(request).data
-    weapon = data.weapon_by_slug.get(name.removesuffix(".png")) if name.endswith(".png") else None
-    if weapon is None:
+    slug = name.removesuffix(".png") if name.endswith(".png") else None
+    known = slug is not None and (slug in data.weapon_by_slug or slug in data.melee_by_slug)
+    if not known:
         raise _missing()
-    return _file(image_path(request.app.state.img_dir, weapon.slug))
+    return _file(image_path(request.app.state.img_dir, name.removesuffix(".png")))
 
 
 @router.get("/img/{kind}/{name}", include_in_schema=False)

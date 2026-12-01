@@ -1,77 +1,161 @@
 {
-  "about": "Effects for stat text the parser cannot model (R6), keyed by uniqueName (`#<perk>` for Incarnon perks, `#zoom` for a sniper's zoom bonus). `effects` (domain Effect fields) replace the parsed ones and set support to full unless `support` is given; `support` + `note` alone only adjust the status. Values come from the entry's own DE text or a saved wiki page named in `note`; never guessed. `text` is the entry's text the override was written for (mods: description + max-rank stats; perks: lines + notes; zoom: the zoom lines); when the text changes the override is switched off and listed by refresh, never applied to new text (G90 U2). Refresh fails on an entry that matches nothing or has no `text`.",
+  "about": "Effects for stat text the parser cannot model (R6), keyed by uniqueName (`#<perk>` for Incarnon perks, `#zoom` for a sniper's zoom bonus). `effects` (domain Effect fields: stat, value, operation, damage_type, faction, class_values, fire_rate_boost; `when` it is on; what it scales `per`) replace the parsed ones and set support to full unless `support` is given; `support` + `note` alone only adjust the status; `single_target: false` turns the entry's kill-triggered effects off in a Single-target fight, where nothing dies (Galvanized kill stacks, PLAN G100). Values come from the entry's own DE text or a saved wiki page named in `note`; never guessed. `text` is the entry's text the override was written for (mods: description + max-rank stats; perks: lines + notes; zoom: the zoom lines); when the text changes the override is switched off and listed by refresh, never applied to new text (G90 U2). Refresh fails on an entry that matches nothing or has no `text`.",
   "entries": {
-    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Devouring Attrition": {
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus": {
+      "effects": [
+        {
+          "stat": "critical_damage",
+          "value": 10.0,
+          "operation": "add",
+          "per": {
+            "status_chance": "puncture",
+            "decimals": 1,
+            "cap": 50
+          }
+        }
+      ],
+      "note": "Melee Doughty: DE '1.0x Critical Damage for every 10% Puncture Status chance' = +10x per 1.0 of Puncture share x modded status chance (Melee_Doughty:33); rounded to one decimal (Melee_Doughty:35), capped at +50x (Melee_Doughty:39)",
+      "text": [
+        "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll": {
       "effects": [
         {
           "stat": "damage",
-          "value": 21.0,
+          "value": 2.5,
           "operation": "multiply",
-          "trigger": "on_noncrit",
-          "chance": 0.5
-        }
-      ],
-      "note": "Laetum page, EVO5: '50% chance to deal +2000% damage on non-critical hits'; notes: multiplicative to base damage bonuses",
-      "text": [
-        "50% chance to deal +2000% damage on non-critical hits",
-        "Affects both forms.",
-        "Damage bonus is multiplicative to base damage bonuses such as Hornet Strike."
-      ],
-      "verified": "2026-11-09"
-    },
-    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Overwhelming Attrition": {
-      "effects": [
+          "when": {
+            "target_cold_stacks": 10
+          }
+        },
         {
-          "stat": "damage",
-          "value": 4.0,
-          "operation": "stacking_multiply",
-          "trigger": "on_noncrit_no_status",
-          "duration_s": 10.0,
-          "max_stacks": 3
+          "stat": "critical_damage",
+          "value": 1.0,
+          "operation": "add",
+          "when": {
+            "target_cold_stacks": 10
+          }
         }
       ],
-      "note": "Laetum page, EVO5: 'On Hit that is neither Critical nor applies a Status Effect: +400% damage for 10 seconds. Stacks up to 3 times'; notes: additive to base damage bonuses",
+      "note": "Melee Careen: DE 'x2.50 Melee Damage against Frozen enemies'; Melee_Careen:46-47: only against fully frozen enemies (10 Cold stacks), which take +1.0x critical damage; the On Roll freeze is not counted (no rolling in a fight, PLAN G97)",
       "text": [
-        "On Hit that is neither Critical nor applies a Status Effect: +400% damage for 10 seconds. Stacks up to 3 times.",
-        "Damage bonus is additive to base damage bonuses such as Hornet Strike.",
-        "When the buff times out, one stack is lost and the buff duration resets."
+        "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown."
       ],
-      "verified": "2026-11-09"
+      "verified": "2026-11-17"
     },
-    "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle#Deadhead": {
+    "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod": {
+      "single_target": false,
+      "text": [
+        "+110% Critical Chance (x2 for Heavy Attacks)",
+        "On Melee Kill:\n+30% Critical Damage for 20s. Stacks up to 4x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod": {
+      "single_target": false,
+      "text": [
+        "+50% Heavy Attack Efficiency",
+        "On Melee Kill:\n+20 Initial Combo for 20s. Stacks up to 4x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod": {
+      "single_target": false,
+      "text": [
+        "+80% Status Damage",
+        "On Melee Kill:\n+30% Status Chance for 20s. Stacks up to 4x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolSPMod": {
+      "single_target": false,
+      "text": [
+        "On Weak Point Hit:\n+120% Critical Chance when Aiming for 12s\nOn Weak Point Kill:\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod": {
+      "single_target": false,
+      "text": [
+        "+110% Multishot",
+        "On Kill:\n+30% Multishot for 20s. Stacks up to 4x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod": {
+      "single_target": false,
+      "text": [
+        "+80% Status Chance",
+        "On Kill:\n+40% Direct Damage per Status Type affecting the target for 14s. Stacks up to 3x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod": {
       "support": "full",
-      "note": "Incarnon_Evolutions, Vectis Deadhead: '+25% Headshot Damage'; the notes line (additive with Target Acquired and the scope bonus) is how it stacks, not another stat",
+      "note": "Split Flights: '(Non-AOE Bows)' is the fit rule, enforced by its incompatibility tags (Split_Flights:47-56, PLAN G79); stacks refresh on hit and expire after 2 s (Split_Flights:59-62)",
       "text": [
-        "+25% Headshot Damage.",
-        "Bonus is additive with Target Acquired, Vectis's Scope bonus, and similar bonuses."
+        "On Hit:\n+100% Multishot\n-180% Accuracy for 2s. Stacks up to 4x.\n(Non-AOE Bows)"
       ],
-      "verified": "2026-11-09"
+      "verified": "2026-11-19"
     },
-    "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle#Deadhead": {
-      "support": "full",
-      "note": "Incarnon_Evolutions, Vectis Deadhead: '+25% Headshot Damage'; the notes line (additive with Target Acquired and the scope bonus) is how it stacks, not another stat",
+    "/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnSniperRifleArbitrationMod": {
+      "support": "unsupported",
+      "note": "Meticulous Aim: the -45% Bodyshot Damage is not modelled, so counting only the +105% Headshot Damage would overcount; kept out of the search (PLAN G102)",
       "text": [
-        "+25% Headshot Damage.",
-        "Bonus is additive with Target Acquired, Vectis's Scope bonus, and similar bonuses."
+        "+105% Headshot Damage",
+        "-45% Bodyshot Damage"
       ],
-      "verified": "2026-11-09"
+      "verified": "2026-11-19"
     },
-    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Lingering Judgement": {
-      "effects": [
-        {
-          "stat": "headshot_multiplier",
-          "value": 0.5,
-          "operation": "stacking_multiply",
-          "trigger": "on_headshot",
-          "duration_s": 8.0
-        }
-      ],
-      "note": "Phenmor page, EVO5: 'On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds'; notes: additive with Primary Deadhead's headshot bonus",
+    "/Lotus/Upgrades/Mods/Rifle/Event/CritChanceWhileAimingRifleSPMod": {
+      "single_target": false,
       "text": [
-        "On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds.",
-        "Headshot damage bonus stacks additively with Primary Deadhead's headshot damage bonus."
+        "On Weak Point Hit:\n+120% Critical Chance when Aiming for 12s\nOn Weak Point Kill:\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
       ],
-      "verified": "2026-11-09"
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsSPMod": {
+      "single_target": false,
+      "text": [
+        "+80% Multishot",
+        "On Kill:\n+30% Multishot for 20s. Stacks up to 5x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponStatusChanceSPMod": {
+      "single_target": false,
+      "text": [
+        "+80% Status Chance",
+        "On Kill:\n+40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA": {
+      "support": "unsupported",
+      "note": "Sacrificial Pressure: no saved page says whether it shares a family with Pressure Point (as Sacrificial Steel does with True Steel, Sacrificial_Steel:49); counted beside Primed Pressure Point it could overcount, so kept out of the search until the page is saved (PLAN G102)",
+      "text": [
+        "+110% Melee Damage",
+        "x1.33 Damage to Sentients"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponFireIterationsSPMod": {
+      "single_target": false,
+      "text": [
+        "+110% Multishot",
+        "On Kill:\n+30% Multishot for 20s. Stacks up to 4x."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponStatusChanceSPMod": {
+      "single_target": false,
+      "text": [
+        "+80% Status Chance",
+        "On Kill:\n+40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x."
+      ],
+      "verified": "2026-11-19"
     },
     "/Lotus/Weapons/ClanTech/Energy/Railgun#zoom": {
       "effects": [
@@ -124,6 +208,271 @@
         "-75% Fire Rate"
       ],
       "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon#Armored Finisher": {
+      "support": "full",
+      "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
+      "text": [
+        "Increase Base Damage by +50",
+        "With Armor over 450: +80% Finisher Damage."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon#Balanced Stagger": {
+      "support": "full",
+      "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
+      "text": [
+        "Increase Base Damage by +50",
+        "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex#Armored Finisher": {
+      "support": "full",
+      "note": "Obex EVO2 (Incarnon_Evolutions:2794): +80% Finisher Damage counted by the finisher loop of reference/melee_incarnon.json; Armor over 450 counted as met (PLAN G99 Q6)",
+      "text": [
+        "Increase Base Damage by +10",
+        "With Armor over 450: +80% Finisher Damage."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex#Balanced Stagger": {
+      "support": "full",
+      "note": "Obex EVO2 (Incarnon_Evolutions:2786): the 20% Neutral Combo stun is counted by the finisher loop of reference/melee_incarnon.json (PLAN G99 Q4/Q7)",
+      "text": [
+        "Increase Base Damage by +10",
+        "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers."
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle#Deadhead": {
+      "support": "full",
+      "note": "Incarnon_Evolutions, Vectis Deadhead: '+25% Headshot Damage'; the notes line (additive with Target Acquired and the scope bonus) is how it stacks, not another stat",
+      "text": [
+        "+25% Headshot Damage.",
+        "Bonus is additive with Target Acquired, Vectis's Scope bonus, and similar bonuses."
+      ],
+      "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle#Deadhead": {
+      "support": "full",
+      "note": "Incarnon_Evolutions, Vectis Deadhead: '+25% Headshot Damage'; the notes line (additive with Target Acquired and the scope bonus) is how it stacks, not another stat",
+      "text": [
+        "+25% Headshot Damage.",
+        "Bonus is additive with Target Acquired, Vectis's Scope bonus, and similar bonuses."
+      ],
+      "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.1,
+          "operation": "add"
+        },
+        {
+          "stat": "status_chance",
+          "value": 0.025,
+          "operation": "add"
+        }
+      ],
+      "note": "Felarx EVO4 Brutal Edge: flat after mods (Felarx:124); status +10% divided by the base multishot of 4 = +2.5% per pellet (Felarx:125), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
+      "text": [
+        "+10% Critical Chance",
+        "+10% Status Chance",
+        "Bonuses are added after mods as a flat value.",
+        "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet."
+      ],
+      "verified": "2026-11-20"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath": {
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.05,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Felarx EVO4 Racking Wrath: flat after mods (Felarx:139); status +20% divided by the base multishot of 4 = +5% per pellet (Felarx:140), on every attack incl. Incarnon Form (PLAN G105, owner: option A; in-game check open)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value.",
+        "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet."
+      ],
+      "verified": "2026-11-20"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess": {
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Phenmor EVO4 Elemental Excess: flat after mods (Phenmor:121) (PLAN G105)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-20"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Lingering Judgement": {
+      "effects": [
+        {
+          "stat": "headshot_multiplier",
+          "value": 0.5,
+          "operation": "stacking_multiply",
+          "when": {
+            "trigger": "on_headshot",
+            "duration_s": 8.0
+          }
+        }
+      ],
+      "note": "Phenmor page, EVO5: 'On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds'; notes: additive with Primary Deadhead's headshot bonus",
+      "text": [
+        "On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds.",
+        "Headshot damage bonus stacks additively with Primary Deadhead's headshot damage bonus."
+      ],
+      "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.1,
+          "operation": "add"
+        },
+        {
+          "stat": "status_chance",
+          "value": 0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Phenmor EVO4 Survivor's Edge: flat after mods (Phenmor:107) (PLAN G105)",
+      "text": [
+        "+10% Critical Chance",
+        "+10% Status Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-20"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Devouring Attrition": {
+      "effects": [
+        {
+          "stat": "damage",
+          "value": 21.0,
+          "operation": "multiply",
+          "when": {
+            "trigger": "on_noncrit",
+            "chance": 0.5
+          }
+        }
+      ],
+      "note": "Laetum page, EVO5: '50% chance to deal +2000% damage on non-critical hits'; notes: multiplicative to base damage bonuses",
+      "text": [
+        "50% chance to deal +2000% damage on non-critical hits",
+        "Affects both forms.",
+        "Damage bonus is multiplicative to base damage bonuses such as Hornet Strike."
+      ],
+      "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess": {
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Laetum EVO4 Elemental Excess: flat after mods (Laetum:126) (PLAN G105)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-20"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Overwhelming Attrition": {
+      "effects": [
+        {
+          "stat": "damage",
+          "value": 4.0,
+          "operation": "stacking_multiply",
+          "when": {
+            "trigger": "on_noncrit_no_status",
+            "duration_s": 10.0
+          },
+          "per": {
+            "max_stacks": 3
+          }
+        }
+      ],
+      "note": "Laetum page, EVO5: 'On Hit that is neither Critical nor applies a Status Effect: +400% damage for 10 seconds. Stacks up to 3 times'; notes: additive to base damage bonuses",
+      "text": [
+        "On Hit that is neither Critical nor applies a Status Effect: +400% damage for 10 seconds. Stacks up to 3 times.",
+        "Damage bonus is additive to base damage bonuses such as Hornet Strike.",
+        "When the buff times out, one stack is lost and the buff duration resets."
+      ],
+      "verified": "2026-11-09"
+    },
+    "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon#Incarnon Form": {
+      "effects": [
+        {
+          "stat": "range",
+          "value": 3.0,
+          "operation": "add"
+        },
+        {
+          "stat": "fire_rate",
+          "value": 0.65,
+          "operation": "multiply"
+        }
+      ],
+      "note": "Ruvox EVO1 (Ruvox:52-54): '+3 Range', '-35% Max Melee Attack Speed'; Ruvox:58: the attack speed curse is multiplicative to all other attack speed buffs. The Impact to Puncture conversion is counted by reference/melee_incarnon.json `converts` (PLAN G99)",
+      "text": [
+        "+3 Range",
+        "-35% Max Melee Attack Speed",
+        "+100% of Impact Damage converted to Puncture Damage"
+      ],
+      "verified": "2026-11-19"
+    },
+    "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess": {
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.2,
+          "operation": "add"
+        },
+        {
+          "stat": "critical_chance",
+          "value": -0.1,
+          "operation": "add"
+        }
+      ],
+      "note": "Onos EVO4 Elemental Excess: flat after mods (Onos:129) (PLAN G105)",
+      "text": [
+        "+20% Status Chance",
+        "-10% Critical Chance",
+        "Bonuses are added after mods as a flat value."
+      ],
+      "verified": "2026-11-20"
     }
   }
 }

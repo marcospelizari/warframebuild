@@ -30,6 +30,16 @@ export type TierList = Schemas["TierList"];
 export type Tier = Schemas["Tier"];
 export type TierGun = Schemas["TierGun"];
 export type Source = Schemas["Source"];
+export type Slot = Schemas["Slot"];
+export type BonusElement = Schemas["BonusElement"];
+export type MeleeItem = Schemas["MeleeItem"];
+export type MeleeList = Schemas["MeleeList"];
+export type MeleeMode = MeleeItem["modes"][number];
+export type MeleeBuild = Schemas["MeleeBuild"];
+export type MeleeModeBuilds = Schemas["MeleeModeBuilds"];
+export type MeleeBuildsResponse = Schemas["MeleeBuildsResponse"];
+export type MeleeTierList = Schemas["MeleeTierList"];
+export type MeleeTierRow = Schemas["MeleeTierRow"];
 
 /** A failed API call: HTTP status plus the API's error code when it sent one. */
 export class ApiFailure extends Error {
@@ -81,12 +91,28 @@ export function getUpdates(): Promise<UpdatesResponse> {
   return getJson("/api/updates");
 }
 
-export function getTiers(category: Category): Promise<TierList> {
-  return getJson(`/api/tiers/${category}`);
+/** Which builds a tier list ranks (G100). */
+export type TierBuild = TierList["build"];
+
+export function getTiers(category: Category, build: TierBuild = "recommended"): Promise<TierList> {
+  return getJson(`/api/tiers/${category}${build === "recommended" ? "" : `?build=${build}`}`);
 }
 
 export function getBuilds(slug: string): Promise<BuildsResponse> {
   return getJson(`/api/weapons/${encodeURIComponent(slug)}/builds`);
+}
+
+/** Melee weapons (G98): listed even while their builds are being rebuilt. */
+export function getMelee(): Promise<MeleeList> {
+  return getJson("/api/melee");
+}
+
+export function getMeleeBuilds(slug: string): Promise<MeleeBuildsResponse> {
+  return getJson(`/api/melee/${encodeURIComponent(slug)}/builds`);
+}
+
+export function getMeleeTiers(build: TierBuild = "recommended"): Promise<MeleeTierList> {
+  return getJson(`/api/melee/tiers${build === "recommended" ? "" : `?build=${build}`}`);
 }
 
 export function getMods(slug: string): Promise<ModList> {

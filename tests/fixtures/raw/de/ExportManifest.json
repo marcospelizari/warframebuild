@@ -57,6 +57,22 @@
    "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle"
   },
   {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GlaivePrime.png!00_0M5UZZL7KiaKACTNDXy48Q",
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon"
+  },
+  {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SkanaPrime.png!00_81M-p+WL77ORyizhuG9dnA",
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime"
+  },
+  {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBigSlash.png!00_oNWg5mktO5T0-I-tYBSX-A",
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash"
+  },
+  {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skiajati.png!00_XuQGxgLZGa6U4p9jAotNZw",
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana"
+  },
+  {
    "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/EpitaphPrime.png!00_SDd4zptErDE90VxuSDr+gQ",
    "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimeEpitaph/PrimeEpitaphSidearmWeapon"
   },

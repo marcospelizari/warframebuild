@@ -55,7 +55,16 @@ class Stat(StrEnum):
     CRIT_TIER_UPGRADE = "crit_tier_upgrade"  # Vigilante set: chance to enhance a crit
     STATUS_STACK_CAP = "status_stack_cap"  # +N max stacks of `damage_type`'s status
     BLAST_RADIUS = "blast_radius"  # AoE radius (Firestorm "Blast Range"); primer only (G49)
+    RANGE = "range"  # melee reach, m added (G96)
+    INITIAL_COMBO = "initial_combo"  # combo points kept after a reset (Melee:696)
+    SLAM_DAMAGE = "slam_damage"  # separate multiplier on slams (Melee:179)
+    HEAVY_ATTACK_EFFICIENCY = "heavy_attack_efficiency"  # combo share kept (Melee_Combo:192)
+    # Melee arcanes (G97), applied by the melee loadouts:
+    EXTRA_HIT = "extra_hit"  # chance a base (tier-1) crit strikes again (Melee Duplicate)
+    STATUS_SPREAD = "status_spread"  # elemental procs spread, value = radius m (Melee Influence)
 
+
+HEAVY_ATTACK = "Heavy Attack"  # `Effect.class_values` key for melee heavy attacks and slams
 
 PHYSICAL_TYPES = frozenset({DamageType.IMPACT, DamageType.PUNCTURE, DamageType.SLASH})
 
@@ -98,10 +107,15 @@ class Trigger(StrEnum):
     ON_ABILITY_CAST = "on_ability_cast"
     ON_MELEE_KILL = "on_melee_kill"
     FIRST_SHOT = "first_shot"  # first shot in the magazine
+    WARFRAME_SHIELDS = "warframe_shields"  # per current Warframe shields (Melee Retaliation)
+    NEXT_HEAVY_ATTACK = "next_heavy_attack"  # normal hits charge a heavy attack (Melee Animosity)
 
 
 # Forced procs the combat timeline models; any other trigger would be dropped there.
 _PROC_TRIGGERS = frozenset({Trigger.ALWAYS, Trigger.ON_CRIT, Trigger.ON_STATUS})
+KILL_TRIGGERS = frozenset(
+    {Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL, Trigger.ON_MELEE_KILL}
+)
 
 
 class Support(StrEnum):
@@ -120,7 +134,55 @@ class FireRateBoost(BaseModel):
     factor: Annotated[float, Field(gt=0)]
 
 
+class When(BaseModel):
+    """When an effect is on (decided by `conditions.applies`)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+    trigger: Trigger = Trigger.ALWAYS
+    trigger_damage_type: DamageType | None = None  # on_status: that status only
+    while_aiming: bool = False
+    duration_s: Annotated[float, Field(gt=0)] | None = None
+    chance: Annotated[float, Field(gt=0, le=1)] = 1.0  # chance the trigger grants it
+    # Only against a target with at least these Cold stacks (Melee Careen's frozen targets).
+    target_cold_stacks: Annotated[float, Field(gt=0)] | None = None
+    single_target: bool = True  # False: off in a Single-target fight (kill stacks, G100)
+
+    @model_validator(mode="after")
+    def _shape(self) -> "When":
+        if (self.trigger_damage_type is not None) and self.trigger != Trigger.ON_STATUS:
+            raise ValueError("trigger_damage_type only on on_status")
+        if not self.single_target and self.trigger not in KILL_TRIGGERS:
+            raise ValueError("single_target false only on kill triggers")
+        return self
+
+
+class Per(BaseModel):
+    """What one effect's value scales with."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+    max_stacks: Annotated[int, Field(ge=1)] = 1
+    # Once per status type on the target (Galvanized: "+40% Direct Damage per Status Type
+    # affecting the target").
+    status_type: bool = False
+    combo: bool = False  # once per combo multiplier (Blood Rush, Weeping Wounds; Melee:551)
+    # Per 1.0 of this type's share x the modded status chance (Melee Doughty), then rounded
+    # to `decimals` and capped at `cap`.
+    status_chance: DamageType | None = None
+    decimals: Annotated[int, Field(ge=0)] | None = None
+    cap: Annotated[float, Field(gt=0)] | None = None
+
+    @model_validator(mode="after")
+    def _shape(self) -> "Per":
+        if self.status_chance is None and (self.decimals is not None or self.cap is not None):
+            raise ValueError("decimals and cap only with status_chance")
+        return self
+
+
 class Effect(BaseModel):
+    """What it changes (stat, value, operation, type), `when` it is on, what it scales `per`."""
+
     model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
 
     stat: Stat
@@ -128,18 +190,18 @@ class Effect(BaseModel):
     operation: Operation = Operation.STACKING_MULTIPLY
     damage_type: DamageType | None = None
     faction: Faction | None = None
-    trigger: Trigger = Trigger.ALWAYS
-    trigger_damage_type: DamageType | None = None
-    while_aiming: bool = False
-    duration_s: Annotated[float, Field(gt=0)] | None = None
-    max_stacks: Annotated[int, Field(ge=1)] = 1
-    chance: Annotated[float, Field(gt=0, le=1)] = 1.0  # chance the trigger grants it
-    # Value per WFCD weapon_type where it differs ("x2 for Bows" -> {"Bow": 2 * value}).
+    # Value per WFCD weapon_type where it differs ("x2 for Bows" -> {"Bow": 2 * value}); for
+    # melee, per attack kind ("x2 for Heavy Attacks" -> {HEAVY_ATTACK: 2 * value}).
     class_values: dict[str, float] = Field(default_factory=dict)
     fire_rate_boost: FireRateBoost | None = None
-    # Value counts once per status type on the target (Galvanized: "+40% Direct Damage per
-    # Status Type affecting the target").
-    per_status_type: bool = False
+    when: When = When()
+    per: Per = Per()
+
+    @property
+    def after_hit(self) -> bool:
+        """Applied to the modded hit, not with the mods: it scales with the hit's own stats
+        or counts only against some targets (`melee_arcanes.armed`)."""
+        return self.per.status_chance is not None or self.when.target_cold_stacks is not None
 
     @model_validator(mode="after")
     def _shape(self) -> "Effect":
@@ -158,16 +220,22 @@ class Effect(BaseModel):
             raise ValueError("element: physical types use stat physical")
         if (self.stat == Stat.FACTION_DAMAGE) != (self.faction is not None):
             raise ValueError("faction only (and always) on faction_damage")
-        if (self.trigger_damage_type is not None) and self.trigger != Trigger.ON_STATUS:
-            raise ValueError("trigger_damage_type only on on_status")
-        if self.stat == Stat.FORCED_PROC and self.trigger not in _PROC_TRIGGERS:
+        if self.stat == Stat.FORCED_PROC and self.when.trigger not in _PROC_TRIGGERS:
             raise ValueError("forced_proc: trigger must be always, on_crit or on_status")
         if self.stat == Stat.STATUS_STACK_CAP and self.operation != Operation.ADD:
             raise ValueError("status_stack_cap: operation must be add")
         if self.fire_rate_boost is not None and self.stat != Stat.FORCED_PROC:
             raise ValueError("fire_rate_boost only on forced_proc")
-        if self.per_status_type and self.stat != Stat.DIRECT_DAMAGE:
-            raise ValueError("per_status_type only on direct_damage")
+        if self.per.status_type and self.stat != Stat.DIRECT_DAMAGE:
+            raise ValueError("per.status_type only on direct_damage")
+        add_crit = (Stat.CRITICAL_DAMAGE, Operation.ADD)
+        if self.per.status_chance is not None and (self.stat, self.operation) != add_crit:
+            raise ValueError("per.status_chance only on critical_damage add")
+        on_target = (add_crit, (Stat.DAMAGE, Operation.MULTIPLY))
+        if self.when.target_cold_stacks is not None and (
+            (self.stat, self.operation) not in on_target or self.per.status_chance is not None
+        ):
+            raise ValueError("when.target_cold_stacks only on damage multiply, critical_damage add")
         return self
 
 

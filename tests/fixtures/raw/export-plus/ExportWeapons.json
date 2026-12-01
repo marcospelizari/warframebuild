@@ -1171,6 +1171,495 @@
   "trigger": "SEMI",
   "variantType": "VT_PRIME"
  },
+ "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 15.750001,
+     "DT_PUNCTURE": 15.750001,
+     "DT_SLASH": 73.499999,
+     "procChance": 0.12
+    }
+   },
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 3.33333,
+     "DT_PUNCTURE": 3.33333,
+     "DT_SLASH": 3.33334,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_IMPACT": 17.400001,
+      "DT_PUNCTURE": 17.400001,
+      "DT_SLASH": 81.199999,
+      "procChance": 0.14
+     },
+     "explosiveAttack": {
+      "DT_EXPLOSION": 190,
+      "procChance": 0.14
+     }
+    }
+   }
+  ],
+  "blockingAngle": 55,
+  "codexSecret": false,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "GLAIVES_STANCE"
+  ],
+  "criticalChance": 0.12,
+  "criticalMultiplier": 2,
+  "damagePerShot": [
+   15.750001,
+   15.750001,
+   73.5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "/Lotus/Language/Items/LightGlaiveDesc",
+  "fireRate": 1,
+  "followThrough": 0.7,
+  "heavyAttackDamage": 105,
+  "heavySlamAttack": 420,
+  "heavySlamRadialDamage": 315,
+  "heavySlamRadius": 6,
+  "holsterCategory": "ARM_MOUNTED",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Glaive.png",
+  "introducedAt": 1367017002,
+  "masteryReq": 1,
+  "name": "/Lotus/Language/Items/LightGlaiveName",
+  "omegaAttenuation": 1.3,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/LotusGlaiveWeapon",
+  "platinumCost": 150,
+  "procChance": 0.12,
+  "productCategory": "Melee",
+  "range": 1.25,
+  "slamAttack": 315,
+  "slamRadialDamage": 210,
+  "slamRadius": 5,
+  "slideAttack": 210,
+  "slot": 5,
+  "totalDamage": 105,
+  "tradable": false,
+  "variantType": "VT_NORMAL",
+  "windUp": 1.2
+ },
+ "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 24.600002,
+     "DT_PUNCTURE": 24.600002,
+     "DT_SLASH": 114.799998,
+     "procChance": 0.3
+    }
+   },
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 3.33333,
+     "DT_PUNCTURE": 3.33333,
+     "DT_SLASH": 3.33334,
+     "procChance": 0.1
+    },
+    "projectile": {
+     "attack": {
+      "DT_IMPACT": 27.000002,
+      "DT_PUNCTURE": 27.000002,
+      "DT_SLASH": 125.999998,
+      "procChance": 0.32
+     },
+     "explosiveAttack": {
+      "DT_EXPLOSION": 296,
+      "procChance": 0.32
+     }
+    }
+   }
+  ],
+  "blockingAngle": 55,
+  "codexSecret": false,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "GLAIVES_STANCE"
+  ],
+  "criticalChance": 0.22,
+  "criticalMultiplier": 2,
+  "damagePerShot": [
+   24.6,
+   24.6,
+   114.8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "/Lotus/Language/Items/PrimeGlaiveDesc",
+  "excludeFromMarket": true,
+  "fireRate": 1.25,
+  "followThrough": 0.7,
+  "heavyAttackDamage": 164,
+  "heavySlamAttack": 656,
+  "heavySlamRadialDamage": 492,
+  "heavySlamRadius": 6,
+  "holsterCategory": "ARM_MOUNTED",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/GlaivePrime.png",
+  "introducedAt": 1384993412,
+  "masteryReq": 10,
+  "name": "/Lotus/Language/Items/PrimeGlaiveName",
+  "omegaAttenuation": 0.7,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
+  "platinumCost": 150,
+  "procChance": 0.3,
+  "productCategory": "Melee",
+  "range": 1.25,
+  "slamAttack": 492,
+  "slamRadialDamage": 328,
+  "slamRadius": 5,
+  "slideAttack": 328,
+  "slot": 5,
+  "totalDamage": 164,
+  "tradable": false,
+  "variantType": "VT_PRIME",
+  "windUp": 1.2
+ },
+ "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 18.000001,
+     "DT_PUNCTURE": 18.000001,
+     "DT_SLASH": 83.999999,
+     "procChance": 0.16
+    }
+   }
+  ],
+  "blockingAngle": 55,
+  "codexSecret": false,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "SWORDS_STANCE"
+  ],
+  "criticalChance": 0.05,
+  "criticalMultiplier": 1.5,
+  "damagePerShot": [
+   18,
+   18,
+   84,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "defaultUpgrades": [
+   {
+    "ItemType": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/SwordCmbTwoMeleeTree",
+    "Slot": 8
+   }
+  ],
+  "description": "/Lotus/Language/Items/LongSwordDesc",
+  "fireRate": 0.833333,
+  "followThrough": 0.6,
+  "heavyAttackDamage": 600,
+  "heavySlamAttack": 480,
+  "heavySlamRadialDamage": 360,
+  "heavySlamRadius": 8,
+  "holsterCategory": "MELEE",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skana.png",
+  "introducedAt": 1351177200,
+  "masteryReq": 0,
+  "name": "/Lotus/Language/Items/LongSwordName",
+  "omegaAttenuation": 1.3,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/LotusLongSword",
+  "platinumCost": 150,
+  "procChance": 0.16,
+  "productCategory": "Melee",
+  "range": 2.5,
+  "slamAttack": 360,
+  "slamRadialDamage": 240,
+  "slamRadius": 7,
+  "slideAttack": 120,
+  "slot": 5,
+  "totalDamage": 120,
+  "tradable": false,
+  "variantType": "VT_NORMAL",
+  "windUp": 0.6
+ },
+ "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 31.500002,
+     "DT_PUNCTURE": 31.500002,
+     "DT_SLASH": 146.999998,
+     "procChance": 0.26
+    }
+   }
+  ],
+  "blockingAngle": 50,
+  "codexSecret": true,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "SWORDS_STANCE"
+  ],
+  "criticalChance": 0.26,
+  "criticalMultiplier": 2.6,
+  "damagePerShot": [
+   31.500002,
+   31.500002,
+   147,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "defaultUpgrades": [],
+  "description": "/Lotus/Language/Items/SkanaPrimeDesc",
+  "excludeFromMarket": true,
+  "fireRate": 1,
+  "followThrough": 0.6,
+  "heavyAttackDamage": 1050,
+  "heavySlamAttack": 840,
+  "heavySlamRadialDamage": 630,
+  "heavySlamRadius": 7,
+  "holsterCategory": "MELEE",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/SkanaPrime.png",
+  "introducedAt": 1355892773,
+  "masteryReq": 12,
+  "name": "/Lotus/Language/Items/SkanaPrimeName",
+  "omegaAttenuation": 1.2,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+  "platinumCost": 10000000,
+  "procChance": 0.26,
+  "productCategory": "Melee",
+  "range": 2.5,
+  "slamAttack": 630,
+  "slamRadialDamage": 420,
+  "slamRadius": 7,
+  "slideAttack": 210,
+  "slot": 5,
+  "totalDamage": 210,
+  "tradable": false,
+  "variantType": "VT_PRIME",
+  "windUp": 0.6
+ },
+ "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 102.600004,
+     "DT_SLASH": 87.399996,
+     "procChance": 0.22
+    }
+   }
+  ],
+  "blockingAngle": 55,
+  "codexSecret": false,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "HEAVY_BLADE_STANCE"
+  ],
+  "criticalChance": 0.38,
+  "criticalMultiplier": 2.4,
+  "damagePerShot": [
+   102.60001,
+   0,
+   87.399994,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "defaultUpgrades": [
+   {
+    "ItemType": "/Lotus/Weapons/Grineer/KuvaLich/Upgrades/InnateDamageRandomMod",
+    "Slot": -1
+   }
+  ],
+  "description": "/Lotus/Language/Weapons/CrpBigSlashDesc",
+  "excludeFromMarket": true,
+  "fireRate": 1,
+  "followThrough": 0.6,
+  "heavyAttackDamage": 1140,
+  "heavySlamAttack": 950,
+  "heavySlamRadialDamage": 570,
+  "heavySlamRadius": 4,
+  "holsterCategory": "MELEE",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CrpBigSlash.png",
+  "introducedAt": 1625583730,
+  "masteryReq": 16,
+  "maxLevelCap": 40,
+  "name": "/Lotus/Language/Weapons/CrpBigSlashName",
+  "omegaAttenuation": 0.8,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/LotusHeavyAxe",
+  "platinumCost": 150,
+  "procChance": 0.22,
+  "productCategory": "Melee",
+  "range": 2.8,
+  "slamAttack": 570,
+  "slamRadialDamage": 380,
+  "slamRadius": 4,
+  "slideAttack": 380,
+  "slot": 5,
+  "totalDamage": 190,
+  "tradable": false,
+  "variantType": "VT_NORMAL",
+  "windUp": 1.1
+ },
+ "/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana": {
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 26.250002,
+     "DT_PUNCTURE": 12.25,
+     "DT_SLASH": 136.499995,
+     "procChance": 0.3
+    }
+   }
+  ],
+  "blockingAngle": 55,
+  "codexSecret": true,
+  "comboDuration": 5,
+  "compatibilityTags": [
+   "NIKANAS_STANCE"
+  ],
+  "criticalChance": 0.19,
+  "criticalMultiplier": 2.1,
+  "damagePerShot": [
+   26.250002,
+   12.25,
+   136.5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "defaultUpgrades": [
+   {
+    "ItemType": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA",
+    "Slot": 6
+   },
+   {
+    "ItemType": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB",
+    "Slot": 7
+   }
+  ],
+  "description": "/Lotus/Language/Weapons/UmbraKatanaDesc",
+  "excludeFromMarket": true,
+  "fireRate": 1.166667,
+  "followThrough": 0.7,
+  "heavyAttackDamage": 875,
+  "heavySlamAttack": 700,
+  "heavySlamRadialDamage": 525,
+  "heavySlamRadius": 7,
+  "holsterCategory": "HIP_MELEE",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/Skiajati.png",
+  "introducedAt": 1529023908,
+  "masteryReq": 11,
+  "name": "/Lotus/Language/Weapons/UmbraKatanaName",
+  "omegaAttenuation": 0.9,
+  "parentName": "/Lotus/Weapons/Tenno/Melee/LotusKatanaSword",
+  "platinumCost": 275,
+  "procChance": 0.3,
+  "productCategory": "Melee",
+  "range": 2.7,
+  "slamAttack": 525,
+  "slamRadialDamage": 350,
+  "slamRadius": 6,
+  "slideAttack": 350,
+  "slot": 5,
+  "totalDamage": 175,
+  "tradable": false,
+  "variantType": "VT_NORMAL",
+  "windUp": 0.5
+ },
  "/Lotus/Weapons/Tenno/Pistol/HeavyPistol": {
   "accuracy": 16,
   "behaviours": [

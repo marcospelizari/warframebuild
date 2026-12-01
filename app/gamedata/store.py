@@ -17,8 +17,11 @@ from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.images import PictureKind, picture_name
+from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee_rules import MeleeRules
 from app.gamedata.meta import Join, Meta
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, ModsFile, Weapon
+from app.gamedata.rivens import Rivens
 
 DATA_FILES = (
     "weapons.json",
@@ -32,6 +35,9 @@ DATA_FILES = (
     "status_rules.json",
     "archon_shards.json",
     "auras.json",
+    "rivens.json",
+    "melee.json",
+    "melee_rules.json",
 )
 
 
@@ -49,10 +55,22 @@ class GameData:
     status_rules: StatusRules
     archon_shards: ArchonShards
     auras: Auras
+    rivens: Rivens
+    melee: list[MeleeWeapon]
+    melee_rules: MeleeRules
 
     @cached_property
     def weapon_by_slug(self) -> dict[str, Weapon]:
         return {w.slug: w for w in self.weapons}
+
+    @cached_property
+    def melee_by_slug(self) -> dict[str, MeleeWeapon]:
+        return {m.slug: m for m in self.melee}
+
+    @cached_property
+    def enemy_level(self) -> int:
+        """The level builds are scored at (the highest of the scored enemies)."""
+        return max(e.level for e in self.enemies)
 
     @cached_property
     def incarnon_by_id(self) -> dict[str, Incarnon]:
@@ -114,4 +132,7 @@ def load(gamedata_dir: Path) -> GameData:
         status_rules=StatusRules.model_validate_json(payloads["status_rules.json"]),
         archon_shards=ArchonShards.model_validate_json(payloads["archon_shards.json"]),
         auras=Auras.model_validate_json(payloads["auras.json"]),
+        rivens=Rivens.model_validate_json(payloads["rivens.json"]),
+        melee=TypeAdapter(list[MeleeWeapon]).validate_json(payloads["melee.json"]),
+        melee_rules=MeleeRules.model_validate_json(payloads["melee_rules.json"]),
     )

@@ -48,3 +48,15 @@ def test_no_release_yet_answers_503(tmp_path: Path, gamedata: GameData) -> None:
     client = TestClient(create_app(web_dist=tmp_path, data=gamedata, releases=tmp_path))
     response = client.get("/api/tiers/primary")
     assert (response.status_code, response.json()["code"]) == (503, "no_release")
+
+
+def test_single_target_tier_list_ranks_by_the_single_target_build(client: TestClient) -> None:
+    """G100: ?build=single_target ranks each gun by its Single-target score."""
+    body = client.get("/api/tiers/primary?build=single_target").json()
+    assert body["build"] == "single_target"
+    guns = [g for t in body["tiers"] for g in t["guns"]]
+    variant = client.get("/api/weapons/soma-prime/builds").json()["variants"][0]
+    soma = next(g for g in guns if g["slug"] == "soma-prime")
+    assert soma["kill_time"] == pytest.approx(1 / variant["single_target"]["score"])
+    assert client.get("/api/tiers/primary").json()["build"] == "recommended"
+    assert client.get("/api/tiers/primary?build=boss").status_code == 422

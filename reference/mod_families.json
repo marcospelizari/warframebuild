@@ -84,6 +84,76 @@
       "reason": "Mending Shot inherits Rifle/BowExplosionChanceMod (Thunderbolt): same parent type",
       "source": "saved Mod/Compatibility (Mod Incompatibility)",
       "verified": "2026-11-08"
+    },
+    {
+      "id": "berserker-fury-fury",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod"
+      ],
+      "names": [
+        "Fury",
+        "Berserker Fury"
+      ],
+      "reason": "Berserker Fury inherits Melee/WeaponFireRateMod (Fury); Primed Fury joins through its stem",
+      "source": "saved Mod/Compatibility (Mod Incompatibility); Berserker_Fury Notes",
+      "verified": "2026-11-18"
+    },
+    {
+      "id": "galvanized-reflex-reflex-coil",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod",
+        "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod"
+      ],
+      "names": [
+        "Reflex Coil",
+        "Galvanized Reflex"
+      ],
+      "reason": "cannot be equipped together: Galvanized Reflex is the Galvanized variant of Reflex Coil; DE names differ",
+      "source": "in-game arsenal check; saved Galvanized_Reflex:2, Galvanized_Mods:34",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "galvanized-elementalist-melee-elementalist",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod",
+        "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod"
+      ],
+      "names": [
+        "Melee Elementalist",
+        "Galvanized Elementalist"
+      ],
+      "reason": "cannot be equipped together: Galvanized Elementalist is the Galvanized variant of Melee Elementalist; DE names differ",
+      "source": "in-game arsenal check; saved Galvanized_Elementalist:2, Galvanized_Mods:34",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "sacrificial-steel-true-steel",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod",
+        "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB"
+      ],
+      "names": [
+        "True Steel",
+        "Sacrificial Steel"
+      ],
+      "reason": "cannot be equipped together: Sacrificial Steel is considered the same mod as True Steel",
+      "source": "saved Sacrificial_Steel:49",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "split-flights-split-chamber",
+      "mods": [
+        "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsMod",
+        "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod"
+      ],
+      "names": [
+        "Split Chamber",
+        "Split Flights"
+      ],
+      "reason": "cannot be used with Split Chamber or Galvanized Chamber (Galvanized Chamber already shares Split Chamber's family)",
+      "source": "saved Split_Flights:46",
+      "verified": "2026-11-19"
     }
   ],
   "split": []

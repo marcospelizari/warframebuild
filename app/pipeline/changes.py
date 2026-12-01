@@ -39,9 +39,6 @@ _SKIP_PERK = _SKIP | {"text"}
 _FIELD = re.compile(r"^[a-z_][a-z0-9_]*(\[[^\]]*\])?(\.[a-z0-9_]+(\[[^\]]*\])?)*: ")
 
 
-# ---------- snapshot ----------
-
-
 def snapshot(dataset: Dataset) -> Snapshot:
     entries: dict[str, Shown] = {}
     for w in dataset.weapons:
@@ -68,10 +65,8 @@ def _fields(entry: BaseModel, skip: set[str]) -> list[str]:
     return _flat({k: v for k, v in entry.model_dump(mode="json").items() if k not in skip}, "")
 
 
-def _shown(kind: Kind, name: str, lines: list[str], effects: Effects) -> Shown:
-    return Shown(
-        kind=kind, name=name, lines=lines, support=effects.support, unparsed=effects.unparsed
-    )
+def _shown(kind: Kind, name: str, lines: list[str], e: Effects) -> Shown:
+    return Shown(kind=kind, name=name, lines=lines, support=e.support, unparsed=e.unparsed)
 
 
 def _max_rank(level_stats: list[list[str]]) -> list[str]:
@@ -176,6 +171,7 @@ def compare(before: Snapshot, after: Snapshot, same_format: bool = True) -> list
                 support_before=b.support if b else None,
                 support_after=a.support if a else None,
                 unparsed=a.unparsed if a else [],
+                unparsed_before=b.unparsed if b else [],
             )
         )
     return sorted(out, key=_order)
@@ -281,8 +277,11 @@ def report_markdown(found: Changes, date: str, off: list[SwitchedOff]) -> str:
         if c.support_before != c.support_after and c.support_before and c.support_after:
             title += f": {c.support_before} -> {c.support_after}"
         out += ["", f"## {title}", ""]
-        out += [f"Not modelled: {line}" for line in c.unparsed]
-        out += _diff(c.before, c.after)
+        if c.text_changed:
+            out += [f"Not modelled: {line}" for line in c.unparsed] + _diff(c.before, c.after)
+        else:
+            out += ["Game text unchanged; not modelled, before -> now:"]
+            out += _diff(c.unparsed_before, c.unparsed)
     return "\n".join(out) + "\n"
 
 

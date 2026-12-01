@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.effects import Effect, Operation, Stat
+from app.domain.effects import Effect, Operation, Per, Stat
 from app.domain.stats import modded, modded_time, value_for
 
 
@@ -39,7 +39,7 @@ def test_never_below_zero() -> None:
 
 
 def test_class_value_and_stacks() -> None:
-    e = Effect(stat=Stat.DAMAGE, value=0.3, max_stacks=12, class_values={"Bow": 0.6})
+    e = Effect(stat=Stat.DAMAGE, value=0.3, per=Per(max_stacks=12), class_values={"Bow": 0.6})
     assert value_for(e, "Rifle", 12) == pytest.approx(3.6)
     assert value_for(e, "Bow", 1) == 0.6
     with pytest.raises(ValueError):

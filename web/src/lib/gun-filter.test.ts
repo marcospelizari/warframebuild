@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { weaponList } from "@/test/fixtures";
-import { browse, NO_FILTERS, suggest, tagOf, typesIn } from "./gun-filter";
+import { meleeList, weaponList } from "@/test/fixtures";
+import { browse, kept, NO_FILTERS, suggest, tagOf, typesIn, typesOf } from "./gun-filter";
 
 const { weapons, excluded } = weaponList;
 const names = (xs: { weapon: { name: string } }[]) => xs.map((x) => x.weapon.name);
@@ -26,4 +26,17 @@ test("progenitor tag wins over incarnon", () => {
   const [soma] = weapons;
   expect(tagOf(soma!)).toBe("Incarnon");
   expect(tagOf({ ...soma!, progenitor: true })).toBe("Kuva, Tenet or Coda");
+});
+
+test("melee is found by name and filtered by class", () => {
+  const found = suggest(weapons, excluded, "glaive", meleeList.weapons);
+  expect(found).toEqual([{ kind: "melee", weapon: meleeList.weapons[2] }]);
+  expect(typesOf(meleeList.weapons)).toEqual(["Glaive", "Heavy Blade", "Sword"]);
+  expect(kept(meleeList.weapons, { ...NO_FILTERS, type: "Sword" }).map((w) => w.slug)).toEqual([
+    "skana-prime",
+    "soma-sword",
+  ]);
+  expect(kept(meleeList.weapons, { ...NO_FILTERS, progenitor: true }).map((w) => w.slug)).toEqual([
+    "tenet-exec",
+  ]);
 });

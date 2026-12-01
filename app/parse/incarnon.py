@@ -7,7 +7,7 @@ the mod parser. Notes that state a stacking rule keep the perk partial until rev
 import re
 from typing import Literal
 
-from app.domain.effects import Effect, Operation, Parsed, Stat, Trigger
+from app.domain.effects import Effect, Operation, Parsed, Per, Stat, Trigger, When
 from app.parse.effects import parse
 from app.parse.groups import header
 
@@ -32,9 +32,18 @@ _NORMAL_ONLY = re.compile(
     r"(does not (apply to|affect) (the )?Incarnon form|only affects untransformed)", re.I
 )
 _STACKING_NOTE = re.compile(r"\b(multiplicative|additive|flat value)\b", re.I)
+# Melee perk conditions counted as met (PLAN G99 Q6): the warframe's Armor; the weapon in hand.
+_MET = re.compile(r"(?P<cond>With Armor over \d{1,4}|With Melee Weapon Equipped)\s?:\s?", re.I)
 
 
-def parse_perk(lines: list[str], notes: list[str]) -> tuple[Parsed, Form]:
+def met_conditions(lines: list[str]) -> list[str]:
+    """The conditions of a melee perk's lines that `parse_perk(melee=True)` counts as met."""
+    return [m["cond"] for ln in lines if (m := _MET.match(ln))]
+
+
+def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple[Parsed, Form]:
+    """`melee`: a melee weapon's perk: melee-only lines (Range, ...) are read too, and lines
+    under a `met_conditions` header count as unconditional."""
     effects: list[Effect] = []
     unparsed: list[str] = []
     form: Form = "normal" if any(_NORMAL_ONLY.search(n) for n in notes + lines) else "both"
@@ -44,9 +53,15 @@ def parse_perk(lines: list[str], notes: list[str]) -> tuple[Parsed, Form]:
         line = _INCARNON_ONLY.sub("", raw)
         if line != raw:
             form = "incarnon"
+        if melee:  # melee stat patterns are written for DE's text, without a full stop
+            if met := _MET.match(line):
+                line = line[met.end() :]
+            line = line.rstrip(".")
+            if not line:
+                continue
         found = _base(line)
         if found is None:
-            p = parse([line])
+            p = parse([line], melee=melee)
             effects += p.effects
             unparsed += p.unparsed
         elif found:
@@ -75,8 +90,7 @@ def _base(line: str) -> list[Effect] | None:
             stat=stat,
             value=value,
             operation=Operation.BASE,
-            trigger=trigger,
-            duration_s=float(m["dur"]) if m["dur"] else None,
-            max_stacks=int(m["stacks"]) if m["stacks"] else 1,
+            when=When(trigger=trigger, duration_s=float(m["dur"]) if m["dur"] else None),
+            per=Per(max_stacks=int(m["stacks"]) if m["stacks"] else 1),
         )
     ]

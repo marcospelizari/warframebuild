@@ -3,13 +3,14 @@ canonical URL and link-preview tags, so crawlers and chat previews see each gun 
 running JavaScript. An unknown gun or faction gets a real 404 (the app shows its own page)."""
 
 import re
-from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
+from app.api.melee_pages import MELEE_TIERS, melee_meta
+from app.api.page_meta import SINGLE_TARGET, SITE, Meta, faction_slug
 from app.api.serving import served
 from app.gamedata.builds import Build, Variant, WeaponBuilds
 from app.gamedata.models import Category, Weapon
@@ -18,21 +19,9 @@ from app.gamedata.store import GameData
 
 # web/index.html marks the block this module replaces.
 BLOCK = re.compile(r"<!-- page-meta -->.*?<!-- /page-meta -->", re.DOTALL)
-SITE = "warframeBuild"
-SCORED = "Calculated against level 120 Steel Path enemies."
 PRIMER = "primer"  # /w/<slug>/primer; no faction has this name
-PRIMED = "Statuses that make follow-up hits stronger, against level 120 Steel Path enemies."
 
 router = APIRouter()
-
-
-@dataclass(frozen=True)
-class Meta:
-    title: str
-    description: str
-    path: str  # canonical path
-    image: str | None = None
-    noindex: bool = False
 
 
 ORIGIN = re.compile(r"https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?")
@@ -46,8 +35,15 @@ def origin(value: str) -> str:
     return value
 
 
-def faction_slug(name: str) -> str:
-    return name.lower().replace(" ", "-")
+def _scored(data: GameData) -> str:
+    return f"Calculated against level {data.enemy_level} Steel Path enemies."
+
+
+def _primed(data: GameData) -> str:
+    return (
+        "Statuses that make follow-up hits stronger, "
+        f"against level {data.enemy_level} Steel Path enemies."
+    )
 
 
 def render(page: str, meta: Meta, site: str) -> str:
@@ -98,7 +94,10 @@ def weapon_meta(
     variant = stored.variants[0] if stored and stored.variants else None
     image = f"/img/weapons/{gun.slug}.png"
     if faction == PRIMER:
-        return _primer_meta(data, gun, variant, image)
+        good = release is not None and gun.slug in release.good_primers
+        return _primer_meta(data, gun, variant, image, good)
+    if faction == SINGLE_TARGET:
+        return _single_meta(data, gun, variant, image)
     if faction is None:
         line = (
             f"Recommended {gun.name} build: {_summary(data, variant.recommended)} "
@@ -107,34 +106,52 @@ def weapon_meta(
         )
         return Meta(
             f"{gun.name} build: mods, forma, arcane | {SITE}",
-            f"{line}{SCORED}".strip(),
+            f"{line}{_scored(data)}".strip(),
             f"/w/{gun.slug}",
             image,
         )
     if variant is None:  # no builds to check the faction against: the app explains
-        return Meta(f"{gun.name} build | {SITE}", SCORED, f"/w/{gun.slug}/{faction}", image)
+        return Meta(f"{gun.name} build | {SITE}", _scored(data), f"/w/{gun.slug}/{faction}", image)
     name = next((f for f in variant.factions if faction_slug(f) == faction), None)
     if name is None:
         return None
+    summary = _summary(data, variant.factions[name])
     return Meta(
         f"{gun.name} build against {name} | {SITE}",
-        f"{gun.name} build against {name}: {_summary(data, variant.factions[name])} {SCORED}",
+        f"{gun.name} build against {name}: {summary} {_scored(data)}",
         f"/w/{gun.slug}/{faction}",
         image,
     )
 
 
-def _primer_meta(data: GameData, gun: Weapon, variant: Variant | None, image: str) -> Meta | None:
+def _single_meta(data: GameData, gun: Weapon, variant: Variant | None, image: str) -> Meta | None:
+    """None (a 404): a release made before G100 has no Single-target build."""
+    path = f"/w/{gun.slug}/{SINGLE_TARGET}"
+    title = f"{gun.name} single-target build | {SITE}"
     if variant is None:
-        return Meta(f"{gun.name} primer build | {SITE}", PRIMED, f"/w/{gun.slug}/{PRIMER}", image)
-    if variant.primer is None or variant.primer_numbers is None:
+        return Meta(title, _scored(data), path, image)
+    if variant.single_target is None:
+        return None
+    summary = _summary(data, variant.single_target)
+    return Meta(title, f"{gun.name} build without Galvanized kill stacks: {summary}", path, image)
+
+
+def _primer_meta(
+    data: GameData, gun: Weapon, variant: Variant | None, image: str, good: bool
+) -> Meta | None:
+    """None (a 404): only good primers have a Primer page."""
+    if variant is None:
+        return Meta(
+            f"{gun.name} primer build | {SITE}", _primed(data), f"/w/{gun.slug}/{PRIMER}", image
+        )
+    if not good or variant.primer is None or variant.primer_numbers is None:
         return None
     n = variant.primer_numbers
     reach = f"about {n.enemies:.0f} enemies" if n.enemies >= 1.5 else "one enemy"
     line = f"Primes {reach}: follow-up hits do {n.boost:.1f}x damage."
     return Meta(
         f"{gun.name} primer build: status mods | {SITE}",
-        f"{gun.name} primer build: {_summary(data, variant.primer)} {line} {PRIMED}",
+        f"{gun.name} primer build: {_summary(data, variant.primer)} {line} {_primed(data)}",
         f"/w/{gun.slug}/{PRIMER}",
         image,
     )
@@ -152,7 +169,11 @@ def _page(request: Request, slug: str, faction: str | None) -> HTMLResponse:
     now = served(request)
     data: GameData = now.data
     gun = data.weapon_by_slug.get(slug)
-    meta = weapon_meta(data, now.release, gun, faction) if gun else None
+    melee = None if gun else data.melee_by_slug.get(slug)
+    if gun:
+        meta = weapon_meta(data, now.release, gun, faction)
+    else:
+        meta = melee_meta(data, now.release, melee, faction) if melee else None
     address = site(request)
     if meta is None:
         missing = Meta(f"Page not found | {SITE}", "No such gun or faction.", "/", noindex=True)
@@ -199,6 +220,8 @@ def about_page(request: Request) -> HTMLResponse:
 @router.get("/tier-list/{category}", include_in_schema=False)
 def tier_page(request: Request, category: str) -> HTMLResponse:
     """An unknown class (an old or shared link) gets the app's page with a real 404."""
+    if category == "melee":
+        return _static(request, MELEE_TIERS)
     if category not in set(Category):
         missing = Meta(f"Page not found | {SITE}", "No such tier list.", "/", noindex=True)
         return _static(request, missing, 404)

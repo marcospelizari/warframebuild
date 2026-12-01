@@ -11,9 +11,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
 from app.domain import crit, headshot
+from app.domain.conditions import FightState, applies
 from app.domain.damage import composition, element_bonuses, scaled
 from app.domain.direct_bonus import DirectBonus, damage_factor
-from app.domain.effects import DamageType, Effect, Faction, Operation, Stat, Trigger
+from app.domain.effects import DamageType, Effect, Faction, Operation, Stat, Trigger, When
 from app.domain.elements import Part
 from app.domain.headshot import Head
 from app.domain.stats import modded
@@ -31,6 +32,15 @@ class AttackStats:
 
 
 @dataclass(frozen=True)
+class TargetBonus:
+    """Bonus only against a target in the state `when` asks (Melee Careen's frozen targets)."""
+
+    factor: float  # damage factor
+    critical_damage: float  # added to the critical multiplier
+    when: When
+
+
+@dataclass(frozen=True)
 class ModdedHit:
     damage: dict[DamageType, float]  # one projectile, quantized, damage bonuses applied
     critical_chance: float
@@ -41,7 +51,7 @@ class ModdedHit:
     crit_upgrade_chance: float  # Vigilante set (crit_tier_upgrade)
     unscaled: dict[DamageType, float]  # quantized composition before damage multipliers
     arsenal_damage: dict[DamageType, float]  # not quantized: what the arsenal shows
-    base_total: float  # the attack's unmodded base damage total
+    base_total: float  # the attack's unmodded base damage total, progenitor bonus included
     modded_base: float  # base damage total x damage bonuses: the DoT seed before crit
     damage_multiplier: float  # Serration group x separate damage factors
     element_bonus: dict[DamageType, float]  # summed bonus of the mods of each element (DoT)
@@ -56,6 +66,9 @@ class ModdedHit:
     noncrit_factor: float = 1.0  # damage factor only non-crits get (Devouring Attrition)
     stack_cap_bonus: dict[DamageType, int] = field(default_factory=dict)  # +N max stacks
     blast_radius: float = 0.0  # summed AoE radius bonus (Firestorm +0.44)
+    faction_hits: int = 1  # times the faction factor scales the hit (spread damage: 2)
+    target: TargetBonus | None = None  # bonus against some targets (timeline)
+    cinematic: bool = False  # no armor, no type modifier (Finisher damage, Damage:363)
 
     @property
     def projectile_damage(self) -> float:
@@ -96,6 +109,13 @@ class ModdedHit:
             damage_add=damage_add,
         )
 
+    def target_bonus(self, cold_stacks: float) -> tuple[float, float]:
+        """(critical multiplier added, damage factor) at `cold_stacks` on the target."""
+        b = self.target
+        if b is None or not applies(b.when, FightState(cold_stacks=cold_stacks)):
+            return 0.0, 1.0
+        return b.critical_damage, b.factor
+
     def crit_chance(self, head: Head | None = None, *, flat: bool = False) -> float:
         """Weak-point crit chance counts only on a weak point hit above 1x."""
         return self.head_critical_chance if head and not flat else self.critical_chance
@@ -123,6 +143,8 @@ class ModdedHit:
         """Multiplier of one projectile's damage: faction x body part x crit average; also
         the DoT seed's hit multiplier (saved Damage_over_Time)."""
         faction_factor = self.faction_multiplier.get(faction, 1.0) if faction else 1.0
+        if self.faction_hits != 1:
+            faction_factor **= self.faction_hits
         crit_avg = crit.average_multiplier(
             self.crit_chance(head, flat=flat) + chance_add,
             self.critical_multiplier + damage_add,
@@ -149,9 +171,14 @@ def modded_hit(
     bonuses: Sequence[Bonus],
     bonus_element: tuple[DamageType, float] | None = None,
 ) -> ModdedHit:
-    """An `on_noncrit` damage bonus (value = its expected factor) scales non-crits only."""
-    noncrit = [v for e, v in bonuses if e.trigger == Trigger.ON_NONCRIT and e.stat == Stat.DAMAGE]
-    bonuses = [(e, v) for e, v in bonuses if e.trigger != Trigger.ON_NONCRIT]
+    """An `on_noncrit` damage bonus (value = its expected factor) scales non-crits only;
+    `Effect.after_hit` bonuses are left to the caller."""
+    noncrit = [
+        v for e, v in bonuses if e.when.trigger == Trigger.ON_NONCRIT and e.stat == Stat.DAMAGE
+    ]
+    bonuses = [
+        (e, v) for e, v in bonuses if e.when.trigger != Trigger.ON_NONCRIT and not e.after_hit
+    ]
     elements: list[Part] = []
     physical: dict[DamageType, float] = {}
     for e, v in bonuses:
@@ -167,6 +194,10 @@ def modded_hit(
         1.0, Stat.DAMAGE, [(e, v) for e, v in bonuses if e.operation != Operation.BASE]
     )
     factions = {e.faction for e, _ in bonuses if e.stat == Stat.FACTION_DAMAGE and e.faction}
+    base_total = math.fsum(damage.values())
+    # The progenitor bonus is base damage (Kuva_Weapons:96, Tenet_Weapons:116, Coda_Weapons:145).
+    if bonus_element is not None:
+        base_total *= 1 + bonus_element[1]
     return ModdedHit(
         damage=scaled(quantized, damage_multiplier),
         critical_chance=modded(base.critical_chance, Stat.CRITICAL_CHANCE, bonuses),
@@ -198,8 +229,8 @@ def modded_hit(
             composition(damage, elements, physical, bonus_element, quantized=False),
             damage_multiplier,
         ),
-        base_total=math.fsum(damage.values()),
-        modded_base=math.fsum(damage.values()) * damage_multiplier,
+        base_total=base_total,
+        modded_base=base_total * damage_multiplier,
         damage_multiplier=damage_multiplier,
         element_bonus=element_bonuses(elements),
         status_damage=modded(

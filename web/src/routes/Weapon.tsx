@@ -4,30 +4,30 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ApiFailure, getBuilds, getMods, getWeapons } from "@/api/client";
 import { BuildView } from "@/components/BuildView";
-import { factionSlug, PRIMER } from "@/lib/faction";
+import { factionSlug, PRIMER, SINGLE_TARGET } from "@/lib/faction";
 
 const BUSY = new Set(["no_release", "release_mismatch", "release_gone"]);
 
 /** Page states (F5): what a player can do when there is no build to show. */
-function Problem({ error }: { error: Error }) {
+export function Problem({ error, melee = false }: { error: Error; melee?: boolean }) {
   const failure = error instanceof ApiFailure ? error : null;
-  let text = `Could not load this gun: ${error.message}`;
-  if (failure?.status === 404) text = "There is no gun at this address.";
+  let text = `Could not load this weapon: ${error.message}`;
+  if (failure?.status === 404) text = "There is no weapon at this address.";
   else if (failure?.code && BUSY.has(failure.code))
     text = "Builds are being updated. Try again in a few minutes.";
   else if (failure?.status === 429) text = "Too many requests. Wait a moment, then reload.";
-  return <NotShown text={text} />;
+  return <NotShown text={text} melee={melee} />;
 }
 
-function NotShown({ text }: { text: string }) {
+export function NotShown({ text, melee = false }: { text: string; melee?: boolean }) {
   return (
     <main className="mx-auto max-w-[1376px] px-4 py-16 text-center sm:px-8">
       <p role="alert" className="m-0 text-lg text-soft">
         {text}
       </p>
       <p className="mt-4">
-        <Link to="/" hash="browse">
-          Browse all guns
+        <Link to="/" search={melee ? { kind: "melee" } : {}} hash="browse">
+          {melee ? "Browse all melee weapons" : "Browse all guns"}
         </Link>
       </p>
     </main>
@@ -43,33 +43,45 @@ export function WeaponPage({ slug, faction, code }: Props) {
   const variant = builds.data?.variants[0];
   const factions = variant ? Object.keys(variant.factions) : [];
   const isPrimer = faction === PRIMER;
+  const isSingle = faction === SINGLE_TARGET;
   const name =
-    faction === null || isPrimer ? null : factions.find((f) => factionSlug(f) === faction);
+    faction === null || isPrimer || isSingle
+      ? null
+      : factions.find((f) => factionSlug(f) === faction);
   const gun = builds.data?.weapon.name;
 
   useEffect(() => {
     if (!gun) return;
     document.title = isPrimer
       ? `${gun} primer build: status mods | ${SITE}`
-      : name
+      : isSingle
+        ? `${gun} single-target build | ${SITE}`
+        : name
         ? `${gun} build against ${name} | ${SITE}`
         : `${gun} build: mods, forma, arcane | ${SITE}`;
-  }, [gun, name, isPrimer]);
+  }, [gun, name, isPrimer, isSingle]);
 
   const error = builds.error ?? mods.error;
   if (error) return <Problem error={error} />;
   if (!builds.data || !mods.data) {
     return (
-      <main className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
+      <main role="status" className="mx-auto min-h-[60vh] max-w-[1376px] px-4 py-16 text-center text-lg sm:px-8">
         Loading builds…
       </main>
     );
   }
   if (!variant) return <NotShown text={`No builds for ${builds.data.weapon.name} yet.`} />;
   if (isPrimer && !variant.primer) {
-    return <NotShown text={`No primer build for ${builds.data.weapon.name} yet.`} />;
+    return (
+      <NotShown
+        text={`${builds.data.weapon.name} is not one of the good primers, so it has no Primer build.`}
+      />
+    );
   }
-  if (faction !== null && !isPrimer && !name) {
+  if (isSingle && !variant.single_target) {
+    return <NotShown text={`${builds.data.weapon.name} has no Single-target build yet.`} />;
+  }
+  if (faction !== null && !isPrimer && !isSingle && !name) {
     return <NotShown text="There is no such faction build for this gun." />;
   }
   return (
@@ -79,7 +91,7 @@ export function WeaponPage({ slug, faction, code }: Props) {
       data={builds.data}
       items={mods.data}
       item={list.data?.weapons.find((w) => w.slug === slug)}
-      faction={isPrimer ? PRIMER : (name ?? null)}
+      faction={isPrimer ? PRIMER : isSingle ? SINGLE_TARGET : (name ?? null)}
       code={code}
     />
   );

@@ -31,10 +31,16 @@ WEAPONS = (
     "Strun Wraith",  # shotgun, falloff
     "Vectis",  # reload replaces one shot interval
     "Vectis Prime",
+    # Melee (G96)
+    "Skana Prime",  # sword, polarities, Genesis Incarnon
+    "Glaive Prime",  # glaive: its own mod class root
+    "Tenet Exec",  # Tenet bonus element
+    "Skiajati",  # Umbra slots
 )
 MOD_NAMES = (
     "Serration",  # normal + beginner + intermediate
     "Split Chamber",  # normal + non-Primed Expert copy
+    "Split Flights",  # joined to Split Chamber (Split_Flights:46)
     "Primed Cryo Rounds",  # Primed under /Expert/
     "Point Strike",
     "Vital Sense",
@@ -43,7 +49,9 @@ MOD_NAMES = (
     "Galvanized Aptitude",
     "Hunter Munitions",
     "Vigilante Armaments",  # set member
-    "Rifle Riven Mod",  # no levelStats
+    "Rifle Riven Mod",  # no levelStats; the unveiled entry has the riven traits
+    "Pistol Riven Mod",
+    "Shotgun Riven Mod",
     "Comet Rounds",  # Conclave only
     "Double Tap",  # Conclave mod allowed: works outside Conclave
     "Semi-Rifle Cannonade",  # rules in DE description
@@ -60,12 +68,28 @@ MOD_NAMES = (
     "Thunderbolt",
     "Rifle Amp",  # aura (aura_buffs.json)
     "Corrosive Projection",  # aura changing the enemy
+    # Melee (G96)
+    "Blood Rush",
+    "Condition Overload",
+    "Pressure Point",  # two DE entries: one denied (mod_filter.json)
+    "Quick Return",  # glaive-only
+    "Sacrificial Steel",  # Umbra polarity, set
+    "True Steel",  # joined to Sacrificial Steel (Sacrificial_Steel:49)
+    "Sacrificial Pressure",
+    "Enduring Strike",  # Zenurik polarity (DE AP_POWER)
+    "Fury",  # incompatibility tag NO_ATTACK_SPEED
+    "Berserker Fury",  # joined to Fury (saved Mod/Compatibility)
+    "Reflex Coil",
+    "Galvanized Reflex",  # joined to Reflex Coil (Galvanized_Reflex)
+    "Melee Elementalist",
+    "Galvanized Elementalist",  # joined to Melee Elementalist (Galvanized_Elementalist)
 )
 ARCANE_NAMES = (
     "Primary Merciless",
     "Secondary Deadhead",
     "Shotgun Vendetta",  # slot limited to shotguns
     "Arcane Energize",  # Warframe arcane, not a gun slot
+    "Melee Influence",  # melee arcane (G96)
 )
 
 
@@ -97,7 +121,7 @@ def _write(raw_dir: Path, out_dir: Path) -> None:
 
     upgrades = load_json(raw_dir / "de/ExportUpgrades_en.json")
     assert isinstance(upgrades, dict)
-    mods = _pick(upgrades["ExportUpgrades"], MOD_NAMES)
+    mods = [_lean(m) for m in _pick(upgrades["ExportUpgrades"], MOD_NAMES)]
     sets = {m["modSet"] for m in mods if m.get("modSet")}
     _save(
         out_dir / "de/ExportUpgrades_en.json",
@@ -137,7 +161,12 @@ def _write(raw_dir: Path, out_dir: Path) -> None:
         assert isinstance(data, dict)
         if name == export_plus.WEAPONS:
             keep = _with_parents(keep, data)
-        _save(out_dir / export_plus.DIR / name, {u: e for u, e in data.items() if u in keep})
+        _save(out_dir / export_plus.DIR / name, {u: _lean(e) for u, e in data.items() if u in keep})
+
+
+def _lean(entry: dict[str, Any]) -> dict[str, Any]:
+    """Without riven unlock challenges: large and read by nothing."""
+    return {k: v for k, v in entry.items() if k != "availableChallenges"}
 
 
 def _with_parents(ids: set[str], weapons: dict[str, Any]) -> set[str]:

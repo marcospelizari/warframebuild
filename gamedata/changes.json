@@ -1,7 +1,168 @@
 {
- "entries": [],
- "from_hash": "1035bc6b7780dd43",
+ "entries": [
+  {
+   "after": [
+    "+10% Critical Chance",
+    "+10% Status Chance",
+    "Bonuses are added after mods as a flat value.",
+    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+10% Critical Chance",
+    "+10% Status Chance",
+    "Bonuses are added after mods as a flat value.",
+    "Status Chance bonus is divided by the base multishot of 4, for only +2.5% Status Chance per pellet.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Brutal Edge",
+   "kind": "perk",
+   "name": "Felarx: Brutal Edge",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  },
+  {
+   "after": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "Status Chance bonus is divided by the base multishot of 4, for only +5% Status Chance per pellet.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun#Racking Wrath",
+   "kind": "perk",
+   "name": "Felarx: Racking Wrath",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  },
+  {
+   "after": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol#Elemental Excess",
+   "kind": "perk",
+   "name": "Laetum: Elemental Excess",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  },
+  {
+   "after": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon#Elemental Excess",
+   "kind": "perk",
+   "name": "Onos: Elemental Excess",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  },
+  {
+   "after": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+20% Status Chance",
+    "-10% Critical Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Elemental Excess",
+   "kind": "perk",
+   "name": "Phenmor: Elemental Excess",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  },
+  {
+   "after": [
+    "+10% Critical Chance",
+    "+10% Status Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "before": [
+    "+10% Critical Chance",
+    "+10% Status Chance",
+    "Bonuses are added after mods as a flat value.",
+    "form: both",
+    "tier: 4"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle#Survivor's Edge",
+   "kind": "perk",
+   "name": "Phenmor: Survivor's Edge",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Bonuses are added after mods as a flat value."
+   ]
+  }
+ ],
+ "from_hash": "1030af3a9beb34af",
  "sources_changed": false,
- "to_hash": "5c29b60abbc2ab27",
+ "to_hash": "ef9010444d4f9e76",
  "unavailable": null
 }

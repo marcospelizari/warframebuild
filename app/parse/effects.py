@@ -11,8 +11,9 @@ from app.parse.lines import REQUIRES, TRIGGER_NAMES, Context, line_effects
 from app.parse.utility import unmodelled
 
 
-def parse(stats: list[str], description: str = "") -> Parsed:
-    """Effects of one entry at one rank: its stat strings plus its description."""
+def parse(stats: list[str], description: str = "", melee: bool = False) -> Parsed:
+    """Effects of one entry at one rank: its stat strings plus its description. `melee`: a
+    melee mod or arcane, whose melee-only lines (Range, Initial Combo, ...) are read too."""
     effects: list[Effect] = []
     unparsed: list[str] = []
     requires: str | None = None
@@ -24,7 +25,7 @@ def parse(stats: list[str], description: str = "") -> Parsed:
                 if unmodelled(line):
                     unparsed.append(f"{group.head}: {line}")
                 continue
-            found = line_effects(line, group)
+            found = line_effects(line, group, melee)
             if found is None:
                 if unmodelled(line):
                     unparsed.append(line)
@@ -36,7 +37,7 @@ def parse(stats: list[str], description: str = "") -> Parsed:
         if req:
             requires = TRIGGER_NAMES[req["trigger"].lower()]
             continue
-        found = line_effects(line, Context())
+        found = line_effects(line, Context(), melee)
         if found is not None:
             effects.extend(found)
         elif unmodelled(line):

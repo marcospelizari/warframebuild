@@ -1,13 +1,18 @@
 """A small release shared by the API tests."""
 
+import gzip
+import shutil
 from pathlib import Path
 
 import pytest
 
 from app.gamedata import release as gamedata_release
-from app.gamedata.store import GameData
+from app.gamedata.builds import WeaponBuilds
+from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.store import GameData, load
+from app.optimize import melee_builds
 from app.pipeline import release
-from tests.conftest import Built
+from tests.conftest import ANSWER, Built, running_key
 
 ROOT = Path(__file__).resolve().parents[2]
 GUNS = ("Soma Prime", "Kuva Hind")
@@ -18,9 +23,55 @@ def releases(tmp_path_factory: pytest.TempPathFactory, gamedata: GameData, built
     """A release holding only GUNS, at a small budget."""
     folder = tmp_path_factory.mktemp("releases")
     weapons = [w for w in gamedata.weapons if w.name in GUNS]
-    calculator = gamedata_release.calculator_version(gamedata_release.APP)
-    key = release.Key(gamedata.meta.dataset_hash, "ref", calculator, 20)
+    key = running_key(gamedata.meta.dataset_hash, 20)
     stored = [built(w.name, 20) for w in weapons]
     slugs = {w.slug for w in weapons}
-    release.publish(folder, key, ROOT / "gamedata", ROOT / "reference", stored, slugs)
+    release.publish(
+        folder, key, ROOT / "gamedata", ROOT / "reference", stored, slugs, answer=ANSWER
+    )
+    return folder
+
+
+@pytest.fixture
+def soma_primer(tmp_path: Path, releases: Path) -> Path:
+    """A copy of `releases` where Soma Prime is the only good primer (G49)."""
+    copy = tmp_path / "primer-releases"
+    shutil.copytree(releases, copy)
+    folder = gamedata_release.current(copy)
+    assert folder is not None
+    (folder / "primers.json").write_text('{"good": ["soma-prime"]}')
+    served = gamedata_release.open_current(copy)
+    assert served is not None
+    data = load(served.gamedata)
+    for slug in ("soma-prime", "kuva-hind"):  # the answers build-all makes with these primers
+        body = ANSWER(data, served, "guns", slug)
+        gamedata_release.answer_path(folder, "guns", slug).write_bytes(gzip.compress(body))
+    return copy
+
+
+MELEE = ("Skana Prime", "Tenet Exec", "Glaive Prime")  # normal; normal + slam; throw
+
+
+@pytest.fixture(scope="session")
+def melee_releases(
+    tmp_path_factory: pytest.TempPathFactory, gamedata: GameData, built: Built
+) -> Path:
+    """A release holding GUNS and MELEE, at a small budget, melee built by this code."""
+    folder = tmp_path_factory.mktemp("melee-releases")
+    guns = [w for w in gamedata.weapons if w.name in GUNS]
+    melee = [w for w in gamedata.melee if w.name in MELEE]
+    key = running_key(gamedata.meta.dataset_hash, 20, melee=True)
+    stored: list[WeaponBuilds | MeleeWeaponBuilds] = [built(w.name, 20) for w in guns]
+    stored += [melee_builds.stored(melee_builds.weapon_builds(gamedata, w, 20)) for w in melee]
+    slugs = {w.slug for w in guns}
+    release.publish(
+        folder,
+        key,
+        ROOT / "gamedata",
+        ROOT / "reference",
+        stored,
+        slugs,
+        melee={w.slug for w in melee},
+        answer=ANSWER,
+    )
     return folder

@@ -10,7 +10,8 @@ from pathlib import Path
 
 import uvicorn
 
-from app.api.app import RELEASES, create_app
+from app.api.answers import Answers
+from app.api.app import IMG, RELEASES, create_app
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import (
     build_all,
@@ -72,16 +73,29 @@ def main(argv: list[str] | None = None) -> int:
     )
     chk = sub.add_parser("check", help="after a game update: what changed, what to re-check")
     chk.add_argument("--offline", action="store_true", help="skip the DE/WFCD source check")
-    every = sub.add_parser("build-all", help="precompute every gun's builds into a new release")
+    every = sub.add_parser(
+        "build-all", help="precompute every gun's and melee weapon's builds into a new release"
+    )
     every.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
     every.add_argument(
         "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
     )
+    every.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
     smp = sub.add_parser(
         "sample",
-        help="build-all of 10 guns into cache/sample/ for `serve --sample` (minutes, not hours)",
+        help="build-all of 10 guns and 3 melee into cache/sample/ for `serve --sample` "
+        "(minutes, not hours)",
     )
     smp.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
+    smp.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
+    )
     upd = sub.add_parser(
         "update", help="after a game update: refresh, build-all (changed guns only), what needs you"
     )
@@ -89,6 +103,11 @@ def main(argv: list[str] | None = None) -> int:
     upd.add_argument("--workers", type=_positive, help="worker processes (default: all CPUs)")
     upd.add_argument(
         "--budget", type=_positive, default=MAX_EVALUATIONS, help="evaluations per build (E3)"
+    )
+    upd.add_argument(
+        "--rivens",
+        action="store_true",
+        help="also search riven advice beside each Recommended build (slower; off by default)",
     )
     args = parser.parse_args(argv)
 
@@ -128,6 +147,8 @@ def main(argv: list[str] | None = None) -> int:
                 sample.paths(ROOT),
                 args.workers,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
+                rivens=args.rivens,
+                answer=Answers(IMG),
             ),
             "sample failed",
         )
@@ -138,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.workers,
                 args.budget,
                 lambda line: print(line, file=sys.stderr, flush=True),
+                args.rivens,
+                answer=Answers(IMG),
             ),
             "build-all failed, current release unchanged",
         )
@@ -150,6 +173,8 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 budget=args.budget,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
+                rivens=args.rivens,
+                answer=Answers(IMG),
             ),
             "update failed",
         )

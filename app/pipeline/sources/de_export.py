@@ -5,7 +5,7 @@ import re
 
 from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
-from app.gamedata.models import Category
+from app.gamedata.models import Category, ModCategory
 from app.pipeline.sources import Fetched
 from app.pipeline.sources.http import PoliteClient
 
@@ -49,8 +49,13 @@ CATEGORIES: dict[Category, tuple[str, str]] = {
     Category.PRIMARY: ("LongGuns", "PRIMARY"),
     Category.SECONDARY: ("Pistols", "SECONDARY"),
 }
-WEAPON_CATEGORY = {de: ours for ours, (de, _) in CATEGORIES.items()}
-MOD_CATEGORY = {de: ours for ours, (_, de) in CATEGORIES.items()}
+WEAPON_CATEGORY = {de: ours for ours, (de, _) in CATEGORIES.items()}  # guns only
+# Melee weapons are built apart (pipeline.build.melee); their mods share mods.json.
+MOD_CATEGORY: dict[str, ModCategory] = {
+    "PRIMARY": ModCategory.PRIMARY,
+    "SECONDARY": ModCategory.SECONDARY,
+    "MELEE": ModCategory.MELEE,
+}
 
 # Damage-type markup in stat text -> our type. DE writes `<DT_FIRE_COLOR>` and
 # `<DT_FIRE>`; the `_COLOR` suffix is dropped before the lookup. The tag sometimes
@@ -79,6 +84,9 @@ MOD_POLARITIES: dict[str, Polarity] = {
     "AP_ATTACK": Polarity.MADURAI,
     "AP_TACTIC": Polarity.NARAMON,
     "AP_DEFENSE": Polarity.VAZARIN,
+    "AP_POWER": Polarity.ZENURIK,  # melee Channel mods (Enduring Strike)
+    "AP_WARD": Polarity.UNAIRU,
+    "AP_UMBRA": Polarity.UMBRA,  # Sacrificial Steel, Sacrificial Pressure
 }
 DEFAULT_MAX_RANK = 30  # items without `maxLevelCap` (Mod:156: "normally 30")
 

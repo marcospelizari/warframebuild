@@ -4,18 +4,24 @@ One timeline per (head, Bane faction) is shared by the enemies that have them;
 `domain.combat.fight` then plays it against each enemy. A form aimed at heads hits each
 enemy's own head spot (the body if it has none) with its head bonuses at max hit stacks, as
 /calc ranks head DPS (G70); headshot-triggered bonuses only where there is a headshot spot.
+
+With a `Horizon` (the search) a Bane faction no hit has a multiplier for shares the plain
+timeline, and a timeline is first made to a shorter last shot: its events up to that shot
+are the full one's, so a kill by then is the same outcome; the others are fought on longer
+ones, the last the full timeline.
 """
 
 import math
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 
-from app.domain.combat import TYPES, Event, Outcome, Target, fight, geometric_mean
-from app.domain.effects import Faction
+from app.domain.combat import CAP_S, TYPES, Event, Outcome, Target, fight, geometric_mean
+from app.domain.effects import DamageType, Faction
 from app.domain.headshot import Head
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.conditions import Resolved, resolve
-from app.optimize.loadout import Loadout
+from app.optimize.shooter import Shooter
 from app.optimize.timeline import Timeline
 
 
@@ -38,40 +44,70 @@ class Combat:
         return math.fsum(r.outcome.overkill for r in self.enemies) / max(1, len(self.enemies))
 
 
-def timeline(lo: Loadout, enemy: Enemy, rules: StatusRules) -> list[Event]:
+def timeline(lo: Shooter, enemy: Enemy, rules: StatusRules) -> list[Event]:
     """Damage events of `lo` against `enemy` (before its faction modifiers and defences)."""
     head, bane = _key(lo, enemy)
     return Timeline(lo, resolve(lo, head is not None), head, bane, rules).events()
 
 
-def _key(lo: Loadout, enemy: Enemy) -> tuple[Head | None, Faction | None]:
+def _key(lo: Shooter, enemy: Enemy) -> tuple[Head | None, Faction | None]:
     head = enemy.head if lo.mark is not None else None
     return (Head(head.multiplier, head.critical) if head else None, enemy.bane)
 
 
+Key = tuple[Head | None, Faction | None]
+FULL_FROM = 8.0  # s: a first horizon this long goes straight to the full timeline
+GROWTH = 3.0  # each retry's horizon over the last
+
+
+@dataclass
+class Horizon:
+    """Early-stop state of one objective: the slowest kill of each timeline group at its last
+    evaluation. It only decides how much work is wasted, never an outcome."""
+
+    slowest: dict[Key, float] = field(default_factory=dict)  # s
+
+    def first(self, key: Key) -> float:
+        return 1.25 * self.slowest.get(key, CAP_S) + 0.3
+
+
 def combat(
-    lo: Loadout, enemies: list[Enemy], factions: list[FactionModifiers], rules: StatusRules
+    lo: Shooter,
+    enemies: list[Enemy],
+    factions: list[FactionModifiers],
+    rules: StatusRules,
+    horizon: Horizon | None = None,
 ) -> Combat:
     modifiers = {f.faction: f.modifiers for f in factions}
     resolved: dict[bool, Resolved] = {}
-    timelines: dict[tuple[Head | None, Faction | None], list[Event]] = {}
-    results = []
-    for e in enemies:
+    groups: dict[Key, list[int]] = {}
+    for i, e in enumerate(enemies):
         key = _key(lo, e)
-        if key not in timelines:
-            on_head = key[0] is not None
-            if on_head not in resolved:
-                resolved[on_head] = resolve(lo, on_head)
-            timelines[key] = Timeline(lo, resolved[on_head], *key, rules).events()
-        mods = modifiers[e.faction]
-        target = Target(
-            health=e.health,
-            shield=e.shield,
-            armor=e.armor,
-            modifiers=tuple(mods.get(t, 1.0) for t in TYPES),
-            toxin_bypasses_shield=e.toxin_bypasses_shield,
-        )
-        results.append(EnemyResult(e, fight(timelines[key], target)))
+        on_head = key[0] is not None
+        if on_head not in resolved:
+            resolved[on_head] = resolve(lo, on_head)
+        bane = key[1]
+        if (
+            horizon
+            and bane
+            and all(bane not in h.faction_multiplier for h in resolved[on_head].shot.hits)
+        ):
+            key = (key[0], None)  # Bane enters only through these multipliers: same timeline
+        groups.setdefault(key, []).append(i)
+    outcomes: dict[int, Outcome] = {}
+    for key, members in groups.items():
+        targets = {i: _target(enemies[i], modifiers[enemies[i].faction]) for i in members}
+
+        def make(until: float, key: Key = key) -> Timeline:
+            return Timeline(lo, resolved[key[0] is not None], *key, rules, until=until)
+
+        found = _fight(make, targets, horizon.first(key) if horizon else CAP_S)
+        if horizon:
+            horizon.slowest[key] = max(
+                o.ttk if o.ttk is not None else CAP_S for o in found.values()
+            )
+        outcomes |= found
+    results = [EnemyResult(e, outcomes[i]) for i, e in enumerate(enemies)]
     by_faction: dict[str, list[float]] = {}
     for r in results:
         by_faction.setdefault(r.enemy.faction, []).append(r.outcome.cost)
@@ -82,4 +118,41 @@ def combat(
         scores,
         geometric_mean(list(scores.values())) if scores else 0.0,
         resolved.get(aimed) or resolve(lo, aimed),
+    )
+
+
+def _fight(
+    make: Callable[[float], Timeline], targets: dict[int, Target], until: float
+) -> dict[int, Outcome]:
+    """Each target's outcome on the full timeline. A shorter timeline's events up to its last
+    shot are the full one's (shots before a time decide everything at it), so a kill by then
+    is kept; the Heat burn needs two shots to tell continuous from sparse."""
+    out: dict[int, Outcome] = {}
+    alive = list(targets)
+    while until < FULL_FROM and alive:
+        short = make(until)
+        if len(short.times) < 2:
+            break
+        events, last = short.events(), short.times[-1]
+        rest = []
+        for i in alive:
+            o = fight(events, targets[i])
+            if o.ttk is not None and o.ttk <= last:
+                out[i] = o
+            else:
+                rest.append(i)
+        alive, until = rest, until * GROWTH
+    if alive:
+        events = make(CAP_S).events()
+        out |= {i: fight(events, targets[i]) for i in alive}
+    return out
+
+
+def _target(e: Enemy, mods: dict[DamageType, float]) -> Target:
+    return Target(
+        health=e.health,
+        shield=e.shield,
+        armor=e.armor,
+        modifiers=tuple(mods.get(t, 1.0) for t in TYPES),
+        toxin_bypasses_shield=e.toxin_bypasses_shield,
     )

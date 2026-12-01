@@ -7,24 +7,17 @@ from fastapi import APIRouter, Query, Request, Response
 
 from app.api.build_response import weapon_ref
 from app.api.errors import ApiFailure
+from app.api.mod_items import arcane_item, mod_item
 from app.api.schemas.base import ApiError
-from app.api.schemas.lists import ArcaneItem, ModItem, ModList, PerkItem, PerkTier
+from app.api.schemas.lists import ModList, PerkItem, PerkTier
 from app.api.serving import LISTS_KEPT, remember, served
-from app.gamedata.images import PictureKind, picture_name, picture_path
-from app.gamedata.models import Arcane, Mod, Weapon
+from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.candidates import arcane_fits, fits
 
 ERRORS: dict[int | str, dict[str, object]] = {404: {"model": ApiError}, 429: {"model": ApiError}}
 
 router = APIRouter()
-
-
-def _image(img_dir: Path, kind: PictureKind, item: Mod | Arcane) -> str | None:
-    name = picture_name(item.unique_name, item.texture_location)
-    if name is None or not picture_path(img_dir, kind, name).is_file():
-        return None
-    return f"/img/{kind}/{name}"
 
 
 @router.get("/api/mods", response_model=ModList, responses=ERRORS)
@@ -50,40 +43,15 @@ def _mod_list(data: GameData, gun: Weapon, img_dir: Path) -> ModList:
         dataset_hash=data.meta.dataset_hash,
         weapon=weapon_ref(gun),
         mods=[
-            ModItem(
-                unique_name=m.unique_name,
-                name=m.name,
-                polarity=m.polarity,
-                rarity=m.rarity,
-                rank=m.fusion_limit,
-                drain=m.base_drain + m.fusion_limit,
-                exilus=m.exilus,
-                family=m.family,
-                mod_set=m.mod_set,
-                support=m.effects.support,
-                stats=m.level_stats[-1] if m.level_stats else [],
-                description=m.description,
-                image=_image(img_dir, "mods", m),
-                compatible=ok,
-                reason=None if ok else unfit,
-            )
+            mod_item(m, img_dir, ok, None if ok else unfit)
             for m in sorted(data.mods.mods, key=lambda m: (m.name, m.unique_name))
-            if m.category == gun.category
+            if m.category == gun.mod_category
             for ok in (fits(gun, m),)
         ],
         arcanes=[
-            ArcaneItem(
-                unique_name=a.unique_name,
-                name=a.name,
-                rarity=a.rarity,
-                support=a.effects.support,
-                stats=a.level_stats[-1] if a.level_stats else [],
-                image=_image(img_dir, "arcanes", a),
-                compatible=ok,
-                reason=None if ok else f"{a.weapon_type} only",
-            )
+            arcane_item(a, img_dir, ok, None if ok else f"{a.weapon_type} only")
             for a in sorted(data.arcanes, key=lambda a: (a.name, a.unique_name))
-            if a.category == gun.category
+            if a.category == gun.mod_category
             for ok in (arcane_fits(gun, a),)
         ],
         perks=[

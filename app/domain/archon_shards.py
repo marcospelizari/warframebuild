@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 from app.domain.effects import DamageType, Effect
 
 SLOTS = 5  # shards per Warframe
-WeaponSlot = Literal["primary", "secondary"]
+WeaponSlot = Literal["primary", "secondary", "melee"]  # melee rows come with G96
 
 
 class Shard(StrEnum):

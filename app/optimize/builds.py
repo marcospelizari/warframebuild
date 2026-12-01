@@ -1,48 +1,53 @@
-"""Every precomputed build of one gun (PLAN G15, G85, G35, C6, G84).
+"""Every precomputed build of one gun (PLAN G15, G85, G35, C6, G84, G100).
 
-Guns without a progenitor bonus get one variant: Max, Recommended and one build per faction.
-Kuva/Tenet/Coda guns: element 1 gets all of them, element 2 Max + Recommended, and its
-faction builds are element 1's with the element swapped (`what_if`, not optimized).
+Guns without a progenitor bonus get one variant: Max, Recommended, Single-target and one build
+per faction. Kuva/Tenet/Coda guns: element 1 gets all of them, element 2 Max, Recommended and
+Single-target, and its faction builds are element 1's with the element swapped (`what_if`,
+not optimized). Single-target: Recommended searched without Galvanized kill stacks.
 """
 
-from collections.abc import Generator, Sequence
+from collections.abc import Generator
 from dataclasses import dataclass
 from functools import partial
 from typing import Literal
 
 from app.domain.effects import DamageType
-from app.gamedata.builds import Build, ElementRow, PrimerNumbers, Variant, WeaponBuilds
+from app.gamedata.builds import (
+    Build,
+    ElementRow,
+    PrimerNumbers,
+    RivenAdvice,
+    Variant,
+    WeaponBuilds,
+)
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Arcane, Mod, Perk, Weapon
+from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize import auras, shards
-from app.optimize.combat import combat
-from app.optimize.forma import forma_layout, stored_forma
+from app.optimize import rivens
 from app.optimize.primer import numbers, primed
 from app.optimize.scoring import (
-    Objective,
     best_combat,
     best_max,
     best_primer,
     build_loadout,
     combat_objective,
-    enemies_objective,
-    max_objective,
     primer_objective,
 )
-from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded
+from app.optimize.search import MAX_EVALUATIONS, Result, rounded
+from app.optimize.single_target import single_target
+from app.optimize.stored_build import stored_build
 from app.optimize.variants import OPTIMIZED, Ranked, elements, ranked, what_if
-
-Status = Literal["optimal", "best_found", "what_if"]
 
 
 @dataclass(frozen=True)
 class Search:
-    """One search and its stored build. faction None: Recommended (every enemy)."""
+    """One search and its stored build. faction None: Recommended (every enemy);
+    `single_target`: on the data without Galvanized kill stacks (G100)."""
 
     kind: Literal["combat", "max", "primer"]
     bonus: DamageType | None
     faction: str | None = None
+    single_target: bool = False
 
 
 @dataclass(frozen=True)
@@ -56,6 +61,16 @@ class Swap:
 
 
 @dataclass(frozen=True)
+class RivenTask:
+    """Riven advice beside `base`, element 1's Recommended or Single-target (G95; build-all
+    --rivens)."""
+
+    base: Result
+    bonus: DamageType | None
+    single_target: bool = False
+
+
+@dataclass(frozen=True)
 class WhatIf:
     """`base` (element 1's Recommended) scored with `element` as the bonus (G85 rows)."""
 
@@ -63,7 +78,7 @@ class WhatIf:
     element: DamageType
 
 
-Task = Search | Swap | WhatIf
+Task = Search | Swap | WhatIf | RivenTask
 
 
 @dataclass(frozen=True)
@@ -72,14 +87,17 @@ class Found:
     build: Build | None  # Search, Swap
     value: float | None = None  # WhatIf
     primer: PrimerNumbers | None = None  # Primer search
+    riven: RivenAdvice | None = None  # RivenTask: None when the gun takes no riven we know
 
 
 Plan = Generator[list[Task], list[Found], WeaponBuilds]
 
 
-def weapon_builds(data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS) -> WeaponBuilds:
+def weapon_builds(
+    data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS, rivens: bool = False
+) -> WeaponBuilds:
     """The plan run in this process; build-all runs the same tasks in parallel."""
-    steps = plan(data, weapon)
+    steps = plan(data, weapon, rivens)
     batch = next(steps)
     while True:
         try:
@@ -89,20 +107,30 @@ def weapon_builds(data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS)
             return done
 
 
-def plan(data: GameData, weapon: Weapon) -> Plan:
+def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
     """The gun's builds as batches of independent tasks; each batch is answered in order.
-    Evaluations happen only in `run`, so where the tasks run does not change the builds."""
+    Evaluations happen only in `run`, so where the tasks run does not change the builds.
+    `rivens`: riven advice beside element 1's Recommended (G95, off by default)."""
     factions = _factions(data)
     rolls = elements(weapon)
     if not rolls:
-        rec, plain_max, primer, *per_faction = yield [
+        rec, plain_max, primer, single, *per_faction = yield [
             Search("combat", None),
             Search("max", None),
             Search("primer", None),
+            Search("combat", None, single_target=True),
             *(Search("combat", None, f) for f in factions),
         ]
         by = dict(zip(factions, per_faction, strict=True))
-        return _stored(weapon, [_variant(None, plain_max, rec, by, primer)])
+        advice: list[RivenAdvice | None] = [None, None]
+        if rivens:
+            found = yield [
+                RivenTask(_result(rec), None),
+                RivenTask(_result(single), None, single_target=True),
+            ]
+            advice = [f.riven for f in found]
+        variant = _variant(None, plain_max, rec, by, primer, advice[0])
+        return _stored(weapon, [_single(variant, single, advice[1])])
 
     found = yield [Search("combat", e) for e in rolls]
     recs = {e: f for e, f in zip(rolls, found, strict=True)}
@@ -113,16 +141,25 @@ def plan(data: GameData, weapon: Weapon) -> Plan:
         Search("max", top),
         Search("primer", top),
         *(Search("combat", top, f) for f in factions),
+        Search("combat", top, single_target=True),
+        *([Search("combat", second, single_target=True)] if second else []),
         *([Search("max", second), Search("primer", second)] if second else []),
+        *([RivenTask(_result(recs[top]), top)] if rivens else []),
     ]
+    riven = done.pop().riven if rivens else None
     top_max, top_primer = done[0], done[1]
-    by = dict(zip(factions, done[2 : 2 + len(factions)], strict=True))
+    n = len(factions)
+    by = dict(zip(factions, done[2 : 2 + n], strict=True))
+    single = done[2 + n]
     base = _result(recs[top])
     swaps = [Swap(_result(by[f]), top, second, f) for f in factions] if second else []
-    last = yield [*(WhatIf(base, r.element) for r in order), *swaps]
-    variants = [_variant(top, top_max, recs[top], by, top_primer)]
+    single_riven = [RivenTask(_result(single), top, single_target=True)] if rivens else []
+    last = yield [*(WhatIf(base, r.element) for r in order), *swaps, *single_riven]
+    variant = _variant(top, top_max, recs[top], by, top_primer, riven)
+    variants = [_single(variant, single, last[-1].riven if rivens else None)]
     if second:
-        swapped = {f: _build_of(x) for f, x in zip(factions, last[len(order) :], strict=True)}
+        cut = len(order)
+        swapped = {f: _build_of(x) for f, x in zip(factions, last[cut : cut + n], strict=True)}
         variants.append(
             Variant(
                 element=second,
@@ -132,6 +169,7 @@ def plan(data: GameData, weapon: Weapon) -> Plan:
                 denominators=_denominators(swapped),
                 primer=_build_of(done[-1]),
                 primer_numbers=done[-1].primer,
+                single_target=_build_of(done[3 + n]),
             )
         )
     rows = [
@@ -150,6 +188,11 @@ def plan(data: GameData, weapon: Weapon) -> Plan:
 def run(data: GameData, weapon: Weapon, task: Task, budget: int) -> Found:
     """One task: a search plus its stored build, a swapped faction build, or a what-if."""
     scope = _scope(weapon)
+    if isinstance(task, Search | RivenTask) and task.single_target:
+        data = single_target(data)
+    if isinstance(task, RivenTask):
+        advice = rivens.advise(data, weapon, task.base, task.bonus)
+        return Found(None, None, riven=rivens.stored(advice) if advice else None)
     if isinstance(task, WhatIf):
         value = what_if(data, weapon, task.base, task.element, combat_objective(data))
         return Found(None, None, rounded(value))
@@ -159,19 +202,21 @@ def run(data: GameData, weapon: Weapon, task: Task, budget: int) -> Found:
         r = task.base
         swapped = Result(r.mods, r.exilus, r.picks, score, r.status, 0)
         enemies = _enemies_of(data, task.faction)
-        return Found(None, _build(data, weapon, swapped, task.second, enemies, swap, "what_if"))
+        return Found(
+            None, stored_build(data, weapon, swapped, task.second, enemies, swap, "what_if")
+        )
     if task.kind == "max":
         found = best_max(data, weapon, task.bonus, budget)
-        return Found(found, _build(data, weapon, found, task.bonus, None, scope))
+        return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
     if task.kind == "primer":
         found = best_primer(data, weapon, task.bonus, budget)
         primer = partial(primer_objective, data)
-        build = _build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
+        build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
         lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
         return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
     found = best_combat(data, weapon, task.faction, task.bonus, budget)
     enemies = data.enemies if task.faction is None else _enemies_of(data, task.faction)
-    return Found(found, _build(data, weapon, found, task.bonus, enemies, scope))
+    return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
 
 
 def _scope(weapon: Weapon) -> list[str]:
@@ -195,7 +240,12 @@ def _build_of(f: Found) -> Build:
 
 
 def _variant(
-    bonus: DamageType | None, top_max: Found, rec: Found, by: dict[str, Found], primer: Found
+    bonus: DamageType | None,
+    top_max: Found,
+    rec: Found,
+    by: dict[str, Found],
+    primer: Found,
+    riven: RivenAdvice | None,
 ) -> Variant:
     by_faction = {f: _build_of(x) for f, x in by.items()}
     return Variant(
@@ -206,7 +256,12 @@ def _variant(
         denominators=_denominators(by_faction),
         primer=_build_of(primer),
         primer_numbers=primer.primer,
+        riven=riven,
     )
+
+
+def _single(v: Variant, single: Found, riven: RivenAdvice | None) -> Variant:
+    return v.model_copy(update={"single_target": _build_of(single), "single_target_riven": riven})
 
 
 def _stored(
@@ -227,63 +282,3 @@ def _enemies_of(data: GameData, faction: str) -> list[Enemy]:
 
 def _denominators(by_faction: dict[str, Build]) -> dict[str, float]:
     return {enemy: cost for b in by_faction.values() for enemy, cost in b.costs.items()}
-
-
-def _build(
-    data: GameData,
-    weapon: Weapon,
-    r: Result,
-    bonus: DamageType | None,
-    enemies: Sequence[Enemy] | None,
-    scope: list[str],
-    status: Status | None = None,
-    against: auras.Against | None = None,
-    aura: bool = True,
-) -> Build:
-    """`enemies`: the combat build's scored enemies; None for Max and Primer. `against`: the
-    build's objective over given enemies, what `without`, shards and auras re-score
-    (default Max's, which ignores them, or the combat build's). `aura` False: none advised
-    (Primer: an aura weakens enemies for every weapon, not through this gun's burst)."""
-    costs: dict[str, float] = {}
-    lo = build_loadout(data, weapon, r.mods, r.exilus, r.picks, bonus)
-    scored = list(data.enemies if enemies is None else enemies)
-    against = against or partial(max_objective, data)
-    if enemies is not None:
-        fought = combat(lo, scored, data.factions, data.status_rules).enemies
-        costs = {x.enemy.unique_name: rounded(x.outcome.cost) for x in fought}
-        against = partial(enemies_objective, data)
-    objective = against(scored)
-    arcane = r.picks[0] if r.picks else None
-    return Build(
-        mods=[m.unique_name for m in r.mods],
-        exilus=r.exilus.unique_name if r.exilus else None,
-        arcane=arcane.unique_name if isinstance(arcane, Arcane) else None,
-        perks=[p.name for p in r.picks[1:] if isinstance(p, Perk)],
-        score=rounded(r.score),
-        status=status or r.status,
-        search_scope=scope,
-        evaluations=r.evaluations,
-        forma=stored_forma(forma_layout(weapon, r.mods, r.exilus)),
-        costs=costs,
-        without=_without(data, weapon, r, bonus, objective),
-        shards=shards.advice(lo, data.archon_shards, data.status_rules, objective),
-        auras=auras.advice(lo, data.auras, scored, against) if aura else [],
-    )
-
-
-def _without(
-    data: GameData, weapon: Weapon, r: Result, bonus: DamageType | None, objective: Objective
-) -> dict[str, float]:
-    """F8: the score with each mod, the exilus and the arcane removed, the rest kept."""
-
-    def score(mods: Sequence[Mod], exilus: Mod | None, picks: tuple[Option, ...]) -> float:
-        return rounded(objective(build_loadout(data, weapon, list(mods), exilus, picks, bonus)))
-
-    out = {
-        m.unique_name: score([x for x in r.mods if x is not m], r.exilus, r.picks) for m in r.mods
-    }
-    if r.exilus:
-        out[r.exilus.unique_name] = score(r.mods, None, r.picks)
-    if r.picks and isinstance(r.picks[0], Arcane):
-        out[r.picks[0].unique_name] = score(r.mods, r.exilus, (None, *r.picks[1:]))
-    return out
