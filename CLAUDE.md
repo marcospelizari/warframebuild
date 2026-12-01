@@ -7,5 +7,5 @@
 - Reviews (the `review` skill, run on every branch before hand-off) check ARCHITECTURE.md
   "Code structure" rules 1–5 and verify game mechanics against the saved wiki pages in
   `cache/raw/wiki/`, citing page and line; a rule without a saved source is a finding.
-- Gates before handing work back: `uv run pytest`, `uv run ruff check .`,
-  `uv run ruff format --check .`, `uv run mypy`.
+- Gates before handing work back: `./scripts/gates.sh` (python and web; CI runs only
+  gitleaks).
