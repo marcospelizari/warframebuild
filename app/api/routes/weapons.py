@@ -5,9 +5,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Request, Response
 
+from app.answers.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
 from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
-from app.api.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
 from app.api.serving import LISTS_KEPT, remember, served
 from app.gamedata.models import Category
 from app.gamedata.store import GameData

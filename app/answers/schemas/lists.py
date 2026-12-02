@@ -2,8 +2,8 @@
 
 from typing import Literal
 
-from app.api.schemas.base import ApiModel
-from app.api.schemas.build import WeaponRef
+from app.answers.schemas.base import ApiModel
+from app.answers.schemas.build import WeaponRef
 from app.domain.effects import Support
 from app.gamedata.models import Category
 

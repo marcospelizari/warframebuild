@@ -4,8 +4,8 @@ G101 R6); the routes only read it."""
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.api.builds_response import expand
-from app.api.melee_response import expand as expand_melee
+from app.answers.builds_response import expand
+from app.answers.melee_response import expand as expand_melee
 from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData
 

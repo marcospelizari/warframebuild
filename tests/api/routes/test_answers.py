@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app.answers.builds_response import expand
+from app.answers.melee_response import expand as expand_melee
 from app.api.app import IMG, create_app
-from app.api.builds_response import expand
-from app.api.melee_response import expand as expand_melee
 from app.api.rate_limit import RateLimit
 from app.gamedata.release import answer_path, current, open_current
 from app.gamedata.store import GameData, load

@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app.answers.assumptions import incarnon_melee
 from app.api.app import create_app
-from app.api.assumptions import incarnon_melee
 from app.api.rate_limit import RateLimit
 from app.gamedata import release as gamedata_release
 from app.gamedata.store import GameData

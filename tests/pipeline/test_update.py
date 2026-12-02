@@ -3,22 +3,22 @@ from pathlib import Path
 
 import pytest
 
+from app.api.app import IMG
 from app.pipeline import build_all, update
 from app.pipeline.refresh import Paths, run
-from tests.conftest import ANSWER
 
 ROOT = Path(__file__).resolve().parents[2]
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
 
 
 def _build_paths(paths: Paths, tmp_path: Path) -> build_all.Paths:
-    return build_all.Paths(paths.gamedata, paths.reference, tmp_path / "releases", ROOT / "app")
+    return build_all.Paths(
+        paths.gamedata, paths.reference, tmp_path / "releases", ROOT / "app", IMG
+    )
 
 
 def _update(paths: Paths, tmp_path: Path) -> list[str]:
-    return update.run(
-        paths, _build_paths(paths, tmp_path), offline=True, workers=2, budget=1, answer=ANSWER
-    )
+    return update.run(paths, _build_paths(paths, tmp_path), offline=True, workers=2, budget=1)
 
 
 def test_update_refreshes_builds_and_lists_what_needs_you(paths: Paths, tmp_path: Path) -> None:

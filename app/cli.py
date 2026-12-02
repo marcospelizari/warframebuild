@@ -10,8 +10,7 @@ from pathlib import Path
 
 import uvicorn
 
-from app.api.answers import Answers
-from app.api.app import IMG, RELEASES, create_app
+from app.api.app import RELEASES, create_app
 from app.domain.combat import CAP_S
 from app.domain.effects import DamageType
 from app.optimize.search import MAX_EVALUATIONS
@@ -167,7 +166,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.workers,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
-                answer=Answers(IMG),
                 against=RELEASES,
                 accept=args.accept_flags,
             ),
@@ -181,7 +179,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.budget,
                 lambda line: print(line, file=sys.stderr, flush=True),
                 args.rivens,
-                answer=Answers(IMG),
                 improve=args.improve,
                 reseed=args.reseed,
                 accept=args.accept_flags,
@@ -200,7 +197,6 @@ def main(argv: list[str] | None = None) -> int:
                 budget=args.budget,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
-                answer=Answers(IMG),
                 accept=args.accept_flags,
             ),
             "update failed",

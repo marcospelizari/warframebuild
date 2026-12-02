@@ -5,8 +5,8 @@ weapon, its best mode) and its response model."""
 import math
 from collections.abc import Iterable
 
-from app.api.schemas.melee import MeleeTier, MeleeTierList, MeleeTierRow
-from app.api.schemas.tiers import Tier, TierBuild, TierGun, TierList
+from app.answers.schemas.melee import MeleeTier, MeleeTierList, MeleeTierRow
+from app.answers.schemas.tiers import Tier, TierBuild, TierGun, TierList
 from app.domain.combat import CAP_S
 from app.gamedata.melee_builds import MeleeBuild
 from app.gamedata.models import Category, Weapon

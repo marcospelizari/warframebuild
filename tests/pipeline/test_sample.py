@@ -4,11 +4,12 @@ from pathlib import Path
 
 import pytest
 
+from app.api.app import IMG
 from app.gamedata.release import current
 from app.gamedata.store import load
 from app.optimize.melee_builds import modes
 from app.pipeline import build_all, flags, sample
-from tests.conftest import ANSWER, ROOT
+from tests.conftest import ROOT
 
 
 def test_sample_publishes_its_own_release_of_its_guns(
@@ -19,9 +20,13 @@ def test_sample_publishes_its_own_release_of_its_guns(
     before = sorted(p.name for p in gamedata.iterdir())
     monkeypatch.setattr(sample, "GUNS", ("Soma Prime", "Kuva Hind"))
     paths = build_all.Paths(
-        tmp_path / "sample/gamedata", ROOT / "reference", tmp_path / "sample/releases", ROOT / "app"
+        tmp_path / "sample/gamedata",
+        ROOT / "reference",
+        tmp_path / "sample/releases",
+        ROOT / "app",
+        IMG,
     )
-    lines = sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER)
+    lines = sample.run(gamedata, paths, workers=2, budget=1)
     assert lines[-1].endswith("now current")
     folder = current(paths.releases)
     assert folder is not None
@@ -55,9 +60,13 @@ def test_sample_stops_on_a_weird_build_against_the_real_release(
     shutil.copytree(ROOT / "tests/fixtures/gamedata", gamedata)
     monkeypatch.setattr(sample, "GUNS", ("Soma Prime", "Kuva Hind"))
     paths = build_all.Paths(
-        tmp_path / "sample/gamedata", ROOT / "reference", tmp_path / "sample/releases", ROOT / "app"
+        tmp_path / "sample/gamedata",
+        ROOT / "reference",
+        tmp_path / "sample/releases",
+        ROOT / "app",
+        IMG,
     )
-    sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER)
+    sample.run(gamedata, paths, workers=2, budget=1)
     real = tmp_path / "real"
     shutil.copytree(paths.releases, real)
     folder = current(real)
@@ -68,12 +77,10 @@ def test_sample_stops_on_a_weird_build_against_the_real_release(
     soma.write_text(json.dumps(stored))
 
     with pytest.raises(flags.Flagged) as stop:
-        sample.run(gamedata, paths, workers=2, budget=1, answer=ANSWER, against=real)
+        sample.run(gamedata, paths, workers=2, budget=1, against=real)
     found = stop.value.found
     assert ("soma-prime", "- Recommended", 1) in [(f.slug, f.label, f.rule) for f in found]
-    lines = sample.run(
-        gamedata, paths, workers=2, budget=1, answer=ANSWER, against=real, accept=True
-    )
+    lines = sample.run(gamedata, paths, workers=2, budget=1, against=real, accept=True)
     assert lines[-len(found) - 2 : -1] == [
         f"weird-build flags against {folder.name}: {len(found)}",
         *(f"accepted: {f.line()}" for f in found),

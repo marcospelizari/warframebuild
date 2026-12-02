@@ -8,12 +8,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, Request, Response
 
+from app.answers.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
+from app.answers.schemas.tiers import TierBuild
 from app.api import jobs
 from app.api.errors import ApiFailure
 from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
-from app.api.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
-from app.api.schemas.tiers import TierBuild
 from app.api.serving import LISTS_KEPT, fresh, remember, served, stored_answer
 from app.gamedata.store import GameData
 from app.optimize.melee_builds import modes

@@ -24,7 +24,7 @@ from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE, POINTER, PRIMERS, Release, current
 from app.gamedata.store import load
 from app.optimize.primer import good_primers
-from app.pipeline import answers, melee_inputs, staged, updates
+from app.pipeline import answer_files, melee_inputs, staged, updates
 from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump
 
@@ -77,7 +77,7 @@ def publish(
     builds: Iterable[WeaponBuilds | MeleeWeaponBuilds],
     expected: set[str],
     *,
-    answer: answers.Answer,
+    answer: answer_files.Answer,
     workers: int = 1,
     today: str | None = None,
     inputs: dict[str, str] | None = None,
@@ -132,11 +132,11 @@ def publish(
         _validate(temp / "builds", expected, WeaponBuilds)
         _validate(temp / MELEE, melee or set(), MeleeWeaponBuilds)
         (temp / PRIMERS).write_bytes(dump({"good": good_primers(primers)}))
-        weapons: list[answers.Weapon] = [("guns", s) for s in sorted(expected)]
+        weapons: list[answer_files.Weapon] = [("guns", s) for s in sorted(expected)]
         weapons += [("melee", s) for s in sorted(melee or ())]
         served = Release(temp, key.id, key.dataset, melee is not None)
-        answers.write(served, data, weapons, answer, workers)
-        answers.validate(temp, key.id, weapons)
+        answer_files.write(served, data, weapons, answer, workers)
+        answer_files.validate(temp, key.id, weapons)
         check(temp)
         manifest: dict[str, object] = {
             "id": key.id,

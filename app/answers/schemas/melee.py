@@ -3,10 +3,10 @@ no /calc. Fields are only added."""
 
 from typing import Literal
 
-from app.api.schemas.base import ApiModel
-from app.api.schemas.build import ArcaneRef, Assumption, BonusElement, Combat, Slot
-from app.api.schemas.lists import ArcaneItem, ModItem
-from app.api.schemas.tiers import TierBuild
+from app.answers.schemas.base import ApiModel
+from app.answers.schemas.build import ArcaneRef, Assumption, BonusElement, Combat, Slot
+from app.answers.schemas.lists import ArcaneItem, ModItem
+from app.answers.schemas.tiers import TierBuild
 from app.domain.effects import DamageType
 from app.gamedata.builds import Forma
 from app.gamedata.melee_builds import MeleeMode

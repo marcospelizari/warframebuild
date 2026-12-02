@@ -123,8 +123,8 @@ def tree_hash(folder: Path, pattern: str) -> str:
 SEARCH = "optimize/search"  # the search package: its behaviour, apart from the scores (G108)
 GUN_SEARCH = "app.optimize.builds"  # entry point of the gun search (build-all, sample)
 MELEE_SEARCH = "app.optimize.melee_builds"  # entry point of the melee search (G96)
-GUN_ANSWERS = "app.api.builds_response"  # code that makes a gun's stored answer (R6)
-MELEE_ANSWERS = "app.api.melee_response"
+GUN_ANSWERS = "app.answers.builds_response"  # code that makes a gun's stored answer (R6)
+MELEE_ANSWERS = "app.answers.melee_response"
 
 
 def calculator_version(app_dir: Path, entry: str = GUN_SEARCH) -> str:

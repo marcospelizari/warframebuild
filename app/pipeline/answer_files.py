@@ -1,6 +1,6 @@
 """Each weapon's finished /builds answer in the release (PLAN G101 R6): made after the
-builds are written, by the API code the caller passes in (`Answer`), gzip-compressed under
-`answers/<kind>/<slug>.json.gz`; validated with the release."""
+builds are written, by the `app.answers` code the caller passes in (`Answer`),
+gzip-compressed under `answers/<kind>/<slug>.json.gz`; validated with the release."""
 
 import gzip
 import json

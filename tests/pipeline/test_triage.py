@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
+from app.api.app import IMG
 from app.gamedata import store
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeWeaponBuilds
 from app.gamedata.release import current
 from app.pipeline import build_all, frozen_data
-from tests.conftest import ANSWER
 
 ROOT = Path(__file__).resolve().parents[2]
 BUDGET = 20_000
@@ -45,12 +45,14 @@ def _world(root: Path) -> None:
 
 
 def _paths(root: Path, releases: str = "releases") -> build_all.Paths:
-    return build_all.Paths(root / "gamedata", ROOT / "reference", root / releases, root / "app")
+    return build_all.Paths(
+        root / "gamedata", ROOT / "reference", root / releases, root / "app", IMG
+    )
 
 
 def _run(paths: build_all.Paths, budget: int = BUDGET) -> tuple[list[str], list[str]]:
     lines: list[str] = []
-    summary = build_all.run(paths, workers=2, budget=budget, progress=lines.append, answer=ANSWER)
+    summary = build_all.run(paths, workers=2, budget=budget, progress=lines.append)
     return lines, summary
 
 
@@ -210,7 +212,7 @@ def _start_line(paths: build_all.Paths, budget: int = BUDGET) -> str:
         raise _Started(line)
 
     with pytest.raises(_Started) as started:
-        build_all.run(paths, workers=2, budget=budget, progress=stop, answer=ANSWER)
+        build_all.run(paths, workers=2, budget=budget, progress=stop)
     return str(started.value)
 
 

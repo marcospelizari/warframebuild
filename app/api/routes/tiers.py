@@ -5,9 +5,9 @@ per-address rate limit."""
 
 from fastapi import APIRouter, Request, Response
 
+from app.answers.schemas.tiers import TierBuild, TierList
 from app.api import jobs
 from app.api.schemas.base import ApiError
-from app.api.schemas.tiers import TierBuild, TierList
 from app.api.serving import LISTS_KEPT, fresh, remember, served
 from app.gamedata.models import Category
 

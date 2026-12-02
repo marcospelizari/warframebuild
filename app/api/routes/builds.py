@@ -4,9 +4,9 @@ code version."""
 
 from fastapi import APIRouter, Request, Response
 
+from app.answers.schemas.stored import BuildsResponse
 from app.api.errors import ApiFailure
 from app.api.schemas.base import ApiError
-from app.api.schemas.stored import BuildsResponse
 from app.api.serving import fresh, served, stored_answer
 
 ERRORS: dict[int | str, dict[str, object]] = {

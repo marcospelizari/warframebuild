@@ -11,7 +11,7 @@ from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeBuild, MeleeWeaponBuilds
 from app.gamedata.release import AnswerKind, Release, StaleRelease, current, open_current
 from app.gamedata.store import GameData, load
-from app.pipeline import answers, release
+from app.pipeline import answer_files, release
 from tests.conftest import stub_answer
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -315,7 +315,7 @@ def test_a_wrong_or_missing_answer_leaves_current_unchanged(tmp_path: Path) -> N
     first = release.publish(
         releases, _key(1), gamedata, reference, _builds("a"), {"a"}, answer=stub_answer
     )
-    with pytest.raises(answers.AnswerError, match="not this release's answer for b"):
+    with pytest.raises(answer_files.AnswerError, match="not this release's answer for b"):
         release.publish(
             releases, _key(2), gamedata, reference, _builds("a", "b"), {"a", "b"}, answer=_no_answer
         )
@@ -323,5 +323,5 @@ def test_a_wrong_or_missing_answer_leaves_current_unchanged(tmp_path: Path) -> N
     folder = tmp_path / "copy"
     shutil.copytree(first, folder)
     (folder / "answers/guns/a.json.gz").unlink()
-    with pytest.raises(answers.AnswerError, match=r"missing \['answers/guns/a.json.gz'\]"):
-        answers.validate(folder, first.name, [("guns", "a")])
+    with pytest.raises(answer_files.AnswerError, match=r"missing \['answers/guns/a.json.gz'\]"):
+        answer_files.validate(folder, first.name, [("guns", "a")])

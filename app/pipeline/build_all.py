@@ -26,13 +26,14 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from app.answers.stored_answer import Answers
 from app.gamedata import release as gamedata_release
 from app.gamedata.release import GUN_ANSWERS, MELEE, MELEE_ANSWERS, MELEE_SEARCH, current
 from app.gamedata.store import GameData, load
 from app.optimize.melee_builds import modes
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import flags, melee_inputs, release, resume, search_pool, stored, triage
-from app.pipeline.answers import Answer
+from app.pipeline.answer_files import Answer
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.search_pool import Stored
@@ -44,10 +45,17 @@ class Paths:
     reference: Path
     releases: Path
     app: Path  # sources hashed into the calculator version (E10)
+    img: Path  # pictures the melee answers list (cache/img)
 
     @classmethod
     def project(cls, root: Path) -> "Paths":
-        return cls(root / "gamedata", root / "reference", root / "cache/releases", root / "app")
+        return cls(
+            root / "gamedata",
+            root / "reference",
+            root / "cache/releases",
+            root / "app",
+            root / "cache/img",
+        )
 
 
 def run(
@@ -57,7 +65,6 @@ def run(
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
     *,
-    answer: Answer,
     improve: int | None = None,
     reseed: bool = False,
     against: Path | None = None,
@@ -66,7 +73,7 @@ def run(
     plan: bool = False,
 ) -> list[str]:
     """`rivens`: also the riven advice beside each Recommended build (G95; slower).
-    `answer`: makes each weapon's stored /builds answer (the API's `Answers`). `improve`:
+    Each weapon's stored /builds answer is made by `app.answers` (`Answers`). `improve`:
     the budget for searching on capped builds of unchanged weapons (G120). `reseed`: search
     every gun with stored builds again from all of them. Before the new release becomes
     current its builds are checked for weird builds (`flags`) against the current release
@@ -136,7 +143,7 @@ def run(
             workers,
             budget,
             report,
-            answer,
+            Answers(paths.img),
             seeds,
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
