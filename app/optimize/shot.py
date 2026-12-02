@@ -8,9 +8,8 @@ from app.domain.fire_rate import Firing, effective_fire_rate, full_charge_volley
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.stats import modded, modded_time
 from app.domain.status import expected_procs, proc_shares
-from app.gamedata.models import Attack, Weapon
+from app.gamedata.models import BOW, Attack, Weapon
 
-BOW = "Bow"  # WFCD weapon_type
 Form = Literal["normal", "incarnon"]
 
 
@@ -35,7 +34,9 @@ def shot(
     form: Form,
     main: str | None = None,
 ) -> Shot:
-    """`main`: the Incarnon Form part that alone takes the form-only base lines."""
+    """`main`: the Incarnon Form part that alone takes the form-only base lines (Strun Prime
+    arsenal, AoE part without Brutal Edge's +48% form status: tests/golden/arsenal.json
+    `strun-prime-brutal-edge-incarnon-aoe`, read 2026-12-02; no saved wiki line)."""
     others = [x for x in b if x[0].when.form != "incarnon" or x[0].operation != Operation.BASE]
     hits = []
     for stats, a in parts:

@@ -1,5 +1,7 @@
 """`build_response` rejects a choice with a plain error: code, message, field, no status."""
 
+import pickle
+
 import pytest
 
 from app.answers.build_response import ChoiceError, build_response
@@ -23,3 +25,15 @@ def test_bad_choices_raise_a_plain_error(
         build_response(gamedata, CalcRequest.model_validate(body))
     assert (raised.value.code, raised.value.field) == (code, field)
     assert not hasattr(raised.value, "status")
+
+
+def test_choice_error_survives_a_process_boundary() -> None:
+    """Deep review 01 R10: raised on an answer worker, it is pickled back whole."""
+    back = pickle.loads(pickle.dumps(ChoiceError("unknown_mod", "no such mod", "mods[0]")))
+    assert (type(back), back.code, back.message, back.field, str(back)) == (
+        ChoiceError,
+        "unknown_mod",
+        "no such mod",
+        "mods[0]",
+        "no such mod",
+    )

@@ -53,5 +53,5 @@ def run(
     weapons whose inputs did not change are copied from the previous sample release.
     `against`: the real releases folder its builds are checked against for weird builds
     (`build_all.run`)."""
-    frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE)
+    frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE, job="sample write")
     return build_all.run(sample, workers, budget, progress, rivens, against=against, accept=accept)

@@ -13,8 +13,8 @@ from app.domain.effects import DamageType, Support
 from app.domain.fire_rate import charge_time, shooting_share
 from app.domain.headshot import Head
 from app.domain.hit import ModdedHit, modded_hit
-from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
-from app.optimize.head import AOE, HEAD_TRIGGERS, head_burst
+from app.gamedata.models import AOE, Effects, Headshot, Incarnon, Mod, Weapon
+from app.optimize.head import HEAD_TRIGGERS, head_burst
 from app.optimize.loadout import ZOOM, Loadout, loadout, summary_stats
 from app.optimize.shot import Form
 

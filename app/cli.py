@@ -21,6 +21,7 @@ from app.pipeline import (
     predict,
     predict_melee,
     refresh,
+    release,
     sample,
     update,
 )
@@ -133,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
         # The app's own lines (release swaps, unreadable releases); uvicorn keeps its own.
         logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(name)s: %(message)s")
         releases = sample.paths(ROOT).releases if args.sample else RELEASES
+        if not release.recover_idle(releases):  # a half swap would leave `current` dangling
+            logging.getLogger(__name__).info("release recovery skipped: build-all running")
         app = create_app(releases=releases, public_origin=args.public_origin)
         # No access log: visitor addresses are not stored (S9); errors still go to stderr.
         uvicorn.run(

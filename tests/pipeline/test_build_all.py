@@ -16,6 +16,7 @@ import pytest
 
 from app.api.app import IMG
 from app.gamedata import store
+from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
 from app.optimize.build_tasks import Search
@@ -32,6 +33,7 @@ from app.pipeline import (
     triage,
     workers,
 )
+from app.pipeline.build_all.plan import slowest_first
 from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
 from app.pipeline.kept import gun_kept as kept_build
 from app.pipeline.melee_inputs import melee_keys
@@ -117,6 +119,54 @@ def test_a_held_lock_fails_before_any_work(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setattr(build_all, "load", no_work)
     with pytest.raises(StoreError, match="another build-all"):
         build_all.run(paths, workers=1, budget=1)
+
+
+def test_build_all_recovers_a_half_swap_before_reading_current(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Deep review 01 R3: a crash between a republish's two renames is repaired before any
+    planning, so the stored builds are not lost to the triage."""
+    paths = _paths(tmp_path, "releases")
+    (paths.releases / ".rid.tmp.old/builds").mkdir(parents=True)
+    (paths.releases / "current").write_text("rid\n")
+
+    def stop(_: Path) -> None:
+        raise KeyboardInterrupt  # past the recovery
+
+    monkeypatch.setattr(build_all, "load", stop)
+    with pytest.raises(KeyboardInterrupt):
+        build_all.run(paths, workers=1, budget=1)
+    folder = current(paths.releases)
+    assert folder is not None and (folder / "builds").is_dir()
+
+
+def test_shards_from_different_previous_releases_are_refused(tmp_path: Path) -> None:
+    """Deep review 01 R4: each shard records the release it started from; shards put
+    together that started from different ones are refused, not merged."""
+    releases = tmp_path / "releases"
+    (releases / "old").mkdir(parents=True)
+    (releases / "new").mkdir()
+    for i, start in enumerate((releases / "new", releases / "old")):
+        part = tmp_path / f"shard{i}"
+        part.mkdir()
+        write = resume.keep(part, "rid", start, (i, 2))
+        write(iter(()))
+        shutil.copytree(part, releases, dirs_exist_ok=True)
+    with pytest.raises(resume.MixedShards, match="0-of-2: new, 1-of-2: old"):
+        resume.take(releases, "rid", releases / "new")
+
+
+def test_shards_from_one_previous_release_resume(tmp_path: Path) -> None:
+    releases = tmp_path / "releases"
+    (releases / "new").mkdir(parents=True)
+    built = WeaponBuilds(weapon="/a", slug="a", variants=[], elements=[])
+    for i in range(2):
+        resume.keep(releases, "rid", releases / "new", (i, 2))(iter([built] if i else []))
+    assert resume.take(releases, "rid", releases / "new") == {"a": built}
+    resume.clear(releases)
+    for i in range(2):  # shards of another start: not reusable here
+        resume.keep(releases, "rid", None, (i, 2))(iter([built]))
+    assert resume.take(releases, "rid", releases / "new") == {}
 
 
 def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -256,7 +306,7 @@ def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> 
 
 def test_slowest_guns_start_first(gamedata: GameData) -> None:
     """A bonus-element gun searches every element: started last, it ran alone at the end."""
-    order = build_all.slowest_first(gamedata, ["braton-prime", "soma-prime", "kuva-hind", "lenz"])
+    order = slowest_first(gamedata, ["braton-prime", "soma-prime", "kuva-hind", "lenz"])
     assert order == ["kuva-hind", "braton-prime", "soma-prime", "lenz"]
 
 

@@ -1,10 +1,13 @@
+import asyncio
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
+from app.api.routes import weapons
 from app.api.routes.weapons import PENDING
 from app.gamedata.meta import Exclusion
 from app.gamedata.store import GameData
@@ -61,3 +64,22 @@ def test_gun_waiting_for_data_shows_a_plain_reason(tmp_path: Path, gamedata: Gam
     assert reasons["New Gun"] == PENDING
     hand = gamedata.meta.excluded_weapons[0]
     assert reasons[hand.name] == hand.reason
+
+
+def test_gun_list_is_built_off_the_request_loop(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Deep review 01 R7: a heavy list answer never blocks the single request loop."""
+    real = weapons._list
+    loops: list[asyncio.AbstractEventLoop | None] = []
+
+    def watched(*args: Any) -> Any:
+        try:
+            loops.append(asyncio.get_running_loop())
+        except RuntimeError:
+            loops.append(None)
+        return real(*args)
+
+    monkeypatch.setattr(weapons, "_list", watched)
+    assert client.get("/api/weapons?q=soma").status_code == 200
+    assert loops == [None]

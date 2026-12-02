@@ -22,21 +22,21 @@ import itertools
 import os
 import time
 from collections import Counter
-from collections.abc import Callable, Iterator
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 from app.answers.stored_answer import Answers
 from app.gamedata import release as gamedata_release
-from app.gamedata.release import GUN_ANSWERS, MELEE, MELEE_ANSWERS, MELEE_SEARCH, current
-from app.gamedata.store import GameData, load
-from app.optimize.melee_builds import modes
+from app.gamedata.release import GUN_ANSWERS, MELEE_ANSWERS, MELEE_SEARCH, current
+from app.gamedata.store import load
 from app.optimize.search import MAX_EVALUATIONS
-from app.pipeline import flags, melee_inputs, release, resume, search_pool, stored, triage
-from app.pipeline.answer_files import Answer
-from app.pipeline.gun_inputs import INPUTS, gun_keys
+from app.pipeline import flags, release, resume, search_pool, stored, triage
+from app.pipeline.build_all.plan import slowest_first, triage_all
+from app.pipeline.build_all.progress import Report
+from app.pipeline.build_all.searches import publish
+from app.pipeline.gun_inputs import gun_keys
 from app.pipeline.melee_inputs import melee_keys
-from app.pipeline.search_pool import Stored
 
 
 @dataclass(frozen=True)
@@ -83,6 +83,7 @@ def run(
     buildAll_10 §6). `plan`: stop before any search and report the count to search."""
     started = time.monotonic()
     with release.lock(paths.releases):  # fail now, not after the night's work
+        release.recover(paths.releases)  # before `current` is read
         data = load(paths.gamedata)
         key = release.Key(
             data.meta.dataset_hash,
@@ -98,7 +99,7 @@ def run(
         keys = gun_keys(data, key.calculator, budget, rivens)
         mkeys = melee_keys(data, key.melee, budget)
         previous = current(paths.releases)
-        guns, melee = _triage(previous, data, key, keys, mkeys)
+        guns, melee = triage_all(previous, data, key, keys, mkeys)
         if improve and previous is not None:
             stored.to_improve(previous, guns, melee)
             key = dataclasses.replace(key, improved=f"{improve}:{previous.name}")
@@ -129,11 +130,11 @@ def run(
         )
         tally: dict[str, search_pool.Tally] = {}
         outcomes: Counter[str] = Counter()
-        report = _Report(len(todo), started, progress, gated, tally, outcomes, guns.reseeded)
+        report = Report(len(todo), started, progress, gated, tally, outcomes, guns.reseeded)
         kept = itertools.chain(stored.kept(previous, guns.copied, copied), done.values())
         baseline = current(against) if against is not None else previous
         accepted: list[flags.Flag] = []
-        folder = _publish(
+        folder = publish(
             paths,
             data,
             key,
@@ -148,7 +149,7 @@ def run(
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
             lambda temp: accepted.extend(flags.of_release(temp, baseline, accept)),
-            resume.keep(paths.releases, key.id) if shard else None,
+            resume.keep(paths.releases, key.id, previous, shard) if shard else None,
         )
         if shard:
             return [f"shard {shard[0]}/{shard[1]} of release {key.id}: kept in {folder}"]
@@ -172,129 +173,3 @@ def run(
 
 def _improved(t: triage.Triage, improve: int | None) -> str:
     return f"{len(t.improved)} improved, " if improve else ""
-
-
-def _triage(
-    previous: Path | None,
-    data: GameData,
-    key: release.Key,
-    keys: dict[str, str],
-    mkeys: dict[str, str],
-) -> tuple[triage.Triage, triage.Triage]:
-    old = triage.manifest(previous)
-    # a release made before G108 records no search version: its search counts as unchanged
-    same = old.get("search_version", key.search) == key.search
-    changed = triage.changed_reason(old, key.dataset, key.reference, key.budget)
-    gun_code, melee_code = old.get("calculator_version"), old.get("melee_calculator_version")
-    before = gun_keys(data, gun_code, key.budget, key.rivens) if isinstance(gun_code, str) else None
-    mbefore = melee_keys(data, melee_code, key.budget) if isinstance(melee_code, str) else None
-    guns = triage.triage(previous, keys, before, INPUTS, "builds", same, changed)
-    melee = triage.triage(previous, mkeys, mbefore, melee_inputs.INPUTS, MELEE, same, changed)
-    return guns, melee
-
-
-def slowest_first(data: GameData, slugs: list[str]) -> list[str]:
-    """Weapons with a bonus element (one Recommended search per element) first, then
-    Incarnon guns and melee with two modes, then the rest: a long one never runs alone at the
-    end of the run."""
-    melee = {w.slug: w for w in data.melee}
-
-    def key(slug: str) -> tuple[bool, bool, str]:
-        if slug in melee:
-            m = melee[slug]
-            return (m.bonus_element is None, len(modes(m)) == 1, slug)
-        w = data.weapon_by_slug[slug]
-        return (w.bonus_element is None, w.unique_name not in data.incarnon_by_id, slug)
-
-    return sorted(slugs, key=key)
-
-
-def _publish(
-    paths: Paths,
-    data: GameData,
-    key: release.Key,
-    keys: tuple[dict[str, str], dict[str, str]],  # guns, melee
-    todo: list[str],
-    kept: Iterator[Stored],
-    workers: int,
-    budget: int,
-    report: "_Report",
-    answer: Answer,
-    seeds: dict[str, list[Stored]],
-    improve: tuple[set[str], int],
-    reseed: set[str],
-    check: Callable[[Path], None],
-    keep: Callable[[Iterator[Stored]], Path] | None,
-) -> Path:
-    """`keep`: consumes the searched weapons instead of publishing (a shard)."""
-    guns, melee = keys
-
-    def publish(searched: Iterator[Stored]) -> Path:
-        builds = itertools.chain(kept, map(report, searched))
-        return release.publish(
-            paths.releases,
-            key,
-            paths.gamedata,
-            paths.reference,
-            builds,
-            set(guns),
-            inputs=guns,
-            melee=set(melee),
-            melee_keys=melee,
-            answer=answer,
-            workers=workers,
-            check=check,
-        )
-
-    return search_pool.search(
-        data,
-        paths.gamedata,
-        todo,
-        workers,
-        budget,
-        publish if keep is None else (lambda searched: keep(map(report, searched))),
-        rivens=key.rivens,
-        gated=report.gated,
-        tally=report.tally,
-        seeds=seeds,
-        improve=improve,
-        reseed=reseed,
-    )
-
-
-@dataclass(frozen=True)
-class _Report:
-    """One progress line per finished weapon; a gated one says what the gate did (G108)."""
-
-    total: int
-    started: float
-    progress: Callable[[str], None]
-    gated: dict[str, Stored]
-    tally: dict[str, search_pool.Tally]
-    outcomes: Counter[str]
-    reseeded: set[str] = field(default_factory=set)  # searched, not gated
-    done: list[int] = field(default_factory=lambda: [0])
-
-    def __call__(self, b: Stored) -> Stored:
-        self.done[0] += 1
-        minutes = (time.monotonic() - self.started) / 60
-        line = f"{self.done[0]}/{self.total} {b.slug}"
-        if b.slug in self.reseeded:
-            t = self.tally.get(b.slug, search_pool.Tally())
-            line += f" reseed: {t.searched} searched, {t.evaluations} evaluations"
-        elif b.slug in self.gated:
-            t = self.tally.get(b.slug, search_pool.Tally())
-            outcome = _outcome(self.gated[b.slug], b, t)
-            self.outcomes[outcome] += 1
-            line += (
-                f" gate: {outcome}, {t.kept} kept, {t.searched} searched, "
-                f"{t.probes} gate + {t.evaluations} search evaluations"
-            )
-        self.progress(f"{line} ({minutes:.1f} min)")
-        return b
-
-
-def _outcome(old: Stored, new: Stored, t: search_pool.Tally) -> str:
-    if t.searched:
-        return "searched again"
-    return "unchanged" if new == old else "updated"

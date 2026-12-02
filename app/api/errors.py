@@ -23,6 +23,14 @@ class ApiFailure(Exception):
         super().__init__(message)
         self.status, self.error = status, ApiError(code=code, message=message, field=field)
         self.headers = {"Retry-After": str(retry_after)} if retry_after is not None else None
+        self.retry_after = retry_after
+
+    def __reduce__(
+        self,
+    ) -> tuple[type["ApiFailure"], tuple[int, str, str, str | None, int | None]]:
+        """Rebuilt with its fields when it crosses a process boundary."""
+        e = self.error
+        return type(self), (self.status, e.code, e.message, e.field, self.retry_after)
 
 
 def response(status: int, code: str, message: str, field: str | None = None) -> JSONResponse:

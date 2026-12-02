@@ -61,10 +61,11 @@ def write(
     out_dir: Path,
     guns: tuple[str, ...] = GUNS,
     melee: tuple[str, ...] = MELEE,
+    job: str = "fixtures write",
 ) -> None:
     """Copy the data files with only `guns` left in TRIMMED and only `melee` in melee.json,
     recompute the dataset hash and load the result; the old copy is replaced only on
-    success."""
+    success. `job` names the writer in the lock's message (`wfb fixtures`, `wfb sample`)."""
 
     def fill(staging: Path) -> None:
         ids = _gun_ids(gamedata_dir, guns)
@@ -77,9 +78,7 @@ def write(
         meta["dataset_hash"] = store.dataset_hash(payloads)
         (staging / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
 
-    staged.swap_in(
-        staged.Slot.beside(out_dir), fill, store.load, job="fixtures write", keep_failed=False
-    )
+    staged.swap_in(staged.Slot.beside(out_dir), fill, store.load, job=job, keep_failed=False)
 
 
 def _gun_ids(gamedata_dir: Path, guns: tuple[str, ...]) -> set[str]:

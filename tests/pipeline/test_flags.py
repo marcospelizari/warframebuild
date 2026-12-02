@@ -1,8 +1,14 @@
 import math
+from pathlib import Path
 
+import pytest
+
+from app.gamedata.builds import WeaponBuilds
 from app.gamedata.store import GameData
 from app.optimize.primer import MAX_PRIMED
-from app.pipeline.flags import Row, check, crowd_ratios, rows
+from app.pipeline import flags
+from app.pipeline.flags import Flagged, Row, check, crowd_ratios, rows
+from app.pipeline.publish import dump
 from tests.conftest import Built
 
 
@@ -46,3 +52,31 @@ def test_a_stored_crowd_build_stays_within_the_crowd_cap(built: Built, gamedata:
             assert 1.0 <= ratio(w, v.element, faction, b) <= MAX_PRIMED
     kinds = {r.kind for r in rows(w, ratio) if r.ratio is not None}
     assert kinds == {"recommended", "faction"} | ({"frame"} & kinds)
+
+
+def test_rules_2_and_3_run_without_a_previous_release(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, built: Built
+) -> None:
+    """Deep review 01 R5: the zero-score and crowd-ratio rules need no baseline."""
+    w = built("Kuva Ogris", 1)
+    v = w.variants[0]
+    zero = w.model_copy(
+        update={"variants": [v.model_copy(update={"max": v.max.model_copy(update={"score": 0.0})})]}
+    )
+    (tmp_path / "builds").mkdir()
+    (tmp_path / "builds" / f"{w.slug}.json").write_bytes(dump(zero))
+    monkeypatch.setattr(flags, "load", lambda _: None)
+    monkeypatch.setattr(flags, "crowd_ratios", lambda _: lambda *_: 2.0 * MAX_PRIMED)
+    with pytest.raises(Flagged) as stopped:
+        flags.of_release(tmp_path, None, accept=False)
+    assert {f.rule for f in stopped.value.found} == {2, 3}
+    found = flags.of_release(tmp_path, None, accept=True)
+    assert flags.lines(found, None)[0] == f"weird-build flags (no previous release): {len(found)}"
+
+
+def test_a_zero_primer_is_not_flagged_without_a_previous_release() -> None:
+    """A gun with no AoE part primes nothing: its Primer scores 0 on the first release."""
+    w = WeaponBuilds(weapon="/a", slug="a", variants=[], elements=[])
+    assert flags.flags([w], None) == []
+    zero = [Row("a", "- Primer", "primer", 0.0), Row("a", "- Max", "max", 0.0)]
+    assert [f.label for f in check(zero, {("a", "- Primer"): 0.0})] == ["- Max"]

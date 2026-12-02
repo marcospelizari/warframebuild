@@ -1,8 +1,24 @@
+from pathlib import Path
+
 import pytest
 import uvicorn
 
 from app import cli
 from app.cli import ROOT
+from app.pipeline import release
+
+
+@pytest.fixture(autouse=True)
+def recovered(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
+    """`serve` recovers the releases folder it serves; never the real one in tests."""
+    seen: list[Path] = []
+
+    def recover(releases: Path) -> bool:
+        seen.append(releases)
+        return True
+
+    monkeypatch.setattr(release, "recover_idle", recover)
+    return seen
 
 
 def test_root_is_the_project_folder() -> None:
@@ -44,6 +60,18 @@ def test_serve_sample_serves_the_sample_release(monkeypatch: pytest.MonkeyPatch)
     cli.main(["serve"])
     cli.main(["serve", "--sample"])
     assert served == [ROOT / "cache/releases", ROOT / "cache/sample/releases"]
+
+
+def test_serve_recovers_a_half_swapped_release_first(
+    monkeypatch: pytest.MonkeyPatch, recovered: list[Path]
+) -> None:
+    """Deep review 01 R3: a crash between a republish's two renames is repaired before the
+    app reads `current`."""
+    apps: list[int] = []
+    monkeypatch.setattr(cli, "create_app", lambda **kw: apps.append(len(recovered)))
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kw: None)
+    cli.main(["serve"])
+    assert recovered == [ROOT / "cache/releases"] and apps == [1]  # recovered, then the app
 
 
 def test_predict_share_needs_bonus(capsys: pytest.CaptureFixture[str]) -> None:

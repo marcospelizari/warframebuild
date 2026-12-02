@@ -42,6 +42,30 @@
       "shows": {"critical_chance": "156%", "status_chance": "282%"}
     },
     {
+      "id": "strun-prime-brutal-edge-incarnon-aoe",
+      "part": "Incarnon Form AoE",
+      "form": "incarnon",
+      "gun": "Strun Prime",
+      "mods": [
+        "Toxic Barrage",
+        "Galvanized Savvy",
+        "Frigid Blast",
+        "Primed Point Blank",
+        "Galvanized Hell",
+        "Critical Deceleration",
+        "Primed Charged Shell",
+        "Primed Ravage"
+      ],
+      "exilus": "Galvanized Acceleration",
+      "arcane": "Primary Merciless",
+      "perks": ["Blazing Barrel", "Galvanic Reload", "Brutal Edge"],
+      "read": "2026-12-02",
+      "shows": {"critical_chance": "156%", "status_chance": "139.4%"},
+      "within": {"status_chance": "1.5%"},
+      "within_reason": "calculator 138% (0.46 x 3): the game's 139.4% (~0.465 x 3) is unexplained; the rule checked is the missing +48% form-only base status (282% if it applied)",
+      "source": "AoE (radial) tooltip, clip 061051 frames 2.5-12.5 s (cache/builds-to-test.md Strun Prime): Brutal Edge's form-only +48% base status is not on the AoE part (app/optimize/shot.py, form-only lines)"
+    },
+    {
       "id": "soma-prime-unmodded",
       "gun": "Soma Prime",
       "form": "normal",

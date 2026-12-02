@@ -59,7 +59,7 @@
     "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun": {
       "name": "Haalvu",
       "reload_time": 2.0,
-      "source": "Haalvu:13-15: no ammo pickups, ammo regenerates 0.5 s after firing stops; 'If ammo is fully depleted, the weapon will enter a reload animation of 2 seconds' (DE reloadTime 1.0). Sustained fire empties the battery, so each magazine ends in that reload; the page does not say whether Reload Speed scales it, so it does",
+      "source": "Haalvu:13-15: no ammo pickups, ammo regenerates 0.5 s after firing stops; 'If ammo is fully depleted, the weapon will enter a reload animation of 2 seconds' (DE reloadTime 1.0). Sustained fire empties the battery, so each magazine ends in that reload; the page does not say whether Reload Speed scales it. Assumption (not checked in game): Reload Speed scales it as any reload (modded reload_time = 2.0 / (1 + Reload Speed))",
       "verified": "2026-12-02"
     },
     "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep": {

@@ -7,6 +7,7 @@ counts against the per-address rate limit."""
 from pathlib import Path
 
 from fastapi import APIRouter, Request, Response
+from fastapi.concurrency import run_in_threadpool
 
 from app.answers.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
 from app.answers.schemas.tiers import TierBuild
@@ -34,9 +35,14 @@ async def melee_list(request: Request) -> Response:
     body = now.lists_cache.pop("melee", None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = _list(now.data, request.app.state.img_dir).model_dump_json().encode()
+        # built off the request loop
+        body = await run_in_threadpool(_body, now.data, request.app.state.img_dir)
     remember(now.lists_cache, "melee", body, LISTS_KEPT)
     return Response(body, media_type="application/json")
+
+
+def _body(data: GameData, img_dir: Path) -> bytes:
+    return _list(data, img_dir).model_dump_json().encode()
 
 
 def _list(data: GameData, img_dir: Path) -> MeleeList:

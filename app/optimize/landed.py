@@ -1,6 +1,7 @@
 """Procs the shots of one timeline leave on the target, with Tau's Status Chance
 vulnerability: each shot's status chance x `status_vulnerability` of the Tau stacks its
-earlier shots left (saved Tau_Damage:13, :15, :17).
+earlier shots left: Tau raises the status chance of "all subsequent attacks" (saved
+Tau_Damage:8), 10% per stack (:13, :15, :17).
 
 A shot's procs at status-chance bonus b are its procs at no bonus + b x the gain at +100%
 (the vulnerability's cap): exact for status-chance procs and forced procs; procs that need

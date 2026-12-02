@@ -4,9 +4,8 @@ their sum per damage type. Otherwise the shot stays DE's summary as one part, an
 with children is listed for review."""
 
 from app.domain.effects import DamageType
-from app.gamedata.models import Attack, Incarnon, Weapon
+from app.gamedata.models import AOE, Attack, Incarnon, Weapon
 
-AOE = "AoE"  # WFCD shot_type
 # WFCD attack damage has at most 2 decimals; DE's summary is float32 (Kuva Ogris Blast
 # 348.99997). Half the last WFCD digit; the closest mismatch is 9 (Acceltra).
 TOLERANCE = 0.005

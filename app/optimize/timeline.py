@@ -19,10 +19,11 @@ from app.domain.effects import DamageType, Faction
 from app.domain.fire_rate import shot_times
 from app.domain.headshot import Head
 from app.domain.hit import ModdedHit, with_direct_bonus
-from app.domain.status import blast_hits, blast_proc, dot_seed, dot_tick, dot_ticks
-from app.domain.status_rules import POOLED, StatusRules
+from app.domain.status import blast_hits, blast_proc, dot_events, dot_seed, dot_tick, dot_ticks
+from app.domain.status_rules import ONE_CLOCK, POOLED, SHARED_TICK, StatusRules
+from app.gamedata.models import AOE
 from app.optimize.conditions import Resolved
-from app.optimize.head import AOE, head_args
+from app.optimize.head import head_args
 from app.optimize.heat_burn import Heat, HeatHits, burns, joined, pooled_ticks, strip_at
 from app.optimize.landed import TAU, TIME_EPS, Landed, at_cap, landed, mixed
 from app.optimize.procs import Procs, missed_per_shot, part_procs
@@ -73,6 +74,7 @@ class Timeline:
         if self.before is not None:
             self.burns = joined(self.before.burns, self.burns)
         self.heat: Heat = []  # set by `events`, with the Blast stacks and the sniper combo
+        self.ticking: dict[DamageType, list[tuple[float, float, float, float, int]]] = {}
         self.blast_stacks: list[tuple[float, float, float]] = []
         self.blast_fuses: list[float] = []  # s, each stack's
         self.blast_cap, self.combo_hits = self.rules.blast.cap, 0.0
@@ -125,13 +127,17 @@ class Timeline:
         return self._with_debuffs()
 
     def _pooled(self, parts: "list[Timeline]") -> None:
-        """Heat ticks and Blast hits over the form and the normal form after it: one burn,
-        and the stacks of both count toward the cap, each with its own fuse
-        (Blast_Damage:23)."""
+        """DoT ticks and Blast hits over the form and the normal form after it: one Heat burn,
+        one Gas/Electricity tick per moment, both forms' stacks to the cap (Blast_Damage:23)."""
         hits = [HeatHits(p.heat, p.times, p.window[HEAT] * p.duration) for p in parts]
         if any(h.heat for h in hits):
             for tick, v in pooled_ticks(hits, self.dots[HEAT].first_tick_s, CAP_S):
                 self._add(tick, HEAT, v)
+        for dt in sorted({dt for p in parts for dt in p.ticking}):
+            procs = [x for p in parts for x in p.ticking.get(dt, ())]
+            kinds = dt in SHARED_TICK, dt in ONE_CLOCK  # one tick per moment; Gas's one clock
+            for at, v in dot_events(procs, self.dots[dt].first_tick_s, TIME_EPS, *kinds):
+                self._add(at, dt, v, slash=True)
         fuses = [p.window[BLAST] * p.duration for p in parts for _ in p.blast_stacks]
         self.blast_stacks, self.blast_fuses = [s for p in parts for s in p.blast_stacks], fuses
         self.blast_cap = max(p.rules.blast.cap for p in parts)
@@ -197,8 +203,7 @@ class Timeline:
                 seed = dot_seed(hit.modded_base, factor)  # Bane already in `factor`
                 bane = hit.faction_multiplier.get(self.bane, 1.0) if self.bane else 1.0
                 for dt, p, ratio in own.seeded():
-                    dot = self.dots.get(dt)
-                    if dot is None:
+                    if (dot := self.dots.get(dt)) is None:
                         continue
                     s = seed * ratio
                     bonus = hit.element_bonus.get(dt, 0.0)
@@ -207,9 +212,8 @@ class Timeline:
                     if dt in POOLED:
                         heat.append((t, p * s, p, tick / (s + 1)))
                         continue
-                    ticks = dot_ticks(dot, self.window[dt], hit.status_duration)
-                    for j in range(ticks):
-                        self._add(t + dot.first_tick_s + j, dt, p * tick, slash=True)
+                    n, f = dot_ticks(dot, self.window[dt], hit.status_duration), tick / (s + 1)
+                    self.ticking.setdefault(dt, []).append((t, p * s * f, p, p * f, n))
                 if own.total.get(DamageType.BLAST):
                     stack = blast_proc(
                         rules.blast, hit.modded_base, factor, bane, hit.status_damage

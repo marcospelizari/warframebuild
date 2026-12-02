@@ -1,5 +1,6 @@
 import gzip
 import json
+import os
 import shutil
 from collections.abc import Iterator
 from pathlib import Path
@@ -89,6 +90,22 @@ def test_only_the_last_two_releases_stay(tmp_path: Path) -> None:
     assert kept == {_key(2).id, _key(3).id}
 
 
+def test_pruning_keeps_the_release_served_before_the_switch(tmp_path: Path) -> None:
+    """Deep review 01 R10: the release `current` named before a publish (what a running
+    server still serves) stays, however old its folder is."""
+    gamedata, reference = _sources(tmp_path)
+    releases = tmp_path / "releases"
+    for budget in (1, 2):
+        release.publish(
+            releases, _key(budget), gamedata, reference, _builds("a"), {"a"}, answer=stub_answer
+        )
+    (releases / "current").write_text(_key(1).id + "\n")  # served: the older folder
+    os.utime(releases / _key(1).id, (0, 0))
+    release.publish(releases, _key(3), gamedata, reference, _builds("a"), {"a"}, answer=stub_answer)
+    kept = {p.name for p in releases.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    assert kept == {_key(1).id, _key(3).id}
+
+
 def test_key_changes_with_every_part() -> None:
     base = release.Key("d", "r", "c", 1)
     others = [
@@ -168,6 +185,33 @@ def test_leftovers_of_a_crash_are_cleaned_and_the_live_copy_restored(tmp_path: P
     release.publish(releases, _key(2), gamedata, reference, _builds("a"), {"a"}, answer=stub_answer)
     names = {p.name for p in releases.iterdir()}
     assert names == {"current", _key(1).id, _key(2).id}
+
+
+def _half_swapped(tmp_path: Path) -> Path:
+    """A same-id republish that crashed between its two renames: `current` names a folder
+    that is only the backup (deep review 01 R3)."""
+    gamedata, reference = _sources(tmp_path)
+    releases = tmp_path / "releases"
+    release.publish(releases, _key(1), gamedata, reference, _builds("a"), {"a"}, answer=stub_answer)
+    (releases / _key(1).id).rename(releases / f".{_key(1).id}.tmp.old")
+    folder = current(releases)
+    assert folder is not None and not folder.exists()
+    return releases
+
+
+def test_recover_restores_the_release_current_names(tmp_path: Path) -> None:
+    releases = _half_swapped(tmp_path)
+    assert release.recover_idle(releases)
+    folder = current(releases)
+    assert folder is not None and (folder / "builds/a.json").is_file()
+    assert not (releases / ".lock").exists()
+
+
+def test_recover_at_app_start_waits_for_a_running_build_all(tmp_path: Path) -> None:
+    releases = _half_swapped(tmp_path)
+    (releases / ".lock").write_text("1")  # a build-all is running: it recovers itself
+    assert not release.recover_idle(releases)
+    assert (releases / f".{_key(1).id}.tmp.old").is_dir()
 
 
 def test_a_release_whose_gamedata_differs_from_its_key_is_refused(tmp_path: Path) -> None:

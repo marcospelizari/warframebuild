@@ -45,6 +45,10 @@ class ChoiceError(ValueError):
         super().__init__(message)
         self.code, self.message, self.field = code, message, field
 
+    def __reduce__(self) -> tuple[type["ChoiceError"], tuple[str, str, str | None]]:
+        """Rebuilt with its fields when it crosses a process boundary (answer workers)."""
+        return type(self), (self.code, self.message, self.field)
+
 
 def build_response(data: GameData, body: CalcRequest) -> Build:
     """Score `body`'s choices (no search); ChoiceError on an unknown or illegal choice.

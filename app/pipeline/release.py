@@ -93,8 +93,7 @@ def publish(
     (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
     incremental run. `check` gets the written folder before `current` moves; if it raises,
     the folder stays for the next run to resume from (G121)."""
-    for old in releases.glob(".*.tmp.old"):  # crash between the two renames of a swap
-        staged.recover(_slot(releases, old.name.removeprefix(".").removesuffix(".tmp.old")))
+    recover(releases)
     for leftover in releases.glob(".*.tmp*"):  # interrupted runs; none is running (`lock`)
         if leftover.is_dir():
             shutil.rmtree(leftover)
@@ -167,9 +166,28 @@ def publish(
 
     slot = _slot(releases, key.id)  # same key again: the live copy is the backup
     staged.swap_in(slot, fill, sync=True)
+    served = current(releases)  # what a running server serves until it sees the new pointer
     staged.write_file(releases / POINTER, (key.id + "\n").encode(), sync=True)
-    _prune(releases, key.id)
+    _prune(releases, {key.id, *([served.name] if served is not None else [])})
     return slot.target
+
+
+def recover(releases: Path) -> None:
+    """Undo a same-id republish that crashed between its two renames, so `current` names a
+    folder again (`staged.recover`). The caller holds `lock`, or no build-all runs."""
+    for old in releases.glob(".*.tmp.old") if releases.is_dir() else ():
+        staged.recover(_slot(releases, old.name.removeprefix(".").removesuffix(".tmp.old")))
+
+
+def recover_idle(releases: Path) -> bool:
+    """At app start: `recover` unless a build-all holds the lock (its own start recovers);
+    False when it could not run."""
+    try:
+        with lock(releases):
+            recover(releases)
+    except (staged.StoreError, OSError):
+        return False
+    return True
 
 
 def _slot(releases: Path, release_id: str) -> staged.Slot:
@@ -190,11 +208,12 @@ def _validate(
         schema.model_validate_json(p.read_bytes())
 
 
-def _prune(releases: Path, keep_id: str) -> None:
-    """Keep `current` and the newest others, `KEEP` in all."""
+def _prune(releases: Path, keep: set[str]) -> None:
+    """Never remove `keep` (`current` and the release served before it); the newest others
+    fill up to `KEEP` in all."""
     others = [p for p in releases.iterdir() if p.is_dir() and not p.name.startswith(".")]
     others = sorted(
-        (p for p in others if p.name != keep_id), key=lambda p: p.stat().st_mtime, reverse=True
+        (p for p in others if p.name not in keep), key=lambda p: p.stat().st_mtime, reverse=True
     )
-    for old in others[KEEP - 1 :]:
+    for old in others[max(0, KEEP - len(keep)) :]:
         shutil.rmtree(old)

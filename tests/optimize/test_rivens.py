@@ -4,7 +4,7 @@ from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.rivens import advise, riven_type
 from app.optimize.scoring import best_combat
-from app.optimize.search import rounded
+from app.optimize.search import Result, rounded
 
 BUDGET = 300  # small searches: the rules hold at any budget
 
@@ -53,20 +53,27 @@ def test_traits_rank_best_first_and_negatives_least_harmful_first(
     assert negatives == sorted(negatives, reverse=True)  # some may even help (shorter status)
 
 
-def test_capacity_does_not_hide_the_advice(gamedata: GameData) -> None:
+@pytest.fixture(scope="module")
+def soma(gamedata: GameData) -> tuple[Weapon, Result]:
+    """Soma Prime's full 8,000-evaluation Recommended build, searched once for the module."""
+    weapon = _weapon(gamedata, "Soma Prime")
+    return weapon, best_combat(gamedata, weapon, None, None, 8000)
+
+
+def test_capacity_does_not_hide_the_advice(gamedata: GameData, soma: tuple[Weapon, Result]) -> None:
     """A full build (every slot, capacity used) still gets traits ranked: the riven is
     scored in the weakest slot without a capacity check (G95)."""
-    weapon = _weapon(gamedata, "Soma Prime")
-    recommended = best_combat(gamedata, weapon, None, None, 8000)
+    weapon, recommended = soma
     assert len(recommended.mods) == 8
     assert advise(gamedata, weapon, recommended) is not None
 
 
-def test_the_riven_takes_the_slot_that_costs_least(gamedata: GameData) -> None:
+def test_the_riven_takes_the_slot_that_costs_least(
+    gamedata: GameData, soma: tuple[Weapon, Result]
+) -> None:
     """A full build frees the slot of the mod whose removal costs least; every trait is
     then scored in that one slot, so traits that lose to that mod still get an order."""
-    weapon = _weapon(gamedata, "Soma Prime")
-    recommended = best_combat(gamedata, weapon, None, None, 8000)
+    weapon, recommended = soma
     advice = advise(gamedata, weapon, recommended)
     assert advice is not None and advice.replaces in recommended.mods
     assert len(advice.positives) >= 6

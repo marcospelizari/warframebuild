@@ -18,9 +18,8 @@ from app.domain.hit import AttackStats
 from app.domain.status_rules import StatusRules
 from app.gamedata.builds import PrimerNumbers
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Attack
+from app.gamedata.models import AOE, Attack
 from app.optimize.conditions import resolve
-from app.optimize.head import AOE
 from app.optimize.loadout import Loadout, attack_stats
 from app.optimize.search import rounded
 from app.optimize.timeline import Debuffs, Timeline
