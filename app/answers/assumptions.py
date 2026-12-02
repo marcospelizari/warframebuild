@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 
-from app.api.schemas.build import Assumption, Combat, Source
+from app.answers.schemas.build import Assumption, Combat, Source
 from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
 from app.domain.effects import DamageType, Support
 from app.domain.status_rules import StatusRules

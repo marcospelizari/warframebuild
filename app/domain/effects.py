@@ -6,7 +6,7 @@ only describes them.
 """
 
 from enum import StrEnum
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import (
     BaseModel,
@@ -159,6 +159,9 @@ class When(BaseModel):
     frame: str | None = None
     # Stacks lost on every reload (Blazing Barrel): built up over each magazine.
     resets_on_reload: bool = False
+    # Incarnon perk line for one form only (None: both); "incarnon" base lines reach only the
+    # form's main part.
+    form: Literal["normal", "incarnon"] | None = None
 
     @model_validator(mode="after")
     def _shape(self) -> "When":
@@ -172,10 +175,12 @@ class When(BaseModel):
 
     @model_serializer(mode="wrap")
     def _dump(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
-        """`resets_on_reload` written only when set: other effects' data stays as it was."""
+        """`resets_on_reload` and `form` written only when set: other effects' data stays."""
         out: dict[str, Any] = handler(self)
         if not self.resets_on_reload:
             out.pop("resets_on_reload", None)
+        if self.form is None:
+            out.pop("form", None)
         return out
 
 

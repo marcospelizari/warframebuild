@@ -151,7 +151,7 @@ def create_app(
     return app
 
 
-SERVED_CODE = ("api", "domain", "gamedata", "optimize")  # the API and the layers it imports
+SERVED_CODE = ("api", "answers", "domain", "gamedata", "optimize")  # the API and its layers
 
 
 def api_version() -> str:

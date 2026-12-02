@@ -2,7 +2,9 @@ import asyncio
 import json
 import shutil
 import time
+from dataclasses import replace
 from pathlib import Path
+from typing import cast
 
 import pytest
 from fastapi import FastAPI
@@ -10,8 +12,9 @@ from fastapi.testclient import TestClient
 
 from app.api import serving
 from app.api.app import create_app
-from app.api.runner import Restarted
-from app.gamedata.release import POINTER, current
+from app.api.errors import ApiFailure
+from app.api.runner import Restarted, Runner
+from app.gamedata.release import POINTER, current, open_current
 from app.gamedata.store import GameData
 
 
@@ -128,3 +131,26 @@ def test_the_running_app_picks_up_a_new_release(
 )
 def test_gzip_only_when_the_client_accepts_it(header: str, gzip_ok: bool) -> None:
     assert serving.accepts_gzip(header) is gzip_ok
+
+
+def test_fresh_needs_a_release_of_this_data_and_for_melee_this_melee_code(
+    gamedata: GameData, releases: Path
+) -> None:
+    release = open_current(releases)
+    assert release is not None
+    runner = cast(Runner, None)  # fresh reads only the data and release
+
+    def code(now: serving.Served, melee: bool = False) -> str | None:
+        try:
+            serving.fresh(now, melee)
+        except ApiFailure as failure:
+            return failure.error.code
+        return None
+
+    assert code(serving.Served(gamedata, release, runner)) is None
+    assert code(serving.Served(gamedata, None, runner)) == "no_release"
+    other = replace(release, dataset_hash="other")
+    assert code(serving.Served(gamedata, other, runner)) == "release_mismatch"
+    stale = replace(release, melee=False)
+    assert code(serving.Served(gamedata, stale, runner)) is None
+    assert code(serving.Served(gamedata, stale, runner), melee=True) == "melee_rebuilding"

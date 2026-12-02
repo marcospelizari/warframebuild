@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from app.api.melee_response import _build, arsenal
+from app.answers.melee_response import _build, arsenal
 from app.gamedata.melee_builds import MeleeBuild
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData

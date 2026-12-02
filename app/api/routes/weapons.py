@@ -4,11 +4,12 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Query, Request, Response
+from fastapi.concurrency import run_in_threadpool
 
+from app.answers.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
+from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
-from app.api.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
 from app.api.serving import LISTS_KEPT, remember, served
-from app.gamedata.images import image_path
 from app.gamedata.models import Category
 from app.gamedata.store import GameData
 
@@ -34,10 +35,16 @@ async def weapons(
         request.app.state.rate_limit.check(request)
         good = now.release.good_primers if now.release else frozenset()
         data, img = now.data, request.app.state.img_dir
-        body = _list(data, img, category, q, good).model_dump_json().encode()
+        body = await run_in_threadpool(_body, data, img, category, q, good)  # off the loop
     if not q:
         remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")
+
+
+def _body(
+    data: GameData, img_dir: Path, category: Category | None, q: str, good: frozenset[str]
+) -> bytes:
+    return _list(data, img_dir, category, q, good).model_dump_json().encode()
 
 
 def _list(
@@ -56,9 +63,7 @@ def _list(
                 incarnon=w.unique_name in data.incarnon_by_id,
                 progenitor=w.bonus_element is not None,
                 mastery=w.mastery_req,
-                image=f"/img/weapons/{w.slug}.png"
-                if image_path(img_dir, w.slug).is_file()
-                else None,
+                image=listed_icon(img_dir, w.slug),
                 good_primer=w.slug in good,
             )
             for w in sorted(data.weapons, key=lambda w: (w.name, w.slug))

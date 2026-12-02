@@ -21,10 +21,15 @@ STACKING = frozenset(
         DamageType.CORROSIVE,
         DamageType.VIRAL,
         DamageType.MAGNETIC,
+        DamageType.TAU,  # Status Chance vulnerability (`debuffs.status_vulnerability`)
     }
 )
 # DoT types whose stacks share one tick (Heat_Damage:66).
 POOLED = frozenset({DamageType.HEAT})
+# DoT types whose same-moment contributions are one tick with one +1 (Calculation:625, :633);
+# Gas's live instances all tick on the cloud's one clock (Calculation:631, Gas_Damage:20, :44).
+SHARED_TICK = frozenset({DamageType.GAS, DamageType.ELECTRICITY})
+ONE_CLOCK = frozenset({DamageType.GAS})
 # Types whose stack cap a build can raise: the stacking debuffs and Blast's detonation.
 CAPPED = STACKING | {DamageType.BLAST}
 

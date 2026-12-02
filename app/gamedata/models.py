@@ -10,6 +10,10 @@ from app.domain.effects import DamageType, Effect, Support
 from app.domain.polarity import Polarity
 from app.domain.status import ForcedProc
 
+# WFCD values gamedata/ keeps as given; code names them only here.
+AOE = "AoE"  # `Attack.shot_type` of an area part
+BOW = "Bow"  # `Weapon.weapon_type` of a bow
+
 
 class Category(StrEnum):
     """A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96)."""

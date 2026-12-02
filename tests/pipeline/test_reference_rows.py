@@ -15,7 +15,7 @@ def test_reference_rows_and_staleness_by_date(paths: Paths) -> None:
     assert ("fire_overrides.json", "beam_ramp_start") in keys
     assert ("mod_filter.json", "expert") in keys
     assert reference_rows.stale_rows(rows, "2026-11-08") == []
-    assert len(reference_rows.stale_rows(rows, "2026-12-01")) == len(rows)
+    assert len(reference_rows.stale_rows(rows, "2100-01-01")) == len(rows)
 
 
 def test_verified_must_be_a_date(paths: Paths) -> None:

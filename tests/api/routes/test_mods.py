@@ -1,9 +1,12 @@
+import asyncio
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
+from app.api.routes import mods
 from app.gamedata.images import picture_name
 from app.gamedata.store import GameData
 
@@ -65,3 +68,22 @@ def test_picture_url_only_when_cached(tmp_path: Path, gamedata: GameData) -> Non
     assert by_name["Serration"]["image"] == f"/img/mods/{name}"
     assert by_name["Split Chamber"]["image"] is None  # not cached in tmp_path
     assert all(a["image"] is None for a in body["arcanes"])
+
+
+def test_mod_list_is_built_off_the_request_loop(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Deep review 01 R7: a heavy list answer never blocks the single request loop."""
+    real = mods._mod_list
+    loops: list[asyncio.AbstractEventLoop | None] = []
+
+    def watched(*args: Any) -> Any:
+        try:
+            loops.append(asyncio.get_running_loop())
+        except RuntimeError:
+            loops.append(None)
+        return real(*args)
+
+    monkeypatch.setattr(mods, "_mod_list", watched)
+    assert client.get("/api/mods?weapon=soma-prime").status_code == 200
+    assert loops == [None]

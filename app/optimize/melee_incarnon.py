@@ -14,9 +14,8 @@ from app.domain.effects import DamageType
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.melee import disc_area, enemies_hit
 from app.gamedata.melee import FinisherLoop, FormMechanic, MeleeWeapon, SlamField
-from app.gamedata.models import Attack, Effects, Perk
+from app.gamedata.models import AOE, Attack, Effects, Perk
 from app.optimize.candidates import counted
-from app.optimize.head import AOE
 from app.optimize.loadout import BuildError
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.search import Option

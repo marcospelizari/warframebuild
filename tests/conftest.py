@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from app.api.answers import Answers
+from app.answers.stored_answer import Answers
 from app.api.app import IMG
 from app.domain.status_rules import StatusRules
 from app.gamedata import release as gamedata_release

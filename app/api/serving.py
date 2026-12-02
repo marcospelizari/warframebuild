@@ -46,6 +46,19 @@ def remember(cache: dict[str, bytes], key: str, body: bytes, limit: int) -> None
         cache.pop(next(iter(cache)))
 
 
+def fresh(now: Served, melee: bool = False) -> Release:
+    """The served release when it was built from the served game data (`melee`: and holds
+    this code's melee builds); else an ApiFailure 503."""
+    release = now.release
+    if release is None:
+        raise ApiFailure(503, "no_release", "no builds yet: run `uv run wfb build-all`")
+    if release.dataset_hash != now.data.meta.dataset_hash:
+        raise ApiFailure(503, "release_mismatch", "the release was built from other game data")
+    if melee and not release.melee:
+        raise ApiFailure(503, "melee_rebuilding", "melee builds are being rebuilt")
+    return release
+
+
 def stored_answer(
     request: Request, now: Served, release: Release, kind: AnswerKind, slug: str
 ) -> Response:

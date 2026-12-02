@@ -8,7 +8,6 @@ from collections.abc import Callable
 
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import build_all, refresh
-from app.pipeline.answers import Answer
 
 
 class UpdateError(RuntimeError):
@@ -24,7 +23,6 @@ def run(
     budget: int = MAX_EVALUATIONS,
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
-    answer: Answer,
     accept: bool = False,
 ) -> list[str]:
     """`accept`: keep going past weird-build flags (`build_all.run`)."""
@@ -37,9 +35,7 @@ def run(
     m = report.meta
     progress(f"refresh done: dataset {m.dataset_hash} ({m.game_update}); now build-all")
     try:
-        built = build_all.run(
-            build_paths, workers, budget, progress, rivens, answer=answer, accept=accept
-        )
+        built = build_all.run(build_paths, workers, budget, progress, rivens, accept=accept)
     except Exception as error:
         raise UpdateError(
             "build-all failed, current release unchanged (gamedata/ is already refreshed: "

@@ -1,15 +1,17 @@
 """GET /api/mods?weapon=<slug>: what the editor may offer for one gun (F7, G20). Answers
-are kept per release; building one counts against the per-address rate limit."""
+are kept per release; building one counts against the per-address rate limit and runs off
+the request loop."""
 
 from pathlib import Path
 
 from fastapi import APIRouter, Query, Request, Response
+from fastapi.concurrency import run_in_threadpool
 
-from app.api.build_response import weapon_ref
+from app.answers.build_response import weapon_ref
+from app.answers.mod_items import arcane_item, mod_item
+from app.answers.schemas.lists import ModList, PerkItem, PerkTier
 from app.api.errors import ApiFailure
-from app.api.mod_items import arcane_item, mod_item
 from app.api.schemas.base import ApiError
-from app.api.schemas.lists import ModList, PerkItem, PerkTier
 from app.api.serving import LISTS_KEPT, remember, served
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
@@ -30,9 +32,13 @@ async def mods(request: Request, weapon: str = Query(max_length=100)) -> Respons
     body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = _mod_list(now.data, gun, request.app.state.img_dir).model_dump_json().encode()
+        body = await run_in_threadpool(_body, now.data, gun, request.app.state.img_dir)  # off loop
     remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")
+
+
+def _body(data: GameData, gun: Weapon, img_dir: Path) -> bytes:
+    return _mod_list(data, gun, img_dir).model_dump_json().encode()
 
 
 def _mod_list(data: GameData, gun: Weapon, img_dir: Path) -> ModList:

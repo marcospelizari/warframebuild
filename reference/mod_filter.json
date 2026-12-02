@@ -31,6 +31,18 @@
       "path_contains": "/Melee/WeaponMeleeDamageOnHeavyKillMod",
       "reason": "second 'Pressure Point' entry (rank 10, +200% Melee Damage, +120% combo count chance); the saved Melee_Mods page (:394) lists one Pressure Point; to confirm in game: the equippable one is rank 5, +120% Melee Damage (G96)",
       "verified": "2026-11-16"
+    },
+    {
+      "id": "unreleased-primed-blunderbuss",
+      "path_contains": "/Shotgun/Expert/WeaponCritChanceModExpert",
+      "reason": "Primed Blunderbuss: in DE's data, not in the game (owner, 2026-12-02); the saved Shotgun_Mods page lists Blunderbuss only (Shotgun_Mods:42)",
+      "verified": "2026-12-02"
+    },
+    {
+      "id": "unreleased-primed-charged-chamber",
+      "path_contains": "/Rifle/Expert/SniperReloadDamageModExpert",
+      "reason": "Primed Charged Chamber: in DE's data, on no saved wiki page (Mod:294 and Compatibility:88 name Charged Chamber only); not in the game",
+      "verified": "2026-12-02"
     }
   ],
   "allow": [

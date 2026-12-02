@@ -1,6 +1,6 @@
 """`GET /api/data` and `GET /api/updates` (G90 U4, U10)."""
 
-from app.api.schemas.base import ApiModel
+from app.answers.schemas.base import ApiModel
 from app.gamedata.updates import Update
 
 

@@ -6,8 +6,9 @@ from dataclasses import dataclass, replace
 
 from app.domain.fire_rate import charge_shots, shot_times
 from app.domain.headshot import Head
+from app.gamedata.models import Effects
 from app.optimize.conditions import Resolved, resolve
-from app.optimize.loadout import Loadout, form_parts
+from app.optimize.loadout import Loadout, form_parts, perk_effects
 from app.optimize.shooter import Shooter
 from app.optimize.shot import Shot
 
@@ -21,21 +22,29 @@ class Reverted:
 
 
 def normal_form(lo: Loadout) -> Loadout:
-    """The same build in its normal form: perks for both forms or the normal one only
-    (form-only perks stop), normal shot parts and aim; every other entry kept."""
+    """The same build in its normal form: perks for both forms or the normal one only, with
+    their normal-form lines (form-only lines stop), normal shot parts and aim; every other
+    entry kept."""
     weapon = lo.weapon
-    gone = {id(p.effects) for p in lo.active if p.form == "incarnon"}
-    added = [p for p in lo.picked if p.form == "normal"]
+    active = [p for p in lo.picked if p.form in ("both", "normal")]
+    normal = {p.name: (p.name, perk_effects(p, "normal")) for p in active}
+    in_form = [(p.name, perk_effects(p, lo.form)) for p in lo.active]
+    named: list[tuple[str, Effects]] = []
+    for x in lo.named:  # each perk entry swapped in its slot: elements combine in order
+        if x not in in_form:
+            named.append(x)
+        elif x[0] in normal:
+            named.append(normal.pop(x[0]))
     return replace(
         lo,
         form="normal",
-        active=[p for p in lo.picked if p.form in ("both", "normal")],
-        named=[(n, e) for n, e in lo.named if id(e) not in gone]
-        + [(p.name, p.effects) for p in added],
+        active=active,
+        named=named + list(normal.values()),
         parts=form_parts(weapon, None, "normal"),
         no_multishot=set(),
         mark=next((h for h in weapon.headshot if h.form == "normal"), None),
         note=None,
+        main=None,
     )
 
 

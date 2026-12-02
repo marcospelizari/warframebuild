@@ -71,9 +71,9 @@ def test_the_target_keeps_the_form_s_procs_after_the_revert(gamedata: GameData) 
     tl = Timeline(lo, resolve(lo, False), None, None, gamedata.status_rules)
     assert tl.after is not None
     t, kind = tl.after.times[0], next(iter(tl.procs))
-    live = tl._stacks(tl.procs, kind, t, tl.duration)
+    live = tl._stacks(kind, t)
     assert live > 0
-    assert tl.after._stacks(tl.after.procs, kind, t, tl.after.duration) >= live
+    assert tl.after._stacks(kind, t) >= live
 
 
 def test_the_normal_form_s_explosions_reach_the_crowd(gamedata: GameData) -> None:
@@ -101,3 +101,12 @@ def test_the_heat_burn_and_sniper_combo_carry_on_after_the_revert(gamedata: Game
     kept = tl.debuffs_at(late).armor_kept
     assert late < 10 and kept < tl.debuffs_at(tl.times[-1]).armor_kept  # still burning
     assert after.combo_hits > tl.combo_hits > 0
+
+
+def test_normal_form_takes_a_mixed_perk_s_normal_lines(gamedata: GameData) -> None:
+    """Strun Prime Brutal Edge: after the revert its +4% status replaces the form's +48%."""
+    gun = next(w for w in gamedata.weapons if w.name == "Strun Prime")
+    normal = normal_form(_incarnon(gamedata, gun, ("Brutal Edge",)))
+    (hit,) = normal.shot(normal.body_bonuses()).hits
+    assert hit.status_chance == pytest.approx(0.0666667 + 0.04)
+    assert hit.critical_chance == pytest.approx(0.24 + 0.04)

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from app.api.schemas.lists import ArcaneItem, ModItem
+from app.answers.schemas.lists import ArcaneItem, ModItem
 from app.gamedata.images import PictureKind, picture_name, picture_path
 from app.gamedata.models import Arcane, Mod
 

@@ -1419,6 +1419,101 @@
     "beam_ramp_start": null,
     "burst_count": null,
     "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.25,
+    "critical_multiplier": 2.5,
+    "damage": {},
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 13.0,
+    "forced_procs": [],
+    "incarnon_charges": null,
+    "multishot": 1.0,
+    "name": "Normal Attack",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Hit-Scan",
+    "status_chance": 0.19
+   },
+   {
+    "ammo_cost": 1.5,
+    "beam_ramp_start": null,
+    "burst_count": 2,
+    "burst_delay": 0.05,
+    "charge_time": null,
+    "critical_chance": 0.2,
+    "critical_multiplier": 1.8,
+    "damage": {},
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 12.0,
+    "forced_procs": [],
+    "incarnon_charges": null,
+    "multishot": 1.0,
+    "name": "Alt-Fire",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Hit-Scan",
+    "status_chance": 0.26
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [],
+  "bonus_element": null,
+  "category": "primary",
+  "compatibility_tags": [
+   "ASSAULT_AMMO",
+   "PROJECTILE"
+  ],
+  "critical_chance": 0.25,
+  "critical_multiplier": 2.5,
+  "damage": {
+   "tau": 33.0
+  },
+  "exilus_polarity": "any",
+  "fire_rate": 13.000001,
+  "full_charge_volley": false,
+  "headshot": [],
+  "magazine_size": 150,
+  "mastery_req": 14,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
+   "/Lotus/Weapons/Tenno/LotusLongGun",
+   "/Lotus/Weapons/Tenno/Rifle/LotusAssaultRifle",
+   "/Lotus/Weapons/Tenno/Rifle/LotusRifle"
+  ],
+  "multishot": 1.0,
+  "name": "Haalvu",
+  "no_reload": false,
+  "polarities": [
+   "madurai",
+   "madurai"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 2.0,
+  "riven_disposition": 1.2,
+  "shot_parts": [],
+  "slug": "haalvu",
+  "sniper_combo_min": null,
+  "status_chance": 0.19,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/PrimaryWeapons/Weapons/TnoOctaMiniGun.png!00_GMPx8f-mxokyz914mlPv9A",
+  "trigger": "AUTO",
+  "unique_name": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
+  "weapon_type": "Rifle",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
     "charge_time": 0.6,
     "critical_chance": 0.32,
     "critical_multiplier": 2.4,
@@ -2296,6 +2391,148 @@
   "trigger": "AUTO",
   "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
   "weapon_type": "Rifle",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.24,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "impact": 24.3,
+     "puncture": 8.1,
+     "slash": 21.6
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 52.0,
+     "reduction": 0.78,
+     "start": 26.0
+    },
+    "fire_rate": 3.33,
+    "forced_procs": [],
+    "incarnon_charges": null,
+    "multishot": 12.0,
+    "name": "Normal Attack",
+    "parent": null,
+    "shot_speed": null,
+    "shot_type": "Hit-Scan",
+    "status_chance": 0.0667
+   },
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.48,
+    "critical_multiplier": 3.4,
+    "damage": {
+     "impact": 100.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 2.5,
+    "forced_procs": [
+     "impact"
+    ],
+    "incarnon_charges": 40,
+    "multishot": 1.0,
+    "name": "Incarnon Form",
+    "parent": null,
+    "shot_speed": 200.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.46
+   },
+   {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.48,
+    "critical_multiplier": 3.4,
+    "damage": {
+     "blast": 60.0,
+     "puncture": 40.0,
+     "slash": 100.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 4.0,
+     "reduction": 0.2,
+     "start": 0.0
+    },
+    "fire_rate": 2.5,
+    "forced_procs": [
+     "impact"
+    ],
+    "incarnon_charges": null,
+    "multishot": 1.0,
+    "name": "Incarnon Form AoE",
+    "parent": "Incarnon Form",
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.46
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [],
+  "bonus_element": null,
+  "category": "primary",
+  "compatibility_tags": [
+   "SEMI_AUTO"
+  ],
+  "critical_chance": 0.23999999,
+  "critical_multiplier": 2.2,
+  "damage": {
+   "impact": 24.299999,
+   "puncture": 8.1000004,
+   "slash": 21.599998
+  },
+  "exilus_polarity": "madurai",
+  "fire_rate": 3.3333335,
+  "full_charge_volley": false,
+  "headshot": [],
+  "magazine_size": 10,
+  "mastery_req": 14,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon",
+   "/Lotus/Weapons/Tenno/LotusLongGun",
+   "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
+   "/Lotus/Weapons/Tenno/Shotgun/LotusStandardShotgun",
+   "/Lotus/Weapons/Tenno/Shotgun/Shotgun"
+  ],
+  "multishot": 12.0,
+  "name": "Strun Prime",
+  "no_reload": false,
+  "polarities": [
+   "naramon",
+   "madurai",
+   "madurai"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 4.5999999,
+  "riven_disposition": 1.2,
+  "shot_parts": [],
+  "slug": "strun-prime",
+  "sniper_combo_min": null,
+  "status_chance": 0.066666663,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/PrimaryWeapons/Weapons/StrunPrime.png!00_Q44n3B64t49i+3DMVO1eCA",
+  "trigger": "SEMI",
+  "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon",
+  "weapon_type": "Shotgun",
   "zoom": null
  },
  {

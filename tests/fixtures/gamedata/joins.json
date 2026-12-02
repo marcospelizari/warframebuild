@@ -50,6 +50,11 @@
   "wfcd_name": "Atomos"
  },
  {
+  "de_name": "Haalvu",
+  "unique_name": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
+  "wfcd_name": "Haalvu"
+ },
+ {
   "de_name": "Nunchasa",
   "unique_name": "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
   "wfcd_name": "Nunchasa"
@@ -83,6 +88,11 @@
   "de_name": "Soma Prime",
   "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
   "wfcd_name": "Soma Prime"
+ },
+ {
+  "de_name": "Strun Prime",
+  "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon",
+  "wfcd_name": "Strun Prime"
  },
  {
   "de_name": "Vectis Prime",

@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from app.api.schemas.base import ApiModel
+from app.answers.schemas.base import ApiModel
 from app.domain.effects import DamageType
 from app.gamedata.builds import Forma
 from app.gamedata.models import Category

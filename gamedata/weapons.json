@@ -16809,7 +16809,7 @@
   ],
   "primer_shot": [],
   "reload_replaces_shot": false,
-  "reload_time": 1.0,
+  "reload_time": 2.0,
   "riven_disposition": 1.2,
   "shot_parts": [],
   "slug": "haalvu",

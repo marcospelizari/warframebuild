@@ -18,6 +18,7 @@ from app.parse.effects import parse
 
 SLASH = DamageType.SLASH
 PUNCTURE = DamageType.PUNCTURE
+ELECTRICITY = DamageType.ELECTRICITY
 
 
 def _lo(data: GameData, gun: str, *mods: str) -> Loadout:
@@ -100,3 +101,20 @@ def test_max_puncture_stacks_line_raises_the_cap_to_six(gamedata: GameData) -> N
     for timeline, chance in ((plain, 0.25), (more, 0.30)):
         shot = next(e for e in timeline.events() if e.time == pytest.approx(last))
         assert math.fsum(shot.armored) == pytest.approx(hit.average_shot(chance_add=chance))
+
+
+def test_electricity_pellets_of_one_shot_tick_with_one_plus_one(gamedata: GameData) -> None:
+    """Calculation:633: same-pulse Electricity contributions are one number, the +1 once.
+    Hek's pellets proc at the same moment, so their tick adds the +1 once, not per pellet."""
+    lo = _lo(gamedata, "Hek", "Charged Shell", "Shell Shock", "Hell's Chamber")
+    res = resolve(lo, on_head=False)
+    tl = Timeline(lo, res, None, None, gamedata.status_rules)
+    events = tl.events()
+    hit, attack = res.shot.hits[0], lo.parts[0][1]
+    p = own_procs(hit, attack)[ELECTRICITY]
+    dot = gamedata.status_rules.dot(ELECTRICITY)
+    assert dot is not None and p > 1
+    seed = dot_seed(hit.modded_base, hit.hit_factor())
+    factor = dot_tick(dot, seed, ELECTRICITY, hit.element_bonus.get(ELECTRICITY, 0.0)) / (seed + 1)
+    tick = next(e for e in events if e.time == pytest.approx(tl.times[0] + 1.0))
+    assert tick.armored[INDEX[ELECTRICITY]] == pytest.approx((p * seed + 1) * factor)

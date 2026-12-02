@@ -2,8 +2,10 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from app.gamedata.store import load
-from app.pipeline import frozen_data
+from app.pipeline import frozen_data, staged
 from tests.conftest import ROOT
 
 
@@ -28,3 +30,11 @@ def test_frozen_guns_cover_every_gun_the_optimizer_tests_name() -> None:
     assert used <= set(frozen_data.GUNS), (
         f"add to frozen_data.GUNS: {sorted(used - set(frozen_data.GUNS))}"
     )
+
+
+def test_the_lock_names_the_job_that_holds_it(tmp_path: Path) -> None:
+    """Deep review 01 R10: `wfb sample` writes through the same lock as `wfb fixtures`."""
+    out = tmp_path / "gamedata"
+    out.with_name(f".{out.name}.lock").write_text("1")
+    with pytest.raises(staged.StoreError, match="another sample write"):
+        frozen_data.write(ROOT / "gamedata", out, job="sample write")

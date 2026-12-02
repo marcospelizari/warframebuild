@@ -116,8 +116,8 @@ def test_incarnon_utility_lines_change_no_damage() -> None:
 
 
 def test_incarnon_form_line_replaces_the_normal_line_of_that_stat() -> None:
-    """Ballistica Prime Elemental Balance: +18% per projectile (normal form) and +72% for
-    Incarnon Form; the perk acts in form only, so only the +72% counts."""
+    """Ballistica Prime Elemental Balance: +18% per projectile in normal form, +72% for
+    Incarnon Form in place of it."""
     parsed, form = parse_perk(
         [
             "Increase Base Status by +18% per projectile.",
@@ -125,8 +125,30 @@ def test_incarnon_form_line_replaces_the_normal_line_of_that_stat() -> None:
         ],
         [],
     )
-    assert form == "incarnon"
-    assert [(e.stat, e.value) for e in parsed.effects] == [(Stat.STATUS_CHANCE, 0.72)]
+    assert form == "both"
+    assert [(e.stat, e.value, e.when.form) for e in parsed.effects] == [
+        (Stat.STATUS_CHANCE, 0.18, "normal"),
+        (Stat.STATUS_CHANCE, 0.72, "incarnon"),
+    ]
+
+
+def test_mixed_form_perk_keeps_its_other_lines_in_both_forms() -> None:
+    """Strun Prime Brutal Edge (saved Incarnon_Evolutions:3492-3500; arsenal: normal form
+    crit +4%, status +4%; Incarnon Form status +48%, not +52%)."""
+    parsed, form = parse_perk(
+        [
+            "Increase Base Critical Chance by +4%.",
+            "Increase Base Status Chance by +4%.",
+            "Increase Base Status Chance by +48% for Incarnon Form.",
+        ],
+        [],
+    )
+    assert form == "both"
+    assert [(e.stat, e.value, e.when.form) for e in parsed.effects] == [
+        (Stat.CRITICAL_CHANCE, 0.04, None),
+        (Stat.STATUS_CHANCE, 0.04, "normal"),
+        (Stat.STATUS_CHANCE, 0.48, "incarnon"),
+    ]
 
 
 def test_reload_from_empty_and_firing_headers() -> None:

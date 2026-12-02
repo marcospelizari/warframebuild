@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
+from app.api.routes.img import icon_url, listed_icon
 from app.gamedata.images import picture_name
 from app.gamedata.store import GameData
 
@@ -103,3 +104,11 @@ def test_card_art_only_plain_names_in_known_folders(client: TestClient, path: st
     response = client.get(path)
     assert response.status_code == 404
     assert response.content != PNG
+
+
+def test_listed_icon_only_while_the_picture_is_cached(tmp_path: Path) -> None:
+    (tmp_path / "weapons").mkdir()
+    (tmp_path / "weapons/soma-prime.png").write_bytes(PNG)
+    assert listed_icon(tmp_path, "soma-prime") == icon_url("soma-prime")
+    assert icon_url("soma-prime") == "/img/weapons/soma-prime.png"
+    assert listed_icon(tmp_path, "lex-prime") is None

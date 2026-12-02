@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from app.pipeline import staged
 from app.pipeline.sources import export_plus, load_json
 
 WEAPONS = (
@@ -97,17 +98,12 @@ ARCANE_NAMES = (
 
 def write(raw_dir: Path, out_dir: Path) -> None:
     """Build in a sibling staging folder; the old fixtures are replaced only on success."""
-    staging = out_dir.with_name(f".{out_dir.name}.staging")
-    if staging.exists():
-        shutil.rmtree(staging)
-    try:
-        _write(raw_dir, staging)
-    except BaseException:
-        shutil.rmtree(staging, ignore_errors=True)
-        raise
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    staging.rename(out_dir)
+    staged.swap_in(
+        staged.Slot.beside(out_dir),
+        lambda staging: _write(raw_dir, staging),
+        job="fixtures write",
+        keep_failed=False,
+    )
 
 
 def _write(raw_dir: Path, out_dir: Path) -> None:

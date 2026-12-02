@@ -8,7 +8,6 @@ from pathlib import Path
 
 from app.optimize.search import MAX_EVALUATIONS
 from app.pipeline import build_all, frozen_data
-from app.pipeline.answers import Answer
 
 # The test set (wiki buildAll_10 §2), run before any build-all: the gun types where model
 # errors showed (crowd, Blast, Incarnon, bonus element, primer); the full build-all on
@@ -35,6 +34,7 @@ def paths(root: Path) -> build_all.Paths:
         root / "reference",
         root / "cache/sample/releases",
         root / "app",
+        root / "cache/img",
     )
 
 
@@ -46,7 +46,6 @@ def run(
     progress: Callable[[str], None] = lambda _: None,
     rivens: bool = False,
     *,
-    answer: Answer,
     against: Path | None = None,
     accept: bool = False,
 ) -> list[str]:
@@ -54,7 +53,5 @@ def run(
     weapons whose inputs did not change are copied from the previous sample release.
     `against`: the real releases folder its builds are checked against for weird builds
     (`build_all.run`)."""
-    frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE)
-    return build_all.run(
-        sample, workers, budget, progress, rivens, answer=answer, against=against, accept=accept
-    )
+    frozen_data.write(gamedata, sample.gamedata, GUNS, MELEE, job="sample write")
+    return build_all.run(sample, workers, budget, progress, rivens, against=against, accept=accept)

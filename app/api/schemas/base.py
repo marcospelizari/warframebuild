@@ -1,10 +1,6 @@
-"""Shared base of the JSON API models (G18-G21). Fields are added, never renamed."""
+"""The HTTP error shape (G18)."""
 
-from pydantic import BaseModel, ConfigDict
-
-
-class ApiModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+from app.answers.schemas.base import ApiModel
 
 
 class ApiError(ApiModel):

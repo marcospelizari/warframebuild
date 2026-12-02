@@ -8,18 +8,18 @@ response JSON or an error tuple, since ApiFailure does not cross a process bound
 from collections.abc import Callable
 from typing import Any
 
-from app.api.build_response import build_response
+from app.answers.build_response import ChoiceError, build_response
+from app.answers.schemas.build import CalcRequest
+from app.answers.schemas.tiers import TierBuild
 from app.api.errors import ApiFailure
-from app.api.melee_tiers import melee_tier_list
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
-from app.api.schemas.build import CalcRequest
-from app.api.schemas.tiers import TierBuild
-from app.api.tiers_response import tier_list
+from app.api.tier_lists import melee_tier_list, tier_list
 from app.gamedata.models import Category
 from app.gamedata.release import Release, StaleRelease
 from app.gamedata.store import GameData, load
 
 Outcome = tuple[bytes, None] | tuple[None, tuple[int, str, str, str | None]]
+NOT_FOUND = frozenset({"unknown_weapon"})  # ChoiceError codes answered 404; the rest 422
 
 _data: GameData | None = None
 
@@ -39,9 +39,8 @@ def _worker_data() -> GameData:
 def calc(body: str) -> Outcome:
     try:
         built = build_response(_worker_data(), CalcRequest.model_validate_json(body))
-    except ApiFailure as failure:
-        e = failure.error
-        return None, (failure.status, e.code, e.message, e.field)
+    except ChoiceError as e:
+        return None, (404 if e.code in NOT_FOUND else 422, e.code, e.message, e.field)
     return built.model_dump_json().encode(), None
 
 

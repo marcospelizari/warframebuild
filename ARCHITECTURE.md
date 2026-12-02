@@ -129,8 +129,9 @@ workload are in `bench/README.md` (step 4.5 spike; step 8 re-measures with the r
 ## Code structure
 
 The backend is split into layers. Every module belongs to exactly one layer, and a layer
-imports only the layers listed for it. `tests/test_layers.py` checks the import rule and
-rules 4 (size and names) on every `scripts/gates.sh` run, so they hold while a task grows.
+imports only the layers listed for it. `tests/test_layers.py` checks the import rule, the
+import direction inside `optimize`, and rule 4 (size, names, module groups) on every
+`scripts/gates.sh` run, so they hold while a task grows.
 
 | Layer | Owns | May import | Files and network |
 |-------|------|------------|-------------------|
@@ -138,8 +139,9 @@ rules 4 (size and names) on every `scripts/gates.sh` run, so they hold while a t
 | `app/parse/` | Turning stat text into domain effects: mods, arcanes, set bonuses, Incarnon perks | `domain` | none (pure) |
 | `app/gamedata/` | The published data contract: `gamedata/` schema and the loader that reads a dataset or release | `domain` | reads only |
 | `app/optimize/` | Build search and scoring over loaded data | `domain`, `gamedata` | none |
-| `app/pipeline/` | Everything offline: downloads, source adapters, building and validating `gamedata/`, publishing, `check`, images, fixtures, `build-all` and releases | `domain`, `parse`, `gamedata`, `optimize` | the only layer that downloads or writes files |
-| `app/api/` | HTTP routes, request and response schemas, serving the frontend | `domain`, `gamedata`, `optimize` | reads through `gamedata` |
+| `app/answers/` | The page-ready answer per weapon and its response models: stored answers at build time, live `/api/calc` re-scoring; plain errors, no HTTP | `domain`, `gamedata`, `optimize` | none |
+| `app/pipeline/` | Everything offline: downloads, source adapters, building and validating `gamedata/`, publishing, `check`, images, fixtures, `build-all` and releases | `domain`, `parse`, `gamedata`, `optimize`, `answers` | the only layer that downloads or writes files |
+| `app/api/` | HTTP routes, HTTP error shapes and status codes, serving the frontend | `domain`, `gamedata`, `optimize`, `answers` | reads through `gamedata` |
 | `app/cli.py` | The `wfb` command: argument parsing only, calls the layers above | everything | via the layers |
 
 Rules for placing code:
@@ -154,9 +156,16 @@ Rules for placing code:
    A domain type such as `DamageType` is the single list of its values.
 3. **Source encodings stay in their adapter** (`pipeline/sources/`). `domain` and `parse`
    never know about DE or WFCD field names.
-4. **One module per entity or job.** A module over 300 lines fails the gates and becomes a
-   subpackage of modules per entity. Names say the job: `common`, `utils`, `helpers` and
+4. **One module per entity or job.** A module over 300 lines fails the gates; it is split
+   by concept into a subpackage named after that concept, not into flat siblings (checked
+   in review: a split need not share a name prefix). A module `X` plus modules `X_*`,
+   three or more in one package, fail the gates until they become subpackage `X/`; known
+   groups are listed in `tests/test_layers.py` with the step that moves them, and an entry
+   that no longer matches fails too. Names say the job: `common`, `utils`, `helpers` and
    `misc` fail the gates. Shared code stays inside its layer (e.g. `pipeline/errors.py`).
+   Inside `optimize`, subpackages import in one direction: `fight` (evaluating a build in
+   a fight) ← `scoring` (ranking builds) ← `advice` (shards, auras, rivens, tiers) ← the
+   entry points directly under `optimize/` ← `melee`; `search` and `layout` are open to all.
 5. **Tests mirror `app/`**: `tests/domain/test_damage.py` tests `app/domain/damage.py`.
 
 `bench/` holds performance measurements outside `app/`: nothing in `app/` imports it, and its

@@ -7,7 +7,7 @@ from pathlib import Path
 from app.gamedata import store
 from app.gamedata.changes import Changes, read_changes
 from app.gamedata.meta import Exclusion, Meta, SourceRecord
-from app.pipeline import changes, check, images, publish, reference_rows
+from app.pipeline import changes, check, images, publish, reference_rows, staged
 from app.pipeline.build import build
 from app.pipeline.build.effects import SwitchedOff
 from app.pipeline.build.gaps import Established
@@ -131,7 +131,7 @@ def run(
 ) -> Report:
     """One refresh at a time: the lock covers the raw cache from download to publish."""
     paths.raw.mkdir(parents=True, exist_ok=True)
-    with publish.exclusive(paths.raw / ".refresh.lock"):
+    with staged.exclusive(paths.raw / ".refresh.lock"):
         return _run(paths, offline=offline, fetch_images=fetch_images, client=client)
 
 

@@ -2,6 +2,7 @@
 committed gamedata/. A failure names the build to re-check in game."""
 
 import json
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -49,7 +50,11 @@ def _evaluate(data: GameData, b: dict[str, Any]) -> Evaluation:
         data.set_by_id,
         mods[b["exilus"]] if b.get("exilus") else None,
     )
-    return evaluate_loadout(lo)
+    e = evaluate_loadout(lo)
+    if "part" not in b:
+        return e
+    names = [a.name if a else None for _, a in lo.parts]  # one shot part's own tooltip
+    return replace(e, hit=lo.shot(lo.body_bonuses()).hits[names.index(b["part"])])
 
 
 def _value(e: Evaluation, row: str) -> float | None:
@@ -65,6 +70,8 @@ def test_calculator_shows_what_the_arsenal_showed(gamedata: GameData, b: dict[st
     off = []
     for row, text in b["shows"].items():
         expected, allowed = shown(text)
+        if row in b.get("within", {}):  # a known gap the entry states, wider than the display
+            allowed = shown(b["within"][row])[0]
         got = _value(e, row)
         if got is None or abs(got - expected) > allowed + 1e-9:
             calc = "none" if got is None else f"{got:.6g}"

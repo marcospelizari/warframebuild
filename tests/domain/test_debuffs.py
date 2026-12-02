@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.debuffs import armor_kept
+from app.domain.debuffs import armor_kept, status_vulnerability
 from app.domain.effects import DamageType as D
 from app.domain.status_rules import StatusRules
 
@@ -52,3 +52,11 @@ def test_heat_armor_returns_after_the_burn(rules: StatusRules) -> None:
     ]
     assert heat.after_burn(0.30, 1.5) == 0.15  # a burn that ended before the full strip
     assert heat.after_burn(0.0, 0.0) == 0.0
+
+
+def test_tau_stacks_multiply_status_chance(rules: StatusRules) -> None:
+    """Tau_Damage:15: 210% status chance on 5 stacks hits with 315%, on 10 stacks 420%."""
+    tau = rules.stacking(D.TAU)
+    assert 2.1 * status_vulnerability(tau, 5) == pytest.approx(3.15)
+    assert 2.1 * status_vulnerability(tau, 10) == pytest.approx(4.2)
+    assert status_vulnerability(tau, 14) == pytest.approx(2.0)  # capped at 10 (Tau_Damage:13)

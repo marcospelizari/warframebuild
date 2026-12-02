@@ -3,9 +3,8 @@
 
 import math
 
-from app.api.assumptions import WIKI, assumptions, source
-from app.api.errors import ApiFailure
-from app.api.schemas.build import (
+from app.answers.assumptions import WIKI, assumptions, source
+from app.answers.schemas.build import (
     ArcaneRef,
     Arsenal,
     BonusElement,
@@ -39,8 +38,20 @@ from app.optimize.scoring import combat_of, max_score
 from app.optimize.single_target import single_target
 
 
+class ChoiceError(ValueError):
+    """An unknown or illegal choice in the build to score; `api` maps it to a status."""
+
+    def __init__(self, code: str, message: str, field: str | None = None) -> None:
+        super().__init__(message)
+        self.code, self.message, self.field = code, message, field
+
+    def __reduce__(self) -> tuple[type["ChoiceError"], tuple[str, str, str | None]]:
+        """Rebuilt with its fields when it crosses a process boundary (answer workers)."""
+        return type(self), (self.code, self.message, self.field)
+
+
 def build_response(data: GameData, body: CalcRequest) -> Build:
-    """Score `body`'s choices (no search); ApiFailure on an unknown or illegal choice.
+    """Score `body`'s choices (no search); ChoiceError on an unknown or illegal choice.
     `single_target`: on the data the Single-target search used (G100); `frame`: on the data
     the frame search used (G118)."""
     if body.single_target:
@@ -49,19 +60,19 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
         data = frame_met(data)
     weapon = data.weapon_by_slug.get(body.weapon)
     if weapon is None:
-        raise ApiFailure(404, "unknown_weapon", "no such weapon", "weapon")
+        raise ChoiceError("unknown_weapon", "no such weapon", "weapon")
     mods = []
     for i, uid in enumerate(body.mods):
         mod = data.mod_by_id.get(uid)
         if mod is None:
-            raise ApiFailure(422, "unknown_mod", "no such mod", f"mods[{i}]")
+            raise ChoiceError("unknown_mod", "no such mod", f"mods[{i}]")
         mods.append(mod)
     exilus = data.mod_by_id.get(body.exilus) if body.exilus else None
     if body.exilus and exilus is None:
-        raise ApiFailure(422, "unknown_mod", "no such mod", "exilus")
+        raise ChoiceError("unknown_mod", "no such mod", "exilus")
     arcane = data.arcane_by_id.get(body.arcane) if body.arcane else None
     if body.arcane and arcane is None:
-        raise ApiFailure(422, "unknown_arcane", "no such arcane", "arcane")
+        raise ChoiceError("unknown_arcane", "no such arcane", "arcane")
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
     try:
         lo = loadout(
@@ -75,7 +86,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
             exilus=exilus,
         )
     except BuildError as error:
-        raise ApiFailure(422, error.code, error.message, error.field) from error
+        raise ChoiceError(error.code, error.message, error.field) from error
     head = Head(data.reference_head.multiplier, data.reference_head.critical)
     result = evaluate_loadout(lo, head)
     scored = combat_of(data, lo, data.enemies)

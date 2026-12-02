@@ -42,9 +42,8 @@ from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee import MeleeWeapon, SlamField
 from app.gamedata.melee_rules import MeleeRules
-from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
+from app.gamedata.models import AOE, Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.combat import Combat, Horizon, combat
-from app.optimize.head import AOE
 from app.optimize.loadout import bonuses
 from app.optimize.melee_arcanes import armed
 from app.optimize.melee_incarnon import FIELD_ATTACK, field_crowd, field_hit, mechanic

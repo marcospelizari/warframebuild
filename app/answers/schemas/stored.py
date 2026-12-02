@@ -4,8 +4,8 @@ from typing import Literal
 
 from pydantic import Field
 
-from app.api.schemas.base import ApiModel
-from app.api.schemas.build import Build, WeaponRef
+from app.answers.schemas.base import ApiModel
+from app.answers.schemas.build import Build, WeaponRef
 from app.domain.effects import DamageType, Support
 from app.gamedata.builds import Forma, ShardAdvice
 

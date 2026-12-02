@@ -27,14 +27,14 @@ from app.domain.melee import disc_area, enemies_hit
 from app.domain.status import blast_bursts, blast_live, dot_ticks
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
-from app.gamedata.models import Attack
+from app.gamedata.models import AOE, Attack
 from app.optimize.combat import Combat, Horizon, Key, combat, combined, fight_target, group_key
 from app.optimize.conditions import Resolved, resolve
-from app.optimize.head import AOE
+from app.optimize.landed import TIME_EPS
 from app.optimize.loadout import Loadout
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.revert import normal_form
-from app.optimize.timeline import TIME_EPS, Timeline
+from app.optimize.timeline import Timeline
 
 BLAST = DamageType.BLAST
 

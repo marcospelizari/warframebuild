@@ -145,8 +145,9 @@ def _cells(lines: list[str]) -> list[tuple[int, str]]:
 
 def _fill(text: str, values: dict[str, str]) -> str:
     for key, value in values.items():
-        text = re.sub(rf"(?<![A-Za-z]){key}(?![A-Za-z])", value.strip(), text)
-    return text.replace("%%", "%")
+        text = re.sub(rf"(?<![A-Za-z]){key}(?=x?(?![A-Za-z]))", value.strip(), text)
+    # A value that carries its unit ("Y = 0.6x" into "+Yx", Latron Critical Parallel).
+    return re.sub(r"(\d)xx", r"\1x", text).replace("%%", "%")
 
 
 def _stat_bullets(text: str) -> list[str]:

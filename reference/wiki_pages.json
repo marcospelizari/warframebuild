@@ -389,6 +389,13 @@
         "faction enemy list (enemies.json)"
       ]
     },
+    "Haalvu": {
+      "title": "Haalvu",
+      "impact": "medium",
+      "feeds": [
+        "Haalvu 2 s reload once the battery is empty (fire_overrides.json, G10)"
+      ]
+    },
     "Heat_Damage": {
       "title": "Heat_Damage",
       "impact": "high",
@@ -930,7 +937,8 @@
       "title": "Tau_Damage",
       "impact": "high",
       "feeds": [
-        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)"
+        "faction damage type modifiers, DAMAGE EFFICACY lines (factions.json, step 8a)",
+        "Tau Status Chance vulnerability (status_rules.json)"
       ]
     },
     "Techrot": {

@@ -4,12 +4,10 @@ code version."""
 
 from fastapi import APIRouter, Request, Response
 
+from app.answers.schemas.stored import BuildsResponse
 from app.api.errors import ApiFailure
 from app.api.schemas.base import ApiError
-from app.api.schemas.stored import BuildsResponse
-from app.api.serving import served, stored_answer
-from app.gamedata.release import Release
-from app.gamedata.store import GameData
+from app.api.serving import fresh, served, stored_answer
 
 ERRORS: dict[int | str, dict[str, object]] = {
     404: {"model": ApiError},
@@ -23,12 +21,7 @@ router = APIRouter()
 @router.get("/api/weapons/{slug}/builds", response_model=BuildsResponse, responses=ERRORS)
 async def builds(slug: str, request: Request) -> Response:
     now = served(request)  # one release for the whole request (U11)
-    data: GameData = now.data
-    release: Release | None = now.release
-    if release is None:
-        raise ApiFailure(503, "no_release", "no builds yet: run `uv run wfb build-all`")
-    if release.dataset_hash != data.meta.dataset_hash:
-        raise ApiFailure(503, "release_mismatch", "the release was built from other game data")
-    if slug not in data.weapon_by_slug:  # also keeps `slug` from naming any other file
+    release = fresh(now)
+    if slug not in now.data.weapon_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such weapon", "slug")
     return stored_answer(request, now, release, "guns", slug)

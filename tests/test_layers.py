@@ -13,9 +13,10 @@ ALLOWED: dict[str, frozenset[str]] = {
     "parse": frozenset({"domain"}),
     "gamedata": frozenset({"domain"}),
     "optimize": frozenset({"domain", "gamedata"}),
-    "pipeline": frozenset({"domain", "parse", "gamedata", "optimize"}),
-    "api": frozenset({"domain", "gamedata", "optimize"}),
-    "cli": frozenset({"domain", "parse", "gamedata", "optimize", "pipeline", "api"}),
+    "answers": frozenset({"domain", "gamedata", "optimize"}),
+    "pipeline": frozenset({"domain", "parse", "gamedata", "optimize", "answers"}),
+    "api": frozenset({"domain", "gamedata", "optimize", "answers"}),
+    "cli": frozenset({"domain", "parse", "gamedata", "optimize", "answers", "pipeline", "api"}),
 }
 
 # Module prefix -> layer; the longest matching prefix wins.
@@ -24,6 +25,7 @@ LAYER_OF: dict[str, str] = {
     "app.parse": "parse",
     "app.gamedata": "gamedata",
     "app.optimize": "optimize",
+    "app.answers": "answers",
     "app.pipeline": "pipeline",
     "app.api": "api",
     "app.cli": "cli",
@@ -106,7 +108,7 @@ def test_rule_catches_wrong_imports(tmp_path: Path) -> None:
     ]
 
 
-MAX_LINES = 300  # past this, a module becomes a subpackage of modules per entity (rule 4)
+MAX_LINES = 300  # past this, a module is split by concept into a subpackage (rule 4)
 BANNED_NAMES = frozenset({"common", "utils", "util", "helpers", "misc"})
 
 
@@ -139,4 +141,113 @@ def test_structure_rules_catch_violations(tmp_path: Path) -> None:
         "app/data/: removed in step 3d; use app/gamedata/ or app/pipeline/",
         f"app/domain/damage.py: {MAX_LINES + 1} lines > {MAX_LINES}, split into a subpackage",
         "app/parse/common.py: name says nothing about its job (no common/utils/helpers)",
+    ]
+
+
+# Rule 4 groups: a module `X` plus modules `X_*`, GROUP_MIN or more in one package, become
+# subpackage `X/`. Known groups: (package, prefix) -> the step that moves them; an entry that
+# no longer matches a group fails too.
+GROUP_MIN = 3
+KNOWN_GROUPS: dict[tuple[str, str], str] = {
+    ("app/optimize", "melee"): "architecture_01 step 6 (optimize/melee/)",
+    ("app/gamedata", "melee"): "architecture_01 step 6 (gamedata/melee/)",
+    ("app/pipeline/sources", "wiki"): "architecture_01 (sources/wiki/)",
+    ("app/pipeline/build", "melee"): "architecture_01 (build/melee/)",
+}
+
+
+def prefix_groups(root: Path = APP) -> dict[tuple[str, str], int]:
+    """(package, prefix) -> modules in the group, for groups of GROUP_MIN or more."""
+    out: dict[tuple[str, str], int] = {}
+    for package in sorted({p.parent for p in root.rglob("*.py")}):
+        stems = [p.stem for p in package.glob("*.py") if p.stem != "__init__"]
+        where = package.relative_to(root.parent).as_posix()
+        for x in sorted({s.split("_")[0] for s in stems} - {""}):  # "" : private modules
+            n = sum(1 for s in stems if s == x or s.startswith(x + "_"))
+            if n >= GROUP_MIN:
+                out[(where, x)] = n
+    return out
+
+
+def group_violations(
+    root: Path = APP, known: dict[tuple[str, str], str] = KNOWN_GROUPS
+) -> list[str]:
+    groups = prefix_groups(root)
+    found = [
+        f"{pkg}: {n} modules {x} / {x}_*, make subpackage {pkg}/{x}/ (rule 4)"
+        for (pkg, x), n in groups.items()
+        if (pkg, x) not in known
+    ]
+    found += [
+        f"{pkg}: known group {x} no longer matches, remove it from KNOWN_GROUPS"
+        for pkg, x in known
+        if (pkg, x) not in groups
+    ]
+    return found
+
+
+def test_app_follows_group_rule() -> None:
+    assert group_violations() == []
+
+
+def test_group_rule_counts_the_bare_module_and_stale_entries(tmp_path: Path) -> None:
+    app = tmp_path / "app"
+    (app / "gamedata").mkdir(parents=True)
+    for stem in ("melee", "melee_builds", "melee_rules", "models"):
+        (app / "gamedata" / f"{stem}.py").write_text("")
+    known = {("app/api", "melee"): "step"}
+    assert group_violations(app, known) == [
+        "app/gamedata: 3 modules melee / melee_*, make subpackage app/gamedata/melee/ (rule 4)",
+        "app/api: known group melee no longer matches, remove it from KNOWN_GROUPS",
+    ]
+
+
+# Inside `optimize`, subpackages import in one direction: a rank imports only its own rank or
+# lower; `search` and `layout` (the frozen search and what it imports) are open to all.
+OPTIMIZE_RANK = {"fight": 0, "scoring": 1, "advice": 2, "melee": 4}
+TOP_RANK = 3  # modules directly under app/optimize (the entry points)
+OPEN = frozenset({"search", "layout"})
+
+
+def _rank(module: str, root: Path) -> int | None:
+    """Rank of an `app.optimize` module; None: open to all, or outside `optimize`."""
+    parts = module.split(".")
+    if parts[:2] != ["app", "optimize"] or len(parts) < 3 or parts[2] in OPEN:
+        return None
+    if not (root / "optimize" / parts[2]).is_dir():
+        return TOP_RANK  # a module directly under optimize/ (e.g. scoring.py before step 6)
+    return OPTIMIZE_RANK.get(parts[2], TOP_RANK)
+
+
+def direction_violations(root: Path = APP) -> list[str]:
+    found = []
+    for path in sorted((root / "optimize").rglob("*.py")):
+        module = _module_name(path, root)
+        own = _rank(module, root)
+        if own is None:
+            continue
+        for line, target in _imports(ast.parse(path.read_text(encoding="utf-8")), module):
+            other = _rank(target, root)
+            if other is not None and other > own:
+                where = path.relative_to(root.parent)
+                found.append(f"{where}:{line}: imports {target}, upward in optimize")
+    return found
+
+
+def test_optimize_imports_in_one_direction() -> None:
+    assert direction_violations() == []
+
+
+def test_direction_rule_catches_an_upward_import(tmp_path: Path) -> None:
+    app = tmp_path / "app"
+    for pkg in ("fight", "scoring", "search", "melee"):
+        (app / "optimize" / pkg).mkdir(parents=True)
+    (app / "optimize" / "fight" / "shot.py").write_text(
+        "from app.optimize.scoring.gate import g\nfrom app.optimize.search.model import r\n"
+    )
+    (app / "optimize" / "scoring" / "gate.py").write_text("from app.optimize.fight.shot import s\n")
+    (app / "optimize" / "builds.py").write_text("from app.optimize.melee.x import m\n")
+    assert direction_violations(app) == [
+        "app/optimize/builds.py:1: imports app.optimize.melee.x, upward in optimize",
+        "app/optimize/fight/shot.py:1: imports app.optimize.scoring.gate, upward in optimize",
     ]

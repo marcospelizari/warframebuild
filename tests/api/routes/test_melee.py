@@ -1,14 +1,17 @@
+import asyncio
 import json
 import shutil
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.answers.assumptions import incarnon_melee
 from app.api.app import create_app
-from app.api.assumptions import incarnon_melee
 from app.api.rate_limit import RateLimit
+from app.api.routes import melee
 from app.gamedata import release as gamedata_release
 from app.gamedata.store import GameData
 from app.optimize.melee_incarnon import chosen
@@ -230,3 +233,22 @@ def test_obex_page_states_its_finisher_loop_and_abilities(gamedata: GameData) ->
     assert "Finisher loop" in found["incarnon_mechanic"]
     assert "Ash Blade Storm" in found["incarnon_mechanic_note"]
     assert "Balanced Stagger" not in found.get("incarnon_met", "")
+
+
+def test_melee_list_is_built_off_the_request_loop(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Deep review 01 R7: a heavy list answer never blocks the single request loop."""
+    real = melee._list
+    loops: list[asyncio.AbstractEventLoop | None] = []
+
+    def watched(*args: Any) -> Any:
+        try:
+            loops.append(asyncio.get_running_loop())
+        except RuntimeError:
+            loops.append(None)
+        return real(*args)
+
+    monkeypatch.setattr(melee, "_list", watched)
+    assert client.get("/api/melee").status_code == 200
+    assert loops == [None]

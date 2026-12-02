@@ -116,8 +116,9 @@ def dot_tick(
     faction: float = 1.0,
     status_damage: float = 0.0,
 ) -> float:
-    """`(sum of seeds + 1) x C x M`: Heat/Electricity/Gas pool their seeds into one tick,
-    Slash and Toxin stacks tick separately (one seed each). M = (1 + element bonus of the
+    """`(sum of seeds + 1) x C x M` (Calculation:625): Heat, Gas and same-moment Electricity
+    pool their seeds into one tick (`heat_ticks`, `dot_events`), Slash and Toxin stacks tick
+    separately (one seed each, :634). M = (1 + element bonus of the
     type's own mods, `element_bonuses`; none for Slash) x faction (a second time) x
     (1 + status damage)."""
     element = 1.0 if damage_type == DamageType.SLASH else 1 + element_bonus
@@ -164,6 +165,41 @@ def heat_ticks(
             count = math.fsum(p for _, p in live)
             out.append((tick, (seeds + min(1.0, count)) * tick_factor))
         tick += 1.0
+    return out
+
+
+# An unpooled DoT proc: (time, expected seeds x C x M, expected procs, procs x C x M, ticks).
+DotProc = tuple[float, float, float, float, int]
+
+
+def dot_events(
+    procs: Sequence[DotProc], first_tick_s: float, eps: float, shared: bool, one_clock: bool
+) -> list[tuple[float, float]]:
+    """(time, damage) of an unpooled DoT's ticks, `(seeds + 1) x C x M` (Calculation:625), each
+    proc's `ticks` once a second from `first_tick_s` after it. Slash and Toxin stacks tick
+    apart, each with its +1 (:634). `shared` (Gas, Electricity): same-moment contributions
+    (closer than `eps`) are one tick with one +1 (:631, :633), below one expected proc scaled
+    by it, at the procs' mean C x M. `one_clock` (Gas): a proc joins the cloud's next tick
+    (:631; Gas_Damage:20, :44); the clock restarts at a proc that finds no tick left
+    (assumption: the cloud's own timer is not modelled)."""
+    groups: dict[int, list[float]] = {}  # moment -> [time, seeds, procs, procs x C x M]
+    out: list[tuple[float, float]] = []
+    start, end = 0.0, -math.inf  # the cloud's clock start and its last pending tick
+    for t, seeds, p, factor, n in sorted(procs, key=lambda x: x[0]):
+        first = t + first_tick_s
+        if one_clock:
+            start = first if first > end + eps else start
+            first = start + math.ceil(first - start - eps)
+            end = max(end, first + n - 1)
+        for at in (first + j for j in range(n)):
+            if not shared:
+                out.append((at, seeds + factor))
+                continue
+            g = groups.setdefault(round(at / eps), [at, 0.0, 0.0, 0.0])
+            g[1], g[2], g[3] = g[1] + seeds, g[2] + p, g[3] + factor
+    for at, seeds, count, factor in (groups[k] for k in sorted(groups)):
+        if count > 0:
+            out.append((at, seeds + min(1.0, count) * factor / count))
     return out
 
 

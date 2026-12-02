@@ -9,6 +9,9 @@ Single-target, Primer, frame; melee per mode):
    reach (`crowd_ratio`, G128);
 3. score not finite and positive, where it was before (or the build is new): a score that
    stays 0 is not flagged on every run.
+
+Rules 2 and 3 need no previous release and run without one (every build is new); there a
+Primer at 0 is not flagged: a gun with no AoE part primes nothing.
 """
 
 import math
@@ -136,11 +139,16 @@ def crowd_ratios(data: GameData) -> Ratio:
 
 
 def flags(
-    new: Iterable[Stored], old: Mapping[str, Stored], ratio: Ratio | None = None
+    new: Iterable[Stored], old: Mapping[str, Stored] | None, ratio: Ratio | None = None
 ) -> list[Flag]:
     """Every flag on `new`'s builds; `old`: the previous release's builds by slug (rule 1
-    skips builds it does not have); `ratio`: rule 2's re-score (`crowd_ratios`)."""
+    skips builds it does not have; None: no previous release); `ratio`: rule 2's re-score
+    (`crowd_ratios`)."""
     now = [r for s in new for r in rows(s, ratio)]
+    if old is None:
+        return check(
+            now, {(r.slug, r.label): 0.0 for r in now if r.kind == "primer" and r.score == 0}
+        )
     return check(now, {(r.slug, r.label): r.score for s in old.values() for r in rows(s)})
 
 
@@ -175,19 +183,18 @@ def _sane(score: float) -> bool:
 
 
 def of_release(folder: Path, baseline: Path | None, accept: bool) -> list[Flag]:
-    """A written release's flags against `baseline`; `Flagged` on any, unless `accept`."""
-    if baseline is None:
-        return []
+    """A written release's flags against `baseline` (None: rules 2 and 3 only); `Flagged` on
+    any, unless `accept`."""
     new = stored.every(folder)
     ratio = crowd_ratios(load(folder / "gamedata"))
-    found = flags(new.values(), stored.every(baseline, set(new)), ratio)
+    old = stored.every(baseline, set(new)) if baseline is not None else None
+    found = flags(new.values(), old, ratio)
     if found and not accept:
         raise Flagged(found)
     return found
 
 
 def lines(found: list[Flag], baseline: Path | None) -> list[str]:
-    if baseline is None:
-        return []
-    head = f"weird-build flags against {baseline.name}: {len(found)}"
+    against = f"against {baseline.name}" if baseline is not None else "(no previous release)"
+    head = f"weird-build flags {against}: {len(found)}"
     return [head, *(f"accepted: {f.line()}" for f in found)]

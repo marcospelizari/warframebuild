@@ -10,8 +10,7 @@ from pathlib import Path
 
 import uvicorn
 
-from app.api.answers import Answers
-from app.api.app import IMG, RELEASES, create_app
+from app.api.app import RELEASES, create_app
 from app.domain.combat import CAP_S
 from app.domain.effects import DamageType
 from app.optimize.search import MAX_EVALUATIONS
@@ -22,6 +21,7 @@ from app.pipeline import (
     predict,
     predict_melee,
     refresh,
+    release,
     sample,
     update,
 )
@@ -134,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
         # The app's own lines (release swaps, unreadable releases); uvicorn keeps its own.
         logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(name)s: %(message)s")
         releases = sample.paths(ROOT).releases if args.sample else RELEASES
+        if not release.recover_idle(releases):  # a half swap would leave `current` dangling
+            logging.getLogger(__name__).info("release recovery skipped: build-all running")
         app = create_app(releases=releases, public_origin=args.public_origin)
         # No access log: visitor addresses are not stored (S9); errors still go to stderr.
         uvicorn.run(
@@ -167,7 +169,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.workers,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
-                answer=Answers(IMG),
                 against=RELEASES,
                 accept=args.accept_flags,
             ),
@@ -181,7 +182,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.budget,
                 lambda line: print(line, file=sys.stderr, flush=True),
                 args.rivens,
-                answer=Answers(IMG),
                 improve=args.improve,
                 reseed=args.reseed,
                 accept=args.accept_flags,
@@ -200,7 +200,6 @@ def main(argv: list[str] | None = None) -> int:
                 budget=args.budget,
                 progress=lambda line: print(line, file=sys.stderr, flush=True),
                 rivens=args.rivens,
-                answer=Answers(IMG),
                 accept=args.accept_flags,
             ),
             "update failed",
