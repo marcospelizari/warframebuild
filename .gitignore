@@ -28,3 +28,6 @@ wiki/
 # Refresh staging folders (wfb refresh)
 .gamedata.staging/
 .gamedata.old/
+
+# Local agent instructions, not part of the project
+/CLAUDE.md
