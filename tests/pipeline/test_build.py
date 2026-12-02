@@ -570,6 +570,7 @@ def test_progenitor_bonus_from_family_page(paths: Paths) -> None:
 def test_reload_override_replaces_de_value(paths: Paths) -> None:
     weapons = {w.name: w for w in build(paths.raw, paths.reference).weapons}
     assert weapons["Nataruk"].reload_time == 0.6
+    assert weapons["Haalvu"].reload_time == 2.0  # empty battery: 2 s reload (Haalvu:15)
 
 
 def test_full_charge_volley_rows(paths: Paths) -> None:

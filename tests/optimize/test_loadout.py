@@ -182,3 +182,23 @@ def test_incarnon_form_keeps_its_own_parts(gamedata: GameData) -> None:
     inc = gamedata.incarnon_by_id[split.weapon.unique_name]
     assert [a.name for _, a in split.parts if a] == inc.attacks
     assert split.shot(split.body_bonuses()) == summary.shot(summary.body_bonuses())
+
+
+def _strun(data: GameData, form: Form) -> Loadout:
+    w = _weapon(data, "Strun Prime")
+    return loadout(w, [], None, data.incarnon_by_id[w.unique_name], ["Brutal Edge"], form)
+
+
+def test_mixed_form_perk_takes_each_form_s_lines(gamedata: GameData) -> None:
+    """Strun Prime Brutal Edge (Incarnon_Evolutions:3492-3500, arsenal): normal form +4% crit
+    and +4% status; Incarnon Form +4% crit on both parts, its +48% status on the impact only
+    (arsenal: impact status 282%, radial attack 139.4% with +200% from mods)."""
+    normal = _strun(gamedata, "normal")
+    (hit,) = normal.shot(normal.body_bonuses()).hits
+    assert hit.critical_chance == pytest.approx(0.24 + 0.04)
+    assert hit.status_chance == pytest.approx(0.0666667 + 0.04)
+    form = _strun(gamedata, "incarnon")
+    impact, radial = form.shot(form.body_bonuses()).hits
+    assert impact.critical_chance == radial.critical_chance == pytest.approx(0.48 + 0.04)
+    assert impact.status_chance == pytest.approx(0.46 + 0.48)
+    assert radial.status_chance == pytest.approx(0.46)

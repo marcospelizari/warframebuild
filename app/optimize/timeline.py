@@ -9,7 +9,6 @@ form left (`_pooled`).
 """
 
 import math
-from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 
 from app.domain.class_mechanics import beam_level, sniper_combo_multiplier
@@ -19,18 +18,18 @@ from app.domain.direct_bonus import DirectBonus
 from app.domain.effects import DamageType, Faction
 from app.domain.fire_rate import shot_times
 from app.domain.headshot import Head
-from app.domain.hit import with_direct_bonus
+from app.domain.hit import ModdedHit, with_direct_bonus
 from app.domain.status import blast_hits, blast_proc, dot_seed, dot_tick, dot_ticks
 from app.domain.status_rules import POOLED, StatusRules
 from app.optimize.conditions import Resolved
 from app.optimize.head import AOE, head_args
 from app.optimize.heat_burn import Heat, HeatHits, burns, joined, pooled_ticks, strip_at
-from app.optimize.procs import missed_per_shot, part_procs, per_shot
+from app.optimize.landed import TAU, TIME_EPS, Landed, at_cap, landed, mixed
+from app.optimize.procs import Procs, missed_per_shot, part_procs
 from app.optimize.revert import reverted
 from app.optimize.shooter import Shooter
 
 HEAT, BLAST = DamageType.HEAT, DamageType.BLAST
-TIME_EPS = 1e-6  # s
 
 
 @dataclass(frozen=True)
@@ -65,13 +64,10 @@ class Timeline:
             if self.shots is not None
             else shot_times(self.shot.firing, self.shot.rate_factor, self.until)
         )
-        self.own = [
-            part_procs(hit, attack, self.lo.mark, self.head, self.shot, self.res.forced)
-            for hit, (_, attack) in zip(self.shot.hits, self.lo.parts, strict=True)
-        ]
-        self.procs = per_shot(self.own)
-        self.missed = missed_per_shot(self.shot.hits, self.own)
+        self.own = self._own(self.shot.hits)
         self.duration = 1 + self.shot.hits[0].status_duration if self.shot.hits else 1.0
+        self.landed = self._landed()
+        self.procs = self.landed.procs
         life = self.window[HEAT] * self.duration
         self.burns = burns(self.times, self.procs.get(HEAT, 0.0), life, self.duration)
         if self.before is not None:
@@ -86,6 +82,24 @@ class Timeline:
         )
         after = None if self.shots is not None else self._reverted(rules)
         self.after: Timeline | None = after  # normal form after the last charge
+
+    def _own(self, hits: list[ModdedHit]) -> list[Procs]:
+        parts = zip(hits, self.lo.parts, strict=True)
+        return [
+            part_procs(h, a, self.lo.mark, self.head, self.shot, self.res.forced)
+            for h, (_, a) in parts
+        ]
+
+    def _landed(self) -> Landed:
+        """Procs on the target, with Tau's boost when this or the reverted form applies Tau."""
+        b, hits = self.before, self.shot.hits
+        missed = missed_per_shot(hits, self.own)
+        tau = self.rules.stacking(TAU), self.window[TAU] * self.duration
+        if not (any(o.total.get(TAU) for o in self.own) or (b and b.landed.bonus)):
+            return landed(self.times, self.own, None, (missed, {}), tau, None)
+        top = self._own([at_cap(h) for h in hits])
+        stacks = (lambda t: b._stacks(TAU, t)) if b else None
+        return landed(self.times, self.own, top, (missed, missed_per_shot(hits, top)), tau, stacks)
 
     def _reverted(self, rules: StatusRules) -> "Timeline | None":
         r = reverted(self.lo, self.shot, self.times, self.until, self.head)
@@ -139,21 +153,26 @@ class Timeline:
         ramp = first.beam_ramp_start if first else self.lo.beam_ramp_start
         level, last = ramp or 1.0, 0.0  # beam damage share; time of the previous shot
         interval = 1 / self.shot.rate
-        duration, procs = self.duration, self.procs
         rules = self.rules
         puncture, cold = rules.stacking(DamageType.PUNCTURE), rules.stacking(DamageType.COLD)
         heat: Heat = []
         blast: list[tuple[float, float, float]] = []  # time, expected stacks, one stack
         combo_hits = self.before.combo_hits if self.before else 0.0  # the gun's (Sniper_Rifle:37)
-        for t in self.times:
+        top = self._own([at_cap(h) for h in hits]) if self.landed.bonus else None
+        for i, t in enumerate(self.times):
+            owns = (
+                [mixed(o, h, self.landed.bonus[i]) for o, h in zip(self.own, top, strict=True)]
+                if top
+                else self.own
+            )
             if ramp is not None:  # on target while firing; reloads are time off it
                 off = max(0.0, t - last - interval)
                 level = beam_level(ramp, level, t - last - off, off)
                 last = t
-            punct = self._stacks(procs, DamageType.PUNCTURE, t, duration)
-            chill = self._stacks(procs, DamageType.COLD, t, duration)
+            punct = self._stacks(DamageType.PUNCTURE, t)
+            chill = self._stacks(DamageType.COLD, t)
             types = self.status_types_at(t) if self.res.direct else 0.0
-            for base, (_, attack), own in zip(hits, parts, self.own, strict=True):
+            for base, (_, attack), own in zip(hits, parts, owns, strict=True):
                 args = head_args(attack, self.lo.mark) if self.lo.mark else None
                 direct = attack is None or attack.shot_type != AOE
                 behaviour = attack.direct_bonus if attack else DirectBonus.ADDING
@@ -205,29 +224,10 @@ class Timeline:
             return 1.0  # sniper combo builds only while scoped (Sniper_Rifle)
         return sniper_combo_multiplier(math.floor(hits + 1e-9), minimum)
 
-    def _stacks(
-        self,
-        procs: dict[DamageType, float],
-        dt: DamageType,
-        t: float,
-        duration: float,
-    ) -> float:
-        own = self._live(procs, dt, t, self.window[dt] * duration)
+    def _stacks(self, dt: DamageType, t: float) -> float:
+        own = self.landed.live(dt, t, self.window[dt] * self.duration)
         b = self.before  # procs the Incarnon Form left on the target
-        return own if b is None else own + b._stacks(b.procs, dt, t, b.duration)
-
-    def _live(
-        self, procs: dict[DamageType, float], dt: DamageType, t: float, window: float
-    ) -> float:
-        """Expected procs on the target at `t` from earlier shots inside `window` seconds."""
-        p = procs.get(dt, 0.0)
-        return p * self._shots_before(t, window) if p else 0.0
-
-    def _shots_before(self, t: float, window: float) -> int:
-        """Shots inside `window` seconds before `t`; a shot's own procs never count at its
-        own time."""
-        before = t - TIME_EPS
-        return bisect_left(self.times, before) - bisect_right(self.times, before - window)
+        return own if b is None else own + b._stacks(dt, t)
 
     def status_types_at(self, t: float) -> float:
         """Expected status types on the target for Galvanized-style bonuses: each type counts
@@ -238,8 +238,8 @@ class Timeline:
     def _missed_at(self, t: float) -> dict[DamageType, float]:
         """Chance no proc of each type is live at `t`, the Incarnon Form's shots included."""
         out = {
-            dt: miss ** self._shots_before(t, self.window[dt] * self.duration)
-            for dt, miss in self.missed.items()
+            dt: self.landed.missed_at(dt, t, self.window[dt] * self.duration)
+            for dt in self.landed.missed
         }
         for dt, miss in self.before._missed_at(t).items() if self.before else ():
             out[dt] = out.get(dt, 1.0) * miss
@@ -280,11 +280,10 @@ class Timeline:
         normal form's)."""
         if self.after is not None:
             return self.after.debuffs_at(t)
-        procs, duration = self.procs, self.duration
         corrosive, viral, magnetic = self.debuff_rules
-        c = self._stacks(procs, DamageType.CORROSIVE, t, duration)
-        v = self._stacks(procs, DamageType.VIRAL, t, duration)
-        m = self._stacks(procs, DamageType.MAGNETIC, t, duration)
+        c = self._stacks(DamageType.CORROSIVE, t)
+        v = self._stacks(DamageType.VIRAL, t)
+        m = self._stacks(DamageType.MAGNETIC, t)
         return Debuffs(
             armor_kept(corrosive, c, self._heat_strip(t)),
             1 + viral.value(v),

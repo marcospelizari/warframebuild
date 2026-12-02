@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-11-30",
+ "changed_on": "2026-12-02",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -15,25 +15,27 @@
   "incarnon_weapons": 69,
   "melee_weapons": 221,
   "mod_sets": 18,
-  "mods": 473,
-  "mods_full": 323,
+  "mods": 471,
+  "mods_full": 321,
   "mods_partial": 37,
   "mods_unsupported": 113,
-  "perks_full": 426,
-  "perks_partial": 55,
+  "perks_full": 429,
+  "perks_partial": 52,
   "perks_unsupported": 87,
   "primary": 196,
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "2b27ccdf9a8dac53",
+ "dataset_hash": "dde0992cface0160",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
   "expert": 57,
   "intermediate": 21,
   "no-level-stats": 7,
-  "pressure-point-heavy-kill": 1
+  "pressure-point-heavy-kill": 1,
+  "unreleased-primed-blunderbuss": 1,
+  "unreleased-primed-charged-chamber": 1
  },
  "excluded_melee": [
   {
@@ -582,6 +584,12 @@
    "retrieved": "2026-11-07",
    "sha256_16": "2fc64c599b63cb99",
    "url": "https://wiki.warframe.com/w/Grineer"
+  },
+  {
+   "path": "wiki/Haalvu.wikitext",
+   "retrieved": "2026-12-02",
+   "sha256_16": "2118f536d15eb9d9",
+   "url": "https://wiki.warframe.com/w/Haalvu"
   },
   {
    "path": "wiki/Heat_Damage.wikitext",

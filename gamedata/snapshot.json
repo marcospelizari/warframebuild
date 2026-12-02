@@ -6627,28 +6627,6 @@
    "support": "full",
    "unparsed": []
   },
-  "/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert": {
-   "kind": "mod",
-   "lines": [
-    "+110% Damage on first shot in Magazine",
-    "base_drain: 6",
-    "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusSniperRifle",
-    "compat_name: Sniper",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: SniperReloadDamageMod",
-    "fusion_limit: 10",
-    "incompatibility_tags: -",
-    "is_utility: False",
-    "mod_set: -",
-    "polarity: madurai",
-    "rarity: LEGENDARY"
-   ],
-   "name": "Primed Charged Chamber",
-   "support": "full",
-   "unparsed": []
-  },
   "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponClipMaxModExpert": {
    "kind": "mod",
    "lines": [
@@ -9742,28 +9720,6 @@
     "rarity: LEGENDARY"
    ],
    "name": "Primed Ammo Stock",
-   "support": "full",
-   "unparsed": []
-  },
-  "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert": {
-   "kind": "mod",
-   "lines": [
-    "+165% Critical Chance",
-    "base_drain: 6",
-    "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
-    "compat_name: Shotgun",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: WeaponCritChanceMod",
-    "fusion_limit: 10",
-    "incompatibility_tags: -",
-    "is_utility: False",
-    "mod_set: -",
-    "polarity: madurai",
-    "rarity: LEGENDARY"
-   ],
-   "name": "Primed Blunderbuss",
    "support": "full",
    "unparsed": []
   },
@@ -25343,7 +25299,7 @@
     "Increase Base Critical Chance by +2%.",
     "Increase Base Status Chance by +2%.",
     "Increase Base Status Chance by +20% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "MK1-Strun: Brutal Edge",
@@ -25366,7 +25322,7 @@
    "lines": [
     "Increase Base Status Chance by +11%.",
     "Increase Base Status Chance by +110% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "MK1-Strun: Elemental Balance",
@@ -25485,7 +25441,7 @@
     "polarities: madurai, madurai",
     "primer_shot: -",
     "reload_replaces_shot: False",
-    "reload_time: 1.0",
+    "reload_time: 2.0",
     "riven_disposition: 1.2",
     "shot_parts: -",
     "sniper_combo_min: -",
@@ -26897,7 +26853,7 @@
    "lines": [
     "Increase Base Status by +20% per projectile.",
     "Increase Base Status by +20% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Rakta Ballistica: Elemental Balance",
@@ -26948,7 +26904,7 @@
     "Increase Base Critical Chance by +8%.",
     "Increase Base Status by +8% per projectile.",
     "Increase Base Status by +8% for Incarnon Form",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Rakta Ballistica: Survivor's Edge",
@@ -32452,7 +32408,7 @@
     "Increase Base Critical Chance by +4%.",
     "Increase Base Status Chance by +4%.",
     "Increase Base Status Chance by +48% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun Prime: Brutal Edge",
@@ -32475,7 +32431,7 @@
    "lines": [
     "Increase Base Status Chance by +11.3%.",
     "Increase Base Status Chance by +136% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun Prime: Elemental Balance",
@@ -35578,15 +35534,13 @@
    "kind": "perk",
    "lines": [
     "Increase Base Critical Chance by +24%.",
-    "Increase Base Critical Damage Multiplier by +Yx.",
+    "Increase Base Critical Damage Multiplier by +0.2x.",
     "form: both",
     "tier: 4"
    ],
    "name": "Latron Wraith: Critical Parallel",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Critical Damage Multiplier by +Yx."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron#Deadhead": {
    "kind": "perk",
@@ -37725,7 +37679,7 @@
    "lines": [
     "Increase Base Status by +20% per projectile.",
     "Increase Base Status by +20% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Ballistica: Elemental Balance",
@@ -37776,7 +37730,7 @@
     "Increase Base Critical Chance by +10%.",
     "Increase Base Status by +10% per projectile.",
     "Increase Base Status by +10% for Incarnon Form",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Ballistica: Survivor's Edge",
@@ -38832,7 +38786,7 @@
    "lines": [
     "Increase Base Status by +18% per projectile.",
     "Increase Base Status by +72% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Ballistica Prime: Elemental Balance",
@@ -38883,7 +38837,7 @@
     "Increase Base Critical Chance by +7%.",
     "Increase Base Status by +7% per projectile.",
     "Increase Base Status by +28% for Incarnon Form",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Ballistica Prime: Survivor's Edge",
@@ -42422,15 +42376,13 @@
    "kind": "perk",
    "lines": [
     "Increase Base Critical Chance by +24%.",
-    "Increase Base Critical Damage Multiplier by +Yx.",
+    "Increase Base Critical Damage Multiplier by +0.2x.",
     "form: both",
     "tier: 4"
    ],
    "name": "Latron Prime: Critical Parallel",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Critical Damage Multiplier by +Yx."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/LatronPrime#Deadhead": {
    "kind": "perk",
@@ -42845,15 +42797,13 @@
    "kind": "perk",
    "lines": [
     "Increase Base Critical Chance by +30%.",
-    "Increase Base Critical Damage Multiplier by +Yx.",
+    "Increase Base Critical Damage Multiplier by +0.6x.",
     "form: both",
     "tier: 4"
    ],
    "name": "Latron: Critical Parallel",
-   "support": "partial",
-   "unparsed": [
-    "Increase Base Critical Damage Multiplier by +Yx."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle#Deadhead": {
    "kind": "perk",
@@ -44141,7 +44091,7 @@
    "lines": [
     "Increase Base Status Chance by +12% per projectile.",
     "Increase Base Status Chance by +96% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Boar: Elemental Balance",
@@ -44217,7 +44167,7 @@
     "Increase Base Critical Chance by +10%.",
     "Increase Base Status Chance by +6% per projectile.",
     "Increase Base Status Chance by +48% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Boar: Survivor's Edge",
@@ -44322,7 +44272,7 @@
    "lines": [
     "Increase Base Status Chance by +12% per projectile.",
     "Increase Base Status Chance by +96% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Boar Prime: Elemental Balance",
@@ -44398,7 +44348,7 @@
     "Increase Base Critical Chance by +10%.",
     "Increase Base Status Chance by +6% per projectile.",
     "Increase Base Status Chance by +48% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Boar Prime: Survivor's Edge",
@@ -44595,7 +44545,7 @@
     "Increase Base Critical Chance by +4%.",
     "Increase Base Status Chance by +4%.",
     "Increase Base Status Chance by +48% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun: Brutal Edge",
@@ -44618,7 +44568,7 @@
    "lines": [
     "Increase Base Status Chance by +11%.",
     "Increase Base Status Chance by +132% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun: Elemental Balance",
@@ -44805,7 +44755,7 @@
     "Increase Base Critical Chance by +4%.",
     "Increase Base Status Chance by +4.8%.",
     "Increase Base Status Chance by +48% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun Wraith: Brutal Edge",
@@ -44828,7 +44778,7 @@
    "lines": [
     "Increase Base Status Chance by +10%.",
     "Increase Base Status Chance by +100% for Incarnon Form.",
-    "form: incarnon",
+    "form: both",
     "tier: 4"
    ],
    "name": "Strun Wraith: Elemental Balance",

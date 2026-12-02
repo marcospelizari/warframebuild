@@ -31,10 +31,11 @@ from app.gamedata.models import Attack
 from app.optimize.combat import Combat, Horizon, Key, combat, combined, fight_target, group_key
 from app.optimize.conditions import Resolved, resolve
 from app.optimize.head import AOE
+from app.optimize.landed import TIME_EPS
 from app.optimize.loadout import Loadout
 from app.optimize.primer import DENSITY, MAX_PRIMED
 from app.optimize.revert import normal_form
-from app.optimize.timeline import TIME_EPS, Timeline
+from app.optimize.timeline import Timeline
 
 BLAST = DamageType.BLAST
 

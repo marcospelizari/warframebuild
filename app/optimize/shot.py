@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from typing import Literal
 
-from app.domain.effects import DamageType, Stat
+from app.domain.effects import DamageType, Operation, Stat
 from app.domain.fire_rate import Firing, effective_fire_rate, full_charge_volley
 from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
 from app.domain.stats import modded, modded_time
@@ -33,12 +33,16 @@ def shot(
     b: list[Bonus],
     bonus_element: tuple[DamageType, float] | None,
     form: Form,
+    main: str | None = None,
 ) -> Shot:
-    no_ms = [x for x in b if x[0].stat != Stat.MULTISHOT]
-    hits = [
-        modded_hit(stats, no_ms if a and a.name in no_multishot else b, bonus_element)
-        for stats, a in parts
-    ]
+    """`main`: the Incarnon Form part that alone takes the form-only base lines."""
+    others = [x for x in b if x[0].when.form != "incarnon" or x[0].operation != Operation.BASE]
+    hits = []
+    for stats, a in parts:
+        own = b if a is not None and a.name == main else others
+        if a and a.name in no_multishot:
+            own = [x for x in own if x[0].stat != Stat.MULTISHOT]
+        hits.append(modded_hit(stats, own, bonus_element))
     attack = parts[0][1]
     ammo_cost = attack.ammo_cost if attack and attack.ammo_cost is not None else None
     # Incarnon Form fires its own charges, which magazine mods leave alone (saved

@@ -21,6 +21,7 @@ STACKING = frozenset(
         DamageType.CORROSIVE,
         DamageType.VIRAL,
         DamageType.MAGNETIC,
+        DamageType.TAU,  # Status Chance vulnerability (`debuffs.status_vulnerability`)
     }
 )
 # DoT types whose stacks share one tick (Heat_Damage:66).

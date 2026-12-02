@@ -133,6 +133,14 @@ def form_parts(
     return [(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
 
 
+def perk_effects(p: Perk, form: Form) -> Effects:
+    """The perk's effects in `form`: lines for the other form dropped."""
+    kept = [e for e in p.effects.effects if e.when.form in (None, form)]
+    if len(kept) == len(p.effects.effects):
+        return p.effects
+    return p.effects.model_copy(update={"effects": kept})
+
+
 def summary_stats(weapon: Weapon) -> AttackStats:
     """DE's summary stats: the whole normal-form shot, as the arsenal shows it."""
     return AttackStats(
@@ -184,6 +192,7 @@ class Loadout:
     sets: list[str]  # mod set entries in `named`
     note: str | None  # main_attack.json limit for this form
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
+    main: str | None = None  # Incarnon Form part that takes the form-only base lines
 
     @property
     def value_class(self) -> str:
@@ -219,7 +228,9 @@ class Loadout:
         return bonuses(self.value_class, entries, aiming=True, triggers=triggers)
 
     def shot(self, b: list[Bonus]) -> Shot:
-        return shot(self.weapon, self.parts, self.no_multishot, b, self.bonus_element, self.form)
+        return shot(
+            self.weapon, self.parts, self.no_multishot, b, self.bonus_element, self.form, self.main
+        )
 
 
 def _share(weapon: Weapon, bonus: DamageType | None, share: float | None) -> float | None:
@@ -261,7 +272,7 @@ def loadout(
         picked=picked,
         active=active,
         named=[(m.name, m.effects) for m in mods]
-        + [(p.name, p.effects) for p in active]
+        + [(p.name, perk_effects(p, form)) for p in active]
         + ([(arcane.name, arcane.effects)] if arcane else [])
         + set_named,
         parts=form_parts(weapon, incarnon, form),
@@ -270,4 +281,5 @@ def loadout(
         mark=next((h for h in weapon.headshot if h.form == form), None),
         sets=[n for n, _ in set_named],
         note=incarnon.note if incarnon and form == "incarnon" else None,
+        main=incarnon.attacks[0] if incarnon and form == "incarnon" else None,
     )

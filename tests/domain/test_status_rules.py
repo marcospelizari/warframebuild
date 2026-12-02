@@ -28,6 +28,7 @@ STACKING = {
     D.MAGNETIC: (1.0, 0.25, 10),
     D.PUNCTURE: (0.05, 0.05, 5),
     D.COLD: (0.1, 0.05, 9),
+    D.TAU: (0.1, 0.1, 10),  # Status Chance vulnerability (Tau_Damage:13)
 }
 DOT = {D.SLASH: (0.35, 1.0), D.HEAT: (0.5, 1.0), D.TOXIN: (0.5, 1.0)}
 DOT |= {D.ELECTRICITY: (0.5, 0.0), D.GAS: (0.5, 0.0)}

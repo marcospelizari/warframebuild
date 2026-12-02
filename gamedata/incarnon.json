@@ -5671,10 +5671,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.11,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 1.1,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -5689,7 +5718,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +11%.",
@@ -5785,10 +5814,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.02,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.2,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -5803,7 +5861,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Brutal Edge",
     "text": [
      "Increase Base Critical Chance by +2%.",
@@ -7178,6 +7236,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "normal",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -7205,6 +7264,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -7219,7 +7279,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status by +20% per projectile.",
@@ -7276,6 +7336,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "normal",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -7303,6 +7364,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -7317,7 +7379,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Survivor's Edge",
     "text": [
      "Increase Base Critical Chance by +8%.",
@@ -9915,10 +9977,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.113,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 1.36,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -9933,7 +10024,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +11.3%.",
@@ -10029,10 +10120,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.04,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -10047,7 +10167,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Brutal Edge",
     "text": [
      "Increase Base Critical Chance by +4%.",
@@ -11420,20 +11540,45 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Critical Damage Multiplier by +Yx."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
     "text": [
      "Increase Base Critical Chance by +24%.",
-     "Increase Base Critical Damage Multiplier by +Yx."
+     "Increase Base Critical Damage Multiplier by +0.2x."
     ],
     "tier": 4
    }
@@ -14811,6 +14956,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "normal",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -14838,6 +14984,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -14852,7 +14999,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status by +20% per projectile.",
@@ -14909,6 +15056,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "normal",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -14936,6 +15084,7 @@
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -14950,7 +15099,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Survivor's Edge",
     "text": [
      "Increase Base Critical Chance by +10%.",
@@ -15669,10 +15818,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.18,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.72,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -15687,7 +15865,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status by +18% per projectile.",
@@ -15740,10 +15918,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.07,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.28,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -15758,7 +15965,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Survivor's Edge",
     "text": [
      "Increase Base Critical Chance by +7%.",
@@ -19118,20 +19325,45 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.2,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Critical Damage Multiplier by +Yx."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
     "text": [
      "Increase Base Critical Chance by +24%.",
-     "Increase Base Critical Damage Multiplier by +Yx."
+     "Increase Base Critical Damage Multiplier by +0.2x."
     ],
     "tier": 4
    }
@@ -19858,20 +20090,45 @@
         "trigger_damage_type": null,
         "while_aiming": false
        }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "critical_damage",
+       "value": 0.6,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
       }
      ],
      "note": null,
      "requires_trigger": null,
-     "support": "partial",
-     "unparsed": [
-      "Increase Base Critical Damage Multiplier by +Yx."
-     ]
+     "support": "full",
+     "unparsed": []
     },
     "form": "both",
     "name": "Critical Parallel",
     "text": [
      "Increase Base Critical Chance by +30%.",
-     "Increase Base Critical Damage Multiplier by +Yx."
+     "Increase Base Critical Damage Multiplier by +0.6x."
     ],
     "tier": 4
    }
@@ -21523,10 +21780,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.12,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.96,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -21541,7 +21827,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +12% per projectile.",
@@ -21665,10 +21951,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -21683,7 +21998,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Survivor's Edge",
     "text": [
      "Increase Base Critical Chance by +10%.",
@@ -21915,10 +22230,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.12,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.96,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -21933,7 +22277,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +12% per projectile.",
@@ -22057,10 +22401,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.06,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -22075,7 +22448,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Survivor's Edge",
     "text": [
      "Increase Base Critical Chance by +10%.",
@@ -22316,10 +22689,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.11,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 1.32,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -22334,7 +22736,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +11%.",
@@ -22430,10 +22832,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.04,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -22448,7 +22879,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Brutal Edge",
     "text": [
      "Increase Base Critical Chance by +4%.",
@@ -22689,10 +23120,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.1,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 1.0,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -22707,7 +23167,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Elemental Balance",
     "text": [
      "Increase Base Status Chance by +10%.",
@@ -22803,10 +23263,39 @@
         "status_type": false
        },
        "stat": "status_chance",
+       "value": 0.048,
+       "when": {
+        "chance": 1.0,
+        "duration_s": null,
+        "form": "normal",
+        "frame": null,
+        "single_target": true,
+        "target_cold_stacks": null,
+        "trigger": "always",
+        "trigger_damage_type": null,
+        "while_aiming": false
+       }
+      },
+      {
+       "class_values": {},
+       "damage_type": null,
+       "faction": null,
+       "fire_rate_boost": null,
+       "operation": "base",
+       "per": {
+        "cap": null,
+        "combo": false,
+        "decimals": null,
+        "max_stacks": 1,
+        "status_chance": null,
+        "status_type": false
+       },
+       "stat": "status_chance",
        "value": 0.48,
        "when": {
         "chance": 1.0,
         "duration_s": null,
+        "form": "incarnon",
         "frame": null,
         "single_target": true,
         "target_cold_stacks": null,
@@ -22821,7 +23310,7 @@
      "support": "full",
      "unparsed": []
     },
-    "form": "incarnon",
+    "form": "both",
     "name": "Brutal Edge",
     "text": [
      "Increase Base Critical Chance by +4%.",

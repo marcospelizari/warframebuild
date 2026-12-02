@@ -42,11 +42,12 @@ def test_kuva_guns_have_capacity_80(gamedata: GameData) -> None:
 
 
 def test_fits_agrees_with_the_solver(gamedata: GameData) -> None:
-    """Cedo Prime Max of release 3261ef2f087d71be: 8 mods + Vigilante Supplies had no layout."""
+    """Cedo Prime Max of release 3261ef2f087d71be: 8 mods + Vigilante Supplies had no layout
+    (Hell's Chamber stands in for the unreleased Primed Blunderbuss, now filtered out)."""
     cedo = _weapon(gamedata, "Cedo Prime")
     mods = _mods(
         gamedata,
-        "Primed Blunderbuss",
+        "Hell's Chamber",
         "Primed Ravage",
         "Galvanized Hell",
         "Shotgun Barrage",

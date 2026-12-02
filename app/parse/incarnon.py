@@ -63,42 +63,57 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
     in_form: list[Effect] = []  # from "... for Incarnon Form" lines
     unparsed: list[str] = []
     form: Form = "normal" if any(_NORMAL_ONLY.search(n) for n in notes + lines) else "both"
+    plain = False  # a line for both forms was read
     for raw in lines:
         if _NORMAL_ONLY.search(raw):
             continue
         line = _INCARNON_ONLY.sub("", raw)
-        if line != raw:
-            form = "incarnon"
-        frame = None if melee else _FRAME.match(line)
-        if frame:
-            for part in sentences(line[frame.end() :]):
-                p = _parse_line(part)
-                effects += [_framed(e, frame["cond"]) for e in p.effects]
-                unparsed += [f"{frame[0]}{part}"] if p.unparsed else []
-            continue
-        if melee:  # melee stat patterns are written for DE's text, without a full stop
-            if met := _MET.match(line):
-                line = line[met.end() :]
-            line = line.rstrip(".")
-            if not line:
-                continue
-        found = _base(line)
-        if found and line != raw:
-            in_form += found
+        found = _effects(line, melee)
         if found is None:
-            p = parse([line], melee=melee)
-            effects += p.effects
-            unparsed += p.unparsed
-        elif found:
-            effects += found
+            continue
+        got, missed = found
+        unparsed += missed
+        if line != raw:
+            in_form += [_in(e, "incarnon") for e in got]
         else:
-            unparsed.append(line)
+            plain = True
+            effects += got
+    if in_form and not plain and form == "both":
+        form = "incarnon"
     unparsed += [n for n in notes if _STACKING_NOTE.search(n)]
-    # A stat also given "for Incarnon Form" takes that line's value: the other line is the
-    # normal form's (Ballistica Elemental Balance: +18% per projectile / +72% in form).
-    stats = {e.stat for e in in_form}
-    effects = [e for e in effects if e in in_form or e.stat not in stats]
-    return Parsed(effects=effects, unparsed=unparsed), form
+    # A stat also given "for Incarnon Form" takes that line's value in the form and the
+    # other line's in normal form (Strun Prime Brutal Edge, saved Incarnon_Evolutions:3492-3500).
+    stats = {e.stat for e in in_form if e.operation == Operation.BASE}
+    effects = [_in(e, "normal") if e.stat in stats else e for e in effects]
+    return Parsed(effects=effects + in_form, unparsed=unparsed), form
+
+
+def _effects(line: str, melee: bool) -> tuple[list[Effect], list[str]] | None:
+    """Effects and unparsed text of one perk line; None: nothing to read."""
+    frame = None if melee else _FRAME.match(line)
+    if frame:
+        effects: list[Effect] = []
+        unparsed: list[str] = []
+        for part in sentences(line[frame.end() :]):
+            p = _parse_line(part)
+            effects += [_framed(e, frame["cond"]) for e in p.effects]
+            unparsed += [f"{frame[0]}{part}"] if p.unparsed else []
+        return effects, unparsed
+    if melee:  # melee stat patterns are written for DE's text, without a full stop
+        if met := _MET.match(line):
+            line = line[met.end() :]
+        line = line.rstrip(".")
+        if not line:
+            return None
+    found = _base(line)
+    if found is None:
+        p = parse([line], melee=melee)
+        return p.effects, p.unparsed
+    return found, [] if found else [line]
+
+
+def _in(e: Effect, form: Literal["normal", "incarnon"]) -> Effect:
+    return e.model_copy(update={"when": e.when.model_copy(update={"form": form})})
 
 
 def _parse_line(line: str) -> Parsed:

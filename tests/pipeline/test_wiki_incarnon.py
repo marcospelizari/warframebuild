@@ -4,7 +4,14 @@ from app.parse.incarnon import parse_perk
 from app.pipeline.build.incarnon import RESETS_ON_RELOAD, reset_on_reload
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources import wiki_local
-from app.pipeline.sources.wiki_incarnon import NATIVE_FEED, clean, genesis, native, native_stems
+from app.pipeline.sources.wiki_incarnon import (
+    NATIVE_FEED,
+    _fill,
+    clean,
+    genesis,
+    native,
+    native_stems,
+)
 from app.pipeline.sources.wiki_local import Page
 from tests.conftest import GENESIS_STUB, LAETUM_STUB, ROOT
 
@@ -22,6 +29,13 @@ def test_genesis_fills_values_per_variant() -> None:
     assert perks[("Lex", "Executioner's Dawn")].notes == [
         "The bonus does not apply to the Incarnon form."
     ]
+
+
+def test_fill_a_value_that_carries_its_unit() -> None:
+    line = "Increase Base Critical Damage Multiplier by +Yx."
+    assert _fill(line, {"Y": "0.6x"}) == "Increase Base Critical Damage Multiplier by +0.6x."
+    assert _fill(line, {"Y": "0.6"}) == "Increase Base Critical Damage Multiplier by +0.6x."
+    assert _fill("by +X%.", {"X": "4%"}) == "by +4%."
 
 
 def test_native_page_has_one_weapon() -> None:

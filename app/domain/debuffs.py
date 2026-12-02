@@ -51,3 +51,9 @@ class HeatStrip(BaseModel):
 def armor_kept(corrosive: Stacking, corrosive_stacks: float, heat: float) -> float:
     """Strips multiply (Corrosive_Damage:31-42)."""
     return (1 - corrosive.value(corrosive_stacks)) * (1 - heat)
+
+
+def status_vulnerability(tau: Stacking, tau_stacks: float) -> float:
+    """Factor on the status chance of a hit on a target with `tau_stacks` Tau stacks; forced
+    procs gain nothing (Tau_Damage:13, :15, :17)."""
+    return 1 + tau.value(tau_stacks)
