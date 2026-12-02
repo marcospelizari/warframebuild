@@ -9,7 +9,7 @@ from pathlib import Path
 from app.gamedata.images import PictureKind, image_path, picture_name, picture_path
 from app.gamedata.melee import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Weapon
-from app.pipeline.sources import atomic_write
+from app.pipeline import staged
 from app.pipeline.sources.de_export import BASE_URL
 from app.pipeline.sources.http import DownloadError, PoliteClient
 
@@ -62,5 +62,5 @@ def fetch_missing(client: PoliteClient, pictures: list[Picture]) -> list[str]:
         if not data.startswith(MAGIC[picture.path.suffix]):
             failures.append(f"{picture.label}: not a {picture.path.suffix[1:].upper()}")
             continue
-        atomic_write(picture.path, data)
+        staged.write_file(picture.path, data)
     return failures

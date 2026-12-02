@@ -3,11 +3,12 @@
 import datetime
 import hashlib
 import json
-import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+from app.pipeline import staged
 
 
 @dataclass(frozen=True)
@@ -31,21 +32,13 @@ def sha256_16(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:16]
 
 
-def atomic_write(path: Path, data: bytes) -> None:
-    """Write via a temp file and rename, so a reader never sees a half-written file."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.part")
-    tmp.write_bytes(data)
-    os.replace(tmp, path)
-
-
 def save(raw_dir: Path, fetched: list[Fetched]) -> list[SourceFile]:
     today = datetime.date.today().isoformat()
     files = []
     for f in fetched:
         if f.data is None:
             raise ValueError(f"{f.path}: nothing downloaded")
-        atomic_write(raw_dir / f.path, f.data)
+        staged.write_file(raw_dir / f.path, f.data)
         files.append(SourceFile(f.path, f.url, today, sha256_16(f.data)))
     return files
 
@@ -66,14 +59,14 @@ def saved_until_failure(raw_dir: Path, fetched: list[Fetched]) -> Iterator[list[
     try:
         for path in (raw_dir / f.path for f in fetched):
             if path.exists():
-                os.replace(path, _prev(path))
+                staged.move(path, _prev(path))
             handled.append(path)
         yield save(raw_dir, fetched)
     except BaseException:
         for path in handled:
             prev = _prev(path)
             if prev.exists():
-                os.replace(prev, path)
+                staged.move(prev, path)
             else:
                 path.unlink(missing_ok=True)  # new file with no previous copy
         raise
@@ -93,7 +86,7 @@ def _prev(path: Path) -> Path:
 def write_sources(raw_dir: Path, files: list[SourceFile]) -> None:
     entries = {f.path: {k: v for k, v in asdict(f).items() if k != "path"} for f in files}
     text = json.dumps({"files": dict(sorted(entries.items()))}, indent=2, ensure_ascii=False)
-    atomic_write(raw_dir / "SOURCES.json", (text + "\n").encode())
+    staged.write_file(raw_dir / "SOURCES.json", (text + "\n").encode())
 
 
 def read_sources(raw_dir: Path) -> dict[str, SourceFile]:

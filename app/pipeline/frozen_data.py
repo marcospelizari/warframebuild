@@ -2,11 +2,11 @@
 touches it, so a balance change in the game does not fail tests of calculator rules."""
 
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
 from app.gamedata import store
+from app.pipeline import staged
 
 # Guns the optimizer tests use; every mod, arcane, enemy and faction is kept.
 GUNS = (
@@ -65,10 +65,8 @@ def write(
     """Copy the data files with only `guns` left in TRIMMED and only `melee` in melee.json,
     recompute the dataset hash and load the result; the old copy is replaced only on
     success."""
-    staging = out_dir.with_name(f".{out_dir.name}.staging")
-    shutil.rmtree(staging, ignore_errors=True)
-    staging.mkdir(parents=True)
-    try:
+
+    def fill(staging: Path) -> None:
         ids = _gun_ids(gamedata_dir, guns)
         payloads = {
             name: _payload(gamedata_dir / name, name, ids, melee) for name in store.DATA_FILES
@@ -78,12 +76,10 @@ def write(
         meta = json.loads((gamedata_dir / "meta.json").read_text(encoding="utf-8"))
         meta["dataset_hash"] = store.dataset_hash(payloads)
         (staging / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-        store.load(staging)
-    except BaseException:
-        shutil.rmtree(staging, ignore_errors=True)
-        raise
-    shutil.rmtree(out_dir, ignore_errors=True)
-    staging.rename(out_dir)
+
+    staged.swap_in(
+        staged.Slot.beside(out_dir), fill, store.load, job="fixtures write", keep_failed=False
+    )
 
 
 def _gun_ids(gamedata_dir: Path, guns: tuple[str, ...]) -> set[str]:

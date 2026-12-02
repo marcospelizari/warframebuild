@@ -1,11 +1,10 @@
 import json
-import os
 from pathlib import Path
 
 import pytest
 
 from app.gamedata import store
-from app.pipeline import fixtures
+from app.pipeline import fixtures, staged
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths, run
 from app.pipeline.sources import (
@@ -115,17 +114,17 @@ def test_setting_aside_fails_midway_restores_every_file(
     """Review 3 R7: an error while moving the old files aside rolls back what was moved."""
     for name in ("a", "b"):
         (tmp_path / name).write_text(f"old {name}")
-    real_replace = os.replace
+    real_move = staged.move
     calls = 0
 
-    def flaky_replace(src: str | os.PathLike[str], dst: str | os.PathLike[str]) -> None:
+    def flaky_move(src: Path, dst: Path) -> None:
         nonlocal calls
         calls += 1
         if calls == 2:
             raise OSError("disk full")
-        real_replace(src, dst)
+        real_move(src, dst)
 
-    monkeypatch.setattr(os, "replace", flaky_replace)
+    monkeypatch.setattr(staged, "move", flaky_move)
     fetched = [Fetched(n, "u", b"new") for n in ("a", "b")]
     with pytest.raises(OSError, match="disk full"), saved_until_failure(tmp_path, fetched):
         pass

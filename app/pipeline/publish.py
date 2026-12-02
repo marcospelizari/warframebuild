@@ -1,17 +1,11 @@
 """Write side of gamedata/: deterministic JSON, staged write, validated swap (E12).
 
-Publishing uses two renames (gamedata -> .gamedata.old, staging -> gamedata). A crash
-between them leaves only `.gamedata.old`; the next write restores it before anything
-else, and `.old` is removed only once the new folder is in place. A lock file keeps
-two writers apart.
+The swap, its lock and crash recovery are `staged`'s.
 """
 
 import datetime
 import json
-import os
-import shutil
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -21,51 +15,13 @@ from app.gamedata.changes import read_changes, read_snapshot
 from app.gamedata.meta import Meta, SourceRecord
 from app.gamedata.models import Category, ModCategory, Model, ModsFile
 from app.gamedata.store import dataset_hash, load
+from app.pipeline import staged
 from app.pipeline.build import Dataset
-
-
-class StoreError(RuntimeError):
-    pass
-
-
-def _siblings(gamedata_dir: Path) -> tuple[Path, Path, Path]:
-    name = gamedata_dir.name
-    return (
-        gamedata_dir.with_name(f".{name}.staging"),
-        gamedata_dir.with_name(f".{name}.old"),
-        gamedata_dir.with_name(f".{name}.lock"),
-    )
-
-
-@contextmanager
-def exclusive(path: Path, job: str = "refresh") -> Iterator[None]:
-    """Lock file created with O_EXCL; a second holder fails instead of waiting."""
-    try:
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
-        raise StoreError(
-            f"{path} exists: another {job} is running, or one crashed (then delete the file)"
-        ) from None
-    try:
-        os.write(fd, str(os.getpid()).encode())
-        os.close(fd)
-        yield
-    finally:
-        path.unlink(missing_ok=True)
+from app.pipeline.staged import StoreError as StoreError
 
 
 def backup_dir(gamedata_dir: Path) -> Path:
-    return _siblings(gamedata_dir)[1]
-
-
-def recover(gamedata_dir: Path) -> None:
-    """Finish or undo an interrupted swap; never deletes the only copy."""
-    _, old, _ = _siblings(gamedata_dir)
-    if old.exists():
-        if gamedata_dir.exists():
-            shutil.rmtree(old)  # swap had completed; leftover backup
-        else:
-            old.rename(gamedata_dir)  # crash between the renames: restore
+    return staged.Slot.beside(gamedata_dir).backup
 
 
 def dump(value: object) -> bytes:
@@ -144,22 +100,16 @@ def write(
     for name, model in (beside(meta) if beside else {}).items():
         payloads[name] = dump(model)
 
-    staging, old, lock = _siblings(gamedata_dir)
-    with exclusive(lock):
-        recover(gamedata_dir)
-        if staging.exists():
-            shutil.rmtree(staging)
-        staging.mkdir(parents=True)
+    def fill(staging: Path) -> None:
         for name, data in payloads.items():
             (staging / name).write_bytes(data)
-        load(staging)  # validation: the app must be able to read what was written
+
+    def validate(staging: Path) -> None:  # the app must be able to read what was written
+        load(staging)
         read_snapshot(staging)
         read_changes(staging)
-        if gamedata_dir.exists():
-            gamedata_dir.rename(old)
-        staging.rename(gamedata_dir)
-        if old.exists():
-            shutil.rmtree(old)
+
+    staged.swap_in(staged.Slot.beside(gamedata_dir), fill, validate)
     return meta
 
 

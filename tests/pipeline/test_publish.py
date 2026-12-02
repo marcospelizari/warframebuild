@@ -3,25 +3,25 @@ from pathlib import Path
 import pytest
 
 from app.gamedata import store
-from app.pipeline import publish
+from app.pipeline import publish, staged
 from app.pipeline.refresh import Paths, run
 
 
 def test_crash_between_renames_loses_nothing(paths: Paths, monkeypatch: pytest.MonkeyPatch) -> None:
     """Review bug 4: a crash mid-swap, then another refresh, keeps the good copy."""
     good = run(paths, offline=True, fetch_images=False).meta
-    real_rename = Path.rename
+    real_move = staged.move
 
-    def crash_on_publish(self: Path, target: Path) -> Path:
-        if self.name.endswith(".staging"):
+    def crash_on_publish(src: Path, dst: Path) -> None:
+        if src.name.endswith(".staging"):
             raise OSError("simulated crash")
-        return real_rename(self, target)
+        real_move(src, dst)
 
-    monkeypatch.setattr(Path, "rename", crash_on_publish)
+    monkeypatch.setattr(staged, "move", crash_on_publish)
     with pytest.raises(OSError, match="simulated crash"):
         run(paths, offline=True, fetch_images=False)
     assert not paths.gamedata.exists()  # the window the review found
-    monkeypatch.setattr(Path, "rename", real_rename)
+    monkeypatch.setattr(staged, "move", real_move)
 
     again = run(paths, offline=True, fetch_images=False).meta  # recovers, then publishes
     assert again.dataset_hash == good.dataset_hash
