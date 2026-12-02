@@ -5,10 +5,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Request, Response
 
+from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
 from app.api.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
 from app.api.serving import LISTS_KEPT, remember, served
-from app.gamedata.images import image_path
 from app.gamedata.models import Category
 from app.gamedata.store import GameData
 
@@ -56,9 +56,7 @@ def _list(
                 incarnon=w.unique_name in data.incarnon_by_id,
                 progenitor=w.bonus_element is not None,
                 mastery=w.mastery_req,
-                image=f"/img/weapons/{w.slug}.png"
-                if image_path(img_dir, w.slug).is_file()
-                else None,
+                image=listed_icon(img_dir, w.slug),
                 good_primer=w.slug in good,
             )
             for w in sorted(data.weapons, key=lambda w: (w.name, w.slug))

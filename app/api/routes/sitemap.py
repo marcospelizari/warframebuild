@@ -7,7 +7,8 @@ from html import escape
 from fastapi import APIRouter, Request
 from fastapi.responses import PlainTextResponse, Response
 
-from app.api.pages import PRIMER, site
+from app.api.page_meta import PRIMER
+from app.api.pages import site
 from app.api.serving import served
 from app.gamedata.models import Category
 

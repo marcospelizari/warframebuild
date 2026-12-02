@@ -5,6 +5,7 @@ from dataclasses import dataclass
 SITE = "warframeBuild"
 SINGLE_TARGET = "single-target"  # /w/<slug>/single-target (G100); no faction has this name
 FRAME = "frame"  # /w/<slug>/frame (G118)
+PRIMER = "primer"  # /w/<slug>/primer (G49); no faction has this name
 
 
 @dataclass(frozen=True)

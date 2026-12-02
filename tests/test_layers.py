@@ -151,7 +151,6 @@ GROUP_MIN = 3
 KNOWN_GROUPS: dict[tuple[str, str], str] = {
     ("app/optimize", "melee"): "architecture_01 step 6 (optimize/melee/)",
     ("app/gamedata", "melee"): "architecture_01 step 6 (gamedata/melee/)",
-    ("app/api", "melee"): "architecture_01 steps 3-4 (api/melee/, answers/)",
     ("app/pipeline/sources", "wiki"): "architecture_01 (sources/wiki/)",
     ("app/pipeline/build", "melee"): "architecture_01 (build/melee/)",
 }

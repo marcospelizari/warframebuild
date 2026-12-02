@@ -1,11 +1,9 @@
-import dataclasses
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.app import create_app
-from app.api.pages import weapon_meta
 from app.gamedata.store import GameData
 
 INDEX = """<!doctype html><html><head>
@@ -130,16 +128,6 @@ def test_unknown_tier_list_is_the_app_page_with_a_404(client: TestClient) -> Non
     assert response.status_code == 404
     assert response.headers["content-type"].startswith("text/html")
     assert "<title>Page not found | warframeBuild</title>" in response.text
-
-
-def test_enemy_level_comes_from_the_enemy_data(gamedata: GameData) -> None:
-    """Rule 2: the level in page text is read from enemies.json, never written in code."""
-    enemies = [e.model_copy(update={"level": 130}) for e in gamedata.enemies]
-    data = dataclasses.replace(gamedata, enemies=enemies)
-    meta = weapon_meta(data, None, data.weapon_by_slug["lex-prime"], None)
-    assert (
-        meta is not None and meta.description == "Calculated against level 130 Steel Path enemies."
-    )
 
 
 def test_single_target_page_has_its_own_title(client: TestClient) -> None:

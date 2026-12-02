@@ -26,6 +26,16 @@ ART_FOLDERS = frozenset({"mod-card", "mod-slot", "polarity", "arcane", "damage"}
 ART_NAME = re.compile(r"[A-Za-z0-9_-]{1,80}\.(png|webp)")
 
 
+def icon_url(slug: str) -> str:
+    """A weapon's icon, served by `icon` below."""
+    return f"/img/weapons/{slug}.png"
+
+
+def listed_icon(img_dir: Path, slug: str) -> str | None:
+    """The icon URL for a weapon list; None while its picture is not cached."""
+    return icon_url(slug) if image_path(img_dir, slug).is_file() else None
+
+
 def _missing() -> ApiFailure:
     return ApiFailure(404, "unknown_image", "no such image")
 

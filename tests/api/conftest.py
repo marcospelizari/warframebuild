@@ -2,6 +2,7 @@
 
 import gzip
 import shutil
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,7 @@ import pytest
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.release import Release
 from app.gamedata.store import GameData, load
 from app.optimize import melee_builds
 from app.pipeline import release
@@ -75,3 +77,21 @@ def melee_releases(
         answer=ANSWER,
     )
     return folder
+
+
+@dataclass(frozen=True)
+class Pre100(Release):
+    """A release as made before G100: no Single-target builds."""
+
+    def builds(self, slug: str) -> WeaponBuilds:
+        b = super().builds(slug)
+        variants = [v.model_copy(update={"single_target": None}) for v in b.variants]
+        return b.model_copy(update={"variants": variants})
+
+    def melee_builds(self, slug: str) -> MeleeWeaponBuilds:
+        b = super().melee_builds(slug)
+        return b.model_copy(update={"builds": [x for x in b.builds if not x.single_target]})
+
+    @classmethod
+    def of(cls, release: Release) -> "Pre100":
+        return cls(release.folder, release.id, release.dataset_hash, release.melee)

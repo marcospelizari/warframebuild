@@ -10,11 +10,10 @@ from typing import Any
 
 from app.api.build_response import build_response
 from app.api.errors import ApiFailure
-from app.api.melee_tiers import melee_tier_list
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
 from app.api.schemas.build import CalcRequest
 from app.api.schemas.tiers import TierBuild
-from app.api.tiers_response import tier_list
+from app.api.tier_lists import melee_tier_list, tier_list
 from app.gamedata.models import Category
 from app.gamedata.release import Release, StaleRelease
 from app.gamedata.store import GameData, load
