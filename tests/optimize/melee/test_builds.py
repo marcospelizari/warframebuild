@@ -5,10 +5,11 @@ import pytest
 from app.domain.effects import DamageType
 from app.domain.polarity import capacity
 from app.gamedata.melee.weapons import MeleeWeapon
-from app.gamedata.models import Mod
+from app.gamedata.models import Arcane, Mod, Perk
 from app.gamedata.store import GameData, load
 from app.optimize.melee.builds import (
     MeleeBuild,
+    MeleeBuilds,
     MeleeSearch,
     build_loadout,
     melee_score,
@@ -17,10 +18,12 @@ from app.optimize.melee.builds import (
     run,
     stored,
 )
+from app.optimize.melee.incarnon import perk_options
 from app.optimize.melee.slam import SlamLoadout
 from app.optimize.melee.throw import ThrowLoadout
-from app.optimize.scoring.forma import forma_layout
-from app.optimize.search import Result
+from app.optimize.scoring.forma import forma_layout, stored_forma
+from app.optimize.scoring.searches import arcane_options
+from app.optimize.search import Result, rounded
 
 
 def _weapon(data: GameData, name: str) -> MeleeWeapon:
@@ -129,3 +132,25 @@ def test_melee_score_dispatches_by_mode(gamedata: GameData) -> None:
     lo = build_loadout(gamedata, w, "throw", [], None, ())
     scored = melee_score(gamedata, lo, gamedata.enemies)
     assert scored.score == pytest.approx(scored.single.score / (3.14159265 * 4.8**2 / 8))
+
+
+def test_stored_takes_every_field_from_the_search_and_its_result(gamedata: GameData) -> None:
+    """The melee twin of `stored_build`'s mapping (G136 keeps the two stored types apart)."""
+    weapon = _weapon(gamedata, "Skana Prime")
+    mods = _mods(gamedata, "Pressure Point", "Spoiled Strike")
+    arcane = next(a for a in arcane_options(gamedata, weapon) if isinstance(a, Arcane))
+    perks = [next(p for p in tier if isinstance(p, Perk)) for tier in perk_options(weapon)]
+    assert perks
+    r = Result(mods, None, (arcane, *perks), 0.123456789012, "best_found", 42, True)
+    layout = forma_layout(weapon, mods, None)
+    task = MeleeSearch("normal", DamageType.HEAT, "Grineer", single_target=True)
+    found = MeleeBuilds(weapon.unique_name, weapon.slug, [MeleeBuild(task, r, layout, True)], {})
+    out = stored(found)
+    (b,) = out.builds
+    assert (b.mode, b.faction, b.single_target, b.element) == ("normal", "Grineer", True, "heat")
+    assert b.mods == [m.unique_name for m in mods] and b.exilus is None
+    assert b.arcane == arcane.unique_name and b.perks == [p.name for p in perks]
+    assert b.score == rounded(r.score) != r.score
+    assert (b.status, b.evaluations, b.budget_capped) == ("best_found", 42, True)
+    assert b.forma == stored_forma(layout)
+    assert out.polarities_unknown and (out.weapon, out.slug) == (weapon.unique_name, weapon.slug)
