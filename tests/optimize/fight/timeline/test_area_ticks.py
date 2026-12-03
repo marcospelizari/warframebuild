@@ -3,16 +3,16 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.combat import INDEX
-from app.domain.crowd import kept_share
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX
+from app.domain.enemies.crowd import kept_share
 from app.domain.status.dot import dot_ticks
+from app.domain.weapons.forms import Form
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.combat import combat
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout, loadout
-from app.optimize.fight.shot import Form
 from app.optimize.fight.timeline.area_ticks import AreaTicks, capped
 
 

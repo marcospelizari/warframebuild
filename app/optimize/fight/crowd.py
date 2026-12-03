@@ -13,20 +13,17 @@ debuffs. AoE parts with no known radius stay on the target. An Incarnon Form tha
 
 from dataclasses import dataclass, replace
 
-from app.domain.combat import INDEX, TYPES, Event, fight
-from app.domain.crowd import (
-    DENSITY,
-    MAX_PRIMED,
-    crowd_cost,
-    ring_falloff,
-)
-from app.domain.effects import DamageType, Faction
-from app.domain.headshot import Head
-from app.domain.melee import disc_area, enemies_hit
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX, TYPES, Event, fight
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED, crowd_cost, ring_falloff
+from app.domain.enemies.faction import Faction
 from app.domain.status.blast import BlastStack, blast_bursts, blast_live
-from app.domain.status_rules import StatusRules
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.headshot import Head
+from app.domain.weapons.kinds import ShotType
+from app.domain.weapons.melee import disc_area, enemies_hit
 from app.gamedata.enemies import Enemy, FactionModifiers
-from app.gamedata.models import AOE, Attack
+from app.gamedata.models import Attack
 from app.optimize.fight.combat import (
     Combat,
     Horizon,
@@ -93,9 +90,9 @@ def crowd_combat(
 def aoe_parts(lo: Loadout) -> Loadout | None:
     """`lo` with only its AoE parts that have a radius (WFCD falloff end); None: none."""
     parts: list[Part] = [
-        Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE and _end(a)
+        Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == ShotType.AOE and _end(a)
     ]
-    return replace(lo, parts=parts) if parts else None
+    return lo.with_parts(parts) if parts else None
 
 
 def _end(a: Attack) -> float | None:
@@ -119,7 +116,7 @@ class _Crowd:
         if on_head not in self.resolved:
             self.resolved[on_head] = resolve(self.lo, on_head)
         res = self.resolved[on_head]
-        key = (head, _bane(res, bane))
+        key = Key(head, _bane(res, bane))
         if key not in self.found:
             self.found[key] = self._make(res, *key)
         return self.found[key]
@@ -238,7 +235,8 @@ def _with(ring: Ring, death: tuple[float, float] | None) -> list[Event]:
 def _blast_event(t: float, damage: float) -> Event:
     armored = [0.0] * len(TYPES)
     armored[INDEX[BLAST]] = damage
-    return Event(t, armored, [0.0] * len(TYPES), 1.0, 1.0, 1.0)
+    zero = [0.0] * len(TYPES)
+    return Event(time=t, armored=armored, unarmored=zero, armor_kept=1.0, viral=1.0, magnetic=1.0)
 
 
 def _bane(res: Resolved, bane: Faction | None) -> Faction | None:

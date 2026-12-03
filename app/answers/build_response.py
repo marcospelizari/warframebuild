@@ -3,7 +3,7 @@
 
 import math
 
-from app.answers.assumptions import WIKI, assumptions, source
+from app.answers.assumptions import assumptions, source
 from app.answers.schemas.build import (
     ArcaneRef,
     Arsenal,
@@ -20,11 +20,11 @@ from app.answers.schemas.build import (
     Source,
     WeaponRef,
 )
-from app.domain.combat import CAP_S
-from app.domain.elements import PARTS
-from app.domain.headshot import Head
-from app.domain.polarity import REGULAR_SLOTS
-from app.domain.status_rules import StatusRules
+from app.domain.damage.elements import PARTS
+from app.domain.enemies.combat import CAP_S
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.headshot import Head
 from app.gamedata.builds import Forma
 from app.gamedata.enemies import Enemy, ReferenceHead
 from app.gamedata.models import Arcane, Mod, Weapon
@@ -198,7 +198,7 @@ def _build(
                 zero_stacks=e.head_burst_dps[0],
                 max_stacks=e.head_burst_dps[1],
                 triggered=list(e.head_triggered),
-                source=Source(kind="wiki", url=WIKI + head.source),
+                source=Source.wiki(head.source),
             )
             if e.head_burst_dps
             else None,

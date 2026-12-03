@@ -5,7 +5,8 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.auras import Aura, Auras
+from app.domain.mods.auras import Aura, Auras
+from app.domain.weapons.kinds import WeaponType
 from app.pipeline.build.inputs import require_cites, require_verified
 from app.pipeline.errors import RefreshError
 
@@ -17,7 +18,7 @@ CHANGES = {"effect", "armor_kept", "shield_kept"}
 def build(
     table: dict[str, Any],
     upgrades: list[dict[str, Any]],
-    weapon_types: set[str],
+    weapon_types: set[WeaponType],
     titles: dict[str, str],
 ) -> tuple[Auras, list[str]]:
     """The auras, and the names of rows left out because DE's aura changed."""

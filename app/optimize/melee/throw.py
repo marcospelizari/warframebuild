@@ -18,19 +18,20 @@ Score = single-target score / N enemies (lower is better). No Melee Influence on
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.effects import HEAVY_ATTACK, DamageType, Operation, Stat, Trigger
-from app.domain.fire_rate import Firing, effective_fire_rate
-from app.domain.hit import AttackStats, Bonus, modded_hit
-from app.domain.melee import (
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import AttackStats, Bonus, modded_hit
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.effects import HEAVY_ATTACK, Operation, Stat, Trigger
+from app.domain.mods.stats import modded
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.fire_rate import Firing, effective_fire_rate
+from app.domain.weapons.melee import (
     combo_multiplier,
     disc_area,
     disc_falloff_average,
     enemies_hit,
     slam_combo,
 )
-from app.domain.stats import modded
-from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import GlaiveThrow, MeleeWeapon
@@ -117,11 +118,11 @@ def normal_values(b: list[Bonus]) -> list[Bonus]:
     for e, v in b:
         heavy = e.class_values.get(HEAVY_ATTACK)
         if heavy is None or heavy == e.value:
-            out.append((e, v))
+            out.append(Bonus(e, v))
             continue
         if e.operation == Operation.MULTIPLY or heavy == 0:
             raise ValueError(f"{e.stat}: no plain value for a heavy-attack factor")
-        out.append((e, v * e.value / heavy))
+        out.append(Bonus(e, v * e.value / heavy))
     return out
 
 

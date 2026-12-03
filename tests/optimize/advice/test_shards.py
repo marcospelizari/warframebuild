@@ -1,5 +1,5 @@
-from app.domain.archon_shards import SLOTS, Shard
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.archon_shards import SLOTS, Shard
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 from app.optimize.advice import shards

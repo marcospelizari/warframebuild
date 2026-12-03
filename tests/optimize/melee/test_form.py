@@ -4,10 +4,11 @@ import math
 
 import pytest
 
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.effects import HEAVY_ATTACK, DamageType, Stat
-from app.domain.melee import disc_area, enemies_hit, slam_combo
-from app.domain.stats import modded
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.effects import HEAVY_ATTACK, Stat
+from app.domain.mods.stats import modded
+from app.domain.weapons.melee import disc_area, enemies_hit, slam_combo
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData

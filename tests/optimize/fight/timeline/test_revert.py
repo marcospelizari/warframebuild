@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.fire_rate import shot_times
+from app.domain.weapons.fire_rate import shot_times
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.conditions import resolve

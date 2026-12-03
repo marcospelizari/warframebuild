@@ -1,8 +1,8 @@
-from app.domain.effects import KILL_TRIGGERS, Stat, Trigger
+from app.domain.mods.effects import KILL_TRIGGERS, Stat, Trigger
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.build_tasks import Search, run
+from app.optimize.build_tasks import Search, SearchKind, run
 from app.optimize.builds import weapon_builds
 from app.optimize.fight.candidates import Slotted, pool
 from app.optimize.melee.builds import build_loadout as melee_loadout
@@ -78,8 +78,8 @@ def test_single_target_build_is_the_recommended_search_on_stripped_data(
 ) -> None:
     soma = _gun(gamedata, "Soma Prime")
     [v] = weapon_builds(gamedata, soma, BUDGET).variants
-    rec = run(gamedata, soma, Search("combat", None), BUDGET).build
-    alone = run(single_target(gamedata), soma, Search("combat", None), BUDGET).build
+    rec = run(gamedata, soma, Search(SearchKind.COMBAT, None), BUDGET).build
+    alone = run(single_target(gamedata), soma, Search(SearchKind.COMBAT, None), BUDGET).build
     assert v.recommended == rec  # Recommended unchanged
     assert v.single_target == alone
     assert v.single_target is not None and set(v.single_target.costs) == set(rec.costs)

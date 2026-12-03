@@ -4,8 +4,9 @@ primary element sets its place, elements pair in that order)."""
 from collections.abc import Sequence
 from itertools import permutations
 
-from app.domain.effects import DamageType, Stat
-from app.domain.elements import PRIMARY
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.elements import PRIMARY
+from app.domain.mods.effects import Stat
 from app.gamedata.models import Mod
 
 

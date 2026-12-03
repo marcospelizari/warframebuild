@@ -2,7 +2,8 @@ from collections.abc import Callable
 
 import pytest
 
-from app.domain.effects import DamageType, Effect, Stat, Support
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Effect, Stat, Support
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Effects, Mod
 from app.optimize.scoring import gate

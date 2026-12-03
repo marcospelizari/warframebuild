@@ -2,9 +2,10 @@
 
 from dataclasses import replace
 
-from app.domain.archon_shards import SLOTS, ArchonShards, Shard
-from app.domain.effects import DamageType, Support
-from app.domain.status_rules import StatusRules
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.archon_shards import SLOTS, ArchonShards, Shard
+from app.domain.mods.effects import Support
+from app.domain.status.rules import StatusRules
 from app.gamedata.builds import ShardAdvice, ShardStep
 from app.gamedata.models import Effects
 from app.optimize.fight.conditions import resolve
@@ -24,7 +25,7 @@ def with_shards(
     applied: frozenset[DamageType] = frozenset(),
 ) -> Loadout:
     """`lo` with the shards' gun buffs after the mods (their elements combine last)."""
-    effects = table.effects(chosen, lo.weapon.category.value, tauforged, applied)
+    effects = table.effects(chosen, lo.weapon.mod_category, tauforged, applied)
     if not effects:
         return lo
     entry = Effects(support=Support.FULL, effects=effects, unparsed=[])
@@ -40,7 +41,7 @@ def advice(
     return ShardAdvice(
         normal=normal,
         tauforged=_steps(lo, table, objective, True, applied),
-        conditions=table.conditions(chosen, lo.weapon.category.value, applied),
+        conditions=table.conditions(chosen, lo.weapon.mod_category, applied),
     )
 
 
@@ -57,7 +58,7 @@ def _steps(
     tauforged: bool,
     applied: frozenset[DamageType],
 ) -> list[ShardStep]:
-    candidates = table.candidates(lo.weapon.category.value, applied)
+    candidates = table.candidates(lo.weapon.mod_category, applied)
     chosen: list[Shard] = []
     best = objective(lo)
     steps = []

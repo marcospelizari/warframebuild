@@ -3,12 +3,12 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.weapons.forms import Form
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.evaluate import evaluate_loadout
 from app.optimize.fight.loadout import BuildError, Loadout, loadout
-from app.optimize.fight.shot import Form
 
 
 def _weapon(data: GameData, name: str) -> Weapon:

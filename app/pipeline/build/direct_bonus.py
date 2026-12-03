@@ -4,7 +4,8 @@ behaviour (G56). Default from the WFCD shot type (`wfcd.SHOT_TYPE_DIRECT`)."""
 from dataclasses import dataclass
 from typing import Any
 
-from app.domain.direct_bonus import DirectBonus
+from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.weapons.kinds import ShotType
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.wfcd import SHOT_TYPE_DIRECT
@@ -42,10 +43,8 @@ class DirectBonusTable:
             if missing:
                 raise RefreshError(f"reference/{FILE} {uid}: unknown attacks {missing}")
 
-    def behaviour(self, uid: str, attack: str, shot_type: str | None) -> DirectBonus:
+    def behaviour(self, uid: str, attack: str, shot_type: ShotType | None) -> DirectBonus:
         row = self.weapons.get(uid, {})
         if attack in row:
             return row[attack]
-        if shot_type not in SHOT_TYPE_DIRECT:
-            raise RefreshError(f"unknown WFCD shot_type {shot_type!r} ({uid} / {attack})")
         return SHOT_TYPE_DIRECT[shot_type]

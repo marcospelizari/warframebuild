@@ -3,8 +3,9 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.combat import INDEX
-from app.domain.effects import DamageType, Faction
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX
+from app.domain.enemies.faction import Faction
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Mod
 from app.gamedata.store import GameData

@@ -3,9 +3,9 @@
 from bisect import bisect_right
 from dataclasses import dataclass, field, replace
 
-from app.domain.combat import INDEX, Event
-from app.domain.crowd import kept_share
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX, Event
+from app.domain.enemies.crowd import kept_share
 from app.domain.status.dot import dot_ticks
 from app.optimize.fight.timeline import Timeline
 from app.optimize.fight.timeline.landed import TIME_EPS

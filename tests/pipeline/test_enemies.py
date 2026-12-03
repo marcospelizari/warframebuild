@@ -5,12 +5,13 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata import store
 from app.pipeline.build import build, build_enemies
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
-from app.pipeline.sources import wiki_damage_types, wiki_local
+from app.pipeline.sources.wiki import damage_types as wiki_damage_types
+from app.pipeline.sources.wiki import local as wiki_local
 
 ROOT = Path(__file__).resolve().parents[2]
 LANCER = "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer"

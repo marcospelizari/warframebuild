@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.effects import Effect, Operation, Per, Stat, Support, Trigger, When
-from app.domain.fire_rate import shots_per_magazine
+from app.domain.mods.effects import Effect, Operation, Per, Stat, Support, Trigger, When
+from app.domain.weapons.fire_rate import shots_per_magazine
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.conditions import Resolved, resolve
@@ -47,7 +47,7 @@ def _lo(
 
 def _with_crit(lo: Loadout, chance: float) -> Loadout:
     parts = [Part(replace(s, critical_chance=chance), a) for s, a in lo.parts]
-    return replace(lo, parts=parts)
+    return lo.with_parts(parts)
 
 
 def _body(lo: Loadout) -> Resolved:

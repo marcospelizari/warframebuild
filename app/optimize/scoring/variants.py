@@ -8,8 +8,8 @@ offered yet (checklist: progenitor Impact bonus).
 
 from dataclasses import dataclass
 
-from app.domain.effects import DamageType
-from app.domain.elements import ELEMENTS
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.elements import ELEMENTS
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import Slotted
@@ -32,10 +32,16 @@ def elements(weapon: Slotted) -> list[DamageType]:
     return [e for e in rolls if e in ELEMENTS]
 
 
-def ranked(weapon: Slotted, found: list[ElementResult]) -> list[ElementResult]:
-    """Best Recommended score first; ties keep the gun's listed element order."""
+def ranked(
+    weapon: Slotted, found: list[ElementResult], keep: DamageType | None = None
+) -> list[ElementResult]:
+    """Best Recommended score first. On an exact tie `keep` (the previous release's element
+    1) goes first (G141), then the weapon's listed element order."""
     order = {e: i for i, e in enumerate(elements(weapon))}
-    return sorted(found, key=lambda r: (-rounded(r.recommended.score), order[r.element]))
+    return sorted(
+        found,
+        key=lambda r: (-rounded(r.recommended.score), r.element != keep, order[r.element]),
+    )
 
 
 def what_if(

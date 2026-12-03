@@ -1,6 +1,6 @@
 import json
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.melee.builds import MeleeBuild, MeleeElementRow, MeleeWeaponBuilds
 
 

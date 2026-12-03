@@ -14,9 +14,9 @@ from collections.abc import Callable, Iterator, Sequence
 from dataclasses import replace
 from itertools import combinations
 
-from app.domain.effects import Stat
-from app.domain.elements import PRIMARY
-from app.gamedata.builds import SearchedBuild
+from app.domain.damage.elements import PRIMARY
+from app.domain.mods.effects import Stat
+from app.gamedata.builds import BEST_FOUND, OPTIMAL, SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk
 from app.optimize.search import Option, Result, Score, Start, rounded, search
 from app.optimize.search.climb import Budget, Climb, Moves, rank
@@ -79,7 +79,7 @@ def _floor(
                 exilus=exilus,
                 picks=options,
                 score=value,
-                status="best_found",
+                status=BEST_FOUND,
             )
     return best
 
@@ -123,7 +123,7 @@ def gate(
     state = (chosen, at)
     starts = [_start(c, state)] if chosen else []
     whole = len(chosen) == len(names) and picks is not None and c.legal(chosen)
-    if not whole or kept.status == "optimal":
+    if not whole or kept.status == OPTIMAL:
         return None, starts, 0
     try:
         beaten = _beaten(c, state)
@@ -131,7 +131,7 @@ def gate(
         return None, starts, c.evaluations
     if beaten is not None:
         return None, [_start(c, beaten), *starts], c.evaluations
-    found = c.result("best_found", state)
+    found = c.result(BEST_FOUND, state)
     return (
         replace(
             found,

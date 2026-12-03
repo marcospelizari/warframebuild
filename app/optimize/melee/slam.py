@@ -26,24 +26,26 @@ import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat, Trigger
-from app.domain.fire_rate import Firing, effective_fire_rate
-from app.domain.hit import AttackStats, Bonus, modded_hit
-from app.domain.melee import (
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.damage.hit import AttackStats, Bonus, modded_hit
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.effects import HEAVY_ATTACK, Effect, Operation, Stat, Trigger
+from app.domain.mods.stats import modded
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.fire_rate import Firing, effective_fire_rate
+from app.domain.weapons.kinds import ShotType
+from app.domain.weapons.melee import (
     combo_multiplier,
     disc_area,
     disc_falloff_average,
     enemies_hit,
     slam_combo,
 )
-from app.domain.stats import modded
-from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon, SlamField
-from app.gamedata.models import AOE, Arcane, Attack, Effects, Headshot, Mod, ModSet
+from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.loadout import bonuses
 from app.optimize.fight.shot import Part, Shot, stats_of
@@ -131,7 +133,7 @@ def weapon_base(weapon: MeleeWeapon, b: list[Bonus]) -> tuple[list[Bonus], float
     if not add:
         return b, 1.0
     total = weapon.heavy_slam_radial_damage
-    return [(e, v) for e, v in b if not _base_damage(e)], (total + add) / total
+    return [x for x in b if not _base_damage(x.effect)], (total + add) / total
 
 
 def _base_damage(e: Effect) -> bool:
@@ -178,7 +180,7 @@ def slam_loadout(
         critical_chance=stats.critical_chance,
         critical_multiplier=stats.critical_multiplier,
         status_chance=stats.status_chance,
-        shot_type=AOE,
+        shot_type=ShotType.AOE,
         damage=dict(stats.damage),
         direct_bonus=DirectBonus.NONE,
     )

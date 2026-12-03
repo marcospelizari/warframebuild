@@ -1,14 +1,19 @@
 """Schema of a release's melee builds, one file per melee weapon under `melee/` (PLAN G96)."""
 
-from typing import Literal
+from typing import Final, Literal
 
 from pydantic import Field
 
-from app.domain.effects import DamageType
-from app.gamedata.builds import Forma, SearchedBuild
+from app.domain.damage.damage_type import DamageType
+from app.gamedata.builds import Forma, SearchedBuild, SearchStatus
 from app.gamedata.models import Model
 
+# Melee modes (G151: one owner): every weapon but glaives `normal`, slam-oriented ones `slam`
+# beside it, glaives `throw` only.
 MeleeMode = Literal["normal", "slam", "throw"]
+NORMAL: Final = "normal"
+SLAM: Final = "slam"
+THROW: Final = "throw"
 
 
 class MeleeBuild(Model):
@@ -21,7 +26,7 @@ class MeleeBuild(Model):
     # Incarnon perk names, one per chosen EVO tier (G99)
     perks: list[str] = Field(default_factory=list)
     score: float  # 1 / melee score (higher is better)
-    status: Literal["optimal", "best_found"]
+    status: SearchStatus
     evaluations: int
     forma: Forma | None  # None: no layout fits
     # G100: Recommended searched without Galvanized kill stacks; False before it.

@@ -11,14 +11,16 @@ weapon's own damage types are not known.
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
-from app.domain.combat import effective_hp, geometric_mean
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.status_rules import StatusRules
+from app.domain.enemies.combat import effective_hp, geometric_mean
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.forms import NORMAL
+from app.domain.weapons.kinds import ShotType
 from app.gamedata.builds import PrimerNumbers
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import AOE, Attack
+from app.gamedata.models import Attack
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.shot import Part, attack_stats
@@ -95,26 +97,26 @@ def follow_up_times() -> list[float]:
 def primer_shot(lo: Loadout) -> Loadout:
     """The shot the primer fires: the normal form's `primer_shot` attacks when the gun has
     them (Epitaph's uncharged shot; reference/blasts.json), else the scored shot."""
-    names = lo.weapon.primer_shot if lo.form == "normal" else []
+    names = lo.weapon.primer_shot if lo.form == NORMAL else []
     if not names:
         return lo
     by_name = {a.name: a for a in lo.weapon.attacks}
-    return replace(lo, parts=[Part(attack_stats(lo.weapon, by_name[n]), by_name[n]) for n in names])
+    return lo.with_parts([Part(attack_stats(lo.weapon, by_name[n]), by_name[n]) for n in names])
 
 
 def blast(lo: Loadout) -> Loadout | None:
     """The primer shot's blast part(s) alone: Incarnon Form parts with an AoE attack, else
     the gun's `blasts` (from its `primer_shot` parts when it has one)."""
     parts: list[Part]
-    if lo.form != "normal":
-        parts = [Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE]
+    if lo.form != NORMAL:
+        parts = [Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == ShotType.AOE]
     elif lo.weapon.primer_shot:
         parts = [Part(s, a) for s, a in lo.parts if a is not None and a.name in lo.weapon.blasts]
     else:
         by_name = {a.name: a for a in lo.weapon.attacks}
         found = [by_name[n] for n in lo.weapon.blasts if n in by_name]
         parts = [Part(attack_stats(lo.weapon, a), a) for a in found]
-    return replace(lo, parts=parts) if parts else None
+    return lo.with_parts(parts) if parts else None
 
 
 def radius(lo: Loadout) -> float | None:

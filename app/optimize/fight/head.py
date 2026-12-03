@@ -4,9 +4,10 @@ AoE parts never headshot (saved Enemy_Body_Parts, Notes)."""
 import math
 from dataclasses import dataclass
 
-from app.domain.conditions import HEAD_HIT
-from app.domain.headshot import Head
-from app.gamedata.models import AOE, Attack, Headshot
+from app.domain.mods.conditions import HEAD_HIT
+from app.domain.weapons.headshot import Head
+from app.domain.weapons.kinds import ShotType
+from app.gamedata.models import Attack, Headshot
 from app.optimize.fight.shot import Part, Shot
 
 FLAT_HEAD = -2.0  # wiki module ExtraHeadshotDmg: heads at 1x (saved Enemy_Body_Parts, Notes)
@@ -23,7 +24,7 @@ class HeadArgs:
 
 def head_args(attack: Attack | None, mark: Headshot) -> HeadArgs | None:
     """How one part lands on a head; None for AoE parts, which never headshot."""
-    if attack is not None and attack.shot_type == AOE:
+    if attack is not None and attack.shot_type == ShotType.AOE:
         return None
     extra = attack.extra_headshot if attack is not None else None
     own = extra if extra is not None and extra > 0 else 0.0

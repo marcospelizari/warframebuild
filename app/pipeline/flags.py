@@ -3,7 +3,8 @@ run stops before its release is used. Rules, per build kind (Max, Recommended, f
 Single-target, Primer, frame; melee per mode):
 
 1. score change against the previous release over `CHANGE` times the kind's median change,
-   up or down;
+   up or down; `what_if` builds (another element's build re-scored) are left out, now and
+   before: they move whenever element 1's build changes (G140);
 2. a gun crowd build (Recommended, faction, frame) re-scored: its kill rate over the crowd
    over MAX_PRIMED times the same build's on the target alone, which the crowd model cannot
    reach (`crowd_ratio`, G128);
@@ -21,9 +22,9 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from app.domain.crowd import MAX_PRIMED
-from app.domain.effects import DamageType
-from app.gamedata.builds import Build, WeaponBuilds
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.crowd import MAX_PRIMED
+from app.gamedata.builds import WHAT_IF, Build, WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.store import GameData, load
 from app.optimize.fight.combat import Combat, combined
@@ -57,6 +58,7 @@ class Row:
     kind: str
     score: float
     ratio: float | None = None  # crowd / one-target kill rate (`crowd_ratio`); None: not scored
+    what_if: bool = False  # re-scored, not searched: rule 1 skips it (G140)
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,7 @@ def _guns(w: WeaponBuilds, ratio: Ratio | None) -> Iterator[Row]:
         yield Row(w.slug, f"{at} Max", "max", v.max.score)
         for kind, name, faction, b in crowd:
             r = ratio(w, v.element, faction, b) if ratio else None
-            yield Row(w.slug, f"{at} {name}", kind, b.score, r)
+            yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF)
         if v.single_target is not None:
             yield Row(w.slug, f"{at} Single-target", "single_target", v.single_target.score)
         if v.primer is not None:
@@ -149,11 +151,17 @@ def flags(
         return check(
             now, {(r.slug, r.label): 0.0 for r in now if r.kind == "primer" and r.score == 0}
         )
-    return check(now, {(r.slug, r.label): r.score for s in old.values() for r in rows(s)})
+    before = [r for s in old.values() for r in rows(s)]
+    return check(now, {(r.slug, r.label): r.score for r in before}, _what_ifs(before))
 
 
-def check(now: list[Row], before: Mapping[tuple[str, str], float]) -> list[Flag]:
-    """`flags` on rows; `before`: the previous score by (slug, label)."""
+def check(
+    now: list[Row],
+    before: Mapping[tuple[str, str], float],
+    what_if_before: frozenset[tuple[str, str]] = frozenset(),
+) -> list[Flag]:
+    """`flags` on rows; `before`: the previous score by (slug, label); `what_if_before`: the
+    previous release's `what_if` builds, out of rule 1 like this release's."""
     out = [
         Flag(r.slug, r.label, 3, f"score {r.score}")
         for r in now
@@ -163,6 +171,8 @@ def check(now: list[Row], before: Mapping[tuple[str, str], float]) -> list[Flag]
     change: dict[str, list[tuple[Row, float]]] = defaultdict(list)
     for r in sane:
         b = before.get((r.slug, r.label))
+        if r.what_if or (r.slug, r.label) in what_if_before:
+            continue
         if b is not None and _sane(b):
             change[r.kind].append((r, r.score / b))
     for kind, pairs in sorted(change.items()):
@@ -176,6 +186,10 @@ def check(now: list[Row], before: Mapping[tuple[str, str], float]) -> list[Flag]
             detail = f"crowd kill rate x{r.ratio:.3g} the one-target rate, above {MAX_PRIMED:g}"
             out.append(Flag(r.slug, r.label, 2, detail))
     return sorted(out, key=lambda f: (f.slug, f.label, f.rule))
+
+
+def _what_ifs(rows: Iterable[Row]) -> frozenset[tuple[str, str]]:
+    return frozenset((r.slug, r.label) for r in rows if r.what_if)
 
 
 def _sane(score: float) -> bool:

@@ -6,12 +6,13 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.effects import DamageType, Faction
-from app.domain.enemy_scaling import Curve, Scaling
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.faction import Faction
+from app.domain.enemies.scaling import Curve, Scaling
 from app.gamedata.enemies import Enemy, EnemyHead, FactionModifiers
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.wiki_enemies import EnemyData
+from app.pipeline.sources.wiki.enemies import EnemyData
 
 FILE = "enemies.json"
 SCALING = "enemy_scaling.json"

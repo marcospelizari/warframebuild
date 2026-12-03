@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import counted, fits, pool, unmodelled

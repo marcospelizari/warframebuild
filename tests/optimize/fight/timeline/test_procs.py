@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.domain.effects import DamageType as D
+from app.domain.damage.damage_type import DamageType as D
 from app.optimize.fight.timeline.procs import Procs, Seeded, per_shot
 
 

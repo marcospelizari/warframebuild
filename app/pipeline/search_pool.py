@@ -20,7 +20,7 @@ from app.optimize.build_tasks import Found, Search, Task, run
 from app.optimize.melee import builds as melee_builds
 from app.optimize.melee.builds import MeleeBuild, MeleeSearch
 from app.pipeline import release_writer
-from app.pipeline.kept import gun_builds, gun_kept, melee_kept
+from app.pipeline.kept import gun_builds, gun_kept, gun_top, melee_kept, melee_tops
 from app.pipeline.workers import spawned, stop
 
 Stored = WeaponBuilds | MeleeWeaponBuilds
@@ -122,6 +122,13 @@ class _Seen:
         seeds = [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
         return budget, kept, seeds
 
+    def previous(self, slug: str) -> Stored | None:
+        """The weapon's builds in the previous release (gated, else the first seed): its
+        element 1 is kept on a tie (G141)."""
+        if slug in self.gated:
+            return self.gated[slug]
+        return next(iter(self.seeds.get(slug, [])), None)
+
 
 def _searched(stored: Stored, task: Job) -> SearchedBuild | None:
     """`task`'s build in `stored`, if it has one."""
@@ -157,10 +164,11 @@ def _scheduled(
         while len(running) < workers and (ready or new):
             if not ready:
                 slug = new.popleft()
+                before = seen.previous(slug)
                 plans[slug] = (
-                    _melee_plan(data, melee[slug])
+                    _melee_plan(data, melee[slug], before)
                     if slug in melee
-                    else builds.plan(data, data.weapon_by_slug[slug], rivens)
+                    else builds.plan(data, data.weapon_by_slug[slug], rivens, gun_top(before))
                 )
                 queue(slug, next(plans[slug]))
                 continue
@@ -185,8 +193,9 @@ def _scheduled(
                 yield stop.value
 
 
-def _melee_plan(data: GameData, weapon: MeleeWeapon) -> Plan:
-    return melee_builds.stored((yield from melee_builds.plan(data, weapon)))
+def _melee_plan(data: GameData, weapon: MeleeWeapon, before: Stored | None) -> Plan:
+    previous = melee_tops(before) if isinstance(before, MeleeWeaponBuilds) else None  # G141
+    return melee_builds.stored((yield from melee_builds.plan(data, weapon, previous)))
 
 
 def _load(gamedata: Path, dataset: str) -> None:

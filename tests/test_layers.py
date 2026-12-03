@@ -148,10 +148,7 @@ def test_structure_rules_catch_violations(tmp_path: Path) -> None:
 # subpackage `X/`. Known groups: (package, prefix) -> the step that moves them; an entry that
 # no longer matches a group fails too.
 GROUP_MIN = 3
-KNOWN_GROUPS: dict[tuple[str, str], str] = {
-    ("app/pipeline/sources", "wiki"): "architecture_01 (sources/wiki/)",
-    ("app/pipeline/build", "melee"): "architecture_01 (build/melee/)",
-}
+KNOWN_GROUPS: dict[tuple[str, str], str] = {}  # architecture_03 item 1 moved the last two
 
 
 def prefix_groups(root: Path = APP) -> dict[tuple[str, str], int]:

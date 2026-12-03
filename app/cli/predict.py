@@ -4,7 +4,7 @@ import argparse
 import sys
 
 from app.cli.root import ROOT
-from app.domain.combat import CAP_S
+from app.domain.enemies.combat import CAP_S
 from app.pipeline import predict as gun
 from app.pipeline import predict_melee
 

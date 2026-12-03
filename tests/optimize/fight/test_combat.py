@@ -2,13 +2,13 @@ import math
 
 import pytest
 
-from app.domain.class_mechanics import beam_ramp
-from app.domain.combat import INDEX
-from app.domain.effects import DamageType
-from app.domain.fire_rate import shot_times
-from app.domain.headshot import Head
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX
 from app.domain.status.blast import blast_proc
 from app.domain.status.procs import expected_procs, proc_shares
+from app.domain.weapons.class_mechanics import beam_ramp
+from app.domain.weapons.fire_rate import shot_times
+from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
@@ -279,4 +279,4 @@ def test_early_stop_gives_the_full_timeline_outcomes(
 def _keys(enemies: list[Enemy], lo: Loadout) -> set[Key]:
     """Every timeline group key `combat` can use for `lo`, Bane dropped or not."""
     keys = {group_key(lo, e) for e in enemies}
-    return keys | {(head, None) for head, _ in keys}
+    return keys | {Key(k.head, None) for k in keys}

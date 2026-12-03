@@ -4,7 +4,7 @@ marked `single_target` (no crowd damage), so the Recommended search and scoring 
 from dataclasses import replace
 from typing import Protocol
 
-from app.domain.conditions import single_target_kept
+from app.domain.mods.conditions import single_target_kept
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 

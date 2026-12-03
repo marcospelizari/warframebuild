@@ -3,10 +3,9 @@ shard and aura advice beside it (G91)."""
 
 from collections.abc import Sequence
 from functools import partial
-from typing import Literal
 
-from app.domain.effects import DamageType
-from app.gamedata.builds import Build
+from app.domain.damage.damage_type import DamageType
+from app.gamedata.builds import Build, Status
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
@@ -15,8 +14,6 @@ from app.optimize.scoring.forma import forma_layout, stored_forma
 from app.optimize.scoring.objectives import Objective, combat_of, enemies_objective, max_objective
 from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import Option, Result, rounded
-
-Status = Literal["optimal", "best_found", "what_if"]
 
 
 def stored_build(

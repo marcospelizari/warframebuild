@@ -1,13 +1,22 @@
 """Schema of a release's precomputed builds, one file per gun (PLAN G15, G35, C4, C6)."""
 
-from typing import Literal
+from typing import Final, Literal
 
 from pydantic import Field
 
-from app.domain.archon_shards import Shard
-from app.domain.effects import DamageType
-from app.domain.polarity import Polarity
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.archon_shards import Shard
+from app.domain.mods.polarity import Polarity
+from app.domain.mods.rivens import TraitValue
 from app.gamedata.models import Model
+
+# Build status (G151: one owner). A search ends `optimal` (no better build exists) or
+# `best_found`; `what_if` is another element's build re-scored, not searched.
+OPTIMAL: Final = "optimal"
+BEST_FOUND: Final = "best_found"
+WHAT_IF: Final = "what_if"
+SearchStatus = Literal["optimal", "best_found"]
+Status = Literal[SearchStatus, "what_if"]
 
 
 class FormaSlot(Model):
@@ -50,7 +59,7 @@ class SearchedBuild(Model):
     exilus: str | None
     arcane: str | None  # uniqueName
     perks: list[str]  # names, one per chosen EVO tier
-    status: Literal["optimal", "best_found"]
+    status: SearchStatus
     evaluations: int
     budget_capped: bool = False
 
@@ -61,7 +70,7 @@ class Build(Model):
     arcane: str | None  # uniqueName
     perks: list[str]  # names, one per chosen EVO tier
     score: float  # Max: burst DPS; others: 1 / combat cost
-    status: Literal["optimal", "best_found", "what_if"]
+    status: Status
     search_scope: list[str]  # C6
     evaluations: int
     forma: Forma | None  # None: no layout fits (flagged, Q6)
@@ -88,7 +97,8 @@ class PrimerNumbers(Model):
 
 class RivenRoll(Model):
     tag: str  # DE trait tag
-    text: str  # game text, `|val|` where the value goes
+    name: str  # the trait without its value
+    shown_as: TraitValue
     value: float  # signed; percentages as shares, faction damage x(1 + value)
 
 

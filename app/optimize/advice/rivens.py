@@ -11,10 +11,11 @@ best positive (utility traits such as Zoom cost nothing).
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from app.domain import compatibility
-from app.domain.effects import DamageType, Support
-from app.domain.polarity import REGULAR_SLOTS
-from app.domain.rivens import at_value, trait_value
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Support
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.mods.rivens import at_value, trait_value
+from app.domain.weapons import compatibility
 from app.gamedata.builds import RivenAdvice, RivenRoll, RivenScore
 from app.gamedata.models import Effects, Mod, Weapon
 from app.gamedata.rivens import RivenTrait, RivenType
@@ -112,7 +113,9 @@ def stored(advice: Advice) -> RivenAdvice:
 def _stored(p: Scored) -> RivenScore:
     r = p.roll
     return RivenScore(
-        roll=RivenRoll(tag=r.trait.tag, text=r.trait.text, value=r.value),
+        roll=RivenRoll(
+            tag=r.trait.tag, name=r.trait.name, shown_as=r.trait.shown_as, value=r.value
+        ),
         score=rounded(p.score),
     )
 

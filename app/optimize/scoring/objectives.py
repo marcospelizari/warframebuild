@@ -4,9 +4,9 @@ one faction's (R1); Primer = the damage boost a burst gives follow-up hits (G49)
 
 from collections.abc import Callable, Sequence
 
-from app.domain.combat import neutral_dps
-from app.domain.headshot import Head
-from app.domain.status_rules import StatusRules
+from app.domain.enemies.combat import neutral_dps
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy
 from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon, combat

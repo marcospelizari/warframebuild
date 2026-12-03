@@ -2,16 +2,17 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
-from typing import Literal, NamedTuple, Protocol
+from typing import NamedTuple, Protocol
 
-from app.domain.effects import DamageType, Operation, Stat
-from app.domain.fire_rate import Firing, effective_fire_rate, full_charge_volley
-from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
-from app.domain.stats import modded, modded_time
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import AttackStats, Bonus, ModdedHit, modded_hit
+from app.domain.mods.effects import Operation, Stat
+from app.domain.mods.stats import modded, modded_time
 from app.domain.status.procs import expected_procs, proc_shares
-from app.gamedata.models import BOW, Attack, Weapon
-
-Form = Literal["normal", "incarnon"]
+from app.domain.weapons.fire_rate import Firing, effective_fire_rate, full_charge_volley
+from app.domain.weapons.forms import INCARNON, Form
+from app.domain.weapons.kinds import WeaponType
+from app.gamedata.models import Attack, Headshot, Weapon
 
 
 class Rolled(Protocol):
@@ -32,6 +33,32 @@ class Part(NamedTuple):
 
     stats: AttackStats
     attack: Attack | None
+
+
+@dataclass(frozen=True)
+class FiredForm:
+    """The form a gun fires (G151: one owner): its shot parts, the parts multishot skips, the
+    part that takes the form-only base lines, its aim and its main_attack.json note. The
+    Incarnon Form fires its first part's own charges at that attack's rate."""
+
+    name: Form
+    parts: list[Part]
+    no_multishot: frozenset[str] = frozenset()
+    main: str | None = None
+    mark: Headshot | None = None  # this form is aimed at heads
+    note: str | None = None
+
+    @property
+    def charges(self) -> int | None:
+        """Magazine mods leave them alone (saved Incarnon:184, :1113); None: the normal
+        magazine."""
+        attack = self.parts[0].attack
+        return attack.incarnon_charges if self.name == INCARNON and attack else None
+
+    @property
+    def fire_rate(self) -> float | None:
+        attack = self.parts[0].attack
+        return attack.fire_rate if self.name == INCARNON and attack else None
 
 
 def stats_of(
@@ -71,35 +98,30 @@ class Shot:
 
 def shot(
     weapon: Weapon,
-    parts: list[Part],
-    no_multishot: set[str],
+    form: FiredForm,
     b: list[Bonus],
     bonus_element: tuple[DamageType, float] | None,
-    form: Form,
-    main: str | None = None,
 ) -> Shot:
-    """`main`: the Incarnon Form part that alone takes the form-only base lines (Strun Prime
+    """`form.main`: the Incarnon Form part that alone takes the form-only base lines (Strun
     arsenal, AoE part without Brutal Edge's +48% form status: tests/golden/arsenal.json
     `strun-prime-brutal-edge-incarnon-aoe`, read 2026-12-02; no saved wiki line)."""
-    others = [x for x in b if x[0].when.form != "incarnon" or x[0].operation != Operation.BASE]
+    others = [x for x in b if x[0].when.form != INCARNON or x[0].operation != Operation.BASE]
     hits = []
-    for stats, a in parts:
-        own = b if a is not None and a.name == main else others
-        if a and a.name in no_multishot:
+    for stats, a in form.parts:
+        own = b if a is not None and a.name == form.main else others
+        if a and a.name in form.no_multishot:
             own = [x for x in own if x[0].stat != Stat.MULTISHOT]
         hits.append(modded_hit(stats, own, bonus_element))
-    attack = parts[0].attack
+    attack = form.parts[0].attack
     ammo_cost = attack.ammo_cost if attack and attack.ammo_cost is not None else None
-    # Incarnon Form fires its own charges, which magazine mods leave alone (saved
-    # Incarnon:184, :1113); without a charge count it uses the normal magazine.
-    charges = attack.incarnon_charges if form == "incarnon" and attack else None
+    charges = form.charges
     magazine: float | None = None
     if charges is not None:
         magazine = float(charges)
     elif weapon.magazine_size is not None:
         magazine = modded(weapon.magazine_size, Stat.MAGAZINE_CAPACITY, b)
     reload = modded_time(weapon.reload_time, modded(1.0, Stat.RELOAD_SPEED, b) - 1)
-    base_rate = attack.fire_rate if form == "incarnon" and attack else None
+    base_rate = form.fire_rate
     charge = attack.charge_time if attack else None
     rockets = 1
     if weapon.full_charge_volley and charge and magazine is not None and charges is None:
@@ -111,7 +133,7 @@ def shot(
         charge_time=charge,
         burst_count=attack.burst_count if attack else None,
         burst_delay=attack.burst_delay if attack else None,
-        bow=weapon.weapon_type == BOW,
+        bow=weapon.weapon_type == WeaponType.BOW,
         magazine=magazine,
         ammo_cost=1.0 if ammo_cost is None else ammo_cost,
         reload_time=reload,  # battery guns: recharge = reload (G59)

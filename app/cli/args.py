@@ -2,7 +2,7 @@
 
 import argparse
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.optimize.search import MAX_EVALUATIONS
 
 

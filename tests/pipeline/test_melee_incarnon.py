@@ -4,13 +4,13 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import Operation, Stat, Support
+from app.domain.mods.effects import Operation, Stat, Support
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData, load
-from app.pipeline.build import melee_incarnon
 from app.pipeline.build.effects import Overrides
+from app.pipeline.build.melee import incarnon as melee_incarnon
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.wiki_incarnon import FORM_TIER, genesis
+from app.pipeline.sources.wiki.incarnon import FORM_TIER, genesis
 
 # The shape of the saved Incarnon_Evolutions Bo block (:445-541), cut to three rows.
 BO_STUB = """{{CustomCollapsible|Bo|Bo|expand=false|notlist=true}}

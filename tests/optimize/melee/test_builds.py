@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from app.domain.effects import DamageType
-from app.domain.polarity import capacity
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import capacity
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Perk
 from app.gamedata.store import GameData, load

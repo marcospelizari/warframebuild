@@ -6,8 +6,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from app.domain.auras import Aura
-from app.domain.effects import DamageType, Support
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.auras import Aura
+from app.domain.mods.effects import Support
+from app.domain.weapons.forms import Form
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
@@ -15,9 +17,8 @@ from app.optimize.fight import combat
 from app.optimize.fight.candidates import Slotted
 from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
 from app.optimize.fight.loadout import BuildError, Loadout, check, loadout
-from app.optimize.fight.shot import Form
 from app.pipeline.build import build_enemies
-from app.pipeline.sources import wiki_local
+from app.pipeline.sources.wiki import local as wiki_local
 
 
 @dataclass(frozen=True)

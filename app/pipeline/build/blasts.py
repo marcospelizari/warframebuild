@@ -10,7 +10,8 @@ has an AoE attack with no parent link besides the scored attack (it keeps the de
 
 from typing import Any
 
-from app.gamedata.models import AOE, Attack, Incarnon, Weapon
+from app.domain.weapons.kinds import ShotType
+from app.gamedata.models import Attack, Incarnon, Weapon
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
 
@@ -62,7 +63,7 @@ def unlinked(own: list[Attack]) -> list[str]:
 
 
 def _blast(a: Attack) -> bool:
-    return a.shot_type == AOE and a.falloff is not None and bool(a.falloff.end)
+    return a.shot_type == ShotType.AOE and a.falloff is not None and bool(a.falloff.end)
 
 
 def _check(w: Weapon, row: dict[str, Any], blasts: set[str], own: set[str]) -> None:

@@ -9,13 +9,15 @@ import math
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType
-from app.domain.hit import AttackStats, Bonus, ModdedHit, modded_hit
-from app.domain.melee import disc_area, enemies_hit
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.damage.hit import AttackStats, Bonus, ModdedHit, modded_hit
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.weapons.forms import NORMAL
+from app.domain.weapons.kinds import ShotType
+from app.domain.weapons.melee import disc_area, enemies_hit
 from app.gamedata.melee.weapons import FinisherLoop, FormMechanic, MeleeWeapon, SlamField
-from app.gamedata.models import AOE, Attack, Effects, Perk
+from app.gamedata.models import Attack, Effects, Perk
 from app.optimize.fight.candidates import counted
 from app.optimize.fight.loadout import named_perks
 from app.optimize.scoring.driver import tier_options
@@ -39,12 +41,12 @@ def form_entries(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[tuple[str, 
     """The form's stats, then the perks that act in it; nothing for other weapons."""
     if weapon.evolutions is None:
         return []
-    acting = [(p.name, p.effects) for p in perks if p.form != "normal"]
+    acting = [(p.name, p.effects) for p in perks if p.form != NORMAL]
     return [(FORM, weapon.evolutions.form), *acting]
 
 
 def _counted(p: Perk) -> bool:
-    return p.form != "normal" and counted(p.effects)
+    return p.form != NORMAL and counted(p.effects)
 
 
 def mechanic(weapon: MeleeWeapon) -> FormMechanic | None:
@@ -87,7 +89,7 @@ FINISHER_ATTACK = Attack(
     critical_chance=0.0,
     critical_multiplier=1.0,
     status_chance=0.0,
-    shot_type=AOE,
+    shot_type=ShotType.AOE,
     damage={},
     direct_bonus=DirectBonus.NONE,
 )

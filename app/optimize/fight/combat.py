@@ -14,11 +14,13 @@ ones, the last the full timeline.
 import math
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
-from app.domain.combat import CAP_S, TYPES, Event, Outcome, Target, fight, geometric_mean
-from app.domain.effects import DamageType, Faction
-from app.domain.headshot import Head
-from app.domain.status_rules import StatusRules
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import CAP_S, TYPES, Event, Outcome, Target, fight, geometric_mean
+from app.domain.enemies.faction import Faction
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.fight.conditions import Resolved, resolve
 from app.optimize.fight.shooter import Shooter
@@ -55,12 +57,18 @@ def timeline(lo: Shooter, enemy: Enemy, rules: StatusRules) -> list[Event]:
     return Timeline(lo, resolve(lo, head is not None), head, bane, rules).events()
 
 
-def group_key(lo: Shooter, enemy: Enemy) -> tuple[Head | None, Faction | None]:
+class Key(NamedTuple):
+    """Enemies that share one timeline: the same head (None: body shots) and bane."""
+
+    head: Head | None
+    bane: Faction | None
+
+
+def group_key(lo: Shooter, enemy: Enemy) -> Key:
     head = enemy.head if lo.mark is not None else None
-    return (Head(head.multiplier, head.critical) if head else None, enemy.bane)
+    return Key(Head(head.multiplier, head.critical) if head else None, enemy.bane)
 
 
-Key = tuple[Head | None, Faction | None]
 FULL_FROM = 8.0  # s: a first horizon this long goes straight to the full timeline
 GROWTH = 3.0  # each retry's horizon over the last
 
@@ -97,14 +105,14 @@ def combat(
             and bane
             and all(bane not in h.faction_multiplier for h in resolved[on_head].shot.hits)
         ):
-            key = (key[0], None)  # Bane enters only through these multipliers: same timeline
+            key = Key(key.head, None)  # Bane enters only through these multipliers: same timeline
         groups.setdefault(key, []).append(i)
     outcomes: dict[int, Outcome] = {}
     for key, members in groups.items():
         targets = {i: fight_target(enemies[i], modifiers[enemies[i].faction]) for i in members}
 
         def make(until: float, key: Key = key) -> Timeline:
-            return Timeline(lo, resolved[key[0] is not None], *key, rules, until=until)
+            return Timeline(lo, resolved[key.head is not None], *key, rules, until=until)
 
         found = _fight(make, targets, horizon.first(key) if horizon else CAP_S)
         if horizon:

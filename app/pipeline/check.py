@@ -8,7 +8,7 @@ sources, reference rows verified before the last data change, and the wiki pages
 
 from pathlib import Path
 
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
 from app.gamedata.meta import SourceRecord
 from app.pipeline.build import Dataset
 from app.pipeline.changes import EntryDiff
@@ -16,8 +16,8 @@ from app.pipeline.reference_rows import RefRow
 from app.pipeline.sources import Fetched, export_plus, saved_date, sha256_16, wfcd
 from app.pipeline.sources import de_export as de
 from app.pipeline.sources.http import PoliteClient
-from app.pipeline.sources.wiki_incarnon import NATIVE_FEED
-from app.pipeline.sources.wiki_local import pages
+from app.pipeline.sources.wiki.incarnon import NATIVE_FEED
+from app.pipeline.sources.wiki.local import pages
 
 MAX_LISTED = 25
 

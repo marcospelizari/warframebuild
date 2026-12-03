@@ -2,12 +2,12 @@ from dataclasses import replace
 
 import pytest
 
+from app.domain.weapons.forms import Form
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.combat import combat
 from app.optimize.fight.crowd import aoe_parts, crowd_combat
 from app.optimize.fight.loadout import Loadout, loadout
-from app.optimize.fight.shot import Form
 from app.optimize.scoring.objectives import combat_objective, combat_of, max_objective
 from app.optimize.scoring.single_target import single_target
 

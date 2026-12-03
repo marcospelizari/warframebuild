@@ -3,10 +3,10 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.combat import INDEX
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType, Support
-from app.domain.hit import with_direct_bonus
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus, with_direct_bonus
+from app.domain.enemies.combat import INDEX
+from app.domain.mods.effects import Support
 from app.domain.status.dot import dot_seed, dot_tick
 from app.gamedata.models import Effects, Mod, Weapon
 from app.gamedata.store import GameData

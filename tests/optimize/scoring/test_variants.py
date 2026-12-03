@@ -1,12 +1,12 @@
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.scoring.objectives import combat_objective
 from app.optimize.scoring.searches import best_combat
 from app.optimize.scoring.variants import ElementResult, elements, ranked, what_if
-from app.optimize.search import rounded
+from app.optimize.search import Result, rounded
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -42,3 +42,20 @@ def test_what_if_keeps_the_mods_and_swaps_the_element(gamedata: GameData) -> Non
     objective = combat_objective(gamedata)
     same = what_if(gamedata, hind, best.recommended, best.element, objective)
     assert same == pytest.approx(best.recommended.score)
+
+
+def test_an_exact_tie_keeps_the_previous_element_1(gamedata: GameData) -> None:
+    """G141: Heat and Cold tie when the build holds both mods (Coda Bassocyst 9.900, Tenet
+    Plinx 2.508); without `keep` the listed order decides, with it the previous element 1."""
+    hind = _weapon(gamedata, "Kuva Hind")
+    a, b, c = elements(hind)[:3]
+
+    def at(e: DamageType, score: float) -> ElementResult:
+        return ElementResult(e, Result([], None, (), score, "optimal", 0))
+
+    tie = [at(a, 9.9), at(b, 9.9), at(c, 1.0)]
+    assert [r.element for r in ranked(hind, tie)] == [a, b, c]
+    assert [r.element for r in ranked(hind, tie, keep=b)] == [b, a, c]
+    assert [r.element for r in ranked(hind, tie, keep=c)] == [a, b, c]  # a lower score stays
+    near = [at(a, 9.9), at(b, 9.9 - 1e-6)]
+    assert [r.element for r in ranked(hind, near, keep=b)] == [a, b]  # exact ties only

@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
 from app.gamedata.models import Model
 
 SNAPSHOT = "snapshot.json"

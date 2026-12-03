@@ -12,9 +12,9 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 
-from app.domain.debuffs import Stacking, status_vulnerability
-from app.domain.effects import DamageType
-from app.domain.hit import ModdedHit
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import ModdedHit
+from app.domain.status.debuffs import Stacking, status_vulnerability
 from app.optimize.fight.timeline.procs import Procs, per_shot
 
 TAU = DamageType.TAU

@@ -29822,7 +29822,7 @@
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
-    "shot_type": "Hitscan",
+    "shot_type": "Hit-Scan",
     "status_chance": 0.4
    },
    {
@@ -32380,7 +32380,7 @@
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
-    "shot_type": "Hitscan",
+    "shot_type": "Hit-Scan",
     "status_chance": 0.4
    },
    {

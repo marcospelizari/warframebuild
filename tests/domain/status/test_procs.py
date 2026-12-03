@@ -1,7 +1,7 @@
 import pytest
 
-from app.domain.effects import DamageType as D
-from app.domain.effects import FireRateBoost
+from app.domain.damage.damage_type import DamageType as D
+from app.domain.mods.effects import FireRateBoost
 from app.domain.status.procs import (
     CrowdControl,
     boosted,

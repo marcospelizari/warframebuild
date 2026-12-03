@@ -2,11 +2,12 @@ import math
 
 import pytest
 
-from app.domain.fire_rate import shots_per_magazine
+from app.domain.weapons.fire_rate import shots_per_magazine
+from app.domain.weapons.forms import Form
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.loadout import loadout
-from app.optimize.fight.shot import Form, Shot
+from app.optimize.fight.shot import Shot
 from app.pipeline import predict
 
 

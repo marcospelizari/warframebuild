@@ -1,12 +1,14 @@
-from app.domain.effects import Stat
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Stat
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.builds import weapon_builds
+from app.optimize.build_tasks import Found, Search, SearchKind
+from app.optimize.builds import plan, weapon_builds
 from app.optimize.fight.candidates import pool
 from app.optimize.scoring.objectives import combat_objective, primer_objective
 from app.optimize.scoring.searches import best_primer, build_loadout, element_starts
 from app.optimize.scoring.variants import elements
-from app.optimize.search import rounded
+from app.optimize.search import Result, rounded
 from tests.conftest import Built
 
 BUDGET = 20
@@ -138,3 +140,20 @@ def test_progenitor_gun_gets_riven_advice_for_element_1_only(gamedata: GameData)
     hind = weapon_builds(gamedata, _weapon(gamedata, "Kuva Hind"), BUDGET, rivens=True)
     assert hind.variants[0].riven is not None
     assert all(v.riven is None for v in hind.variants[1:])
+
+
+def test_a_tied_first_round_keeps_the_previous_element_1(gamedata: GameData) -> None:
+    """G141: every element's Recommended scores the same; element 1 (its Max search) is the
+    listed first one, or the previous release's when given."""
+    gun = _weapon(gamedata, "Kuva Hind")
+    rolls = elements(gun)
+    same = Found(Result([], None, (None,), 2.508, "optimal", 1), None)
+
+    def top(previous: DamageType | None) -> object:
+        steps = plan(gamedata, gun, previous=previous)
+        first = next(steps)
+        assert first == [Search(SearchKind.COMBAT, e) for e in rolls]
+        return steps.send([same] * len(first))[0]
+
+    assert top(None) == Search(SearchKind.MAX, rolls[0])
+    assert top(rolls[2]) == Search(SearchKind.MAX, rolls[2])

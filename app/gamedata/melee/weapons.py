@@ -5,14 +5,14 @@ from typing import Annotated
 
 from pydantic import Field
 
-from app.domain.effects import DamageType
-from app.domain.polarity import Polarity
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import Polarity
+from app.domain.weapons.kinds import ModCategory, WeaponType
 from app.gamedata.models import (
     Attack,
     BonusElement,
     Effects,
     Fraction,
-    ModCategory,
     Model,
     NonNegative,
     Perk,
@@ -132,6 +132,6 @@ class MeleeWeapon(Model):
         return ModCategory.MELEE
 
     @property
-    def weapon_type(self) -> str:
-        """WFCD type, for an arcane's slot limit (no melee arcane has one)."""
-        return "Melee"
+    def weapon_type(self) -> WeaponType:
+        """For an arcane's slot limit (no melee arcane has one)."""
+        return WeaponType.MELEE

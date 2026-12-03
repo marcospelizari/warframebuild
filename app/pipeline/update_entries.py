@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import ValidationError
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.builds import Build, Variant, WeaponBuilds
 from app.gamedata.changes import Change, EntryChange, Kind, Snapshot, read_snapshot
 from app.gamedata.updates import UPDATES, BuildChange, GunChange, Update, Updates, read_updates

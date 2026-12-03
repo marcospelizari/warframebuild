@@ -3,8 +3,8 @@
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from app.domain.combat import INDEX, TYPES, Event
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import INDEX, TYPES, Event
 from app.optimize.fight.timeline.landed import TIME_EPS
 
 

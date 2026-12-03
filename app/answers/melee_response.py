@@ -17,10 +17,11 @@ from app.answers.schemas.melee import (
     MeleePerk,
     MeleeRef,
 )
-from app.domain.effects import DamageType, Stat
-from app.domain.elements import PARTS
-from app.domain.polarity import REGULAR_SLOTS
-from app.domain.stats import modded
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.elements import PARTS
+from app.domain.mods.effects import Stat
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.mods.stats import modded
 from app.gamedata.melee.builds import MeleeBuild as Stored
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod, Perk
@@ -92,7 +93,9 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         )
     else:
         assert isinstance(scored, SlamCombat | ThrowCombat)
-        radius = glaive(weapon).radius if b.mode == "throw" else weapon.heavy_slam_radius
+        radius = (
+            glaive(weapon).radius if isinstance(scored, ThrowCombat) else weapon.heavy_slam_radius
+        )
         crowd = Crowd(
             enemies=scored.enemies, share=scored.enemies, reach=None, radius=radius, reached=0.0
         )

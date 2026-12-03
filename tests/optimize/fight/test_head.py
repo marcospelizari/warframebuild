@@ -1,6 +1,7 @@
 """How each shot part lands on a head (R5, Enemy_Body_Parts)."""
 
-from app.gamedata.models import AOE, Attack, Headshot, Weapon
+from app.domain.weapons.kinds import ShotType
+from app.gamedata.models import Attack, Headshot, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.head import FLAT_HEAD, HeadArgs, head_args
 
@@ -13,7 +14,7 @@ def _attack(data: GameData) -> Attack:
 
 
 def test_area_parts_never_headshot(gamedata: GameData) -> None:
-    aoe = _attack(gamedata).model_copy(update={"shot_type": AOE})
+    aoe = _attack(gamedata).model_copy(update={"shot_type": ShotType.AOE})
     assert head_args(aoe, MARK) is None
 
 

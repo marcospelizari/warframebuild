@@ -5,15 +5,17 @@ Shared by `evaluate` (arsenal and hit DPS), the conditions and the combat timeli
 
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.domain import families
-from app.domain.conditions import KILL, FightState, applies
-from app.domain.effects import DamageType, Trigger
-from app.domain.elements import ELEMENTS
-from app.domain.hit import Bonus
-from app.domain.polarity import REGULAR_SLOTS
-from app.domain.stats import value_for
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.elements import ELEMENTS
+from app.domain.damage.hit import Bonus
+from app.domain.mods.conditions import KILL, FightState, applies
+from app.domain.mods.effects import Trigger
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.mods.stats import value_for
+from app.domain.weapons.forms import BOTH, INCARNON, NORMAL, Form
 from app.gamedata.models import (
     Arcane,
     Effects,
@@ -26,7 +28,7 @@ from app.gamedata.models import (
 )
 from app.optimize.fight.candidates import Slotted, arcane_fits, fits
 from app.optimize.fight.head import HEAD_TRIGGERS
-from app.optimize.fight.shot import Form, Part, Shot, attack_stats, shot, summary_stats
+from app.optimize.fight.shot import FiredForm, Part, Shot, attack_stats, shot, summary_stats
 
 ZOOM = "Zoom bonus"
 
@@ -95,9 +97,9 @@ def bonuses(
             if not applies(e, state):
                 continue
             if e.when.trigger == Trigger.ALWAYS:
-                out.append((e, value_for(e, value_class)))
+                out.append(Bonus(e, value_for(e, value_class)))
             else:
-                out.append((e, value_for(e, value_class, e.per.max_stacks)))
+                out.append(Bonus(e, value_for(e, value_class, e.per.max_stacks)))
     return out
 
 
@@ -121,18 +123,23 @@ def named_perks(perks: Sequence[Perk], names: Sequence[str]) -> list[Perk]:
     return out
 
 
-def form_parts(weapon: Weapon, incarnon: Incarnon | None, form: Form) -> list[Part]:
-    """(stats, attack) per part of one shot; normal form = its `shot_parts`, else the DE
-    summary + first attack."""
+def fired_form(weapon: Weapon, incarnon: Incarnon | None, form: Form) -> FiredForm:
+    """`form` of the gun. Parts: (stats, attack) per part of one shot; normal form = its
+    `shot_parts`, else the DE summary + first attack."""
     attacks = {a.name: a for a in weapon.attacks}
-    if form == "normal":
+    mark = next((h for h in weapon.headshot if h.form == form), None)
+    if form == NORMAL:
         if weapon.shot_parts:
-            return [Part(attack_stats(weapon, attacks[n]), attacks[n]) for n in weapon.shot_parts]
-        first = weapon.attacks[0] if weapon.attacks else None
-        return [Part(summary_stats(weapon), first)]  # main attack: step 8
+            parts = [Part(attack_stats(weapon, attacks[n]), attacks[n]) for n in weapon.shot_parts]
+        else:
+            first = weapon.attacks[0] if weapon.attacks else None
+            parts = [Part(summary_stats(weapon), first)]  # main attack: step 8
+        return FiredForm(NORMAL, parts, mark=mark)
     if incarnon is None:
         raise ValueError(f"{weapon.name} has no Incarnon Form")
-    return [Part(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
+    parts = [Part(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
+    no_multishot = frozenset(incarnon.no_multishot)
+    return FiredForm(INCARNON, parts, no_multishot, incarnon.attacks[0], mark, incarnon.note)
 
 
 def perk_effects(p: Perk, form: Form) -> Effects:
@@ -161,18 +168,29 @@ class Loadout:
     """A checked build, ready to shoot: shared by `evaluate` and the combat timeline."""
 
     weapon: Weapon
-    form: Form
+    fired: FiredForm
     picked: list[Perk]
     active: list[Perk]
     named: list[tuple[str, Effects]]  # mods + active perks + arcane + set bonuses
-    parts: list[Part]
-    no_multishot: set[str]
     bonus_element: tuple[DamageType, float] | None
-    mark: Headshot | None  # this form is aimed at heads
     sets: list[str]  # mod set entries in `named`
-    note: str | None  # main_attack.json limit for this form
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
-    main: str | None = None  # Incarnon Form part that takes the form-only base lines
+
+    @property
+    def form(self) -> Form:
+        return self.fired.name
+
+    @property
+    def parts(self) -> list[Part]:
+        return self.fired.parts
+
+    @property
+    def mark(self) -> Headshot | None:
+        return self.fired.mark
+
+    def with_parts(self, parts: list[Part]) -> "Loadout":
+        """The same build firing `parts` (the primer's blast, the crowd's area parts)."""
+        return replace(self, fired=replace(self.fired, parts=parts))
 
     @property
     def value_class(self) -> str:
@@ -208,9 +226,7 @@ class Loadout:
         return bonuses(self.value_class, entries, aiming=True, triggers=triggers)
 
     def shot(self, b: list[Bonus]) -> Shot:
-        return shot(
-            self.weapon, self.parts, self.no_multishot, b, self.bonus_element, self.form, self.main
-        )
+        return shot(self.weapon, self.fired, b, self.bonus_element)
 
 
 def _share(weapon: Weapon, bonus: DamageType | None, share: float | None) -> float | None:
@@ -242,24 +258,19 @@ def loadout(
     check(weapon, mods, bonus, arcane, exilus)
     mods = [*mods, *([exilus] if exilus else [])]
     picked = chosen_perks(incarnon, perks)
-    form = form or ("incarnon" if incarnon else "normal")
-    active = [p for p in picked if p.form in ("both", form)]
+    form = form or (INCARNON if incarnon else NORMAL)
+    active = [p for p in picked if p.form in (BOTH, form)]
     share = _share(weapon, bonus, share)
     set_named = set_entries(mods, sets or {})
     return Loadout(
         weapon=weapon,
-        form=form,
+        fired=fired_form(weapon, incarnon, form),
         picked=picked,
         active=active,
         named=[(m.name, m.effects) for m in mods]
         + [(p.name, perk_effects(p, form)) for p in active]
         + ([(arcane.name, arcane.effects)] if arcane else [])
         + set_named,
-        parts=form_parts(weapon, incarnon, form),
-        no_multishot=set(incarnon.no_multishot) if incarnon and form == "incarnon" else set(),
         bonus_element=(bonus, share) if bonus is not None and share is not None else None,
-        mark=next((h for h in weapon.headshot if h.form == form), None),
         sets=[n for n, _ in set_named],
-        note=incarnon.note if incarnon and form == "incarnon" else None,
-        main=incarnon.attacks[0] if incarnon and form == "incarnon" else None,
     )

@@ -19,7 +19,7 @@ from app.gamedata import store
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
-from app.optimize.build_tasks import Search
+from app.optimize.build_tasks import Search, SearchKind
 from app.optimize.fight.candidates import fits
 from app.pipeline import (
     build_all,
@@ -174,7 +174,7 @@ def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.Monk
     monkeypatch.setattr(search_pool, "_error", None)
     search_pool._load(ROOT / "gamedata", "0" * 16)
     with pytest.raises(release_writer.ReleaseError, match="changed during the run"):
-        search_pool._task("lenz", Search("max", None), 1)
+        search_pool._task("lenz", Search(SearchKind.MAX, None), 1)
 
 
 def test_stop_kills_running_guns_at_once() -> None:
@@ -573,7 +573,7 @@ def test_a_reseeded_search_starts_from_its_own_build_then_the_gun_s_others(
     assert first is not None
     builds = stored.read(first, "lex-prime")
     seen = search_pool._Seen({}, {"lex-prime": builds}, {}, {}, set(), 0, {"lex-prime"})
-    task = Search("combat", None, "Grineer")
+    task = Search(SearchKind.COMBAT, None, "Grineer")
     budget, kept, seeds = seen.job("lex-prime", task, 20)
     own = kept_build(builds, task)
     assert (budget, kept) == (20, None)

@@ -10,13 +10,14 @@ Melee arcanes (G97) act on the modded hit (`melee.arcanes`).
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from app.domain.conditions import KILL
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.effects import DamageType, Stat, Trigger
-from app.domain.fire_rate import Firing, effective_fire_rate
-from app.domain.hit import AttackStats, Bonus, modded_hit
-from app.domain.melee import enemies_hit, follow_through_total, swing_area
-from app.domain.stats import modded
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import AttackStats, Bonus, modded_hit
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.conditions import KILL
+from app.domain.mods.effects import Stat, Trigger
+from app.domain.mods.stats import modded
+from app.domain.weapons.fire_rate import Firing, effective_fire_rate
+from app.domain.weapons.melee import enemies_hit, follow_through_total, swing_area
 from app.gamedata.melee.rules import MeleeArcaneRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Effects, Headshot, Mod, ModSet

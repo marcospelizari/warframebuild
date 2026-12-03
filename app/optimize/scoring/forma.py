@@ -4,7 +4,7 @@ import math
 from collections.abc import Sequence
 from typing import Protocol
 
-from app.domain.polarity import Layout, Piece, Polarity, Slot, capacity, solve
+from app.domain.mods.polarity import Layout, Piece, Polarity, Slot, capacity, solve
 from app.gamedata.builds import Forma, FormaSlot
 from app.gamedata.models import Mod
 

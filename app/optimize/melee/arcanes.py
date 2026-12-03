@@ -14,8 +14,9 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
-from app.domain.effects import DamageType, Effect, Per, Stat, When
-from app.domain.hit import Bonus, ModdedHit, TargetBonus
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import Bonus, ModdedHit, TargetBonus
+from app.domain.mods.effects import Effect, Per, Stat, When
 from app.domain.status.procs import chance_of_at_least_one, proc_shares
 from app.gamedata.melee.rules import MeleeArcaneRules
 from app.gamedata.models import Attack, Effects
@@ -45,8 +46,8 @@ def armed(hit: ModdedHit, b: Sequence[Bonus]) -> ModdedHit:
     if extra:
         share = min(1.0, extra) * tier_one_chance(hit.critical_chance)
         changes["multishot"] = hit.multishot * (1 + share)
-    per_status = [(e, v) for e, v in b if e.per.status_chance is not None]
-    on_target = [(e, v) for e, v in b if e.when.target_cold_stacks is not None]
+    per_status = [x for x in b if x.effect.per.status_chance is not None]
+    on_target = [x for x in b if x.effect.when.target_cold_stacks is not None]
     if per_status:
         shares = proc_shares(hit.damage)
         added = math.fsum(

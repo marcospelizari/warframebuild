@@ -5,8 +5,9 @@ from typing import Literal
 from pydantic import Field
 
 from app.answers.schemas.base import ApiModel
-from app.domain.effects import DamageType
-from app.domain.polarity import REGULAR_SLOTS
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.weapons.forms import Form
 from app.gamedata.builds import Forma
 from app.gamedata.models import Category
 
@@ -28,9 +29,17 @@ class CalcRequest(ApiModel):
     )
 
 
+WIKI = "https://wiki.warframe.com/w/"
+
+
 class Source(ApiModel):
     kind: Literal["wiki", "reference", "de", "wfcd"]
     url: str
+
+    @classmethod
+    def wiki(cls, page: str) -> "Source":
+        """A saved wiki page by its title (`Armor`, `Gas_Damage`)."""
+        return cls(kind="wiki", url=WIKI + page)
 
 
 class Assumption(ApiModel):
@@ -133,7 +142,7 @@ class Combat(ApiModel):
 class Build(ApiModel):
     dataset_hash: str
     weapon: WeaponRef
-    form: Literal["normal", "incarnon"]
+    form: Form
     perks: list[str]
     slots: list[Slot]
     exilus: Slot | None = None

@@ -4,18 +4,19 @@ from typing import Any
 
 import pytest
 
-from app.domain import compatibility
-from app.domain.effects import DamageType
-from app.domain.polarity import Polarity
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import Polarity
+from app.domain.weapons import compatibility
+from app.domain.weapons.kinds import ModCategory
 from app.gamedata.melee.rules import HeavySlamRules
 from app.gamedata.melee.weapons import MeleeWeapon
-from app.gamedata.models import Mod, ModCategory
+from app.gamedata.models import Mod
 from app.gamedata.store import GameData, load
 from app.optimize.fight.candidates import fits
 from app.pipeline.build import melee
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths, run
-from app.pipeline.sources.wiki_melee import MeleeRow
+from app.pipeline.sources.wiki.melee import MeleeRow
 
 SKANA = "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime"
 

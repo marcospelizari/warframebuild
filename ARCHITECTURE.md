@@ -135,7 +135,7 @@ import direction inside `optimize`, and rule 4 (size, names, module groups) on e
 
 | Layer | Owns | May import | Files and network |
 |-------|------|------------|-------------------|
-| `app/domain/` | Game rules and their types: effects, damage, elements, status, fire rate, enemies, combat score, families, polarity | nothing in `app` | none (pure) |
+| `app/domain/` | Game rules and their types, one folder per game concept: `weapons/`, `damage/`, `status/`, `mods/`, `enemies/`; `families.py` (mod families) | nothing in `app` | none (pure) |
 | `app/parse/` | Turning stat text into domain effects: mods, arcanes, set bonuses, Incarnon perks | `domain` | none (pure) |
 | `app/gamedata/` | The published data contract: `gamedata/` schema and the loader that reads a dataset or release | `domain` | reads only |
 | `app/optimize/` | Build search and scoring over loaded data | `domain`, `gamedata` | none |
@@ -170,7 +170,20 @@ Rules for placing code:
    Inside `optimize`, subpackages import in one direction: `fight` (evaluating a build in
    a fight) ← `scoring` (ranking builds) ← `advice` (shards, auras, rivens, tiers) ← the
    entry points directly under `optimize/` ← `melee`; `search` and `layout` are open to all.
-5. **Tests mirror `app/`**: `tests/domain/test_damage.py` tests `app/domain/damage.py`.
+5. **Tests mirror `app/`**: `tests/domain/damage/test_hit.py` tests `app/domain/damage/hit.py`.
+6. **Inside a layer, code is grouped by game concept, not by kind of code.** Weapons,
+   damage and elements, status, mods, enemies: each concept is one subpackage holding its
+   types, enums and rules together, so a change to one concept stays in one folder. No
+   folder per kind of code (`enums/`, `types/`, `models/`, `constants/`): it spreads one
+   concept over many folders. A module that mixes several concepts is split along them
+   (checked in review: the gates cannot see a flat pile without a shared name prefix).
+7. **One owner per vocabulary and per-kind behaviour.** A value, or a branch on it, used in
+   more than one file has one owner, so adding or changing a value touches one or two
+   places: one definition imported everywhere; a table or one object per kind instead of
+   `if x == "..."` chains in several places; one object that owns a variation (such as a
+   weapon's Incarnon form). A value used in one file only stays local. Game vocabularies
+   (weapon types, elements, status, mods, arcanes, forms, modes) get an owner from the
+   start, since they spread. Review asks: adding one new value, how many files change?
 
 `bench/` holds performance measurements outside `app/`: nothing in `app/` imports it, and its
 stand-in mechanics are not game rules.

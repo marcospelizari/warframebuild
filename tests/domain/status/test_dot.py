@@ -1,8 +1,8 @@
 import pytest
 
-from app.domain.damage import element_bonuses
-from app.domain.effects import DamageType as D
-from app.domain.elements import Part
+from app.domain.damage.composition import element_bonuses
+from app.domain.damage.damage_type import DamageType as D
+from app.domain.damage.elements import Part
 from app.domain.status.dot import (
     Dot,
     DotProc,
@@ -13,7 +13,7 @@ from app.domain.status.dot import (
     dot_ticks,
     heat_ticks,
 )
-from app.domain.status_rules import StatusRules
+from app.domain.status.rules import StatusRules
 
 
 @pytest.mark.parametrize(

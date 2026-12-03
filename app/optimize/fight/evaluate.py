@@ -9,14 +9,17 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
-from app.domain.effects import DamageType, Support
-from app.domain.fire_rate import charge_time, shooting_share
-from app.domain.headshot import Head
-from app.domain.hit import ModdedHit, modded_hit
-from app.gamedata.models import AOE, Effects, Headshot, Incarnon, Mod, Weapon
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import ModdedHit, modded_hit
+from app.domain.mods.effects import Support
+from app.domain.weapons.fire_rate import charge_time, shooting_share
+from app.domain.weapons.forms import NORMAL, Form
+from app.domain.weapons.headshot import Head
+from app.domain.weapons.kinds import ShotType
+from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
 from app.optimize.fight.head import HEAD_TRIGGERS, head_burst
 from app.optimize.fight.loadout import ZOOM, Loadout, loadout
-from app.optimize.fight.shot import Form, summary_stats
+from app.optimize.fight.shot import summary_stats
 
 
 @dataclass(frozen=True)
@@ -77,7 +80,7 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         named.append((ZOOM, weapon.zoom))  # the zoom belongs to every form aimed at heads
     parts, mark, picked = lo.parts, lo.mark, lo.picked
     hit = body.hits[0]
-    if lo.form == "normal" and weapon.shot_parts:  # the arsenal shows DE's summary
+    if lo.form == NORMAL and weapon.shot_parts:  # the arsenal shows DE's summary
         hit = modded_hit(summary_stats(weapon), lo.body_bonuses(), lo.bonus_element)
         hit = replace(hit, multishot=hit.multishot * body.rockets)  # the volley's rockets
     return Evaluation(
@@ -100,8 +103,8 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         not_modelled=[(n, e) for n, e in named if e.support != Support.FULL],
         sets=lo.sets,
         inactive_perks=[p.name for p in picked if p not in lo.active],
-        aoe_parts=any(a is not None and a.shot_type == AOE for _, a in parts[1:]),
-        note=lo.note,
+        aoe_parts=any(a is not None and a.shot_type == ShotType.AOE for _, a in parts[1:]),
+        note=lo.fired.note,
         headshot=mark,
         head_burst_dps=head_dps,
         head_triggered=triggered,

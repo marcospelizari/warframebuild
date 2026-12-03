@@ -2,10 +2,11 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
-from app.domain.archon_shards import ArchonShards
-from app.domain.auras import Auras
-from app.domain.status_rules import StatusRules
+from app.domain.mods.archon_shards import ArchonShards
+from app.domain.mods.auras import Auras
+from app.domain.status.rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon
@@ -21,8 +22,6 @@ from app.pipeline.build import (
     headshot,
     incarnon,
     melee,
-    melee_incarnon,
-    melee_rules,
     mods,
     rivens,
     shot_parts,
@@ -36,18 +35,18 @@ from app.pipeline.build.effects import Overrides, SwitchedOff
 from app.pipeline.build.fire import FireOverrides
 from app.pipeline.build.gaps import Established, Gaps
 from app.pipeline.build.inputs import as_list, records, reference
+from app.pipeline.build.melee import incarnon as melee_incarnon
+from app.pipeline.build.melee import rules as melee_rules
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources import (
-    export_plus,
-    load_json,
-    wiki_damage_types,
-    wiki_enemies,
-    wiki_incarnon,
-    wiki_local,
-    wiki_melee,
-    wiki_progenitor,
-    wiki_weapon_data,
-)
+from app.pipeline.sources import de_export, export_plus, load_json
+from app.pipeline.sources import wfcd as wfcd_files
+from app.pipeline.sources.wiki import damage_types as wiki_damage_types
+from app.pipeline.sources.wiki import enemies as wiki_enemies
+from app.pipeline.sources.wiki import incarnon as wiki_incarnon
+from app.pipeline.sources.wiki import local as wiki_local
+from app.pipeline.sources.wiki import melee as wiki_melee
+from app.pipeline.sources.wiki import progenitor as wiki_progenitor
+from app.pipeline.sources.wiki import weapon_data as wiki_weapon_data
 
 __all__ = ["Dataset", "build"]
 
@@ -102,20 +101,19 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     with a reason (U7/U8). None: every entry must build."""
     gun_gaps = Gaps(established.weapons if established else None)
     arcane_gaps = Gaps(established.arcanes if established else None)
-    de = raw_dir / "de"
     wfcd = [
-        *as_list(load_json(raw_dir / "wfcd/Primary.json")),
-        *as_list(load_json(raw_dir / "wfcd/Secondary.json")),
+        *as_list(load_json(wfcd_files.path(raw_dir, wfcd_files.PRIMARY))),
+        *as_list(load_json(wfcd_files.path(raw_dir, wfcd_files.SECONDARY))),
     ]
-    wfcd_arcanes = as_list(load_json(raw_dir / "wfcd/Arcanes.json"))
+    wfcd_arcanes = as_list(load_json(wfcd_files.path(raw_dir, wfcd_files.ARCANES)))
     plus = export_plus.load(raw_dir)
     overrides = Overrides(reference(reference_dir / "overrides.json"))
     tag_rows = reference(reference_dir / weapon_tags.FILE)
     weapon_tags_all, weapon_parents = weapon_tags.fill(tag_rows, plus)
-    manifest = records(load_json(de / "ExportManifest.json"), "Manifest")
+    manifest = _export(raw_dir, de_export.MANIFEST)
     textures = {m["uniqueName"]: m.get("textureLocation") for m in manifest}
     gun_list, excluded, joins = weapons.build(
-        records(load_json(de / "ExportWeapons_en.json"), "ExportWeapons"),
+        _export(raw_dir, de_export.WEAPONS),
         wfcd,
         textures,
         FireOverrides.load(reference(reference_dir / "fire_overrides.json")),
@@ -133,7 +131,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         tag_rows,
         {w.unique_name for w in gun_list} | {e.unique_name for e in excluded} | gun_gaps.ids,
     )
-    upgrades = load_json(de / "ExportUpgrades_en.json")
+    upgrades = load_json(de_export.path(raw_dir, de_export.UPGRADES))
     mod_list, sets, denied = mods.build(
         upgrades,
         reference(reference_dir / "mod_filter.json"),
@@ -144,7 +142,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         textures,
     )
     arcane_list = arcanes.build(
-        records(load_json(de / "ExportRelicArcane_en.json"), "ExportRelicArcane"),
+        _export(raw_dir, de_export.ARCANES),
         wfcd_arcanes,
         overrides,
         textures,
@@ -177,7 +175,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     shards = archon_shards.build(reference(reference_dir / archon_shards.FILE), titles)
     aura_list, auras_changed = auras.build(
         reference(reference_dir / auras.FILE),
-        records(upgrades, "ExportUpgrades"),
+        records(upgrades, de_export.UPGRADES),
         {w.weapon_type for w in gun_list},
         titles,
     )
@@ -187,7 +185,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
             evolutions.setdefault(p.weapon.casefold(), []).extend(p.lines)
     melee_numbers = melee_rules.build(reference(reference_dir / melee_rules.FILE), titles)
     melee_list, melee_out = melee.build(
-        records(load_json(de / "ExportWeapons_en.json"), "ExportWeapons"),
+        _export(raw_dir, de_export.WEAPONS),
         wiki_melee.load(raw_dir / "wiki"),
         reference(reference_dir / weapon_classes.FILE),
         weapon_tags_all,
@@ -207,7 +205,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     )
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
-        reference(reference_dir / rivens.FILE), records(upgrades, "ExportUpgrades"), plus, titles
+        reference(reference_dir / rivens.FILE), records(upgrades, de_export.UPGRADES), plus, titles
     )
     overrides.check_all_used(gun_gaps.ids | arcane_gaps.ids)
     _check_arcane_classes(arcane_list, gun_list)
@@ -255,3 +253,7 @@ def _check_arcane_classes(arcane_list: list[Arcane], gun_list: list[Weapon]) -> 
     ]
     if unmatched:
         raise RefreshError(f"arcanes limited to a weapon type no gun has: {unmatched}")
+
+
+def _export(raw_dir: Path, name: str) -> list[dict[str, Any]]:
+    return records(load_json(de_export.path(raw_dir, name)), name)

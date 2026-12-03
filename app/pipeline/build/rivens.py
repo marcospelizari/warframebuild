@@ -4,6 +4,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from app.domain.mods.rivens import TraitValue
 from app.gamedata.rivens import Rivens, RivenShape, RivenTrait, RivenType
 from app.pipeline.build.effects import parsed
 from app.pipeline.build.inputs import require_cites, require_verified
@@ -82,14 +83,24 @@ def _trait(entry: dict[str, Any], riven: str, curse: bool) -> RivenTrait:
     if any(v.get("locTag") or v["value"] != first["value"] for v in rest):
         raise RefreshError(f"{riven} riven {entry['tag']}: values differ, format changed")
     text = clean_text(first["locTag"])
-    if VALUE not in text:
-        raise RefreshError(f"{riven} riven {entry['tag']}: no {VALUE} in {text!r}")
-    faction = "Damage to" in text  # shown as x(1 + v) (Riven_Mods:1019)
-    unit = text.replace(VALUE, "x2" if faction else "+100")
+    name, kind = _shape(text, f"{riven} riven {entry['tag']}")
+    unit = text.replace(VALUE, "x2" if kind == TraitValue.FACTOR else "+100")
     return RivenTrait(
         tag=entry["tag"],
-        text=text,
+        name=name,
+        shown_as=kind,
         coefficient=abs(first["value"]),
         effects=parsed([unit]),
         curse=curse,
     )
+
+
+def _shape(text: str, where: str) -> tuple[str, TraitValue]:
+    """DE's `|val|% Critical Chance` / `|val| Damage to Corpus` / `|val| Punch Through` ->
+    the name and how its value reads (faction damage x(1 + v), Riven_Mods:1019)."""
+    if text.startswith(f"{VALUE}% "):
+        return text.removeprefix(f"{VALUE}% "), TraitValue.PERCENT
+    if text.startswith(f"{VALUE} "):
+        name = text.removeprefix(f"{VALUE} ")
+        return name, TraitValue.FACTOR if name.startswith("Damage to ") else TraitValue.PLAIN
+    raise RefreshError(f"{where}: {text!r} does not start with {VALUE}")

@@ -7,13 +7,8 @@ from app.gamedata import store
 from app.pipeline import fixtures, staged
 from app.pipeline.publish import StoreError
 from app.pipeline.refresh import Paths, run
-from app.pipeline.sources import (
-    Fetched,
-    export_plus,
-    read_sources,
-    saved_until_failure,
-    wiki_local,
-)
+from app.pipeline.sources import Fetched, export_plus, read_sources, saved_until_failure
+from app.pipeline.sources.wiki import local as wiki_local
 
 
 def test_offline_refresh_writes_loadable_gamedata(paths: Paths) -> None:

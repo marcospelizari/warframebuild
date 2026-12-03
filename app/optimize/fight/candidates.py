@@ -2,11 +2,23 @@
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Protocol
 
-from app.domain import compatibility
-from app.domain.effects import Stat, Support
-from app.gamedata.models import Arcane, BonusElement, Effects, Mod, ModCategory, ModSet, Weapon
+from app.domain.mods.effects import Stat, Support
+from app.domain.weapons import compatibility
+from app.domain.weapons.kinds import ModCategory, WeaponType
+from app.gamedata.models import (
+    ARCANE,
+    MOD,
+    PERK,
+    Arcane,
+    BonusElement,
+    Effects,
+    EntryKind,
+    Mod,
+    ModSet,
+    Weapon,
+)
 from app.gamedata.store import GameData
 
 
@@ -36,7 +48,7 @@ class Slotted(Protocol):
     def name(self) -> str: ...
 
     @property
-    def weapon_type(self) -> str: ...  # an arcane's slot limit
+    def weapon_type(self) -> WeaponType: ...  # an arcane's slot limit
 
     @property
     def mod_category(self) -> ModCategory: ...
@@ -64,7 +76,7 @@ def fits(weapon: Slotted, m: Mod) -> bool:
 
 @dataclass(frozen=True)
 class Unmodelled:
-    kind: Literal["perk", "mod", "arcane"]
+    kind: EntryKind
     name: str
     effects: Effects
 
@@ -73,10 +85,10 @@ def unmodelled(data: GameData, weapon: Weapon) -> list[Unmodelled]:
     """Entries the gun can use but the search leaves out: partial or unsupported (R6, G90 U5).
     Incarnon perks first, then mods, then arcanes, each by name."""
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
-    perks = [Unmodelled("perk", p.name, p.effects) for p in incarnon.perks] if incarnon else []
-    mods = [Unmodelled("mod", m.name, m.effects) for m in data.mods.mods if fits(weapon, m)]
+    perks = [Unmodelled(PERK, p.name, p.effects) for p in incarnon.perks] if incarnon else []
+    mods = [Unmodelled(MOD, m.name, m.effects) for m in data.mods.mods if fits(weapon, m)]
     arcanes = [
-        Unmodelled("arcane", a.name, a.effects) for a in data.arcanes if arcane_fits(weapon, a)
+        Unmodelled(ARCANE, a.name, a.effects) for a in data.arcanes if arcane_fits(weapon, a)
     ]
     return [
         u

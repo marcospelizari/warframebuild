@@ -4,7 +4,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.archon_shards import ArchonShards, Shard, ShardBuff
+from app.domain.mods.archon_shards import ArchonShards, Shard, ShardBuff
 from app.pipeline.build.inputs import require_cites, require_verified
 from app.pipeline.errors import RefreshError
 

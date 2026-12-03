@@ -9,7 +9,8 @@ import math
 from collections.abc import Mapping, Sequence
 from enum import StrEnum
 
-from app.domain.effects import DamageType, FireRateBoost
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import FireRateBoost
 
 
 class CrowdControl(StrEnum):

@@ -1,23 +1,28 @@
-"""The stored build of each search task, for the result gate (PLAN G108)."""
+"""The stored build of each search task, for the result gate (PLAN G108), and a stored
+weapon's element 1, kept on a tie (G141)."""
 
-from app.gamedata.builds import Build, SearchedBuild, WeaponBuilds
+from app.domain.damage.damage_type import DamageType
+from app.gamedata.builds import WHAT_IF, Build, SearchedBuild, WeaponBuilds
 from app.gamedata.melee.builds import MeleeBuild, MeleeWeaponBuilds
-from app.optimize.build_tasks import Search
-from app.optimize.melee.builds import MeleeSearch
+from app.optimize.build_tasks import Search, SearchKind
+from app.optimize.melee.builds import MeleeSearch, Mode
 
 
 def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:
     """The build `task` searched in `stored`; None when the file has none (a what-if, an
     element ranked lower, a file made before G108)."""
     recommended = (
-        task.kind == "combat" and task.faction is None and not task.single_target and not task.frame
+        task.kind == SearchKind.COMBAT
+        and task.faction is None
+        and not task.single_target
+        and not task.frame
     )
     for v in stored.variants:
         if v.element != task.bonus:
             continue
-        if task.kind == "max":
+        if task.kind == SearchKind.MAX:
             return _of(v.max)
-        if task.kind == "primer":
+        if task.kind == SearchKind.PRIMER:
             return _of(v.primer)
         if task.single_target:
             return _of(v.single_target)
@@ -57,7 +62,7 @@ def melee_kept(stored: MeleeWeaponBuilds, task: MeleeSearch) -> SearchedBuild | 
 
 
 def _of(b: Build | MeleeBuild | None) -> SearchedBuild | None:
-    if b is None or b.status == "what_if":
+    if b is None or b.status == WHAT_IF:
         return None
     return SearchedBuild(
         mods=b.mods,
@@ -68,3 +73,15 @@ def _of(b: Build | MeleeBuild | None) -> SearchedBuild | None:
         evaluations=b.evaluations,
         budget_capped=b.budget_capped,
     )
+
+
+def gun_top(stored: WeaponBuilds | MeleeWeaponBuilds | None) -> DamageType | None:
+    """A stored gun's element 1 (its first variant's), if it has bonus elements."""
+    if isinstance(stored, WeaponBuilds) and stored.variants:
+        return stored.variants[0].element
+    return None
+
+
+def melee_tops(stored: MeleeWeaponBuilds) -> dict[Mode, DamageType]:
+    """A stored melee weapon's element 1 per mode (its rank 1 row)."""
+    return {r.mode: r.element for r in stored.elements if r.rank == 1}

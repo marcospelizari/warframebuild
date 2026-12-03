@@ -13,17 +13,19 @@ Kuva/Tenet/Coda melee: every element's Recommended is searched per mode; the bes
 element (ties in the listed order, as guns) gets the faction and Single-target builds.
 """
 
-from collections.abc import Callable, Generator, Sequence
+from collections.abc import Callable, Generator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-from app.domain.effects import DamageType
-from app.domain.polarity import Layout
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import Layout
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import builds as stored_melee
+from app.gamedata.melee.builds import NORMAL, SLAM, THROW
+from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon
-from app.gamedata.models import Mod
+from app.gamedata.models import Arcane, Effects, Mod, ModSet
 from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon
 from app.optimize.melee.combat import melee_combat
@@ -33,6 +35,7 @@ from app.optimize.melee.slam import SlamLoadout, slam_combat, slam_loadout
 from app.optimize.melee.throw import ThrowLoadout, throw_combat, throw_loadout
 from app.optimize.scoring import forma
 from app.optimize.scoring.driver import (
+    Fought,
     Rank,
     cost_ranked,
     drive,
@@ -52,8 +55,8 @@ MeleeShooter = MeleeLoadout | SlamLoadout | ThrowLoadout
 
 def modes(weapon: MeleeWeapon) -> list[Mode]:
     if weapon.throw is not None:
-        return ["throw"]
-    return ["normal", "slam"] if weapon.slam else ["normal"]
+        return [THROW]
+    return [NORMAL, SLAM] if weapon.slam else [NORMAL]
 
 
 @dataclass(frozen=True)
@@ -131,8 +134,11 @@ def weapon_builds(
     return drive(plan(data, weapon), lambda t: run(data, weapon, t, budget))
 
 
-def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
-    """Batches of independent searches; each batch is answered in order."""
+def plan(
+    data: GameData, weapon: MeleeWeapon, previous: Mapping[Mode, DamageType] | None = None
+) -> Plan:
+    """Batches of independent searches; each batch is answered in order. `previous`: the
+    previous release's element 1 per mode, kept on an exact tie (G141)."""
     factions = sorted({e.faction for e in data.enemies})
     rolls: list[DamageType | None] = list(elements(weapon)) or [None]
     first = [MeleeSearch(m, e) for m in modes(weapon) for e in rolls]
@@ -145,7 +151,8 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
             tops[mode] = found[0]
             continue
         by = {b.search.bonus: b for b in found}
-        order = ranked(weapon, [ElementResult(e, b.result) for e, b in by.items() if e is not None])
+        found_ = [ElementResult(e, b.result) for e, b in by.items() if e is not None]
+        order = ranked(weapon, found_, (previous or {}).get(mode))
         tops[mode] = by[order[0].element]
         rows[mode] = [(r.element, r.recommended) for r in order]
     rest = yield [
@@ -195,11 +202,21 @@ def build_loadout(
     """The loadout of a searched build; choice slots: the arcane, then one perk per EVO tier."""
     arcane, perks = split_picks(picks)
     form = form_entries(weapon, perks)
-    rules, sets = data.melee_rules, data.set_by_id
-    if mode == "throw":
-        return throw_loadout(weapon, mods, rules, bonus, arcane, sets, exilus, form)
-    if mode == "slam":
-        return slam_loadout(weapon, mods, rules, bonus, arcane, sets, exilus, form)
+    return _LOADOUTS[mode](
+        weapon, mods, data.melee_rules, bonus, arcane, data.set_by_id, exilus, form
+    )
+
+
+def _normal(
+    weapon: MeleeWeapon,
+    mods: Sequence[Mod],
+    rules: MeleeRules,
+    bonus: DamageType | None = None,
+    arcane: Arcane | None = None,
+    sets: Mapping[str, ModSet] | None = None,
+    exilus: Mod | None = None,
+    form: Sequence[tuple[str, Effects]] = (),
+) -> MeleeShooter:
     return melee_loadout(
         weapon,
         mods,
@@ -213,12 +230,29 @@ def build_loadout(
     )
 
 
-class Scored(Protocol):
+Loadout = Callable[
+    [
+        MeleeWeapon,
+        Sequence[Mod],
+        MeleeRules,
+        DamageType | None,
+        Arcane | None,
+        Mapping[str, ModSet] | None,
+        Mod | None,
+        Sequence[tuple[str, Effects]],
+    ],
+    MeleeShooter,
+]
+_LOADOUTS: dict[Mode, Loadout] = {
+    NORMAL: _normal,
+    SLAM: slam_loadout,
+    THROW: throw_loadout,
+}
+
+
+class Scored(Fought, Protocol):
     @property
     def single(self) -> Combat: ...
-
-    @property
-    def score(self) -> float: ...
 
 
 def melee_ranked(data: GameData, enemies: Sequence[Enemy]) -> Callable[[MeleeShooter], Rank]:

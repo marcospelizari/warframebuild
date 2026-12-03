@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.store import GameData
 from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
 from app.optimize.fight.loadout import loadout

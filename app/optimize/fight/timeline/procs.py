@@ -4,10 +4,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from app.domain.crit import non_crit_chance
-from app.domain.effects import DamageType, Effect, Trigger
-from app.domain.headshot import Head
-from app.domain.hit import ModdedHit
+from app.domain.damage.crit import non_crit_chance
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import ModdedHit
+from app.domain.mods.effects import Effect, Trigger
 from app.domain.status.procs import (
     boosted,
     chance_of_at_least_one,
@@ -15,6 +15,7 @@ from app.domain.status.procs import (
     no_proc_chance,
     proc_shares,
 )
+from app.domain.weapons.headshot import Head
 from app.gamedata.models import Attack, Headshot
 from app.optimize.fight.head import head_args
 from app.optimize.fight.shot import Shot, own_procs

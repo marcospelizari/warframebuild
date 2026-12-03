@@ -14,8 +14,8 @@ from app.answers.schemas.stored import (
     StoredBuild,
     VariantBuilds,
 )
-from app.domain.effects import DamageType
-from app.domain.rivens import shown, trait_name
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.rivens import shown
 from app.gamedata.builds import Build as Stored
 from app.gamedata.builds import PrimerNumbers, RivenScore
 from app.gamedata.builds import RivenAdvice as StoredRiven
@@ -131,8 +131,8 @@ def _trait(x: RivenScore) -> RivenTrait:
     r = x.roll
     return RivenTrait(
         tag=r.tag,
-        name=trait_name(r.text),
-        text=shown(r.text, r.value),
+        name=r.name,
+        text=shown(r.name, r.shown_as, r.value),
         value=r.value,
         score=x.score,
     )

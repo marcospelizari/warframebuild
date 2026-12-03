@@ -11,18 +11,19 @@ form left (`_pooled`). Damage is summed per moment in a `timeline.table.Table`.
 import math
 from dataclasses import dataclass, field
 
-from app.domain.class_mechanics import beam_level, sniper_combo_multiplier
-from app.domain.combat import CAP_S, Event
-from app.domain.debuffs import Stacking, armor_kept
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType, Faction
-from app.domain.fire_rate import shot_times
-from app.domain.headshot import Head
-from app.domain.hit import ModdedHit, with_direct_bonus
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus, with_direct_bonus
+from app.domain.damage.hit import ModdedHit
+from app.domain.enemies.combat import CAP_S, Event
+from app.domain.enemies.faction import Faction
 from app.domain.status.blast import BlastStack, blast_hits, blast_proc
+from app.domain.status.debuffs import Stacking, armor_kept
 from app.domain.status.dot import Dot, DotProc, dot_events, dot_seed, dot_tick, dot_ticks
-from app.domain.status_rules import ONE_CLOCK, POOLED, SHARED_TICK, StatusRules
-from app.gamedata.models import AOE
+from app.domain.status.rules import ONE_CLOCK, POOLED, SHARED_TICK, StatusRules
+from app.domain.weapons.class_mechanics import beam_level, sniper_combo_multiplier
+from app.domain.weapons.fire_rate import shot_times
+from app.domain.weapons.headshot import Head
+from app.domain.weapons.kinds import ShotType
 from app.optimize.fight.conditions import Resolved
 from app.optimize.fight.head import head_args
 from app.optimize.fight.shooter import Shooter
@@ -190,7 +191,7 @@ class Timeline:
             types = self.status_types_at(t) if self.res.direct else 0.0
             for base, (_, attack), own in zip(hits, parts, owns, strict=True):
                 args = head_args(attack, self.lo.mark) if self.lo.mark else None
-                direct = attack is None or attack.shot_type != AOE
+                direct = attack is None or attack.shot_type != ShotType.AOE
                 behaviour = attack.direct_bonus if attack else DirectBonus.ADDING
                 hit = with_direct_bonus(base, behaviour, self.res.direct * types) if types else base
                 if direct:

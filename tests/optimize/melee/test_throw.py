@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData

@@ -31,6 +31,7 @@
    ]
   ],
   "name": "Akimbo Slip Shot",
+  "picture": "a4f035b474c6da2e.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCT.png!00_NJG8lKgnRfWF73hJho4WJQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
@@ -68,6 +69,7 @@
    ]
   ],
   "name": "Melee Fortification",
+  "picture": "028ce632517b2842.png",
   "rarity": "UNCOMMON",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDA.png!00_LcJk-7YvlxsTElHoJNH4JQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
@@ -105,6 +107,7 @@
    ]
   ],
   "name": "Secondary Surge",
+  "picture": "7d6595611d51c4f2.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDE.png!00_O+fSEem9EzsRZpdMe9f-Ig",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
@@ -168,6 +171,7 @@
    ]
   ],
   "name": "Melee Exposure",
+  "picture": "eae8b4a230bbad49.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCY.png!00_w9iyvSA5BmZ7vAqKXh6ngw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
@@ -231,6 +235,7 @@
    ]
   ],
   "name": "Melee Doughty",
+  "picture": "10bcb0c9553c67fc.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDM.png!00_W6KnK2OVzmX54w78Tv0nVA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
@@ -268,6 +273,7 @@
    ]
   ],
   "name": "Primary Bulwark",
+  "picture": "f9411d0a32aa38fa.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDU.png!00_+AFobvwMninc4nCKLdRiMA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
@@ -305,6 +311,7 @@
    ]
   ],
   "name": "Melee Afflictions",
+  "picture": "5dc6ee262f19ced7.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDH.png!00_oMK3CXCDLuNiGuahSSC3xg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
@@ -342,6 +349,7 @@
    ]
   ],
   "name": "Melee Assimilation",
+  "picture": "ff3dd0c37bdf5678.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/MeleeArcaneShieldBreakMeleeUp.png!00_cn1w3JMvwlCjiXecfK554Q",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
@@ -405,6 +413,7 @@
    ]
   ],
   "name": "Melee Animosity",
+  "picture": "1b2b6b8c3003736b.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCV.png!00_E7aLi-jDRokL+wXVhLP3mA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
@@ -442,6 +451,7 @@
    ]
   ],
   "name": "Longbow Sharpshot",
+  "picture": "447e0ae2911e800a.png",
   "rarity": "LEGENDARY",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCL.png!00_2i-QJpxbyBwSWPkjDInaVQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
@@ -505,6 +515,7 @@
    ]
   ],
   "name": "Melee Retaliation",
+  "picture": "c9be92929592d642.png",
   "rarity": "UNCOMMON",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCX.png!00_iX+SXZw+GCO4wQkcdz4fog",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
@@ -568,6 +579,7 @@
    ]
   ],
   "name": "Melee Influence",
+  "picture": "a82171e61a21abda.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCZ.png!00_dsyghPT1glDDUAzmHlS4SA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
@@ -605,6 +617,7 @@
    ]
   ],
   "name": "Secondary Outburst",
+  "picture": "f09821b3bd51bd1f.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCU.png!00_QUqHYyAsHABPWkLS-b0YMw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
@@ -642,6 +655,7 @@
    ]
   ],
   "name": "Primary Overcharge",
+  "picture": "d9d837b111f47dd8.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionEA.png!00_Pg-p0AgfQ3SAoDGrY2QIFw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
@@ -686,6 +700,7 @@
    ]
   ],
   "name": "Secondary Fortifier",
+  "picture": "f7729369627ba753.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDG.png!00_DfQSe4cpOE-AfDgNEDOrbg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
@@ -723,6 +738,7 @@
    ]
   ],
   "name": "Melee Crescendo",
+  "picture": "768b53d775f0201c.png",
   "rarity": "LEGENDARY",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDB.png!00_+9cfcx7vh+eGMB0ttzDuIA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
@@ -813,6 +829,7 @@
    ]
   ],
   "name": "Primary Frostbite",
+  "picture": "d06d5d416a73fc2f.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCC.png!00_pfyV5cWWOKznfPlAnDLVFQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
@@ -904,6 +921,7 @@
    ]
   ],
   "name": "Primary Merciless",
+  "picture": "4dc22cc73cf68858.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesB.png!00_GF5MHuW9EvuC9o6rMdNvfw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
@@ -968,6 +986,7 @@
    ]
   ],
   "name": "Primary Dexterity",
+  "picture": "f976979c3a53a3b3.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsB.png!00_ir-UC1k7eJ6HdPoC+fo7EA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnMeleeKill",
@@ -1060,6 +1079,7 @@
    ]
   ],
   "name": "Primary Deadhead",
+  "picture": "c00a64f6681a45f0.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotB.png!00_gRTh3hanyLSOoZPxgOwlDQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
@@ -1098,6 +1118,7 @@
    ]
   ],
   "name": "Primary Plated Round",
+  "picture": "879ebcc0047d6358.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCH.png!00_iIUidwuSlzEln12SNh7HCQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
@@ -1133,6 +1154,7 @@
    ]
   ],
   "name": "Primary Exhilarate",
+  "picture": "df083648948cbc23.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCN.png!00_VV9cz2XAiJzoj4MooqflUg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
@@ -1223,6 +1245,7 @@
    ]
   ],
   "name": "Primary Blight",
+  "picture": "b3c24284c830a86d.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCS.png!00_x2neUkt4aj0GJ0AUy50wxw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
@@ -1261,6 +1284,7 @@
    ]
   ],
   "name": "Primary Obstruct",
+  "picture": "084d8e526b66bae6.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCM.png!00_NC+Z88RSh7AGCCiP4Q4aCA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
@@ -1298,6 +1322,7 @@
    ]
   ],
   "name": "Melee Vortex",
+  "picture": "b77ccca440aa38a1.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDC.png!00_OzXYyp4fYLlVkGqd+LkmnA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
@@ -1335,6 +1360,7 @@
    ]
   ],
   "name": "Secondary Irradiate",
+  "picture": "135e01493d3447f4.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDV.png!00_yVdXXkzbsqtsIjPgeJO2zA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
@@ -1398,6 +1424,7 @@
    ]
   ],
   "name": "Melee Duplicate",
+  "picture": "4664da4c54d386a3.png",
   "rarity": "LEGENDARY",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCW.png!00_LEstytWWDh+PhmOqxXQoyw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
@@ -1435,6 +1462,7 @@
    ]
   ],
   "name": "Secondary Cryogenic",
+  "picture": "d4484aa959f562df.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/SecondaryCritStrikeColdPunct.png!00_ce6H9-FzZpXgm8tRNNaq1Q",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture",
@@ -1472,6 +1500,7 @@
    ]
   ],
   "name": "Secondary Kinship",
+  "picture": "02b45b3364f00136.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCI.png!00_sNS0ir2BBnw8GRS6mHo0hw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",
@@ -1510,6 +1539,7 @@
    ]
   ],
   "name": "Secondary Enervate",
+  "picture": "a4117d2ccf0cb659.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDL.png!00_B2Oek7joCNZv97DCqhF09w",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
@@ -1573,6 +1603,7 @@
    ]
   ],
   "name": "Cascadia Flare",
+  "picture": "042f787796bb21de.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBY.png!00_TuV0tinjdoP80hUN6DquzA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnHeatProc",
@@ -1664,6 +1695,7 @@
    ]
   ],
   "name": "Secondary Merciless",
+  "picture": "8b89a725d9b1b558.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathWarcrimesA.png!00_jUgf2NWeaFIelCnTLp64fQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnKill",
@@ -1728,6 +1760,7 @@
    ]
   ],
   "name": "Secondary Dexterity",
+  "picture": "e01352d82c5263af.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathMeleeToolsA.png!00_DzUia8yKj8UW+wi6iIvrUA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnMeleeKill",
@@ -1820,6 +1853,7 @@
    ]
   ],
   "name": "Secondary Deadhead",
+  "picture": "c49af4621953c764.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionSteelPathPrecisionHeadshotA.png!00_lQfjfrRQ3HzMQrZrwwNkBw",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
@@ -1857,6 +1891,7 @@
    ]
   ],
   "name": "Secondary Shiver",
+  "picture": "f7915ebf6f23b478.png",
   "rarity": "LEGENDARY",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCP.png!00_F2mZRCVd-NCc9vYebe4bkQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
@@ -1947,6 +1982,7 @@
    ]
   ],
   "name": "Conjunction Voltage",
+  "picture": "a73f504c8ac1eb1f.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCD.png!00_7d05yzmZqjDBgfE32hX+YA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
@@ -1984,6 +2020,7 @@
    ]
   ],
   "name": "Shotgun Vendetta",
+  "picture": "df24109d7ec25e0d.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCO.png!00_ld3sZ9ZUPUr5u5DJ+jJzdg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
@@ -2021,6 +2058,7 @@
    ]
   ],
   "name": "Primary Debilitate",
+  "picture": "bb2166ef862d090f.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDW.png!00_tdnStNuIpYGZQy44BP-LPg",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
@@ -2111,6 +2149,7 @@
    ]
   ],
   "name": "Primary Crux",
+  "picture": "8ed368044e3a07cb.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDK.png!00_pxFHR1YEKqu9gQEUsKH88A",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
@@ -2148,6 +2187,7 @@
    ]
   ],
   "name": "Primary Compression",
+  "picture": "54263c6a0488558f.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/PrimaryRadialAttack.png!00_me7URJNJ2cgpumyAXHWkGQ",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
@@ -2185,6 +2225,7 @@
    ]
   ],
   "name": "Secondary Encumber",
+  "picture": "f25ea594c6ebc209.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionCG.png!00_3vECDRIeMpsRITfAXi9JSA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
@@ -2275,6 +2316,7 @@
    ]
   ],
   "name": "Melee Careen",
+  "picture": "d0367526ad10003d.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDX.png!00_CeqsWyIdPalVFhYxXz0rew",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
@@ -2338,6 +2380,7 @@
    ]
   ],
   "name": "Fractalized Reset",
+  "picture": "bcc6c29ded35cb30.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBO.png!00_bFhqwz+tEfo3ZN2HtzFauA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
@@ -2375,6 +2418,7 @@
    ]
   ],
   "name": "Cascadia Overcharge",
+  "picture": "60f26ecc6ab59b38.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBL.png!00_umSgsdDrchvN6LZ8U0kC+w",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnOvershieldCritChance",
@@ -2412,6 +2456,7 @@
    ]
   ],
   "name": "Cascadia Accuracy",
+  "picture": "48d439caa4154d35.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBU.png!00_m84SHzgBsK52QlBA4---DA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",
@@ -2449,6 +2494,7 @@
    ]
   ],
   "name": "Cascadia Empowered",
+  "picture": "d60ad27bdb9e9f36.png",
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionBT.png!00_OVXnr7TDKKnHVo0PMXYGCA",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnStatusProcBonusDamage",

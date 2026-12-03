@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-12-02",
+ "changed_on": "2026-12-03",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "dde0992cface0160",
+ "dataset_hash": "ddc324cbaf36185a",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -938,6 +938,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "0a9cf926e135f25e",
    "url": "https://wiki.warframe.com/w/Praedos"
+  },
+  {
+   "path": "wiki/Primary_Debilitate.wikitext",
+   "retrieved": "2026-12-02",
+   "sha256_16": "c91f0af89514eef3",
+   "url": "https://wiki.warframe.com/w/Primary_Debilitate"
   },
   {
    "path": "wiki/Primary_Merciless.wikitext",

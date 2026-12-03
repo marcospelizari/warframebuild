@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import NamedTuple
 
-from app.domain.debuffs import HeatStrip
-from app.domain.status.dot import HeatProc, heat_ticks
+from app.domain.status.debuffs import HeatStrip
+from app.domain.status.dot import HeatProc, Tick, heat_ticks
 
 
 class HeatHit(NamedTuple):
@@ -66,9 +66,7 @@ class HeatHits:
     life: float  # s, one burn
 
 
-def pooled_ticks(
-    parts: list[HeatHits], first_tick_s: float, until: float
-) -> list[tuple[float, float]]:
+def pooled_ticks(parts: list[HeatHits], first_tick_s: float, until: float) -> list[Tick]:
     """Heat's pooled ticks over one timeline, or a form and the normal form after it."""
     lit = [h for h in parts if h.heat]
     if not lit:

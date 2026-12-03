@@ -1,7 +1,7 @@
 import pytest
 
-from app.domain.debuffs import Stacking
-from app.domain.effects import DamageType as D
+from app.domain.damage.damage_type import DamageType as D
+from app.domain.status.debuffs import Stacking
 from app.gamedata.store import GameData
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import loadout

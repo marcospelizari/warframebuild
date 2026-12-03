@@ -4,11 +4,12 @@ magazine refilled "as if it were reloaded" (Incarnon:184). No page gives a delay
 
 from dataclasses import dataclass, replace
 
-from app.domain.fire_rate import charge_shots, shot_times
-from app.domain.headshot import Head
+from app.domain.weapons.fire_rate import charge_shots, shot_times
+from app.domain.weapons.forms import BOTH, NORMAL
+from app.domain.weapons.headshot import Head
 from app.gamedata.models import Effects
 from app.optimize.fight.conditions import Resolved, resolve
-from app.optimize.fight.loadout import Loadout, form_parts, perk_effects
+from app.optimize.fight.loadout import Loadout, fired_form, perk_effects
 from app.optimize.fight.shooter import Shooter
 from app.optimize.fight.shot import Shot
 
@@ -26,8 +27,8 @@ def normal_form(lo: Loadout) -> Loadout:
     their normal-form lines (form-only lines stop), normal shot parts and aim; every other
     entry kept."""
     weapon = lo.weapon
-    active = [p for p in lo.picked if p.form in ("both", "normal")]
-    normal = {p.name: (p.name, perk_effects(p, "normal")) for p in active}
+    active = [p for p in lo.picked if p.form in (BOTH, NORMAL)]
+    normal = {p.name: (p.name, perk_effects(p, NORMAL)) for p in active}
     in_form = [(p.name, perk_effects(p, lo.form)) for p in lo.active]
     named: list[tuple[str, Effects]] = []
     for x in lo.named:  # each perk entry swapped in its slot: elements combine in order
@@ -37,14 +38,9 @@ def normal_form(lo: Loadout) -> Loadout:
             named.append(normal.pop(x[0]))
     return replace(
         lo,
-        form="normal",
+        fired=fired_form(weapon, None, NORMAL),
         active=active,
         named=named + list(normal.values()),
-        parts=form_parts(weapon, None, "normal"),
-        no_multishot=set(),
-        mark=next((h for h in weapon.headshot if h.form == "normal"), None),
-        note=None,
-        main=None,
     )
 
 

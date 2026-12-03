@@ -6,7 +6,7 @@ from typing import Annotated, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 
 
 class Dot(BaseModel):
@@ -57,6 +57,11 @@ def dot_ticks(dot: Dot, base_s: float, duration_bonus: float) -> int:
     return math.ceil(duration - 1e-9)
 
 
+class Tick(NamedTuple):
+    time: float
+    value: float  # seeds + 1 or its share, x the tick factor where given
+
+
 class HeatProc(NamedTuple):
     """One hit's Heat procs, pooled into one burn."""
 
@@ -72,7 +77,7 @@ def heat_ticks(
     refreshed: bool,
     until: float,
     first_tick_s: float,
-) -> list[tuple[float, float]]:
+) -> list[Tick]:
     """Heat's one pooled tick per second (saved Heat_Damage:66; Damage/Calculation, DoT):
     `(sum of live seeds + 1) x C x M`, from `first_tick_s` after the first proc. `procs`: one per
     hit; `tick_factor` = C x M. Each proc refreshes all
@@ -88,7 +93,7 @@ def heat_ticks(
         if live:
             seeds = math.fsum(s for s, _ in live)
             count = math.fsum(p for _, p in live)
-            out.append((tick, (seeds + min(1.0, count)) * tick_factor))
+            out.append(Tick(tick, (seeds + min(1.0, count)) * tick_factor))
         tick += 1.0
     return out
 
@@ -105,7 +110,7 @@ class DotProc(NamedTuple):
 
 def dot_events(
     procs: Sequence[DotProc], first_tick_s: float, eps: float, shared: bool, one_clock: bool
-) -> list[tuple[float, float]]:
+) -> list[Tick]:
     """(time, damage) of an unpooled DoT's ticks, `(seeds + 1) x C x M` (Calculation:625), each
     proc's `ticks` once a second from `first_tick_s` after it. Slash and Toxin stacks tick
     apart, each with its +1 (:634). `shared` (Gas, Electricity): same-moment contributions
@@ -114,7 +119,7 @@ def dot_events(
     (:631; Gas_Damage:20, :44); the clock restarts at a proc that finds no tick left
     (assumption: the cloud's own timer is not modelled)."""
     groups: dict[int, list[float]] = {}  # moment -> [time, seeds, procs, procs x C x M]
-    out: list[tuple[float, float]] = []
+    out: list[Tick] = []
     start, end = 0.0, -math.inf  # the cloud's clock start and its last pending tick
     for t, seeds, p, factor, n in sorted(procs, key=lambda x: x[0]):
         first = t + first_tick_s
@@ -124,11 +129,11 @@ def dot_events(
             end = max(end, first + n - 1)
         for at in (first + j for j in range(n)):
             if not shared:
-                out.append((at, seeds + factor))
+                out.append(Tick(at, seeds + factor))
                 continue
             g = groups.setdefault(round(at / eps), [at, 0.0, 0.0, 0.0])
             g[1], g[2], g[3] = g[1] + seeds, g[2] + p, g[3] + factor
     for at, seeds, count, factor in (groups[k] for k in sorted(groups)):
         if count > 0:
-            out.append((at, seeds + min(1.0, count) * factor / count))
+            out.append(Tick(at, seeds + min(1.0, count) * factor / count))
     return out

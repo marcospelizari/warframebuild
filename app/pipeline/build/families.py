@@ -14,19 +14,14 @@ from uniqueNames and names, corrected by checked entries in reference/mod_famili
 - `join` entries merge families the data does not link, `split` entries take a mod out.
 """
 
-import re
 from typing import Any
 
-from app.gamedata.models import ModCategory
+from app.domain.weapons.kinds import ModCategory
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
+from app.pipeline.sources.de_export import mod_stem
 
-_VARIANT = re.compile(r"(?:Expert|SP)(?=Mod$)|(?<=Mod)Expert$")
 _NAME_PREFIXES = ("Primed ", "Amalgam ", "Spectral ")
-
-
-def stem(unique_name: str) -> str:
-    return _VARIANT.sub("", unique_name.rsplit("/", 1)[-1])
 
 
 def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str, str]:
@@ -55,7 +50,7 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
     side = {m["uniqueName"]: _side(m) for m in mods}
     for m in mods:
         uid = m["uniqueName"]
-        first = by_stem.setdefault((_side(m), stem(uid)), uid)
+        first = by_stem.setdefault((_side(m), mod_stem(uid)), uid)
         if first != uid:
             union(uid, first)
         if m["name"].startswith(_NAME_PREFIXES):
@@ -85,7 +80,7 @@ def derive(mods: list[dict[str, Any]], corrections: dict[str, Any]) -> dict[str,
         if len(members) > 1:
             # Prefer the stem of base mods (no Primed/Amalgam name), then the commonest.
             base_mods = [u for u in members if not names[u].startswith(_NAME_PREFIXES)] or members
-            stems = [stem(uid) for uid in base_mods]
+            stems = [mod_stem(uid) for uid in base_mods]
             family = min(stems, key=lambda s: (-stems.count(s), s))
             if side[members[0]] == "melee":
                 family = f"melee:{family}"  # never the id of a gun family

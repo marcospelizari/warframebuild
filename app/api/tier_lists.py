@@ -6,10 +6,10 @@ import math
 from collections.abc import Iterable
 
 from app.answers.schemas.melee import MeleeTier, MeleeTierList, MeleeTierRow
-from app.answers.schemas.tiers import Tier, TierBuild, TierGun, TierList
-from app.domain.combat import CAP_S
+from app.answers.schemas.tiers import RECOMMENDED, SINGLE_TARGET, Tier, TierBuild, TierGun, TierList
+from app.domain.enemies.combat import CAP_S
 from app.gamedata.melee.builds import MeleeBuild
-from app.gamedata.models import Category, Weapon
+from app.gamedata.models import PERK, Category, Weapon
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.advice.tiers import TIERS, tier
@@ -41,9 +41,9 @@ def _factions(data: GameData) -> int:
 
 
 def tier_list(
-    data: GameData, release: Release, category: Category, build: TierBuild = "recommended"
+    data: GameData, release: Release, category: Category, build: TierBuild = RECOMMENDED
 ) -> bytes:
-    single = build == "single_target"
+    single = build == SINGLE_TARGET
     guns = (_gun(data, release, w, single) for w in data.weapons if w.category == category)
     fastest, tiers = ranked_tiers(guns)
     out = TierList(
@@ -65,12 +65,12 @@ def _gun(data: GameData, release: Release, weapon: Weapon, single: bool) -> Tier
         slug=weapon.slug,
         kill_time=1 / rec.score,
         capped=any(cost > CAP_S for cost in rec.costs.values()),
-        partial=any(u.kind == "perk" for u in unmodelled(data, weapon)),
+        partial=any(u.kind == PERK for u in unmodelled(data, weapon)),
     )
 
 
-def melee_tier_list(data: GameData, release: Release, build: TierBuild = "recommended") -> bytes:
-    single = build == "single_target"
+def melee_tier_list(data: GameData, release: Release, build: TierBuild = RECOMMENDED) -> bytes:
+    single = build == SINGLE_TARGET
     rows = (_melee_row(release, w.slug, w.incarnon, single) for w in data.melee)
     fastest, tiers = ranked_tiers(rows)
     out = MeleeTierList(

@@ -4,9 +4,10 @@ modules (no delay between shots, per-attack forced procs and burst values)."""
 from dataclasses import dataclass
 from typing import Any
 
+from app.domain.weapons.kinds import FireTrigger
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import DataGap, RefreshError
-from app.pipeline.sources.wiki_weapon_data import AttackData, WeaponData
+from app.pipeline.sources.wiki.weapon_data import AttackData, WeaponData
 
 FILE = "fire_overrides.json"
 WEAPON_KEYS = {
@@ -22,8 +23,8 @@ WEAPON_KEYS = {
     "verified",
 }
 FLAGS = ("no_reload", "reload_replaces_shot", "full_charge_volley")
-HELD = "HELD"  # DE trigger of continuous (beam) weapons
-CHARGE = "CHARGE"
+HELD = FireTrigger.HELD  # continuous (beam) weapons
+CHARGE = FireTrigger.CHARGE
 
 
 @dataclass(frozen=True)
@@ -78,13 +79,13 @@ class FireOverrides:
             raise RefreshError(f"reference/{FILE} {uid}: magazine_size must be a whole number >= 1")
         return value
 
-    def full_charge_volley(self, uid: str, name: str, trigger: str) -> bool:
+    def full_charge_volley(self, uid: str, name: str, trigger: FireTrigger) -> bool:
         volley = self.weapons.get(uid, {}).get("full_charge_volley", False) is True
         if volley and trigger != CHARGE:
             raise RefreshError(f"reference/{FILE} {name}: full_charge_volley on a non-charge gun")
         return volley
 
-    def beam_start(self, uid: str, name: str, trigger: str) -> float | None:
+    def beam_start(self, uid: str, name: str, trigger: FireTrigger) -> float | None:
         value = self.weapons.get(uid, {}).get("beam_ramp_start")
         if trigger != HELD:
             if value is not None:
@@ -93,7 +94,7 @@ class FireOverrides:
         return self.beam_ramp_start if value is None else _fraction(value, name)
 
     def attack_beam_start(
-        self, uid: str, name: str, trigger: str, attack: AttackData | None
+        self, uid: str, name: str, trigger: FireTrigger, attack: AttackData | None
     ) -> float | None:
         """An attack's own Held trigger makes it a beam (Torid Incarnon); an own non-Held
         trigger makes it not one (Atomos Incarnon); without one it follows the gun."""
@@ -106,12 +107,12 @@ class FireOverrides:
         return self.beam_ramp_start if value is None else _fraction(value, name)
 
 
-def fire_rate(d: dict[str, Any], data: WeaponData | None) -> float | None:
+def fire_rate(d: dict[str, Any], data: WeaponData | None, trigger: FireTrigger) -> float | None:
     """DE fire rate, or None when the wiki module says the charge alone sets the rate."""
     rate = d.get("fireRate")
     if isinstance(rate, int | float) and rate > 0:
         return float(rate)
-    if data is not None and data.no_shot_delay and d.get("trigger") == CHARGE:
+    if data is not None and data.no_shot_delay and trigger == CHARGE:
         return None
     raise DataGap(
         "no usable fire rate in the game files and no 'no delay' rule in the wiki weapon "

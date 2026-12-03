@@ -3,8 +3,8 @@
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 
-from app.domain.auras import Aura, Auras
-from app.domain.effects import Support
+from app.domain.mods.auras import Aura, Auras
+from app.domain.mods.effects import Support
 from app.gamedata.builds import AuraGain
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Effects

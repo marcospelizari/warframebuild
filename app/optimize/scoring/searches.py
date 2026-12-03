@@ -4,8 +4,10 @@ mods only in their own faction's build."""
 from collections.abc import Sequence
 from itertools import combinations
 
-from app.domain.effects import DamageType, Faction, Stat
-from app.domain.elements import PRIMER_ORDER
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.elements import PRIMER_ORDER
+from app.domain.enemies.faction import Faction
+from app.domain.mods.effects import Stat
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData

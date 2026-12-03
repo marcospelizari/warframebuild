@@ -1,9 +1,9 @@
 from dataclasses import replace
 
-from app.domain.effects import Effect, Operation, Stat, When
+from app.domain.mods.effects import Effect, Operation, Stat, When
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize.build_tasks import Search, run
+from app.optimize.build_tasks import Search, SearchKind, run
 from app.optimize.builds import weapon_builds
 from app.optimize.scoring.frame_build import frame_conditions, frame_met
 from app.optimize.scoring.objectives import combat_objective
@@ -57,8 +57,8 @@ def test_gun_with_a_frame_perk_gets_a_frame_build(gamedata: GameData) -> None:
     assert frame_conditions(data, paris) == ["Sprint Speed 1.2 or Higher", "Overshields"]
     [v] = weapon_builds(data, paris, BUDGET).variants
     assert v.frame is not None
-    assert v.frame == run(data, paris, Search("combat", None, frame=True), BUDGET).build
-    assert v.recommended == run(gamedata, paris, Search("combat", None), BUDGET).build
+    assert v.frame == run(data, paris, Search(SearchKind.COMBAT, None, frame=True), BUDGET).build
+    assert v.recommended == run(gamedata, paris, Search(SearchKind.COMBAT, None), BUDGET).build
     assert frame_conditions(data, paris, [PERK]) == ["Overshields"]
 
 

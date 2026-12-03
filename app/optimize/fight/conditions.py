@@ -11,7 +11,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from app.domain.conditions import (
+from app.domain.damage.crit import non_crit_chance
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import Bonus
+from app.domain.mods.conditions import (
     CAST,
     HEAD_HIT,
     HEAD_KILL,
@@ -24,11 +27,9 @@ from app.domain.conditions import (
     steady_stacks,
     value_at,
 )
-from app.domain.crit import non_crit_chance
-from app.domain.effects import DamageType, Effect, Operation, Stat, Trigger
-from app.domain.fire_rate import reload_cycle, shooting_share, shots_per_magazine
-from app.domain.hit import Bonus
-from app.domain.stats import value_for
+from app.domain.mods.effects import Effect, Operation, Stat, Trigger
+from app.domain.mods.stats import value_for
+from app.domain.weapons.fire_rate import reload_cycle, shooting_share, shots_per_magazine
 from app.gamedata.models import Effects
 from app.optimize.fight.head import head_args
 from app.optimize.fight.shooter import Shooter
@@ -140,7 +141,7 @@ class _Pass:
         if e.stat == Stat.DIRECT_DAMAGE:
             self.direct.append(value)
         else:
-            self.bonuses.append((e, value))
+            self.bonuses.append(Bonus(e, value))
 
     def _stacks(self, e: Effect) -> float:
         w, top = e.when, e.per.max_stacks

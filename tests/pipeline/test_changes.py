@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
 from app.gamedata.changes import SNAPSHOT, Change, Changes, Kind, Shown, Snapshot, read_changes
 from app.gamedata.updates import Update
 from app.pipeline import changes, reference_rows

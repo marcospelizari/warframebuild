@@ -3,17 +3,16 @@
 from collections.abc import Sequence
 
 from app.answers.schemas.build import Assumption, Combat, Source
-from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.effects import DamageType, Support
-from app.domain.status_rules import StatusRules
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.effects import Support
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
 from app.optimize.fight.conditions import Resolved
 from app.optimize.fight.evaluate import Evaluation
-
-WIKI = "https://wiki.warframe.com/w/"
 
 MAIN_ATTACK = {
     "normal": "Charge and burst from the first listed attack",
@@ -56,7 +55,7 @@ def assumptions(
                 "before those buffs; first-shot bonuses by their share of the magazine; "
                 "Galvanized bonuses per status type on the target (not Knockdown or Lifted)"
             ),
-            source=Source(kind="wiki", url=WIKI + "Galvanized_Aptitude"),
+            source=Source.wiki("Galvanized_Aptitude"),
         ),
         Assumption(
             id="main_attack",
@@ -73,7 +72,7 @@ def assumptions(
                 "shield-break burst, Sentient adaptation and Overguard not modelled"
             ),
             value=fights.level,
-            source=Source(kind="wiki", url=WIKI + "Enemy_Level_Scaling"),
+            source=Source.wiki("Enemy_Level_Scaling"),
         ),
         Assumption(
             id="combat_simplified",
@@ -88,7 +87,7 @@ def assumptions(
         Assumption(
             id="bane",
             text=f"Faction damage mods hit {hit} enemies; none for {unhit} (not listed)",
-            source=Source(kind="wiki", url=WIKI + "Faction_Damage_Mods"),
+            source=Source.wiki("Faction_Damage_Mods"),
         ),
         Assumption(
             id="armor",
@@ -96,7 +95,7 @@ def assumptions(
                 "Armor per the wiki formula; a Simulacrum check at level 1 saw less armor "
                 "than it predicts (open)"
             ),
-            source=Source(kind="wiki", url=WIKI + "Armor"),
+            source=Source.wiki("Armor"),
         ),
     ]
     if e.headshot:
@@ -146,7 +145,7 @@ def assumptions(
                     "over target and crowd"
                 ),
                 value=DENSITY,
-                source=Source(kind="wiki", url=WIKI + "Gas_Damage"),
+                source=Source.wiki("Gas_Damage"),
             )
         )
     if e.note:
@@ -165,7 +164,7 @@ def assumptions(
                 id="bonus_element_share",
                 text="Bonus element at its maximum share of base damage",
                 value=e.bonus_element[1],
-                source=Source(kind="wiki", url=WIKI + weapon.bonus_element.page),
+                source=Source.wiki(weapon.bonus_element.page),
             )
         )
     return out
@@ -186,7 +185,7 @@ def not_counted(entries: Sequence[tuple[str, Effects]]) -> list[Assumption]:
 
 
 def source(title: str | None) -> Source | None:
-    return Source(kind="wiki", url=WIKI + title) if title else None
+    return Source.wiki(title) if title else None
 
 
 def incarnon_melee(weapon: MeleeWeapon, perks: Sequence[Perk]) -> list[Assumption]:

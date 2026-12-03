@@ -7,7 +7,7 @@ import pytest
 
 from app.answers.stored_answer import Answers
 from app.api.app import IMG
-from app.domain.status_rules import StatusRules
+from app.domain.status.rules import StatusRules
 from app.gamedata import versions
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import AnswerKind, Release
@@ -15,7 +15,8 @@ from app.gamedata.store import GameData, load
 from app.optimize.builds import weapon_builds
 from app.pipeline import release_writer
 from app.pipeline.refresh import Paths
-from app.pipeline.sources import wiki_incarnon, wiki_local
+from app.pipeline.sources.wiki import incarnon as wiki_incarnon
+from app.pipeline.sources.wiki import local as wiki_local
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_RAW = ROOT / "tests/fixtures/raw"

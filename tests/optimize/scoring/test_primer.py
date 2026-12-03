@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import pool

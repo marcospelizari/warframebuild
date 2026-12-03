@@ -4,19 +4,11 @@ bounded repeats only, input is one short line)."""
 import re
 from dataclasses import dataclass, field
 
-from app.domain.effects import (
-    PHYSICAL_TYPES,
-    DamageType,
-    Effect,
-    Faction,
-    FireRateBoost,
-    Operation,
-    Per,
-    Stat,
-    Trigger,
-    When,
-)
-from app.domain.status_rules import CAPPED
+from app.domain.damage.damage_type import PHYSICAL_TYPES, DamageType
+from app.domain.enemies.faction import Faction
+from app.domain.mods.effects import Effect, FireRateBoost, Operation, Per, Stat, Trigger, When
+from app.domain.status.rules import CAPPED
+from app.domain.weapons.kinds import FireTrigger, WeaponType
 from app.parse.melee_lines import STACK_UNIT, melee_effects
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
@@ -95,7 +87,7 @@ _STACK_CAP = re.compile(
 )
 _LOCKED = re.compile(r"(?P<stat>Multishot|Fire Rate) cannot be modified\.?", re.IGNORECASE)
 REQUIRES = re.compile(r"Only compatible with (?P<trigger>Semi-Auto) Trigger\.?", re.IGNORECASE)
-TRIGGER_NAMES = {"semi-auto": "SEMI"}
+TRIGGER_NAMES = {"semi-auto": FireTrigger.SEMI}
 # "Stacks up to 12x." or a cap on the total: "Stacks up to 480%." (12% per stack -> 40)
 STACKS = re.compile(
     rf"Stacks up to (?:(?P<stacks>\d{{1,3}}){STACK_UNIT}|(?P<cap>\d{{1,4}})%)\.?", re.IGNORECASE
@@ -247,7 +239,7 @@ def _simple_list(line: str, ctx: Context) -> list[Effect] | None:
                     value=1 + value if separate else value,
                     operation=Operation.MULTIPLY if separate else Operation.STACKING_MULTIPLY,
                     damage_type=damage,
-                    class_values={"Bow": value * 2} if m["bows"] else {},
+                    class_values={WeaponType.BOW: value * 2} if m["bows"] else {},
                     when=ctx.when(while_aiming=aiming, duration_s=float(dur) if dur else None),
                     per=Per(max_stacks=stacks or 1),
                 )

@@ -8,7 +8,7 @@ from app.domain.status.blast import (
     blast_live,
     blast_proc,
 )
-from app.domain.status_rules import StatusRules
+from app.domain.status.rules import StatusRules
 
 
 def test_blast_proc_per_the_blast_page(rules: StatusRules) -> None:

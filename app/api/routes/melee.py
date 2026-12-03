@@ -10,7 +10,7 @@ from fastapi import APIRouter, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
 from app.answers.schemas.melee import MeleeBuildsResponse, MeleeItem, MeleeList, MeleeTierList
-from app.answers.schemas.tiers import TierBuild
+from app.answers.schemas.tiers import RECOMMENDED, TierBuild
 from app.api import jobs
 from app.api.errors import ApiFailure
 from app.api.routes.img import listed_icon
@@ -66,7 +66,7 @@ def _list(data: GameData, img_dir: Path) -> MeleeList:
 
 
 @router.get("/api/melee/tiers", response_model=MeleeTierList, responses=ERRORS)
-async def melee_tiers(request: Request, build: TierBuild = "recommended") -> Response:
+async def melee_tiers(request: Request, build: TierBuild = RECOMMENDED) -> Response:
     now = served(request)  # one release for the whole request (U11)
     release = fresh(now, melee=True)
     key = f"tiers:melee:{build}"

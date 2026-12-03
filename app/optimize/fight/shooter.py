@@ -3,8 +3,8 @@ loadout (G96)."""
 
 from typing import Protocol
 
-from app.domain.effects import Trigger
-from app.domain.hit import Bonus
+from app.domain.damage.hit import Bonus
+from app.domain.mods.effects import Trigger
 from app.gamedata.models import Effects, Headshot
 from app.optimize.fight.shot import Part, Shot
 

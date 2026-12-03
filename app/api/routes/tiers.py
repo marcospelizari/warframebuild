@@ -5,7 +5,7 @@ per-address rate limit."""
 
 from fastapi import APIRouter, Request, Response
 
-from app.answers.schemas.tiers import TierBuild, TierList
+from app.answers.schemas.tiers import RECOMMENDED, TierBuild, TierList
 from app.api import jobs
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served
@@ -17,7 +17,7 @@ router = APIRouter()
 
 
 @router.get("/api/tiers/{category}", response_model=TierList, responses=ERRORS)
-async def tiers(category: Category, request: Request, build: TierBuild = "recommended") -> Response:
+async def tiers(category: Category, request: Request, build: TierBuild = RECOMMENDED) -> Response:
     now = served(request)  # one release for the whole request (U11)
     release = fresh(now)
     key = f"tiers:{category}:{build}"

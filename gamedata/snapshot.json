@@ -15,6 +15,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: af01eeffc2c10e7c.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -29,6 +30,7 @@
    "lines": [
     "While sliding or aim gliding: Gain 65% ammo efficiency with Dual Pistols.",
     "category: secondary",
+    "picture: a4f035b474c6da2e.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -43,6 +45,7 @@
    "lines": [
     "On Melee Kill: +210 Armor for 10s",
     "category: melee",
+    "picture: 028ce632517b2842.png",
     "rarity: UNCOMMON",
     "weapon_type: -"
    ],
@@ -57,6 +60,7 @@
    "lines": [
     "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to x8.",
     "category: secondary",
+    "picture: 7d6595611d51c4f2.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -71,6 +75,7 @@
    "lines": [
     "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
     "category: melee",
+    "picture: eae8b4a230bbad49.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -83,6 +88,7 @@
    "lines": [
     "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon.",
     "category: melee",
+    "picture: 10bcb0c9553c67fc.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -95,6 +101,7 @@
    "lines": [
     "Gain +1% damage for each unit of armor past 1,000, up to a max of +500%.",
     "category: primary",
+    "picture: f9411d0a32aa38fa.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -109,6 +116,7 @@
    "lines": [
     "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks.",
     "category: melee",
+    "picture: 5dc6ee262f19ced7.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -123,6 +131,7 @@
    "lines": [
     "On Shield Break:\n+150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s.",
     "category: melee",
+    "picture: ff3dd0c37bdf5678.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -137,6 +146,7 @@
    "lines": [
     "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
     "category: melee",
+    "picture: 1b2b6b8c3003736b.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -149,6 +159,7 @@
    "lines": [
     "On Weak Point Hit: Gain +300% damage on your next shot.",
     "category: primary",
+    "picture: 447e0ae2911e800a.png",
     "rarity: LEGENDARY",
     "weapon_type: Bow"
    ],
@@ -163,6 +174,7 @@
    "lines": [
     "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
     "category: melee",
+    "picture: c9be92929592d642.png",
     "rarity: UNCOMMON",
     "weapon_type: -"
    ],
@@ -175,6 +187,7 @@
    "lines": [
     "On Melee Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
     "category: melee",
+    "picture: a82171e61a21abda.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -187,6 +200,7 @@
    "lines": [
     "On swapping to Secondary Weapon, consume all Combo Multipliers to increase Secondary Weapon Critical Chance and Critical Damage by 20% per Combo consumed for 30s.",
     "category: secondary",
+    "picture: f09821b3bd51bd1f.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -201,6 +215,7 @@
    "lines": [
     "While at or above 90% Energy: Gain 35% of Max Energy as Multishot, capped at 350%.",
     "category: primary",
+    "picture: d9d837b111f47dd8.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -216,6 +231,7 @@
     "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard.\nDeals x8 Extra Damage to Overguard.",
     "Deals x8 Extra Damage to Overguard.",
     "category: secondary",
+    "picture: f7729369627ba753.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -231,6 +247,7 @@
    "lines": [
     "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission",
     "category: melee",
+    "picture: 768b53d775f0201c.png",
     "rarity: LEGENDARY",
     "weapon_type: -"
    ],
@@ -245,6 +262,7 @@
    "lines": [
     "On Cold Status Effect:\n+3% Critical Damage and +2.25% Multishot for 12s. Stacks up to 40x.",
     "category: primary",
+    "picture: d06d5d416a73fc2f.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -258,6 +276,7 @@
     "On Kill:\n+30% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
     "+30% Reload Speed",
     "category: primary",
+    "picture: 4dc22cc73cf68858.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -271,6 +290,7 @@
     "On Melee Kill:\n+60% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
     "+7.5s Combo Duration",
     "category: primary",
+    "picture: f976979c3a53a3b3.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -285,6 +305,7 @@
     "+30% to Headshot Multiplier",
     "-50% Weapon Recoil",
     "category: primary",
+    "picture: c00a64f6681a45f0.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -297,6 +318,7 @@
    "lines": [
     "On Reload: Deal increased damage per round loaded based on max magazine size. Lasts for 10s.",
     "category: primary",
+    "picture: 879ebcc0047d6358.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -312,6 +334,7 @@
    "lines": [
     "On Weapon Impact Status Effect:\n+1.2 Energy Regen/s for 10s. Stacks up to 3x.",
     "category: primary",
+    "picture: df083648948cbc23.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -324,6 +347,7 @@
    "lines": [
     "On Toxin Status Effect:\n+3.6% Critical Damage and +1.8% Multishot for 12s. Stacks up to 40x.",
     "category: primary",
+    "picture: b3c24284c830a86d.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -336,6 +360,7 @@
    "lines": [
     "On Weapon Magnetic Status Effect: Enemy weapons jam within 15m of target. Cooldown 10s.",
     "category: primary",
+    "picture: 084d8e526b66bae6.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -351,6 +376,7 @@
    "lines": [
     "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius",
     "category: melee",
+    "picture: b77ccca440aa38a1.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -365,6 +391,7 @@
    "lines": [
     "On hitting enemies afflicted by 10 stacks of Radiation: Deal 180% of the hit damage to enemies within 7m.",
     "category: secondary",
+    "picture: 135e01493d3447f4.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -379,6 +406,7 @@
    "lines": [
     "On Base Critical Hits: 100% chance for your attack to strike a second time",
     "category: melee",
+    "picture: 4664da4c54d386a3.png",
     "rarity: LEGENDARY",
     "weapon_type: -"
    ],
@@ -391,6 +419,7 @@
    "lines": [
     "On Puncture: Apply 3 Cold stacks on targets within 15m.",
     "category: secondary",
+    "picture: d4484aa959f562df.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -405,6 +434,7 @@
    "lines": [
     "While Buffing Ally Warframes: +20% Critical Chance per buff",
     "category: secondary",
+    "picture: 02b45b3364f00136.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -419,6 +449,7 @@
    "lines": [
     "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.",
     "category: secondary",
+    "picture: a4117d2ccf0cb659.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -434,6 +465,7 @@
    "lines": [
     "On Heat Status Effect:\n+12% Damage for 10s. Stacks up to 480%.",
     "category: secondary",
+    "picture: 042f787796bb21de.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -447,6 +479,7 @@
     "On Kill:\n+30% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
     "+30% Reload Speed",
     "category: secondary",
+    "picture: 8b89a725d9b1b558.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -460,6 +493,7 @@
     "On Melee Kill:\n+60% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
     "+7.5s Combo Duration",
     "category: secondary",
+    "picture: e01352d82c5263af.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -474,6 +508,7 @@
     "+30% to Headshot Multiplier",
     "-50% Weapon Recoil",
     "category: secondary",
+    "picture: c49af4621953c764.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -486,6 +521,7 @@
    "lines": [
     "Enemies take +45% damage per Cold Status",
     "category: secondary",
+    "picture: f7915ebf6f23b478.png",
     "rarity: LEGENDARY",
     "weapon_type: -"
    ],
@@ -500,6 +536,7 @@
    "lines": [
     "On Electricity Status Effect:\n+1.5% Reload Speed and +3% Multishot for 12s. Stacks up to 40x.",
     "category: secondary",
+    "picture: a73f504c8ac1eb1f.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -512,6 +549,7 @@
    "lines": [
     "On shotgun kill within 5m of target:\n+180% Multishot and +75% Reload Speed for 15s.",
     "category: primary",
+    "picture: df24109d7ec25e0d.png",
     "rarity: RARE",
     "weapon_type: Shotgun"
    ],
@@ -526,6 +564,7 @@
    "lines": [
     "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects it is composed of.",
     "category: primary",
+    "picture: bb2166ef862d090f.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -540,6 +579,7 @@
    "lines": [
     "On Weak Point Hit: Gain +30% Status Chance and +6% Ammo Efficiency for 10s. Stacks up to 10x.",
     "category: primary",
+    "picture: 8ed368044e3a07cb.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -552,6 +592,7 @@
    "lines": [
     "On aim: x0.2 explosion radius, +100% damage and +5.5% ammo efficiency for every 1m radius lost.",
     "category: primary",
+    "picture: 54263c6a0488558f.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -566,6 +607,7 @@
    "lines": [
     "On Status Effect: +24% chance to trigger a second random Status Effect.",
     "category: secondary",
+    "picture: f25ea594c6ebc209.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -580,6 +622,7 @@
    "lines": [
     "x2.50 Melee Damage against Frozen enemies. On Roll: Freeze enemies in a 5.5m radius with a 2s Cooldown.",
     "category: melee",
+    "picture: d0367526ad10003d.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -592,6 +635,7 @@
    "lines": [
     "On Ability Cast:\n+240% Reload Speed for 5s",
     "category: primary",
+    "picture: bcc6c29ded35cb30.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -604,6 +648,7 @@
    "lines": [
     "While Overshields Active: +300% Critical Chance",
     "category: secondary",
+    "picture: 60f26ecc6ab59b38.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -618,6 +663,7 @@
    "lines": [
     "On Roll:\n+300% Critical Chance on Weak Point Hits for 4s",
     "category: secondary",
+    "picture: 48d439caa4154d35.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -632,6 +678,7 @@
    "lines": [
     "On Status Effect:\nDeals +750 Damage matching the Damage Type of the Status Effect",
     "category: secondary",
+    "picture: d60ad27bdb9e9f36.png",
     "rarity: RARE",
     "weapon_type: -"
    ],
@@ -656,6 +703,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: a7c67d19deca0241.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -682,6 +730,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: a421baec2d06dce7.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -709,6 +758,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: 4464116a4cdfd3ae.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -734,6 +784,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: f60943f019193027.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -759,6 +810,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: bc3b9fe4f59f085e.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -784,6 +836,7 @@
     "incompatibility_tags: NO_HEAVY_ATTACK, POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: 0d439b6433e34ea1.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -809,6 +862,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 575736b95e68f86c.png",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -833,6 +887,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 685373df103e3602.png",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -857,6 +912,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: d1ebd714b44e40fa.png",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -881,6 +937,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 0a79928452260f5e.png",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -905,6 +962,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ee1609d1ef8896b9.png",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -929,6 +987,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 385c458b7a06d31e.png",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -953,6 +1012,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2efca81ee3ccdb19.png",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -977,6 +1037,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2a2175e95b5750bc.png",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1001,6 +1062,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 918f66107e572185.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1027,6 +1089,7 @@
     "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1cf4d50317d786af.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1050,6 +1113,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6ea5390b53216082.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1077,6 +1141,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8a0cd2ff0a137fe4.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1102,6 +1167,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: ac3e9c8d7c028d10.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1125,6 +1191,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: f7c2e8c6ddc782ae.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1152,6 +1219,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: e9fc547a14d06d02.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1178,6 +1246,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2aa3a393a88f6c73.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1203,6 +1272,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: f2430ca0dcac810c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1226,6 +1296,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8aaa243492449066.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1248,6 +1319,7 @@
     "incompatibility_tags: POWER_WEAPON_LITE",
     "is_utility: True",
     "mod_set: -",
+    "picture: e2b67ce622420614.jpg",
     "polarity: vazarin",
     "rarity: COMMON"
    ],
@@ -1271,6 +1343,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 96f55f796d40ae92.jpg",
     "polarity: zenurik",
     "rarity: COMMON"
    ],
@@ -1294,6 +1367,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 60587a01c5ebf037.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1316,6 +1390,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6c7a2274e96fef31.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -1340,6 +1415,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: c78c3acc1bec0ed7.jpg",
     "polarity: zenurik",
     "rarity: COMMON"
    ],
@@ -1364,6 +1440,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8e996ff381269ca7.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -1389,6 +1466,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: cd79b70e23a33437.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -1412,6 +1490,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3283090e2bdad596.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1435,6 +1514,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4f5c4dbe9da69f4f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1458,6 +1538,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f6345166e26b5aea.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1481,6 +1562,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 41616d82ff8602f1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1504,6 +1586,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 31af20e9d326c0b8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1527,6 +1610,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1a1d0e6e852d529f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1550,6 +1634,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d48fd250cc814e3a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1573,6 +1658,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d11149020281eea6.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1596,6 +1682,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: effe1cffcf2648b3.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1619,6 +1706,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e4d9aef6687ed1d2.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1641,6 +1729,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 97761ea883afe77d.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -1663,6 +1752,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8851a474c269d819.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -1685,6 +1775,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1a9f27830bf99fe7.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -1707,6 +1798,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 48ebf78aca8cc7c4.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1731,6 +1823,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6860897b08c4a393.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1755,6 +1848,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6d1b8f7b6b289fa4.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -1780,6 +1874,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: a87b085d3ec74ccd.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -1804,6 +1899,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0b87132971a933b8.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -1828,6 +1924,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1e03a0f64ed3c9d7.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -1852,6 +1949,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 890d66287a9b5bfa.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -1876,6 +1974,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_SLIDE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 81fbbe8ff2e216dd.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1901,6 +2000,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 61b2b760c754a3a3.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1923,6 +2023,7 @@
     "incompatibility_tags: NO_ATTACK_SPEED",
     "is_utility: False",
     "mod_set: -",
+    "picture: 10288ddedd2ca1ef.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -1946,6 +2047,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 32e77b2a4b9c7564.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -1968,6 +2070,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 55dc9c085bda49ac.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -1990,6 +2093,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 20180acb13f44f76.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2012,6 +2116,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 89913a2aa22356b6.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2034,6 +2139,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 734bc8c17a222353.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2056,6 +2162,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b09666ed077f5b36.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2078,6 +2185,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 586cd1d79656b5ef.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2100,6 +2208,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e5a540ae4db4a39a.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2122,6 +2231,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9bf421abddf627af.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -2145,6 +2255,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1eaf9c47ce5ac37b.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -2167,6 +2278,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1416aa1915ba2bfe.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -2190,6 +2302,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b877f47c208ade4a.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -2212,6 +2325,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 9df2b4848b47bee5.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2234,6 +2348,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4cf95df20bdd15ab.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2257,6 +2372,7 @@
     "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: b774dedea7e5e569.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -2281,6 +2397,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: fd926cf038457150.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -2303,6 +2420,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4a13fd3f34bfa93f.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -2325,6 +2443,7 @@
     "incompatibility_tags: NO_ATTACK_SPEED",
     "is_utility: False",
     "mod_set: -",
+    "picture: 49e7d468e2a289eb.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -2347,6 +2466,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a7d8b63194060b8e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -2369,6 +2489,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ca01e2c24e3297d7.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2391,6 +2512,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5806f97d7c78066c.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2413,6 +2535,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b577dce52c336f4f.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2435,6 +2558,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ba82090e75c2287c.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2457,6 +2581,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1af541165036fd37.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2479,6 +2604,7 @@
     "incompatibility_tags: NO_ATTACK_SPEED",
     "is_utility: False",
     "mod_set: -",
+    "picture: b44082123dc639e6.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2501,6 +2627,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e255c79a8223c2f6.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -2525,6 +2652,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7cc0198fd222593e.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2551,6 +2679,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: fd55b4d058454d86.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2575,6 +2704,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 39456b6182d20f18.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2599,6 +2729,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: caa03a2c28dc3542.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2624,6 +2755,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0f19cee50f9583ed.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -2649,6 +2781,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 444f2bfb582ef1ad.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -2673,6 +2806,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 84e0ad409c57d193.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -2698,6 +2832,7 @@
     "incompatibility_tags: SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 23608359fd241eb3.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2722,6 +2857,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 93f2c99f2a6fd65a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -2744,6 +2880,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b49267ebbb317248.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -2768,6 +2905,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3b25c0aea304714a.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -2790,6 +2928,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 37d4c0f1bea7e5ac.jpg",
     "polarity: vazarin",
     "rarity: COMMON"
    ],
@@ -2814,6 +2953,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 92f5922869fa33e8.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2836,6 +2976,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4e3ac98ccdc7fb7c.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -2860,6 +3001,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 77ee08cb9609d723.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -2882,6 +3024,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 679ef64f449bdc0f.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2904,6 +3047,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 862746d8359b20b1.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2926,6 +3070,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: aa2c454a8f9ab4e7.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2948,6 +3093,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f56b3a8ee786d12f.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2970,6 +3116,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 02f78b689f5c1087.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -2992,6 +3139,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_FINISHER, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: f8664950f2cb51db.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -3017,6 +3165,7 @@
     "incompatibility_tags: HOUND_WEAPON, NO_HEAVY_ATTACK, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 860c2f5f1a2d30a6.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -3041,6 +3190,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: bcca44578d578166.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -3063,6 +3213,7 @@
     "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: ccc8cf7fa1b985ac.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -3086,6 +3237,7 @@
     "incompatibility_tags: NO_FINISHER",
     "is_utility: False",
     "mod_set: -",
+    "picture: 400ad3ab96a9447b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3110,6 +3262,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: ad6550f92dd05809.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3134,6 +3287,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0a80bec9c5a4e17d.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -3156,6 +3310,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7798a783cdb38115.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3178,6 +3333,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b535a79c06cf76e9.jpg",
     "polarity: vazarin",
     "rarity: COMMON"
    ],
@@ -3200,6 +3356,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 82d075c994138418.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -3222,6 +3379,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 03b8157305fc318d.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3247,6 +3405,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 47bf1d696438fbe5.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -3271,6 +3430,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3101642da66e4fbb.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3295,6 +3455,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f2a10a2505a1e09f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3320,6 +3481,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c11250345f242898.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3342,6 +3504,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 039bdb046e665177.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3364,6 +3527,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0c4dc24906ac26ec.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3388,6 +3552,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 73cf3f03563d2a58.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -3414,6 +3579,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 28231146e89c9b20.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3437,6 +3603,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 46f24a0a6dc6f7af.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3460,6 +3627,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 86cfd6857e364fb5.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3483,6 +3651,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7d0df557ceefdf2c.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3506,6 +3675,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6bac7dda8b48f160.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3529,6 +3699,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 970a1acef5d30a97.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3552,6 +3723,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1bdbedd6abcc39c4.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3575,6 +3747,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d1060f8e5963e96a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3598,6 +3771,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8b5696bbaf9aa63a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3621,6 +3795,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: adb061ac6ef3d9d7.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3644,6 +3819,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b3e9f929f334ec15.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3667,6 +3843,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0fb4bf3521b8510b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3690,6 +3867,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: aa0f5ebdd3c5c8c8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3713,6 +3891,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e1df08e5559f34f1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3736,6 +3915,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5465837cfe23fb5f.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3758,6 +3938,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: True",
     "mod_set: -",
+    "picture: 14ea04c4b9f17b85.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -3780,6 +3961,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9c10bf17e1ddcc13.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3802,6 +3984,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 699a768b773237bc.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -3827,6 +4010,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a0f0f1470f04e773.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -3850,6 +4034,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ea50a0833764c88b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3872,6 +4057,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: False",
     "mod_set: -",
+    "picture: 11ac11b178cba88e.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -3894,6 +4080,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9de7d4bd86e8b106.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3916,6 +4103,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7ef253608e066fa8.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -3938,6 +4126,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6b19c7b64f3502a8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3960,6 +4149,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7f51ccf53dbbf702.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -3985,6 +4175,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b7d8aa2366d9519d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4009,6 +4200,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0b0f557c49ec51b0.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4034,6 +4226,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 23b40aecfdc22766.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4059,6 +4252,7 @@
     "incompatibility_tags: AOE",
     "is_utility: True",
     "mod_set: -",
+    "picture: 69543fc2f7ce9ac9.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4083,6 +4277,7 @@
     "incompatibility_tags: NO_AIM",
     "is_utility: False",
     "mod_set: -",
+    "picture: b4df08d6918767fc.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4105,6 +4300,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7c00eaaddeccb1c6.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4127,6 +4323,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a946e5a15f095fb4.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4149,6 +4346,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 13324e28a763401c.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4171,6 +4369,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 670a4391bb3fbcbc.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4193,6 +4392,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2eff154dd4628ae8.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4215,6 +4415,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: eef020798914ad09.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4237,6 +4438,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 771eb8625fd9f95c.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4259,6 +4461,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0076a66715533ff3.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4281,6 +4484,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d5273833f3b19bf5.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4303,6 +4507,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 939215a01ed46d83.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4325,6 +4530,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7ed7be5a247a05ae.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -4347,6 +4553,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 10ec94d772ac1be9.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4369,6 +4576,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: adeb356f245758e1.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -4393,6 +4601,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 90b8b7665dee2a1d.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -4416,6 +4625,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0f55ffc5980557c9.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -4438,6 +4648,7 @@
     "incompatibility_tags: RIFLE",
     "is_utility: False",
     "mod_set: -",
+    "picture: 36b3b040e950bddf.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4462,6 +4673,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ef87123adfd40eed.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4486,6 +4698,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: d4502bef4af6bf5c.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -4508,6 +4721,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 567533cf6d0b7205.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -4530,6 +4744,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 5478eecc6c907016.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -4552,6 +4767,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 21a548662d1a1927.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4574,6 +4790,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: aefb93b1d7e5a9e9.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -4596,6 +4813,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 525908fdd2e9b879.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -4618,6 +4836,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f9a2396129401d8d.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4640,6 +4859,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 81b84904b006648c.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4662,6 +4882,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 825f29a76ccc130d.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -4684,6 +4905,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 16dc57d774254ae2.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -4706,6 +4928,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9df77fea089396f7.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -4728,6 +4951,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 763ec1cbc09eecb6.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -4750,6 +4974,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 34f8961e02d4f3c0.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -4772,6 +4997,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1ae8d121b6c2c7d2.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4795,6 +5021,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8cf1056ba055dd5f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -4817,6 +5044,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 702a369625d4b110.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4839,6 +5067,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f9a06ed8a82fc856.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -4861,6 +5090,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1cd0dedc7ccaa5dc.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -4883,6 +5113,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 9fa41ad0b49ffa8f.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -4905,6 +5136,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: a267376b2df03cd6.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -4927,6 +5159,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 195d9e2aaa9bf824.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4949,6 +5182,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: edab9f1b77e2116f.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4971,6 +5205,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 87768600f825d7c3.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -4993,6 +5228,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c9f076347914f777.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -5015,6 +5251,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d3bc9716c2873c16.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -5037,6 +5274,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 3012c3e2e7e5fe28.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -5059,6 +5297,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: bff3e32f37cb1377.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -5081,6 +5320,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: ba3478373e5da244.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -5103,6 +5343,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 773e0df8f1f53a14.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5125,6 +5366,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 6bebcb5f5c728f36.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5147,6 +5389,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 184925d71d5e1c31.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -5169,6 +5412,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b9266addfadcf3b4.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -5192,6 +5436,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5fe64c0e97eff834.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -5214,6 +5459,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a4ad870bc24a8315.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -5236,6 +5482,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: bcf23d7f13c2e845.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -5259,6 +5506,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f8aecd0a18048e32.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5281,6 +5529,7 @@
     "incompatibility_tags: SINGLESHOT",
     "is_utility: False",
     "mod_set: -",
+    "picture: ba35a70f0ff54da1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5306,6 +5555,7 @@
     "incompatibility_tags: CRPBOW",
     "is_utility: False",
     "mod_set: -",
+    "picture: 02720c1078baafe9.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5330,6 +5580,7 @@
     "incompatibility_tags: CROSSBOW, CRPBOW, GRNBOW, INFBOW, OMICRUS, POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: e8c8221fa8dcb3cc.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5353,6 +5604,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8f39d86a4d67bc85.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5376,6 +5628,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2b1943d4a1f5ae9f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5399,6 +5652,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e5d6e565e1db6d3a.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5422,6 +5676,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 415ec7326c5f7f67.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5445,6 +5700,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: c12d5c7965a072b3.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5468,6 +5724,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6a6dc6e773815419.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5491,6 +5748,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3b966b302d2522ea.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5514,6 +5772,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f2b54712349e7c87.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5537,6 +5796,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9313db85d43ecdff.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -5560,6 +5820,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3b86600bfc54beda.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5583,6 +5844,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d61e2de36486fc7e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5606,6 +5868,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 03faf6f872d33645.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5629,6 +5892,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4380729b7829104a.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -5652,6 +5916,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: be915f25d713912d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5675,6 +5940,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 85d56faa06e560ff.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5698,6 +5964,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4d7b1c031f8c5df5.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5720,6 +5987,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e3c5d5ced1c7aa14.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5742,6 +6010,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: dfd9308f71e2c50f.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -5764,6 +6033,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: ff9838c364402536.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5789,6 +6059,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: e070dbd4d5df518b.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5813,6 +6084,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: a294ff017bc76b14.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5838,6 +6110,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: c5ab9f692606c85f.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5862,6 +6135,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: d90209d877827725.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5887,6 +6161,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: af150a7195a0053a.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5911,6 +6186,7 @@
     "incompatibility_tags: AOE, POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 8978e63b88d7da1e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5935,6 +6211,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 890bd2f154f03ff1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -5959,6 +6236,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 4fc61aaa6ec7adc5.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -5983,6 +6261,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: d445010ac55b9c8c.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6007,6 +6286,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 03055a113f3ca062.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6031,6 +6311,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3e344af4247541b8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6053,6 +6334,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6ec9fd709c82044e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6075,6 +6357,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8b7b8fb6d3ffd7fd.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -6097,6 +6380,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 44d01c1f111ea74e.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -6119,6 +6403,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2bf735f5498f60d1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6143,6 +6428,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ab8d47822721b1a3.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6168,6 +6454,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: fec300652face64b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6193,6 +6480,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: af839a9732192cad.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6220,6 +6508,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 97399c2fb5cfb415.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6244,6 +6533,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4209a73e159250f8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6269,6 +6559,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6d2e81c17f8822d0.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6294,6 +6585,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: cae95eae972b07b1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6319,6 +6611,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4b08ed29ebfbd85d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6344,6 +6637,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 39c872374376ae86.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6368,6 +6662,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 361ea1fbd0509df2.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6393,6 +6688,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: b17ae75705516c89.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6417,6 +6713,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 556d75a25034997c.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -6441,6 +6738,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2f5810dd26d55c00.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -6463,6 +6761,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: bb1735d7327db22c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6488,6 +6787,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2687ae3870d210a8.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -6510,6 +6810,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: cff42ecffa204f59.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6532,6 +6833,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3609fe4938fa4d67.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6554,6 +6856,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a05a1a30253044be.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6576,6 +6879,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d88cf8a07bf68816.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6598,6 +6902,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 74f37c8781b7beb2.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6620,6 +6925,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 599c3f63c9c13f15.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6642,6 +6948,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e7672635b6767f47.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -6664,6 +6971,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9d5f94d2eee35913.jpg",
     "polarity: vazarin",
     "rarity: LEGENDARY"
    ],
@@ -6687,6 +6995,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 050511a39deb5615.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -6709,6 +7018,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 68122209821267d9.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -6731,6 +7041,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 72fc3b918445c35c.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -6753,6 +7064,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 4118efcf91571fd2.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -6775,6 +7087,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: b4b695a4d7e5ad0c.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -6798,6 +7111,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0c16a70049d1bb67.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -6825,6 +7139,7 @@
     "incompatibility_tags: MODULAR_GUN",
     "is_utility: False",
     "mod_set: -",
+    "picture: a56409a24ccc65df.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -6848,6 +7163,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6b57e656286a6666.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -6870,6 +7186,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5c03223cb911210c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -6892,6 +7209,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f6b0d3a60814c37a.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -6914,6 +7232,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: dfaf821c4227a738.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -6936,6 +7255,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d82346665f5c4325.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -6958,6 +7278,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 8d5698126597ef2e.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -6980,6 +7301,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 714dc554db47faad.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7004,6 +7326,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0ad422541a86a74b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7026,6 +7349,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: a002b71563e9a8bf.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7048,6 +7372,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b7334e27941a3974.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -7070,6 +7395,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f46ab79e17c85937.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -7092,6 +7418,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 83a4feccf680ecdf.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7114,6 +7441,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2e8678b6ae79425c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7138,6 +7466,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5a1bd8986abce518.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7160,6 +7489,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ce9b1716cd3bd22f.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -7182,6 +7512,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1862d4e15c4080d0.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7204,6 +7535,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d3fe6c3eb90a05b3.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7226,6 +7558,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c87ab4944d4354ee.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7248,6 +7581,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f692e757cb6a0851.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7270,6 +7604,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4029de26e10bb121.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7292,6 +7627,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1550248ae66ed855.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7314,6 +7650,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 00327726f483a489.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7336,6 +7673,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5cf57e3afc451ff3.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7358,6 +7696,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a618ba172f6971ce.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -7380,6 +7719,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4d00b9597b219082.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7403,6 +7743,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: edf4ec154dcd04d6.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7425,6 +7766,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1d8a96743ca5329d.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7447,6 +7789,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a34f6ac1e231ef86.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -7469,6 +7812,7 @@
     "incompatibility_tags: IMPACTEXPLODE",
     "is_utility: True",
     "mod_set: -",
+    "picture: dcdc35420eac9fbb.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7493,6 +7837,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a49a1d81033d9584.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -7516,6 +7861,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4b57a9d02c39828f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -7538,6 +7884,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 403cf398d17aa126.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -7560,6 +7907,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6679f11c2ec3730b.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -7582,6 +7930,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 805dbe34e234e81a.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7604,6 +7953,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d4cce754db948139.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7626,6 +7976,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 2288069d5deed7a2.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7648,6 +7999,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 133423fea6748156.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -7670,6 +8022,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: ddb9db8e14e26e69.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7694,6 +8047,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 2c1ab46fb4f796b4.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7716,6 +8070,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3f85865d5464c30e.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -7738,6 +8093,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 720befbb51b76429.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7760,6 +8116,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ddd7e93dc4ebd23b.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7785,6 +8142,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8a413feb6797d5b6.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -7807,6 +8165,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6930e4093bdd8317.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -7829,6 +8188,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 880f29ae0eb29b0b.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -7852,6 +8212,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8c7dc6945bfc02e4.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -7874,6 +8235,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 1a2ed9f37090e974.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -7897,6 +8259,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 39ef9593d8670a51.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7922,6 +8285,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0bf2a82802abf36b.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7947,6 +8311,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: bd662c2b4eeb0a84.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -7971,6 +8336,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d0adb152a33ca15f.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -7995,6 +8361,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3d3bad918491beb9.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -8019,6 +8386,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: fa0873c30160aad0.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -8044,6 +8412,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e04fc3e2bc42a696.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8068,6 +8437,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2903e940880927b5.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -8092,6 +8462,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 39227897a43a33b0.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8118,6 +8489,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7d4d46529e129d7d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8144,6 +8516,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 899fe8e6ba46c52a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8170,6 +8543,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9829de401b30ad5e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8195,6 +8569,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 06dcb9360d421b2a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8218,6 +8593,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 327f4834c4a8cdf9.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8241,6 +8617,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 26662c9f2f7a38f1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8264,6 +8641,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 81e2b977a80cbdcb.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8287,6 +8665,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f3f26b161c4c775f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8310,6 +8689,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b90381b26d0f688b.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8333,6 +8713,7 @@
     "incompatibility_tags: MOA_MOD, SENTINEL_MOD",
     "is_utility: False",
     "mod_set: -",
+    "picture: 891b268b2affd103.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8355,6 +8736,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 68e082ad12ec6d65.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8378,6 +8760,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Amar/AmarSetMod",
+    "picture: 644c3f1da6ec4ce8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8401,6 +8784,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Ashen/AshenSetMod",
+    "picture: dcd7fb8e50ad2b07.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8424,6 +8808,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Ashen/AshenSetMod",
+    "picture: 0a2bbd610dfb0b31.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -8446,6 +8831,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Augur/AugurSetMod",
+    "picture: 3f01819dc57b1b7e.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8468,6 +8854,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Augur/AugurSetMod",
+    "picture: c2bf27df0afd740a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8491,6 +8878,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSetMod",
+    "picture: 8625b14c34008e3d.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8514,6 +8902,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSetMod",
+    "picture: 6b91e4b169c143e6.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -8537,6 +8926,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Boreal/BorealSetMod",
+    "picture: b1d8edb047291e53.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8560,6 +8950,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Femur/FemurSetMod",
+    "picture: 678a750aba47999b.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -8583,6 +8974,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Femur/FemurSetMod",
+    "picture: 8ab2af89126f5b2a.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8605,6 +8997,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "picture: 4187481c3b1f666d.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8627,6 +9020,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "picture: 8e95ec80a0eddf76.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8649,6 +9043,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Gladiator/GladiatorSetMod",
+    "picture: af7140438010cd78.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8671,6 +9066,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Hawk/HawkSetMod",
+    "picture: eac78a7942bd4f7a.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -8695,6 +9091,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Hawk/HawkSetMod",
+    "picture: 7b706a222f9395e7.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -8717,6 +9114,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Hunter/HunterSetMod",
+    "picture: ca338f6f41fb0689.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8741,6 +9139,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Hunter/HunterSetMod",
+    "picture: 67f6afeaa0329b4d.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8763,6 +9162,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Hunter/HunterSetMod",
+    "picture: 6ffce8a5ca681043.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8786,6 +9186,7 @@
     "incompatibility_tags: HELMINTH_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Mecha/MechaSetMod",
+    "picture: e52e79c72e4749b2.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8811,6 +9212,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Nira/NiraSetMod",
+    "picture: 42c3f89da05bff3e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8833,6 +9235,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Raptor/RaptorSetMod",
+    "picture: e7c4f2dde2e8f4f7.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8857,6 +9260,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Raptor/RaptorSetMod",
+    "picture: 34ef5bf08cd36818.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -8882,6 +9286,7 @@
     "incompatibility_tags: HOUND_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "picture: 849841a08e142557.jpg",
     "polarity: umbra",
     "rarity: LEGENDARY"
    ],
@@ -8907,6 +9312,7 @@
     "incompatibility_tags: HOUND_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Sacrifice/SacrificeSetMod",
+    "picture: 0bb00cc3db1b5f6b.jpg",
     "polarity: umbra",
     "rarity: LEGENDARY"
    ],
@@ -8931,6 +9337,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Spider/SpiderSetMod",
+    "picture: e0ca3dbfa0297e90.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -8956,6 +9363,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Spider/SpiderSetMod",
+    "picture: 256ba1212c103936.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -8981,6 +9389,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Strain/StrainSetMod",
+    "picture: 0629497cbc6dc3e2.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9005,6 +9414,7 @@
     "incompatibility_tags: HOUND_WEAPON, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Strain/StrainSetMod",
+    "picture: 5ea77dcc13686e46.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9029,6 +9439,7 @@
     "incompatibility_tags: POWER_WEAPON, SENTINEL_MOD, SINGLESHOT",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Synth/SynthSetMod",
+    "picture: a564f5c0e644db8a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9054,6 +9465,7 @@
     "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Tek/TekSetMod",
+    "picture: b6bd33fd0aa7f69e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9078,6 +9490,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Vigilante/VigilanteSetMod",
+    "picture: 9540505b656eee3a.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -9100,6 +9513,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Vigilante/VigilanteSetMod",
+    "picture: 89eef835965d3054.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -9122,6 +9536,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Vigilante/VigilanteSetMod",
+    "picture: fc949d53bf3b3532.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -9144,6 +9559,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: /Lotus/Upgrades/Mods/Sets/Vigilante/VigilanteSetMod",
+    "picture: 3b01759136cef7ac.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -9167,6 +9583,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f1d63da1ea9837dc.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9190,6 +9607,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a17dfcbb4e5b7a4f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9213,6 +9631,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2889062825852e95.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9236,6 +9655,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 63b4030223d0fe22.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -9259,6 +9679,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: fdd5daf4359f63c1.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9282,6 +9703,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: cdb2d97b439eb966.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9305,6 +9727,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 293250f4daa70c0f.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9328,6 +9751,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0edb1013ad51d7c2.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -9351,6 +9775,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a8c1988c61d89c1c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9374,6 +9799,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: afc19fc919d7e926.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9397,6 +9823,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ac05853ee41e0092.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9420,6 +9847,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e8dce5710b951b1e.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9443,6 +9871,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 48abf3bb4dd35bdf.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9466,6 +9895,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e079b2891d7ef550.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9489,6 +9919,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3cd587f75119ec20.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9511,6 +9942,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 6279b9ba4f0f3fa9.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9534,6 +9966,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: a6b70c760ced6c5b.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -9558,6 +9991,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 20b757e5dfb1f141.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -9580,6 +10014,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 201800c8baf5874c.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -9602,6 +10037,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 39499fb422eabf25.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -9624,6 +10060,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: 3197dc8ff330986e.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -9648,6 +10085,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: fdeb428021b245a9.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -9672,6 +10110,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 88e7a4e717446ecf.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -9694,6 +10133,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0caee009905bb9a4.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -9716,6 +10156,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 77f11b8ec411c866.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -9738,6 +10179,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5ae9250daf506c60.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9760,6 +10202,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0b59e81b6824eac6.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9782,6 +10225,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 25b902e394a4ed7f.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -9804,6 +10248,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e962db3e04b56a35.jpg",
     "polarity: vazarin",
     "rarity: LEGENDARY"
    ],
@@ -9826,6 +10271,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 4cd04e9b16cc7f8e.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -9848,6 +10294,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 7a7488024daba194.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -9870,6 +10317,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 78ae1f12da5f13e0.jpg",
     "polarity: naramon",
     "rarity: LEGENDARY"
    ],
@@ -9892,6 +10340,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8dafe13b1785e03e.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9914,6 +10363,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: daaf8064fa64b479.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9936,6 +10386,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f0c714389de23a77.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9958,6 +10409,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: fdca96d15ed7a5f3.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -9980,6 +10432,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ec23c61014fff546.jpg",
     "polarity: madurai",
     "rarity: LEGENDARY"
    ],
@@ -10004,6 +10457,7 @@
     "incompatibility_tags: MODULAR_GUN",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8623a1a88131719c.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -10027,6 +10481,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 3aff46545f5f4a89.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -10049,6 +10504,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: e95406518dcad766.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10071,6 +10527,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 6aeb93b8c50a92ba.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -10093,6 +10550,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c19b2553fa5b1f8d.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10115,6 +10573,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ea264eea043488db.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -10137,6 +10596,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f4547300717a270d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10159,6 +10619,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2a6d522fed687d38.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10181,6 +10642,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4f145ef9f981547a.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10203,6 +10665,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a2c6730b700caeef.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10225,6 +10688,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2e7631bcc5b8a4d9.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10247,6 +10711,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d028e5ff5effa135.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10269,6 +10734,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 8b06fd6dff82b598.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10291,6 +10757,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c78a6a1a51e6366d.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10314,6 +10781,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a36834dfd3581837.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10336,6 +10804,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 15e558dd2ffa2f53.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10358,6 +10827,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: dcc88a504bec1887.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -10380,6 +10850,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 0fcab796a7ddbc3d.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -10402,6 +10873,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 4d0fbfbf6907a36c.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10424,6 +10896,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 73631777ef44ba2d.jpg",
     "polarity: madurai",
     "rarity: COMMON"
    ],
@@ -10446,6 +10919,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 6cbfb383ecf34205.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10469,6 +10943,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 52c55277e2771bf6.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10491,6 +10966,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1ab831d7a5a577e6.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10513,6 +10989,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 477dd75587b07409.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10535,6 +11012,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 9c2b2d5aa3c6e8f0.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10557,6 +11035,7 @@
     "incompatibility_tags: -",
     "is_utility: True",
     "mod_set: -",
+    "picture: 14566aa9c5a278de.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10579,6 +11058,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2084585dcd3f30a0.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10601,6 +11081,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 25ed9de39d2a80fd.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10623,6 +11104,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 07a872a5aa4c0904.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10645,6 +11127,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a025fea3044db8cd.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10667,6 +11150,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1ce5f555be30661c.jpg",
     "polarity: madurai",
     "rarity: UNCOMMON"
    ],
@@ -10689,6 +11173,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e83f85925daac92f.jpg",
     "polarity: naramon",
     "rarity: COMMON"
    ],
@@ -10712,6 +11197,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 51c51f6859ff57af.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -10734,6 +11220,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a8db8b50affdfa6e.jpg",
     "polarity: vazarin",
     "rarity: UNCOMMON"
    ],
@@ -10756,6 +11243,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: b0cfc4c4f546fc47.jpg",
     "polarity: naramon",
     "rarity: UNCOMMON"
    ],
@@ -10779,6 +11267,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: c3ad94c798b34fad.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -10804,6 +11293,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1a5d8466f06af7cd.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -10829,6 +11319,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ec9b608eea808c70.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10855,6 +11346,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: d4df393c3a058ac7.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -10880,6 +11372,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 22605f808332a9ff.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10905,6 +11398,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 1863ad157eaf9aa9.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -10930,6 +11424,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 2830d3554b12c5a3.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -10955,6 +11450,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 805514d042a00ec9.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -10980,6 +11476,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 872b7833128adb50.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11005,6 +11502,7 @@
     "incompatibility_tags: SYNDICATEMODBLOCKED",
     "is_utility: False",
     "mod_set: -",
+    "picture: 81c5e261f60dfe7a.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11030,6 +11528,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: aee91a8440db33c2.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11055,6 +11554,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5391b0c66f2b4d95.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11080,6 +11580,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: be4a30b23f96778f.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -11105,6 +11606,7 @@
     "incompatibility_tags: POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
+    "picture: 425d0c5d739e4ec3.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11130,6 +11632,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: aa05c0ddc095159c.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -11153,6 +11656,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 87bf4aa072feb129.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11178,6 +11682,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 367fdad1e2c73ec5.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -11206,6 +11711,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 10cbc100609c677b.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11234,6 +11740,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 109ced38a82cbcde.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11260,6 +11767,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: ea59df867987a7f8.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11286,6 +11794,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: a6510be80c10c359.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11311,6 +11820,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 34e3d1ee1862c35e.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11336,6 +11846,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e3f101ca4d0b139a.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11361,6 +11872,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: f75a000f4b034ee0.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -11387,6 +11899,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 391f12e3f76d7179.jpg",
     "polarity: vazarin",
     "rarity: RARE"
    ],
@@ -11413,6 +11926,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: e7b01e42b1af4b19.jpg",
     "polarity: naramon",
     "rarity: RARE"
    ],
@@ -11437,6 +11951,7 @@
     "incompatibility_tags: HOUND_WEAPON, POWER_WEAPON_LITE, SENTINEL_WEAPON",
     "is_utility: True",
     "mod_set: -",
+    "picture: b5d47ff3faa318ba.jpg",
     "polarity: vazarin",
     "rarity: COMMON"
    ],
@@ -29846,6 +30361,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 5c518865a8400632.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -35645,6 +36161,7 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
+    "picture: 09a730e973ac3250.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
@@ -37802,7 +38319,7 @@
     "attacks[Incarnon Form].multishot: 1.0",
     "attacks[Incarnon Form].parent: -",
     "attacks[Incarnon Form].shot_speed: -",
-    "attacks[Incarnon Form].shot_type: Hitscan",
+    "attacks[Incarnon Form].shot_type: Hit-Scan",
     "attacks[Incarnon Form].status_chance: 0.4",
     "attacks[Incarnon Form Radial Attack].ammo_cost: -",
     "attacks[Incarnon Form Radial Attack].beam_ramp_start: -",
@@ -40252,7 +40769,7 @@
     "attacks[Incarnon Form].multishot: 1.0",
     "attacks[Incarnon Form].parent: -",
     "attacks[Incarnon Form].shot_speed: -",
-    "attacks[Incarnon Form].shot_type: Hitscan",
+    "attacks[Incarnon Form].shot_type: Hit-Scan",
     "attacks[Incarnon Form].status_chance: 0.4",
     "attacks[Incarnon Form Radial Attack].ammo_cost: -",
     "attacks[Incarnon Form Radial Attack].beam_ramp_start: -",

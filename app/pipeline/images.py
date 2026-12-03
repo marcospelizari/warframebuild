@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.gamedata.images import PictureKind, image_path, picture_name, picture_path
+from app.gamedata.images import PictureKind, image_path, picture_path
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.pipeline import staged
@@ -38,7 +38,7 @@ def weapon_pictures(weapons: Sequence[Weapon | MeleeWeapon], img_dir: Path) -> l
 def item_pictures(kind: PictureKind, items: Sequence[Mod | Arcane], img_dir: Path) -> list[Picture]:
     out = []
     for item in items:
-        name = picture_name(item.unique_name, item.texture_location)
+        name = item.picture
         if name and item.texture_location:
             out.append(Picture(item.name, item.texture_location, picture_path(img_dir, kind, name)))
     return out

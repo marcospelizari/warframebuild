@@ -1,13 +1,13 @@
 """`GET /api/weapons/{slug}/builds`: a gun's precomputed builds (Q28b); fields are only added."""
 
-from typing import Literal
-
 from pydantic import Field
 
 from app.answers.schemas.base import ApiModel
 from app.answers.schemas.build import Build, WeaponRef
-from app.domain.effects import DamageType, Support
-from app.gamedata.builds import Forma, ShardAdvice
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Support
+from app.gamedata.builds import Forma, ShardAdvice, Status
+from app.gamedata.models import EntryKind
 
 
 class AuraChoice(ApiModel):
@@ -19,7 +19,7 @@ class AuraChoice(ApiModel):
 class StoredBuild(ApiModel):
     """A precomputed build: its search outcome and the build scored as /calc scores it."""
 
-    status: Literal["optimal", "best_found", "what_if"]
+    status: Status
     search_scope: list[str]  # C6
     evaluations: int
     score: float  # Max: dps.max_score; others: 1 / the objective's combat cost
@@ -98,7 +98,7 @@ class ElementChoice(ApiModel):
 class NotModelled(ApiModel):
     """An entry the gun can use that the search left out: it may make a build stronger (U5)."""
 
-    kind: Literal["perk", "mod", "arcane"]
+    kind: EntryKind
     name: str
     support: Support  # partial or unsupported
     text: list[str]  # the text not calculated, then the modelling note
