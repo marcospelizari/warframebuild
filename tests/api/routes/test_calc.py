@@ -11,7 +11,8 @@ from app.api.runner import Runner
 from app.gamedata.release import open_current
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
-from app.optimize.scoring import build_loadout, combat_objective, max_objective
+from app.optimize.scoring.objectives import combat_objective, max_objective
+from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import rounded
 from tests.api.conftest import GUNS
 

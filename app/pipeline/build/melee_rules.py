@@ -5,7 +5,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.gamedata.melee_rules import (
+from app.gamedata.melee.rules import (
     ComboRules,
     GlaiveThrowRules,
     HeavySlamRules,

@@ -1,9 +1,9 @@
 """The stored build of each search task, for the result gate (PLAN G108)."""
 
 from app.gamedata.builds import Build, SearchedBuild, WeaponBuilds
-from app.gamedata.melee_builds import MeleeBuild, MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeBuild, MeleeWeaponBuilds
 from app.optimize.build_tasks import Search
-from app.optimize.melee_builds import MeleeSearch
+from app.optimize.melee.builds import MeleeSearch
 
 
 def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:

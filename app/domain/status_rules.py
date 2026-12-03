@@ -11,7 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.domain.debuffs import HeatStrip, Stacking
 from app.domain.effects import DamageType
-from app.domain.status import Detonation, Dot
+from app.domain.status.blast import Detonation
+from app.domain.status.dot import Dot
 
 # Debuffs the combat model counts by stacks.
 STACKING = frozenset(

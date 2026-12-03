@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Literal
 
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.updates import Updates, read_updates
 
 APP = Path(__file__).resolve().parents[1]  # the `app` package
@@ -122,7 +122,7 @@ def tree_hash(folder: Path, pattern: str) -> str:
 
 SEARCH = "optimize/search"  # the search package: its behaviour, apart from the scores (G108)
 GUN_SEARCH = "app.optimize.builds"  # entry point of the gun search (build-all, sample)
-MELEE_SEARCH = "app.optimize.melee_builds"  # entry point of the melee search (G96)
+MELEE_SEARCH = "app.optimize.melee.builds"  # entry point of the melee search (G96)
 GUN_ANSWERS = "app.answers.builds_response"  # code that makes a gun's stored answer (R6)
 MELEE_ANSWERS = "app.answers.melee_response"
 

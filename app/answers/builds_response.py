@@ -21,10 +21,10 @@ from app.gamedata.builds import PrimerNumbers, RivenScore
 from app.gamedata.builds import RivenAdvice as StoredRiven
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
-from app.optimize.candidates import unmodelled
-from app.optimize.frame_build import frame_conditions
-from app.optimize.primer import assumptions
-from app.optimize.single_target import same_picks
+from app.optimize.fight.candidates import unmodelled
+from app.optimize.scoring.frame_build import frame_conditions
+from app.optimize.scoring.primer import assumptions
+from app.optimize.scoring.single_target import same_picks
 
 
 def expand(data: GameData, release: Release, slug: str) -> bytes:

@@ -9,7 +9,7 @@ import pytest
 
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeBuild, MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeBuild, MeleeWeaponBuilds
 from app.gamedata.release import AnswerKind, Release, StaleRelease, current, open_current
 from app.gamedata.store import GameData, load
 from app.pipeline import answer_files, release
@@ -158,8 +158,8 @@ def test_the_real_gun_search_closure_leaves_out_api_and_pipeline() -> None:
 
 def test_melee_mechanics_stay_outside_the_gun_search_closure() -> None:
     closure = gamedata_release._closure(gamedata_release.APP, gamedata_release.GUN_SEARCH)
-    names = ("melee_loadout.py", "melee_combat.py", "melee_slam.py", "melee_throw.py")
-    melee = {gamedata_release.APP / "optimize" / f for f in (*names, "melee_builds.py")}
+    names = ("loadout.py", "combat.py", "slam.py", "throw.py", "builds.py")
+    melee = {gamedata_release.APP / "optimize" / "melee" / f for f in names}
     assert all(p.exists() for p in melee)
     assert not closure & melee
 
@@ -227,10 +227,10 @@ def test_a_release_whose_gamedata_differs_from_its_key_is_refused(tmp_path: Path
 
 def test_the_melee_search_entry_reaches_every_melee_mechanic() -> None:
     """The melee entry point's closure holds the melee modules, so they key melee builds."""
-    closure = gamedata_release._closure(gamedata_release.APP, "app.optimize.melee_builds")
-    optimize = gamedata_release.APP / "optimize"
-    names = ("melee_builds.py", "melee_loadout.py", "melee_combat.py", "melee_slam.py")
-    assert {optimize / f for f in (*names, "melee_throw.py")} <= closure
+    closure = gamedata_release._closure(gamedata_release.APP, gamedata_release.MELEE_SEARCH)
+    melee = gamedata_release.APP / "optimize" / "melee"
+    names = ("builds.py", "loadout.py", "combat.py", "slam.py", "throw.py")
+    assert {melee / f for f in names} <= closure
     layers = {p.relative_to(gamedata_release.APP).parts[0] for p in closure}
     assert not layers & {"api", "pipeline", "parse", "cli.py"}
 
@@ -324,7 +324,7 @@ def test_gun_and_melee_versions_change_apart(tmp_path: Path) -> None:
         )
 
     gun, mel = versions()
-    with (app / "optimize/melee_throw.py").open("a") as f:
+    with (app / "optimize/melee/throw.py").open("a") as f:
         f.write("# edit\n")
     assert versions()[0] == gun and versions()[1] != mel
     gun, mel = versions()

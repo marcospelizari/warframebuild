@@ -12,7 +12,7 @@ head.
 
 from dataclasses import dataclass
 
-HEAD_WEAK_POINT_RATE = 1.5  # weak-point bonuses on a head (Enemy_Body_Parts, Weak Point Hits)
+HEAD_WEAK_POINT_RATE = 1.5  # weak-point bonuses on a head (Enemy_Body_Parts:15)
 
 
 @dataclass(frozen=True)

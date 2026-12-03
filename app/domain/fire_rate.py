@@ -12,7 +12,7 @@ time (at most 10x the base charge, Fire_Rate) and the burst delay (only when it 
 import math
 from dataclasses import dataclass
 
-CHARGE_CAP = 10  # charge time never exceeds 10x its base (Fire_Rate)
+CHARGE_CAP = 10  # charge time never exceeds 10x its base (Fire_Rate:29)
 
 
 @dataclass(frozen=True)

@@ -5,6 +5,11 @@ The area radii and instance caps are status rules (`StatusRules.area_ticks`,
 import math
 from collections.abc import Sequence
 
+# Assumptions (shown with the build): a Steel Path crowd, enemies per m² of blast area,
+# and the most one blast reaches (model choices, 2026-11-13).
+DENSITY = 1 / 8
+MAX_PRIMED = 12.0
+
 
 def kept_share(live: float, cap: float) -> float:
     """Share of `live` expected instances that tick when at most `cap` are kept."""

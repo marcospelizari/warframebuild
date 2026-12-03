@@ -23,19 +23,20 @@ from app.answers.schemas.build import (
 from app.domain.combat import CAP_S
 from app.domain.elements import PARTS
 from app.domain.headshot import Head
+from app.domain.polarity import REGULAR_SLOTS
 from app.domain.status_rules import StatusRules
 from app.gamedata.builds import Forma
 from app.gamedata.enemies import Enemy, ReferenceHead
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize import combat
-from app.optimize.conditions import Resolved
-from app.optimize.evaluate import Evaluation, evaluate_loadout
-from app.optimize.forma import forma_layout, stored_forma
-from app.optimize.frame_build import frame_met
-from app.optimize.loadout import MAX_SLOTS, BuildError, loadout
-from app.optimize.scoring import combat_of, max_score
-from app.optimize.single_target import single_target
+from app.optimize.fight import combat
+from app.optimize.fight.conditions import Resolved
+from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
+from app.optimize.fight.loadout import BuildError, loadout
+from app.optimize.scoring.forma import forma_layout, stored_forma
+from app.optimize.scoring.frame_build import frame_met
+from app.optimize.scoring.objectives import combat_of, max_score
+from app.optimize.scoring.single_target import single_target
 
 
 class ChoiceError(ValueError):
@@ -161,14 +162,14 @@ def _build(
     crowd: StatusRules | None,
 ) -> Build:
     hit = e.hit
-    slots = [slot_ref(i, m) for i, m in enumerate([*mods, *[None] * (MAX_SLOTS - len(mods))])]
+    slots = [slot_ref(i, m) for i, m in enumerate([*mods, *[None] * (REGULAR_SLOTS - len(mods))])]
     return Build(
         dataset_hash=dataset_hash,
         weapon=weapon_ref(weapon),
         form=e.form,
         perks=e.perks,
         slots=slots,
-        exilus=slot_ref(MAX_SLOTS, exilus) if exilus else None,
+        exilus=slot_ref(REGULAR_SLOTS, exilus) if exilus else None,
         arcane=ArcaneRef(unique_name=arcane.unique_name, name=arcane.name) if arcane else None,
         bonus_element=BonusElement(damage_type=e.bonus_element[0], share=e.bonus_element[1])
         if e.bonus_element

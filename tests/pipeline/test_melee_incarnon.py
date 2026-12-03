@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from app.domain.effects import Operation, Stat, Support
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData, load
 from app.pipeline.build import melee_incarnon
 from app.pipeline.build.effects import Overrides

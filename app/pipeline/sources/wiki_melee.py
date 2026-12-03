@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from app.domain.direct_bonus import DirectBonus
 from app.domain.effects import DamageType
 from app.domain.polarity import Polarity
-from app.gamedata.melee import GlaiveThrow
+from app.gamedata.melee.weapons import GlaiveThrow
 from app.gamedata.models import Attack, Falloff
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.wfcd import POLARITIES, SHOT_TYPE_DIRECT

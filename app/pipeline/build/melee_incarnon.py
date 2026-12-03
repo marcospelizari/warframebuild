@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.gamedata.melee import FormMechanic, MeleeIncarnon, MeleeWeapon
+from app.gamedata.melee.weapons import FormMechanic, MeleeIncarnon, MeleeWeapon
 from app.gamedata.models import Perk
 from app.parse.incarnon import met_conditions, parse_perk
 from app.pipeline.build.effects import Overrides

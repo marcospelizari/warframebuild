@@ -7,7 +7,7 @@ does not depend on the worker count or finishing order. Weapons whose input key 
 current release's are copied from it instead of searched (G90 U3, `gun_inputs`,
 `melee_inputs`); guns and melee have their own calculator version. A weapon whose key
 changed only through calculator code goes through the result gate (G108, `triage`,
-`optimize.gate`): its stored builds are re-scored and kept, or searched again where a probe
+`optimize.scoring.gate`): its stored builds are re-scored and kept, or searched again where a probe
 beats them. Every other search climbs first from the weapon's builds in the current release
 (G119), so a data change never loses a better stored build. `improve`: an unchanged or gated
 weapon with builds that ended at the budget is searched on instead, each such build from

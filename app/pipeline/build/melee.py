@@ -5,8 +5,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from app.domain import compatibility
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_rules import HeavySlamRules
+from app.gamedata.melee.rules import HeavySlamRules
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Exclusion
 from app.gamedata.models import BonusElement, Mod, ModCategory
 from app.pipeline.build.weapons import slugs

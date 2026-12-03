@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from app.gamedata.store import GameData
-from app.optimize.loadout import BuildError
+from app.optimize.fight.loadout import BuildError
 from app.pipeline import predict
 from app.pipeline.refresh import Paths
 

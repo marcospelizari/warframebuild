@@ -24,14 +24,8 @@ from app.domain.effects import DamageType, Stat, Trigger
 from app.domain.fire_rate import Firing, effective_fire_rate
 from app.domain.hit import AttackStats, Bonus, modded_hit
 from app.domain.stats import modded, modded_time, value_for
-from app.domain.status import (
-    Dot,
-    dot_seed,
-    dot_tick,
-    dot_ticks,
-    expected_procs,
-    proc_shares,
-)
+from app.domain.status.dot import Dot, dot_seed, dot_tick, dot_ticks
+from app.domain.status.procs import expected_procs, proc_shares
 from app.domain.status_rules import StatusRules
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData, load

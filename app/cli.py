@@ -231,7 +231,7 @@ def _run_options(p: argparse.ArgumentParser, *, budget: bool) -> None:
 
 def _predict(args: argparse.Namespace) -> int:
     from app.gamedata.store import load
-    from app.optimize.loadout import BuildError
+    from app.optimize.fight.loadout import BuildError
     from app.pipeline.errors import RefreshError
 
     req = predict.Request(

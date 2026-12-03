@@ -9,7 +9,7 @@ from app.answers.schemas.lists import ArcaneItem, ModItem
 from app.answers.schemas.tiers import TierBuild
 from app.domain.effects import DamageType
 from app.gamedata.builds import Forma
-from app.gamedata.melee_builds import MeleeMode
+from app.gamedata.melee.builds import MeleeMode
 
 
 class MeleeItem(ApiModel):

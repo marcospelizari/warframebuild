@@ -1,0 +1,131 @@
+from pathlib import Path
+
+import pytest
+
+from app.domain.effects import DamageType
+from app.domain.polarity import capacity
+from app.gamedata.melee.weapons import MeleeWeapon
+from app.gamedata.models import Mod
+from app.gamedata.store import GameData, load
+from app.optimize.melee.builds import (
+    MeleeBuild,
+    MeleeSearch,
+    build_loadout,
+    melee_score,
+    modes,
+    plan,
+    run,
+    stored,
+)
+from app.optimize.melee.slam import SlamLoadout
+from app.optimize.melee.throw import ThrowLoadout
+from app.optimize.scoring.forma import forma_layout
+from app.optimize.search import Result
+
+
+def _weapon(data: GameData, name: str) -> MeleeWeapon:
+    return next(w for w in data.melee if w.name == name)
+
+
+def _mods(data: GameData, *names: str) -> list[Mod]:
+    by_name = {m.name: m for m in data.mods.mods}
+    return [by_name[n] for n in names]
+
+
+def test_modes_per_weapon(gamedata: GameData) -> None:
+    """Glaives throw only; slam-oriented weapons slam beside normal; the rest normal."""
+    assert modes(_weapon(gamedata, "Skana Prime")) == ["normal"]
+    assert modes(_weapon(gamedata, "Tenet Exec")) == ["normal", "slam"]
+    assert modes(_weapon(gamedata, "Glaive Prime")) == ["throw"]
+    melee = load(Path(__file__).resolve().parents[3] / "gamedata").melee  # every melee weapon
+    counts = {m: sum(m in modes(w) for w in melee) for m in ("normal", "slam", "throw")}
+    assert (counts["slam"], counts["throw"]) == (19, 12)  # + Furax x3, Sibear (G99)
+    assert counts["normal"] == len(melee) - 12
+
+
+def test_each_mode_loads_its_own_attack(gamedata: GameData) -> None:
+    tenet = _weapon(gamedata, "Tenet Exec")
+    assert isinstance(build_loadout(gamedata, tenet, "slam", [], None, ()), SlamLoadout)
+    glaive = _weapon(gamedata, "Glaive Prime")
+    assert isinstance(build_loadout(gamedata, glaive, "throw", [], None, ()), ThrowLoadout)
+
+
+def _fake(task: MeleeSearch, score: float = 1.0) -> MeleeBuild:
+    return MeleeBuild(task, Result([], None, (None,), score, "optimal", 0), None, False)
+
+
+def test_plan_is_recommended_each_faction_and_single_target_per_mode(
+    gamedata: GameData,
+) -> None:
+    factions = sorted({e.faction for e in gamedata.enemies})
+    steps = plan(gamedata, _weapon(gamedata, "Skana Prime"))
+    first = next(steps)
+    assert first == [MeleeSearch("normal", None)]
+    second = steps.send([_fake(t) for t in first])
+    single = MeleeSearch("normal", None, single_target=True)
+    assert second == [*(MeleeSearch("normal", None, f) for f in factions), single]
+    with pytest.raises(StopIteration) as stop:
+        steps.send([_fake(t) for t in second])
+    done = stop.value.value
+    assert [b.search.faction for b in done.builds] == [None, *factions, None]
+    assert [b.search.single_target for b in done.builds] == [False] * 9 + [True]
+    assert stored(done).builds[-1].single_target
+    assert len(factions) == 8
+
+
+def test_tenet_melee_take_the_best_elements_faction_builds(gamedata: GameData) -> None:
+    """Every element's Recommended per mode; the best one's element gets the factions."""
+    w = _weapon(gamedata, "Tenet Exec")
+    steps = plan(gamedata, w)
+    first = next(steps)
+    rolls = [e for e in (w.bonus_element.elements if w.bonus_element else []) if e != "impact"]
+    assert first == [MeleeSearch(m, e) for m in ("normal", "slam") for e in rolls]
+    scores = {DamageType.TOXIN: 3.0, DamageType.HEAT: 2.0}
+    second = steps.send([_fake(t, scores.get(t.bonus or DamageType.IMPACT, 1.0)) for t in first])
+    assert {t.bonus for t in second} == {DamageType.TOXIN}
+    assert {t.mode for t in second} == {"normal", "slam"}
+    with pytest.raises(StopIteration) as stop:
+        steps.send([_fake(t) for t in second])
+    done = stop.value.value
+    top = [(e, r.score) for e, r in done.elements["slam"][:2]]
+    assert top == [(DamageType.TOXIN, 3.0), (DamageType.HEAT, 2.0)]
+    assert len(done.builds) == 2 * 10
+    assert {t.bonus for t in second if t.single_target} == {DamageType.TOXIN}
+
+
+def test_faction_mods_only_in_their_factions_build(gamedata: GameData) -> None:
+    """A small search: Smite Grineer may appear in the Grineer build, never elsewhere."""
+    w = _weapon(gamedata, "Skana Prime")
+    grineer = run(gamedata, w, MeleeSearch("normal", None, "Grineer"), budget=300)
+    rec = run(gamedata, w, MeleeSearch("normal", None), budget=300)
+    smite = {m.unique_name for m in gamedata.mods.mods if "Smite" in m.name}
+    assert not smite & {m.unique_name for m in rec.result.mods}
+    assert rec.result.score > 0 and grineer.result.score > 0
+    assert rec.forma is not None and not rec.polarities_unknown
+
+
+def test_unknown_polarities_are_solved_as_none_and_flagged(gamedata: GameData) -> None:
+    """A weapon whose module row has no Polarities. Tenet Exec: DE maxLevelCap 40, capacity 80."""
+    w = _weapon(gamedata, "Tenet Exec").model_copy(update={"polarities": None})
+    assert w.max_rank == 40
+    mods = _mods(gamedata, "Pressure Point", "Fury")
+    layout = forma_layout(w, mods, None)
+    assert layout is not None and layout.capacity == capacity(40) == 80
+    assert all(s.forma or s.polarity is None for s in layout.regular)  # no built-in slot
+    built_in = [m.polarity for m in mods if m.polarity]
+    known = forma_layout(w.model_copy(update={"polarities": built_in}), mods, None)
+    assert known is not None and known.forma == 0 and known.used < layout.used
+
+
+def test_over_capacity_builds_score_zero(gamedata: GameData) -> None:
+    """A weapon of max rank 1 (capacity 2) fits no mod: the search keeps the empty build."""
+    w = _weapon(gamedata, "Skana Prime").model_copy(update={"max_rank": 1})
+    found = run(gamedata, w, MeleeSearch("normal", None), budget=200)
+    assert found.result.mods == [] and found.result.exilus is None
+
+
+def test_melee_score_dispatches_by_mode(gamedata: GameData) -> None:
+    w = _weapon(gamedata, "Glaive Prime")
+    lo = build_loadout(gamedata, w, "throw", [], None, ())
+    scored = melee_score(gamedata, lo, gamedata.enemies)
+    assert scored.score == pytest.approx(scored.single.score / (3.14159265 * 4.8**2 / 8))

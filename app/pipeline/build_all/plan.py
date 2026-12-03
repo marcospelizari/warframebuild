@@ -4,7 +4,7 @@ from pathlib import Path
 
 from app.gamedata.release import MELEE
 from app.gamedata.store import GameData
-from app.optimize.melee_builds import modes
+from app.optimize.melee.builds import modes
 from app.pipeline import melee_inputs, release, triage
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys

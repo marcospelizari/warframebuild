@@ -7,7 +7,8 @@ BEAM_DECAY_S = 2.0  # from 100% back to the start value (:19)
 
 
 def sniper_combo_multiplier(combo: int, minimum: int) -> float:
-    """`1.5 + 0.5 x floor(log3(combo / minimum))` once combo >= minimum, else 1.
+    """`1.5 + 0.5 x floor(log3(combo / minimum))` once combo >= minimum, else 1
+    (Sniper_Rifle:15, :29).
 
     Only while scoped; AoE and DoT neither build nor use it (Sniper_Rifle).
     """

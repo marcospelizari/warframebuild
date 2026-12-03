@@ -7,8 +7,8 @@ from app.domain.archon_shards import ArchonShards
 from app.domain.auras import Auras
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_rules import MeleeRules
+from app.gamedata.melee.rules import MeleeRules
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Exclusion, Join
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, Weapon
 from app.gamedata.rivens import Rivens

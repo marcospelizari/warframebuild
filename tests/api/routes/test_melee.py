@@ -14,7 +14,7 @@ from app.api.rate_limit import RateLimit
 from app.api.routes import melee
 from app.gamedata import release as gamedata_release
 from app.gamedata.store import GameData
-from app.optimize.melee_incarnon import chosen
+from app.optimize.melee.incarnon import chosen
 from tests.api.conftest import GUNS, MELEE
 
 INDEX = """<!doctype html><html><head>

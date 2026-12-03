@@ -14,10 +14,11 @@ from app.gamedata.builds import Build, ElementRow, RivenAdvice, Variant, WeaponB
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.build_tasks import Found, RivenTask, Search, Swap, Task, WhatIf, run
-from app.optimize.frame_build import frame_conditions
-from app.optimize.gate import searched
+from app.optimize.scoring.driver import drive
+from app.optimize.scoring.frame_build import frame_conditions
+from app.optimize.scoring.gate import searched
+from app.optimize.scoring.variants import OPTIMIZED, Ranked, elements, ranked
 from app.optimize.search import MAX_EVALUATIONS, Result, rounded
-from app.optimize.variants import OPTIMIZED, Ranked, elements, ranked
 
 Plan = Generator[list[Task], list[Found], WeaponBuilds]
 
@@ -26,14 +27,7 @@ def weapon_builds(
     data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS, rivens: bool = False
 ) -> WeaponBuilds:
     """The plan run in this process; build-all runs the same tasks in parallel."""
-    steps = plan(data, weapon, rivens)
-    batch = next(steps)
-    while True:
-        try:
-            batch = steps.send([run(data, weapon, t, budget) for t in batch])
-        except StopIteration as stop:
-            done: WeaponBuilds = stop.value
-            return done
+    return drive(plan(data, weapon, rivens), lambda t: run(data, weapon, t, budget))
 
 
 def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:

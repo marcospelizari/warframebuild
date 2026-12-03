@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from app.domain.effects import DamageType
-from app.domain.status import CrowdControl, ForcedProc
+from app.domain.status.procs import CrowdControl, ForcedProc
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.wiki_lua import LuaError, parse_module
 

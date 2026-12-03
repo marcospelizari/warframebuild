@@ -153,9 +153,13 @@ Rules for placing code:
    factions, enemies, weapon categories and mod rules come from `gamedata/` or `reference/`.
    Code holds only one table per source that maps that source's encoding (DE damage slots,
    DE tags, WFCD type names) to our types, and an unknown value fails the refresh.
-   A domain type such as `DamageType` is the single list of its values.
-3. **Source encodings stay in their adapter** (`pipeline/sources/`). `domain` and `parse`
-   never know about DE or WFCD field names.
+   A domain type such as `DamageType` is the single list of its values. Stable engine rules
+   that no update has changed, such as the element combinations and the armor formula, may
+   stay in `domain` code, each with its wiki source.
+3. **Source encodings stay in `pipeline/`.** `pipeline/sources/` reads and checks the source
+   files; `pipeline/build/` maps their records to `gamedata/`. `domain`, `parse`, `gamedata`,
+   `optimize`, `answers` and `api` never see DE or WFCD field names or values. Mod and
+   arcane stat text is `parse`'s designed input, not a source encoding.
 4. **One module per entity or job.** A module over 300 lines fails the gates; it is split
    by concept into a subpackage named after that concept, not into flat siblings (checked
    in review: a split need not share a name prefix). A module `X` plus modules `X_*`,

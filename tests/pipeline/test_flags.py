@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
+from app.domain.crowd import MAX_PRIMED
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.store import GameData
-from app.optimize.primer import MAX_PRIMED
 from app.pipeline import flags
 from app.pipeline.flags import Flagged, Row, check, crowd_ratios, rows
 from app.pipeline.publish import dump

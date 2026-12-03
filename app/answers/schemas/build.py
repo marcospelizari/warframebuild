@@ -6,6 +6,7 @@ from pydantic import Field
 
 from app.answers.schemas.base import ApiModel
 from app.domain.effects import DamageType
+from app.domain.polarity import REGULAR_SLOTS
 from app.gamedata.builds import Forma
 from app.gamedata.models import Category
 
@@ -13,7 +14,7 @@ from app.gamedata.models import Category
 class CalcRequest(ApiModel):
     weapon: str = Field(max_length=100, description="weapon slug")
     mods: list[str] = Field(
-        default_factory=list, max_length=8, description="mod uniqueNames in slot order"
+        default_factory=list, max_length=REGULAR_SLOTS, description="mod uniqueNames in slot order"
     )
     bonus_element: DamageType | None = None
     perks: list[str] = Field(default_factory=list, max_length=4, description="perk names")

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.gamedata.images import PictureKind, image_path, picture_name, picture_path
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Weapon
 from app.pipeline import staged
 from app.pipeline.sources.de_export import BASE_URL

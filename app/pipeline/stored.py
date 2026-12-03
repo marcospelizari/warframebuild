@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE
 from app.pipeline import triage
 from app.pipeline.search_pool import Stored

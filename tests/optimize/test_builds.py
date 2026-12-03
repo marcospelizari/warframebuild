@@ -2,16 +2,11 @@ from app.domain.effects import Stat
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
-from app.optimize.candidates import pool
-from app.optimize.scoring import (
-    best_primer,
-    build_loadout,
-    combat_objective,
-    element_starts,
-    primer_objective,
-)
+from app.optimize.fight.candidates import pool
+from app.optimize.scoring.objectives import combat_objective, primer_objective
+from app.optimize.scoring.searches import best_primer, build_loadout, element_starts
+from app.optimize.scoring.variants import elements
 from app.optimize.search import rounded
-from app.optimize.variants import elements
 from tests.conftest import Built
 
 BUDGET = 20

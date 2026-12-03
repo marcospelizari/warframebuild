@@ -4,14 +4,14 @@ from collections.abc import Sequence
 
 from app.answers.schemas.build import Assumption, Combat, Source
 from app.domain.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
+from app.domain.crowd import DENSITY, MAX_PRIMED
 from app.domain.effects import DamageType, Support
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
-from app.optimize.conditions import Resolved
-from app.optimize.evaluate import Evaluation
-from app.optimize.primer import DENSITY, MAX_PRIMED
+from app.optimize.fight.conditions import Resolved
+from app.optimize.fight.evaluate import Evaluation
 
 WIKI = "https://wiki.warframe.com/w/"
 

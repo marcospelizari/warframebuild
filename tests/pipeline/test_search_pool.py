@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from app.gamedata.store import load
-from app.optimize import melee_builds
 from app.optimize.builds import weapon_builds
+from app.optimize.melee import builds as melee_builds
 from app.pipeline import search_pool
 from tests.conftest import ROOT
 

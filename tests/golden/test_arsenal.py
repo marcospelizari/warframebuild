@@ -11,8 +11,8 @@ import pytest
 
 from app.domain.effects import DamageType
 from app.gamedata.store import GameData
-from app.optimize.evaluate import Evaluation, evaluate_loadout
-from app.optimize.loadout import loadout
+from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
+from app.optimize.fight.loadout import loadout
 
 GOLDEN = json.loads((Path(__file__).parent / "arsenal.json").read_text(encoding="utf-8"))
 STATS = {  # arsenal row -> calculator value

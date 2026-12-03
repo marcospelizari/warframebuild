@@ -9,10 +9,10 @@ import pytest
 
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import Release
 from app.gamedata.store import GameData, load
-from app.optimize import melee_builds
+from app.optimize.melee import builds as melee_builds
 from app.pipeline import release
 from tests.conftest import ANSWER, Built, running_key
 

@@ -11,11 +11,11 @@ from app.domain.effects import DamageType, Support
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize import combat
-from app.optimize.candidates import Slotted
-from app.optimize.evaluate import Evaluation, evaluate_loadout
-from app.optimize.loadout import BuildError, Loadout, check, loadout
-from app.optimize.shot import Form
+from app.optimize.fight import combat
+from app.optimize.fight.candidates import Slotted
+from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
+from app.optimize.fight.loadout import BuildError, Loadout, check, loadout
+from app.optimize.fight.shot import Form
 from app.pipeline.build import build_enemies
 from app.pipeline.sources import wiki_local
 
@@ -100,7 +100,7 @@ def _ttk(lo: Loadout, data: GameData, enemy: Enemy) -> tuple[float | None, float
 
 
 def _with_aura(lo: Loadout, aura: Aura | None) -> Loadout:
-    """A gun-effect aura joins the build after its mods (as `optimize.auras`)."""
+    """A gun-effect aura joins the build after its mods (as `optimize.advice.auras`)."""
     if aura is None or aura.effect is None:
         return lo
     entry = Effects(support=Support.FULL, effects=[aura.effect], unparsed=[])
@@ -108,7 +108,7 @@ def _with_aura(lo: Loadout, aura: Aura | None) -> Loadout:
 
 
 def weakened(enemy: Enemy, aura: Aura | None) -> Enemy:
-    """An enemy-change aura lowers armor and shields (as `optimize.auras`)."""
+    """An enemy-change aura lowers armor and shields (as `optimize.advice.auras`)."""
     if aura is None:
         return enemy
     kept = {"armor": enemy.armor * aura.armor_kept, "shield": enemy.shield * aura.shield_kept}

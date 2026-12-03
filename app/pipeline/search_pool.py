@@ -1,5 +1,5 @@
 """Worker processes for build-all and sample: each weapon's plan (`optimize.builds.plan`
-for guns, `optimize.melee_builds.plan` for melee) is split into single searches, so one
+for guns, `optimize.melee.builds.plan` for melee) is split into single searches, so one
 weapon can use many workers and no long one runs alone at the end. A weapon already started
 gets its next tasks before a new one starts. Slugs are unique across guns and melee."""
 
@@ -12,12 +12,13 @@ from pathlib import Path
 from typing import Any
 
 from app.gamedata.builds import SearchedBuild, WeaponBuilds
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData, load
-from app.optimize import builds, melee_builds
+from app.optimize import builds
 from app.optimize.build_tasks import Found, Search, Task, run
-from app.optimize.melee_builds import MeleeBuild, MeleeSearch
+from app.optimize.melee import builds as melee_builds
+from app.optimize.melee.builds import MeleeBuild, MeleeSearch
 from app.pipeline import release
 from app.pipeline.kept import gun_builds, gun_kept, melee_kept
 from app.pipeline.workers import spawned, stop

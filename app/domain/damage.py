@@ -13,7 +13,7 @@ from collections.abc import Mapping, Sequence
 from app.domain.effects import PHYSICAL_TYPES, DamageType
 from app.domain.elements import ELEMENTS, Part, combine
 
-QUANTUM = 32
+QUANTUM = 32  # damage rounds to 1/32 of the attack's base damage (Calculation:12)
 
 
 def quantize(value: float, base_total: float) -> float:

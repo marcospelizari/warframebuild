@@ -6,7 +6,7 @@ melee rules, plus the melee calculator version and the budget.
 """
 
 from app.gamedata.store import GameData
-from app.optimize.candidates import arcane_fits, fits
+from app.optimize.fight.candidates import arcane_fits, fits
 from app.pipeline.gun_inputs import digest, dumped
 
 INPUTS = "melee_inputs.json"

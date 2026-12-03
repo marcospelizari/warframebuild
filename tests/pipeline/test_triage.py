@@ -11,7 +11,7 @@ import pytest
 from app.api.app import IMG
 from app.gamedata import store
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import current
 from app.pipeline import build_all, frozen_data
 
@@ -23,8 +23,9 @@ KEEP = {
     *("Pressure Point", "Organ Shatter", "Fury", "Blood Rush", "Condition Overload"),
     *("Molten Impact", "North Wind", "Fever Strike", "Voltaic Strike", "Smite Grineer"),
 }
-COMBAT = "        return 1 / c.score, c.overkill\n"  # gun combat objective, app/optimize/scoring.py
-SCORED = "    return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
+COMBAT = "        return 1 / c.score, tie(c)\n"  # combat ranking of guns and melee
+RANKING = "optimize/scoring/driver.py"
+SCORED = "        return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
 
 
 def _world(root: Path) -> None:
@@ -137,7 +138,7 @@ def test_a_code_only_change_copies_builds_that_stay_optimal(world: Path) -> None
     """A comment in a module both classes import: every weapon gated, none searched, every
     build file byte-identical; budget_capped counted on the start line."""
     before = _files(_release(world))
-    _comment(world, "optimize/combat.py")
+    _comment(world, "optimize/fight/combat.py")
     lines, summary = _run(_paths(world))
     assert "calculator code changed (guns and melee): 2 gated" in lines[0]
     assert "stored builds that ended at the budget: 0;" in lines[0]
@@ -151,17 +152,17 @@ def test_two_gated_runs_are_byte_identical(world: Path, tmp_path: Path) -> None:
     other = tmp_path / "other"
     shutil.copytree(world, other, symlinks=True)
     for root in (world, other):  # the workers run `world`'s code for both
-        _edit(root, "optimize/scoring.py", COMBAT, "        return 2 / c.score, c.overkill\n")
+        _edit(root, RANKING, COMBAT, "        return 2 / c.score, tie(c)\n")
         _run(_paths(root))
     assert _files(_release(world)) == _files(_release(other))
 
 
 def test_a_score_change_keeps_the_builds_and_equals_a_full_run(world: Path) -> None:
-    """Every gun combat score doubles, no best build moves: the gun's loadouts are kept and
-    its numbers rewritten, exactly as a fresh full run of the new code writes them."""
-    _edit(world, "optimize/scoring.py", COMBAT, "        return 2 / c.score, c.overkill\n")
+    """Every combat score doubles, no best build moves: the loadouts are kept and their
+    numbers rewritten, exactly as a fresh full run of the new code writes them."""
+    _edit(world, RANKING, COMBAT, "        return 2 / c.score, tie(c)\n")
     lines, _ = _run(_paths(world))
-    assert dict(_gate_lines(lines)) == {"lex-prime": "updated", "skana-prime": "unchanged"}
+    assert dict(_gate_lines(lines)) == {"lex-prime": "updated", "skana-prime": "updated"}
     _run(_paths(world, "fresh"))
     assert _files(_release(world)) == _files(_release(world, "fresh"))
 
@@ -170,10 +171,12 @@ def test_a_probe_that_beats_a_build_searches_it_again(world: Path) -> None:
     """Hornet Strike, in every stored gun build, now cuts the score to a tenth: the gun is searched
     again from its old builds; each build is at least as good as a fresh full run's."""
     halved = (
-        "    value, tie = objective(build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
-        '    return value * (0.1 if any(m.name == "Hornet Strike" for m in regular) else 1), tie\n'
+        "        value, tie = objective("
+        "build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
+        '        hit = any(m.name == "Hornet Strike" for m in regular)\n'
+        "        return value * (0.1 if hit else 1), tie\n"
     )
-    _edit(world, "optimize/scoring.py", SCORED, halved)
+    _edit(world, "optimize/scoring/searches.py", SCORED, halved)
     lines, _ = _run(_paths(world))
     assert dict(_gate_lines(lines)) == {"lex-prime": "searched again", "skana-prime": "unchanged"}
     _run(_paths(world, "fresh"))
@@ -192,9 +195,9 @@ def test_a_tie_after_rounding_copies(world: Path) -> None:
     before = _files(_release(world))
     _edit(
         world,
-        "optimize/scoring.py",
+        RANKING,
         COMBAT,
-        "        return 1 / c.score * (1 + 1e-13), c.overkill\n",
+        "        return 1 / c.score * (1 + 1e-13), tie(c)\n",
     )
     lines, _ = _run(_paths(world))
     assert dict(_gate_lines(lines)) == {"lex-prime": "unchanged", "skana-prime": "unchanged"}

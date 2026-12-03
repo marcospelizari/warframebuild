@@ -8,12 +8,12 @@ from collections.abc import Iterable
 from app.answers.schemas.melee import MeleeTier, MeleeTierList, MeleeTierRow
 from app.answers.schemas.tiers import Tier, TierBuild, TierGun, TierList
 from app.domain.combat import CAP_S
-from app.gamedata.melee_builds import MeleeBuild
+from app.gamedata.melee.builds import MeleeBuild
 from app.gamedata.models import Category, Weapon
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
-from app.optimize.candidates import unmodelled
-from app.optimize.tiers import TIERS, tier
+from app.optimize.advice.tiers import TIERS, tier
+from app.optimize.fight.candidates import unmodelled
 
 
 def stand_in[T](single_target: bool, single: T | None, recommended: T) -> T:

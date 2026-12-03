@@ -17,7 +17,7 @@ from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served, stored_answer
 from app.gamedata.store import GameData
-from app.optimize.melee_builds import modes
+from app.optimize.melee.builds import modes
 
 ERRORS: dict[int | str, dict[str, object]] = {
     404: {"model": ApiError},

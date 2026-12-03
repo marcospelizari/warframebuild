@@ -8,24 +8,18 @@ from typing import Literal
 
 from app.domain.effects import DamageType
 from app.gamedata.builds import Build, PrimerNumbers, RivenAdvice, SearchedBuild
-from app.gamedata.enemies import Enemy
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize import rivens
-from app.optimize.frame_build import frame_met
-from app.optimize.primer import numbers, primed
-from app.optimize.scoring import (
-    best_combat,
-    best_max,
-    best_primer,
-    build_loadout,
-    combat_objective,
-    primer_objective,
-)
+from app.optimize.advice import rivens
+from app.optimize.scoring.driver import enemies_for
+from app.optimize.scoring.frame_build import frame_met
+from app.optimize.scoring.objectives import combat_objective, primer_objective
+from app.optimize.scoring.primer import numbers, primed
+from app.optimize.scoring.searches import best_combat, best_max, best_primer, build_loadout
+from app.optimize.scoring.single_target import single_target
+from app.optimize.scoring.variants import OPTIMIZED, elements, what_if
 from app.optimize.search import Result, rounded
-from app.optimize.single_target import single_target
 from app.optimize.stored_build import stored_build
-from app.optimize.variants import OPTIMIZED, elements, what_if
 
 
 @dataclass(frozen=True)
@@ -108,7 +102,7 @@ def run(
         score = what_if(data, weapon, task.base, task.second, combat_objective(data, task.faction))
         r = task.base
         swapped = Result(r.mods, r.exilus, r.picks, score, r.status, 0)
-        enemies = _enemies_of(data, task.faction)
+        enemies = enemies_for(data, task.faction)
         return Found(
             None, stored_build(data, weapon, swapped, task.second, enemies, swap, "what_if")
         )
@@ -122,14 +116,10 @@ def run(
         lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
         return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
     found = best_combat(data, weapon, task.faction, task.bonus, budget, kept, seeds)
-    enemies = data.enemies if task.faction is None else _enemies_of(data, task.faction)
+    enemies = enemies_for(data, task.faction)
     return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
 
 
 def _scope(weapon: Weapon) -> list[str]:
     rolls = elements(weapon)
     return [f"elements: top {min(OPTIMIZED, len(rolls))} of {len(rolls)}"] if rolls else []
-
-
-def _enemies_of(data: GameData, faction: str) -> list[Enemy]:
-    return [e for e in data.enemies if e.faction == faction]

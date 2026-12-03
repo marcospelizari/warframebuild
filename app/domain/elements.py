@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from app.domain.effects import DamageType as D
 
 PRIMARY = (D.HEAT, D.COLD, D.ELECTRICITY, D.TOXIN)  # also the HCET order for innate ones
+# The primary elements in the order element-mod search starts are tried (not the HCET order).
+PRIMER_ORDER = (D.HEAT, D.COLD, D.TOXIN, D.ELECTRICITY)
 COMBINED: dict[frozenset[D], D] = {
     frozenset({D.HEAT, D.COLD}): D.BLAST,
     frozenset({D.HEAT, D.ELECTRICITY}): D.RADIATION,

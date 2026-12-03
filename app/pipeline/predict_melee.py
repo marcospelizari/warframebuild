@@ -9,13 +9,13 @@ from app.domain.combat import armor_reduction
 from app.domain.effects import Stat
 from app.domain.stats import modded
 from app.gamedata.enemies import Enemy
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData
-from app.optimize.conditions import resolve
-from app.optimize.loadout import BuildError
-from app.optimize.melee_combat import melee_combat
-from app.optimize.melee_incarnon import chosen, form_entries
-from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
+from app.optimize.fight.conditions import resolve
+from app.optimize.fight.loadout import BuildError
+from app.optimize.melee.combat import melee_combat
+from app.optimize.melee.incarnon import chosen, form_entries
+from app.optimize.melee.loadout import MeleeLoadout, melee_loadout
 from app.pipeline.predict import (
     Phase,
     Prediction,

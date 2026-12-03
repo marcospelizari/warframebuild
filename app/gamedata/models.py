@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.domain.direct_bonus import DirectBonus
 from app.domain.effects import DamageType, Effect, Support
 from app.domain.polarity import Polarity
-from app.domain.status import ForcedProc
+from app.domain.status.procs import ForcedProc
 
 # WFCD values gamedata/ keeps as given; code names them only here.
 AOE = "AoE"  # `Attack.shot_type` of an area part

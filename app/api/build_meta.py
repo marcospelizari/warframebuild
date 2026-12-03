@@ -7,12 +7,12 @@ from collections.abc import Callable
 from app.api.page_meta import FRAME, PRIMER, SINGLE_TARGET, SITE, Meta, faction_slug
 from app.api.routes.img import icon_url
 from app.gamedata.builds import Build, Variant
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_builds import MeleeBuild
+from app.gamedata.melee.builds import MeleeBuild
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Weapon
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
-from app.optimize.frame_build import frame_conditions
+from app.optimize.scoring.frame_build import frame_conditions
 
 
 def _scored(data: GameData) -> str:

@@ -19,20 +19,20 @@ from app.answers.schemas.melee import (
 )
 from app.domain.effects import DamageType, Stat
 from app.domain.elements import PARTS
+from app.domain.polarity import REGULAR_SLOTS
 from app.domain.stats import modded
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_builds import MeleeBuild as Stored
+from app.gamedata.melee.builds import MeleeBuild as Stored
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod, Perk
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
-from app.optimize.loadout import MAX_SLOTS
-from app.optimize.melee_builds import build_loadout, melee_score, modes
-from app.optimize.melee_combat import MeleeCombat
-from app.optimize.melee_incarnon import chosen, form_entries
-from app.optimize.melee_loadout import melee_loadout
-from app.optimize.melee_slam import SlamCombat
-from app.optimize.melee_throw import ThrowCombat, glaive
-from app.optimize.single_target import same_picks, single_target
+from app.optimize.melee.builds import build_loadout, melee_score, modes
+from app.optimize.melee.combat import MeleeCombat
+from app.optimize.melee.incarnon import chosen, form_entries
+from app.optimize.melee.loadout import melee_loadout
+from app.optimize.melee.slam import SlamCombat
+from app.optimize.melee.throw import ThrowCombat, glaive
+from app.optimize.scoring.single_target import same_picks, single_target
 
 
 def melee_ref(weapon: MeleeWeapon) -> MeleeRef:
@@ -97,7 +97,7 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
             enemies=scored.enemies, share=scored.enemies, reach=None, radius=radius, reached=0.0
         )
     bonus = lo.bonus_element
-    padded = [*mods, *[None] * (MAX_SLOTS - len(mods))]
+    padded = [*mods, *[None] * (REGULAR_SLOTS - len(mods))]
     return MeleeBuild(
         mode=b.mode,
         faction=b.faction,
@@ -107,7 +107,7 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         kill_time=1 / b.score,
         forma=b.forma,
         slots=[slot_ref(i, m) for i, m in enumerate(padded)],
-        exilus=slot_ref(MAX_SLOTS, exilus) if exilus else None,
+        exilus=slot_ref(REGULAR_SLOTS, exilus) if exilus else None,
         arcane=ArcaneRef(unique_name=arcane.unique_name, name=arcane.name) if arcane else None,
         perks=[MeleePerk(tier=p.tier, name=p.name) for p in perks],
         bonus_element=BonusElement(damage_type=bonus[0], share=bonus[1]) if bonus else None,

@@ -20,7 +20,7 @@ from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
 from app.optimize.build_tasks import Search
-from app.optimize.candidates import fits
+from app.optimize.fight.candidates import fits
 from app.pipeline import (
     build_all,
     frozen_data,
@@ -291,7 +291,7 @@ def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> 
     assert searched() == {"lex-prime", "skana-prime"}
     assert searched() == set()  # nothing changed: both copied
     first = current(paths.releases)
-    with (app / "optimize/melee_slam.py").open("a") as f:
+    with (app / "optimize/melee/slam.py").open("a") as f:
         f.write("# edit\n")
     assert searched() == {"skana-prime"}
     second = current(paths.releases)

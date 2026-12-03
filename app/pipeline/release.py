@@ -20,10 +20,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE, POINTER, PRIMERS, Release, current
 from app.gamedata.store import load
-from app.optimize.primer import good_primers
+from app.optimize.scoring.primer import good_primers
 from app.pipeline import answer_files, melee_inputs, staged, updates
 from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump

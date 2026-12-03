@@ -227,7 +227,7 @@ class Effect(BaseModel):
     @property
     def after_hit(self) -> bool:
         """Applied to the modded hit, not with the mods: it scales with the hit's own stats
-        or counts only against some targets (`melee_arcanes.armed`)."""
+        or counts only against some targets (`melee.arcanes.armed`)."""
         return self.per.status_chance is not None or self.when.target_cold_stacks is not None
 
     @model_validator(mode="after")

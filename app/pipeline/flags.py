@@ -21,14 +21,14 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from app.domain.crowd import MAX_PRIMED
 from app.domain.effects import DamageType
 from app.gamedata.builds import Build, WeaponBuilds
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.store import GameData, load
-from app.optimize.combat import Combat, combined
-from app.optimize.crowd import crowd_combat
-from app.optimize.loadout import loadout
-from app.optimize.primer import MAX_PRIMED
+from app.optimize.fight.combat import Combat, combined
+from app.optimize.fight.crowd import crowd_combat
+from app.optimize.fight.loadout import loadout
 from app.pipeline import stored
 from app.pipeline.search_pool import Stored
 

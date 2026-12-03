@@ -7,7 +7,7 @@ import pytest
 from app.api.app import IMG
 from app.gamedata.release import current
 from app.gamedata.store import load
-from app.optimize.melee_builds import modes
+from app.optimize.melee.builds import modes
 from app.pipeline import build_all, flags, sample
 from tests.conftest import ROOT
 

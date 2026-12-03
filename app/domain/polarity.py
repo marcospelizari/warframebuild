@@ -36,7 +36,7 @@ def drain(base: int, slot: Polarity | None, mod: Polarity | None) -> int:
     if slot is None:
         return base
     if matches(slot, mod):
-        return math.ceil(base / 2)
+        return math.ceil(base / 2)  # Polarity:20
     return base + math.floor(base / 4 + 0.5)  # halves round up: 2 -> +1, 6 -> +2, 10 -> +3
 
 
