@@ -1,4 +1,4 @@
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.pipeline.build import shot_parts

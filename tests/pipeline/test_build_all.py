@@ -19,14 +19,14 @@ from app.gamedata import store
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import current, open_current
 from app.gamedata.store import GameData, load
-from app.optimize.build_tasks import Search
-from app.optimize.candidates import fits
+from app.optimize.build_tasks import Search, SearchKind
+from app.optimize.fight.candidates import fits
 from app.pipeline import (
     build_all,
     frozen_data,
     melee_inputs,
     refresh,
-    release,
+    release_writer,
     resume,
     search_pool,
     stored,
@@ -173,8 +173,8 @@ def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.Monk
     monkeypatch.setattr(search_pool, "_data", None)  # restored after the test
     monkeypatch.setattr(search_pool, "_error", None)
     search_pool._load(ROOT / "gamedata", "0" * 16)
-    with pytest.raises(release.ReleaseError, match="changed during the run"):
-        search_pool._task("lenz", Search("max", None), 1)
+    with pytest.raises(release_writer.ReleaseError, match="changed during the run"):
+        search_pool._task("lenz", Search(SearchKind.MAX, None), 1)
 
 
 def test_stop_kills_running_guns_at_once() -> None:
@@ -291,7 +291,7 @@ def test_a_code_change_of_one_class_searches_only_that_class(tmp_path: Path) -> 
     assert searched() == {"lex-prime", "skana-prime"}
     assert searched() == set()  # nothing changed: both copied
     first = current(paths.releases)
-    with (app / "optimize/melee_slam.py").open("a") as f:
+    with (app / "optimize/melee/slam.py").open("a") as f:
         f.write("# edit\n")
     assert searched() == {"skana-prime"}
     second = current(paths.releases)
@@ -326,10 +326,10 @@ def test_riven_data_is_hashed_only_with_the_flag(gamedata: GameData) -> None:
 
 
 def test_a_riven_release_has_its_own_id() -> None:
-    plain = release.Key("d", "r", "c", 1)
+    plain = release_writer.Key("d", "r", "c", 1)
     text = "\0".join(["d", "r", "c", "1"])
     assert plain.id == hashlib.sha256(text.encode()).hexdigest()[:16]  # ids made before G95
-    assert release.Key("d", "r", "c", 1, rivens=True).id != plain.id
+    assert release_writer.Key("d", "r", "c", 1, rivens=True).id != plain.id
 
 
 def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:
@@ -395,7 +395,7 @@ def test_a_data_change_searches_from_the_stored_builds(
     files = {n: (gamedata / n).read_bytes() for n in store.DATA_FILES}
     meta["dataset_hash"] = store.dataset_hash(files)
     (gamedata / "meta.json").write_text(json.dumps(meta))
-    seen: list[dict[str, list[search_pool.Stored]]] = []
+    seen: list[dict[str, search_pool.Stored]] = []
     real = search_pool.search
 
     def spy(*args: Any, **kwargs: Any) -> Any:
@@ -407,8 +407,8 @@ def test_a_data_change_searches_from_the_stored_builds(
     build_all.run(paths, workers=2, budget=1, progress=lines.append)
     assert {line.split()[1] for line in lines[1:]} == {"lex-prime"}
     (seeds,) = seen
-    assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1
-    assert seeds["lex-prime"][0] == stored.read(first, "lex-prime")
+    assert list(seeds) == ["lex-prime"]
+    assert seeds["lex-prime"] == stored.read(first, "lex-prime")
 
 
 def _scores(folder: Path) -> dict[tuple[str, str], float]:
@@ -573,7 +573,7 @@ def test_a_reseeded_search_starts_from_its_own_build_then_the_gun_s_others(
     assert first is not None
     builds = stored.read(first, "lex-prime")
     seen = search_pool._Seen({}, {"lex-prime": builds}, {}, {}, set(), 0, {"lex-prime"})
-    task = Search("combat", None, "Grineer")
+    task = Search(SearchKind.COMBAT, None, "Grineer")
     budget, kept, seeds = seen.job("lex-prime", task, 20)
     own = kept_build(builds, task)
     assert (budget, kept) == (20, None)

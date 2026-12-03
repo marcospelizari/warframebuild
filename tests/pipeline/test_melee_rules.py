@@ -4,12 +4,13 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.store import GameData
-from app.pipeline.build import build, melee_rules
+from app.pipeline.build import build
+from app.pipeline.build.melee import rules as melee_rules
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
-from app.pipeline.sources import wiki_local
+from app.pipeline.sources.wiki import local as wiki_local
 
 ROOT = Path(__file__).resolve().parents[2]
 

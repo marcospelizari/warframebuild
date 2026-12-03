@@ -3,29 +3,29 @@ build, a swapped faction build, a what-if score or riven advice."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 from functools import partial
-from typing import Literal
 
-from app.domain.effects import DamageType
-from app.gamedata.builds import Build, PrimerNumbers, RivenAdvice, SearchedBuild
-from app.gamedata.enemies import Enemy
+from app.domain.damage.damage_type import DamageType
+from app.gamedata.builds import WHAT_IF, Build, PrimerNumbers, RivenAdvice, SearchedBuild
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize import rivens
-from app.optimize.frame_build import frame_met
-from app.optimize.primer import numbers, primed
-from app.optimize.scoring import (
-    best_combat,
-    best_max,
-    best_primer,
-    build_loadout,
-    combat_objective,
-    primer_objective,
-)
+from app.optimize.advice import rivens
+from app.optimize.scoring.driver import enemies_for
+from app.optimize.scoring.frame_build import frame_met
+from app.optimize.scoring.objectives import combat_objective, primer_objective
+from app.optimize.scoring.primer import numbers, primed
+from app.optimize.scoring.searches import best_combat, best_max, best_primer, build_loadout
+from app.optimize.scoring.single_target import single_target
+from app.optimize.scoring.variants import OPTIMIZED, elements, what_if
 from app.optimize.search import Result, rounded
-from app.optimize.single_target import single_target
 from app.optimize.stored_build import stored_build
-from app.optimize.variants import OPTIMIZED, elements, what_if
+
+
+class SearchKind(StrEnum):
+    COMBAT = "combat"  # 1 / combat cost: Recommended, factions, Single-target, frame
+    MAX = "max"  # raw damage, no enemy
+    PRIMER = "primer"  # follow-up damage on primed enemies (G49)
 
 
 @dataclass(frozen=True)
@@ -34,7 +34,7 @@ class Search:
     `single_target`: on the data without Galvanized kill stacks (G100); `frame`: on the data
     with Warframe-state perk effects met (G118)."""
 
-    kind: Literal["combat", "max", "primer"]
+    kind: SearchKind
     bonus: DamageType | None
     faction: str | None = None
     single_target: bool = False
@@ -108,28 +108,57 @@ def run(
         score = what_if(data, weapon, task.base, task.second, combat_objective(data, task.faction))
         r = task.base
         swapped = Result(r.mods, r.exilus, r.picks, score, r.status, 0)
-        enemies = _enemies_of(data, task.faction)
-        return Found(
-            None, stored_build(data, weapon, swapped, task.second, enemies, swap, "what_if")
-        )
-    if task.kind == "max":
-        found = best_max(data, weapon, task.bonus, budget, kept, seeds)
-        return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
-    if task.kind == "primer":
-        found = best_primer(data, weapon, task.bonus, budget, kept, seeds)
-        primer = partial(primer_objective, data)
-        build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
-        lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
-        return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
+        enemies = enemies_for(data, task.faction)
+        return Found(None, stored_build(data, weapon, swapped, task.second, enemies, swap, WHAT_IF))
+    return _SEARCHES[task.kind](data, weapon, task, budget, kept, seeds, scope)
+
+
+def _max(
+    data: GameData,
+    weapon: Weapon,
+    task: Search,
+    budget: int,
+    kept: SearchedBuild | None,
+    seeds: Sequence[SearchedBuild],
+    scope: list[str],
+) -> Found:
+    found = best_max(data, weapon, task.bonus, budget, kept, seeds)
+    return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
+
+
+def _primer(
+    data: GameData,
+    weapon: Weapon,
+    task: Search,
+    budget: int,
+    kept: SearchedBuild | None,
+    seeds: Sequence[SearchedBuild],
+    scope: list[str],
+) -> Found:
+    found = best_primer(data, weapon, task.bonus, budget, kept, seeds)
+    primer = partial(primer_objective, data)
+    build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
+    lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
+    return Found(found, build, primer=numbers(primed(lo, data.enemies, data.status_rules)))
+
+
+def _combat(
+    data: GameData,
+    weapon: Weapon,
+    task: Search,
+    budget: int,
+    kept: SearchedBuild | None,
+    seeds: Sequence[SearchedBuild],
+    scope: list[str],
+) -> Found:
     found = best_combat(data, weapon, task.faction, task.bonus, budget, kept, seeds)
-    enemies = data.enemies if task.faction is None else _enemies_of(data, task.faction)
+    enemies = enemies_for(data, task.faction)
     return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
+
+
+_SEARCHES = {SearchKind.COMBAT: _combat, SearchKind.MAX: _max, SearchKind.PRIMER: _primer}
 
 
 def _scope(weapon: Weapon) -> list[str]:
     rolls = elements(weapon)
     return [f"elements: top {min(OPTIMIZED, len(rolls))} of {len(rolls)}"] if rolls else []
-
-
-def _enemies_of(data: GameData, faction: str) -> list[Enemy]:
-    return [e for e in data.enemies if e.faction == faction]

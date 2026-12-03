@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from app.domain.effects import DamageType
-from app.domain.polarity import Polarity
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import Polarity
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources import wiki_melee
+from app.pipeline.sources.wiki import melee as wiki_melee
 
 ROW = '\t["{name}"] = {{ Class = "Sword", InternalName = "/{name}", {extra} }},\n'
 

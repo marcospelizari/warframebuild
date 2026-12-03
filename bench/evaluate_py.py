@@ -3,7 +3,7 @@
 import math
 from collections.abc import Sequence
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from bench.timeline import ARMOR_CAP, Event, events
 from bench.workload import CAP_S, Enemy, ShotModel
 

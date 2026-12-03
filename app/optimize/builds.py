@@ -9,48 +9,49 @@ element 1's Recommended searched with Warframe-state perk effects met, only for 
 
 from collections.abc import Generator
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.builds import Build, ElementRow, RivenAdvice, Variant, WeaponBuilds
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize.build_tasks import Found, RivenTask, Search, Swap, Task, WhatIf, run
-from app.optimize.frame_build import frame_conditions
-from app.optimize.gate import searched
+from app.optimize.build_tasks import Found, RivenTask, Search, SearchKind, Swap, Task, WhatIf, run
+from app.optimize.scoring.driver import drive
+from app.optimize.scoring.frame_build import frame_conditions
+from app.optimize.scoring.gate import searched
+from app.optimize.scoring.variants import OPTIMIZED, ElementResult, elements, ranked
 from app.optimize.search import MAX_EVALUATIONS, Result, rounded
-from app.optimize.variants import OPTIMIZED, Ranked, elements, ranked
 
 Plan = Generator[list[Task], list[Found], WeaponBuilds]
 
 
 def weapon_builds(
-    data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS, rivens: bool = False
+    data: GameData,
+    weapon: Weapon,
+    budget: int = MAX_EVALUATIONS,
+    rivens: bool = False,
+    previous: DamageType | None = None,
 ) -> WeaponBuilds:
     """The plan run in this process; build-all runs the same tasks in parallel."""
-    steps = plan(data, weapon, rivens)
-    batch = next(steps)
-    while True:
-        try:
-            batch = steps.send([run(data, weapon, t, budget) for t in batch])
-        except StopIteration as stop:
-            done: WeaponBuilds = stop.value
-            return done
+    return drive(plan(data, weapon, rivens, previous), lambda t: run(data, weapon, t, budget))
 
 
-def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
+def plan(
+    data: GameData, weapon: Weapon, rivens: bool = False, previous: DamageType | None = None
+) -> Plan:
     """The gun's builds as batches of independent tasks; each batch is answered in order.
     Evaluations happen only in `run`, so where the tasks run does not change the builds.
-    `rivens`: riven advice beside element 1's Recommended (G95, off by default)."""
+    `rivens`: riven advice beside element 1's Recommended (G95, off by default); `previous`:
+    the previous release's element 1, kept on an exact tie (G141)."""
     factions = _factions(data)
     rolls = elements(weapon)
     framed = bool(frame_conditions(data, weapon))
     if not rolls:
         rec, plain_max, primer, single, *per_faction = yield [
-            Search("combat", None),
-            Search("max", None),
-            Search("primer", None),
-            Search("combat", None, single_target=True),
-            *(Search("combat", None, f) for f in factions),
-            *([Search("combat", None, frame=True)] if framed else []),
+            Search(SearchKind.COMBAT, None),
+            Search(SearchKind.MAX, None),
+            Search(SearchKind.PRIMER, None),
+            Search(SearchKind.COMBAT, None, single_target=True),
+            *(Search(SearchKind.COMBAT, None, f) for f in factions),
+            *([Search(SearchKind.COMBAT, None, frame=True)] if framed else []),
         ]
         frame = per_faction.pop() if framed else None
         by = dict(zip(factions, per_faction, strict=True))
@@ -64,19 +65,19 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
         variant = _variant(None, plain_max, rec, by, primer, advice[0])
         return _stored(weapon, [_frame(_single(variant, single, advice[1]), frame)])
 
-    found = yield [Search("combat", e) for e in rolls]
+    found = yield [Search(SearchKind.COMBAT, e) for e in rolls]
     recs = {e: f for e, f in zip(rolls, found, strict=True)}
-    order = ranked(weapon, [Ranked(e, _result(recs[e])) for e in rolls])
+    order = ranked(weapon, [ElementResult(e, _result(recs[e])) for e in rolls], previous)
     top = order[0].element
     second = order[1].element if len(order) > 1 else None
     done = yield [
-        Search("max", top),
-        Search("primer", top),
-        *(Search("combat", top, f) for f in factions),
-        Search("combat", top, single_target=True),
-        *([Search("combat", second, single_target=True)] if second else []),
-        *([Search("max", second), Search("primer", second)] if second else []),
-        *([Search("combat", top, frame=True)] if framed else []),
+        Search(SearchKind.MAX, top),
+        Search(SearchKind.PRIMER, top),
+        *(Search(SearchKind.COMBAT, top, f) for f in factions),
+        Search(SearchKind.COMBAT, top, single_target=True),
+        *([Search(SearchKind.COMBAT, second, single_target=True)] if second else []),
+        *([Search(SearchKind.MAX, second), Search(SearchKind.PRIMER, second)] if second else []),
+        *([Search(SearchKind.COMBAT, top, frame=True)] if framed else []),
         *([RivenTask(_result(recs[top]), top)] if rivens else []),
     ]
     riven = done.pop().riven if rivens else None

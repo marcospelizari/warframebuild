@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.wiki_weapon_data import MODULES, SUFFIX, load
+from app.pipeline.sources.wiki.weapon_data import MODULES, SUFFIX, load
 
 GUN = "/Lotus/Weapons/Test/Gun"
 

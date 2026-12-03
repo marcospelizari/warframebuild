@@ -5,7 +5,8 @@ Careen come from reference/overrides.json."""
 
 import re
 
-from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Per, Stat, Trigger, When
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import HEAVY_ATTACK, Effect, Operation, Per, Stat, Trigger, When
 
 _NUM = r"(?P<value>[+-]?\d{1,4}(?:\.\d{1,3})?)"
 STACK_UNIT = r"(?:x| times)"  # "Stacks up to 4x." or "Stacks up to 2 times." (Spring-Loaded Blade)

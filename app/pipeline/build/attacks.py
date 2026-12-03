@@ -4,11 +4,13 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.weapons.kinds import ShotType
 from app.gamedata.models import Attack, Falloff
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.wiki_weapon_data import AttackData
+from app.pipeline.sources.wfcd import shot_type
+from app.pipeline.sources.wiki.weapon_data import AttackData
 
 
 def attack(
@@ -23,8 +25,9 @@ def attack(
     if unknown:
         raise RefreshError(f"{weapon} / {a.get('name')}: unknown damage types {sorted(unknown)}")
     falloff = a.get("falloff")
+    shot = shot_type(a.get("shot_type"), f"{weapon} / {a.get('name')}")
     try:
-        return _model(a, falloff, extra, direct, beam_start)
+        return _model(a, falloff, extra, direct, beam_start, shot)
     except ValidationError as error:
         raise RefreshError(f"{weapon} / {a.get('name')}: invalid values: {error}") from error
 
@@ -35,6 +38,7 @@ def _model(
     extra: AttackData | None,
     direct: DirectBonus,
     beam_start: float | None,
+    shot: ShotType | None,
 ) -> Attack:
     return Attack(
         name=a["name"],
@@ -43,7 +47,7 @@ def _model(
         critical_chance=a["crit_chance"] / 100,
         critical_multiplier=a["crit_mult"],
         status_chance=a["status_chance"] / 100,
-        shot_type=a.get("shot_type"),
+        shot_type=shot,
         damage={DamageType(k): float(v) for k, v in a.get("damage", {}).items() if v},
         falloff=Falloff(**falloff) if falloff else None,
         charge_time=a.get("charge_time"),

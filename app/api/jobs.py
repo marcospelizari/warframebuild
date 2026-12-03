@@ -10,7 +10,7 @@ from typing import Any
 
 from app.answers.build_response import ChoiceError, build_response
 from app.answers.schemas.build import CalcRequest
-from app.answers.schemas.tiers import TierBuild
+from app.answers.schemas.tiers import RECOMMENDED, TierBuild
 from app.api.errors import ApiFailure
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
 from app.api.tier_lists import melee_tier_list, tier_list
@@ -44,7 +44,7 @@ def calc(body: str) -> Outcome:
     return built.model_dump_json().encode(), None
 
 
-def tiers(release: Release, category: Category, build: TierBuild = "recommended") -> Outcome:
+def tiers(release: Release, category: Category, build: TierBuild = RECOMMENDED) -> Outcome:
     try:
         return tier_list(_worker_data(), release, category, build), None
     except FileNotFoundError:  # a later build-all pruned this server's release
@@ -55,7 +55,7 @@ GONE = (503, "release_gone", "builds were replaced, try again", None)
 MELEE_STALE = (503, "melee_rebuilding", "melee builds are being rebuilt", None)
 
 
-def melee_tiers(release: Release, build: TierBuild = "recommended") -> Outcome:
+def melee_tiers(release: Release, build: TierBuild = RECOMMENDED) -> Outcome:
     try:
         return melee_tier_list(_worker_data(), release, build), None
     except FileNotFoundError:

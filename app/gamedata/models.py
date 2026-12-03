@@ -1,18 +1,23 @@
 """gamedata/ schema (E12): one set of models for refresh validation and the app loader."""
 
 from enum import StrEnum
-from typing import Annotated, Literal
+from typing import Annotated, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.domain.direct_bonus import DirectBonus
-from app.domain.effects import DamageType, Effect, Support
-from app.domain.polarity import Polarity
-from app.domain.status import ForcedProc
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.mods.effects import Effect, Support
+from app.domain.mods.polarity import Polarity
+from app.domain.status.procs import ForcedProc
+from app.domain.weapons.forms import Form, PerkForm
+from app.domain.weapons.kinds import FireTrigger, ModCategory, ShotType, WeaponType
 
-# WFCD values gamedata/ keeps as given; code names them only here.
-AOE = "AoE"  # `Attack.shot_type` of an area part
-BOW = "Bow"  # `Weapon.weapon_type` of a bow
+# What a choice entry is (G151: one owner): the search's not-modelled list, the API's.
+EntryKind = Literal["perk", "mod", "arcane"]
+PERK: Final = "perk"
+MOD: Final = "mod"
+ARCANE: Final = "arcane"
 
 
 class Category(StrEnum):
@@ -20,14 +25,6 @@ class Category(StrEnum):
 
     PRIMARY = "primary"
     SECONDARY = "secondary"
-
-
-class ModCategory(StrEnum):
-    """The weapon slot a mod or arcane is for: a gun class, or melee (G96)."""
-
-    PRIMARY = "primary"
-    SECONDARY = "secondary"
-    MELEE = "melee"
 
 
 NonNegative = Annotated[float, Field(ge=0)]
@@ -57,7 +54,7 @@ class Attack(Model):
     critical_chance: NonNegative
     critical_multiplier: NonNegative
     status_chance: NonNegative
-    shot_type: str | None
+    shot_type: ShotType | None
     damage: Damage
     falloff: Falloff | None = None
     charge_time: NonNegative | None = None
@@ -96,14 +93,14 @@ class Effects(Model):
     support: Support
     effects: list[Effect]
     unparsed: list[str]  # damage-related text not modelled; empty when support is full
-    requires_trigger: str | None = None  # DE trigger the entry is limited to (SEMI)
+    requires_trigger: FireTrigger | None = None  # the trigger the entry is limited to (SEMI)
     note: str | None = None  # from reference/overrides.json
 
 
 class Headshot(Model):
     """One form aimed at heads (reference/headshot.json, R5); other forms hit the body."""
 
-    form: Literal["normal", "incarnon"]
+    form: Form
     reason: str
     source: str | None  # canonical wiki page title; None = project decision, see `reason`
     flat: bool = False  # heads at 1x, no weak-point bonuses (reference/headshot.json)
@@ -116,8 +113,8 @@ class Weapon(Model):
     slug: str
     name: str
     category: Category
-    weapon_type: str  # WFCD type: Rifle, Shotgun, Sniper, Bow, Pistol, ...
-    trigger: str  # DE trigger
+    weapon_type: WeaponType
+    trigger: FireTrigger
     damage: Damage
     critical_chance: NonNegative
     critical_multiplier: Annotated[float, Field(ge=1)]
@@ -199,23 +196,25 @@ class Mod(Model):
     incompatibility_tags: list[str] | None
     compat_class: str | None  # export-plus `compat`; None = missing in export-plus
     texture_location: str | None  # DE ExportManifest picture, cached by refresh
+    picture: str | None = None  # its cached file name (`gamedata.images`); None: none
 
 
 class Arcane(Model):
     unique_name: str
     name: str
     category: ModCategory
-    weapon_type: str | None  # slot limited to this WFCD weapon_type (Shotgun, Bow)
+    weapon_type: WeaponType | None  # slot limited to this weapon type (Shotgun, Bow)
     rarity: str | None
     level_stats: list[list[str]]
     effects: Effects  # max rank
     texture_location: str | None  # DE ExportManifest picture, cached by refresh
+    picture: str | None = None  # its cached file name (`gamedata.images`); None: none
 
 
 class Perk(Model):
     tier: Annotated[int, Field(ge=2, le=5)]
     name: str
-    form: Literal["both", "normal", "incarnon"]
+    form: PerkForm
     text: list[str]  # wiki description lines (values filled in), then its notes
     effects: Effects
 

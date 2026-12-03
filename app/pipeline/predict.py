@@ -6,18 +6,19 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from app.domain.auras import Aura
-from app.domain.effects import DamageType, Support
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.auras import Aura
+from app.domain.mods.effects import Support
+from app.domain.weapons.forms import NORMAL, Form
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize import combat
-from app.optimize.candidates import Slotted
-from app.optimize.evaluate import Evaluation, evaluate_loadout
-from app.optimize.loadout import BuildError, Loadout, check, loadout
-from app.optimize.shot import Form
+from app.optimize.fight import combat
+from app.optimize.fight.candidates import Slotted
+from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
+from app.optimize.fight.loadout import BuildError, Loadout, check, loadout
 from app.pipeline.build import build_enemies
-from app.pipeline.sources import wiki_local
+from app.pipeline.sources.wiki import local as wiki_local
 
 
 @dataclass(frozen=True)
@@ -83,7 +84,7 @@ def predict(data: GameData, req: Request) -> Prediction:
 
     # The aura acts in the fight, not on the arsenal screen.
     stacked = _with_aura(build(None), aura)
-    start = replace(_with_aura(build("normal"), aura), kills_held=False)
+    start = replace(_with_aura(build(NORMAL), aura), kills_held=False)
     enemy = weakened(
         only([e for e in data.enemies if e.name == req.enemy], "enemy", req.enemy), aura
     )
@@ -91,7 +92,7 @@ def predict(data: GameData, req: Request) -> Prediction:
         Phase(name, lo.form, *_ttk(lo, data, enemy))
         for name, lo in (("Start (0 kill stacks, normal form)", start), ("Stacked", stacked))
     ]
-    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build("normal")), phases)
+    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build(NORMAL)), phases)
 
 
 def _ttk(lo: Loadout, data: GameData, enemy: Enemy) -> tuple[float | None, float]:
@@ -100,7 +101,7 @@ def _ttk(lo: Loadout, data: GameData, enemy: Enemy) -> tuple[float | None, float
 
 
 def _with_aura(lo: Loadout, aura: Aura | None) -> Loadout:
-    """A gun-effect aura joins the build after its mods (as `optimize.auras`)."""
+    """A gun-effect aura joins the build after its mods (as `optimize.advice.auras`)."""
     if aura is None or aura.effect is None:
         return lo
     entry = Effects(support=Support.FULL, effects=[aura.effect], unparsed=[])
@@ -108,7 +109,7 @@ def _with_aura(lo: Loadout, aura: Aura | None) -> Loadout:
 
 
 def weakened(enemy: Enemy, aura: Aura | None) -> Enemy:
-    """An enemy-change aura lowers armor and shields (as `optimize.auras`)."""
+    """An enemy-change aura lowers armor and shields (as `optimize.advice.auras`)."""
     if aura is None:
         return enemy
     kept = {"armor": enemy.armor * aura.armor_kept, "shield": enemy.shield * aura.shield_kept}

@@ -4,8 +4,10 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import DamageType, Operation, Stat, Support, Trigger
-from app.gamedata.models import ModCategory, Weapon
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Operation, Stat, Support, Trigger
+from app.domain.weapons.kinds import ModCategory
+from app.gamedata.models import Weapon
 from app.gamedata.store import load
 from app.pipeline.build import build
 from app.pipeline.errors import RefreshError
@@ -246,15 +248,39 @@ def test_untyped_gun_mod_gets_category_from_compat_name(paths: Paths) -> None:
     assert "/Intermediate/" not in mods["Sniper Ammo Mutation"].unique_name
 
 
-def test_arcane_class_limit_must_match_a_gun(paths: Paths) -> None:
-    """Review 4 P3: a renamed WFCD class never leaves Shotgun Vendetta fitting nothing."""
+def test_a_renamed_wfcd_class_fails_the_refresh(paths: Paths) -> None:
+    """Review 4 P3: a renamed WFCD class never leaves Shotgun Vendetta fitting nothing; since
+    G145 the type table stops it first."""
     path = paths.raw / "wfcd/Primary.json"
     data = json.loads(path.read_text())
     for w in data:
         if w["type"] == "Shotgun":
             w["type"] = "Scattergun"
     path.write_text(json.dumps(data))
-    with pytest.raises(RefreshError, match=r"Shotgun Vendetta \(Shotgun\)"):
+    with pytest.raises(RefreshError, match="unknown WFCD weapon type 'Scattergun'"):
+        build(paths.raw, paths.reference)
+
+
+@pytest.mark.parametrize(
+    ("export", "where", "field", "error"),
+    [
+        ("ExportUpgrades", ("type", "AURA"), "type", "unknown DE mod type 'HOVERBOARD'"),
+        ("ExportWeapons", ("productCategory", "Melee"), "productCategory", "unknown DE productCat"),
+        ("ExportWeapons", ("productCategory", "LongGuns"), "trigger", "unknown DE trigger 'HOVE"),
+    ],
+)
+def test_an_unknown_de_value_fails_the_refresh(
+    paths: Paths, export: str, where: tuple[str, str], field: str, error: str
+) -> None:
+    """architecture_02 P1: a new DE mod type, weapon category or trigger never passes quietly
+    (a new gun-mod type would vanish, a new gun category be excluded, a trigger pass as
+    non-beam)."""
+    path = paths.raw / f"de/{export}_en.json"
+    data = json.loads(path.read_text())
+    key, value = where
+    next(e for e in data[export] if e.get(key) == value and field in e)[field] = "HOVERBOARD"
+    path.write_text(json.dumps(data))
+    with pytest.raises(RefreshError, match=error):
         build(paths.raw, paths.reference)
 
 

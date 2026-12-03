@@ -3,8 +3,8 @@ effects are dropped and their text lines listed as not modelled."""
 
 from collections.abc import Iterable
 
-from app.domain.conditions import frame_kept
-from app.domain.effects import Support
+from app.domain.mods.conditions import frame_kept
+from app.domain.mods.effects import Support
 from app.gamedata.models import Effects, Incarnon, Perk
 
 

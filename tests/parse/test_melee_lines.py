@@ -1,7 +1,8 @@
 import pytest
 
-from app.domain.conditions import NEVER
-from app.domain.effects import HEAVY_ATTACK, DamageType, Effect, Operation, Stat, Support, Trigger
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.conditions import NEVER
+from app.domain.mods.effects import HEAVY_ATTACK, Effect, Operation, Stat, Support, Trigger
 from app.parse.effects import parse
 
 

@@ -1,11 +1,11 @@
 import pytest
 
-from app.domain.effects import Support
-from app.domain.headshot import Head
+from app.domain.mods.effects import Support
+from app.domain.weapons.headshot import Head
 from app.gamedata.models import Effects, Mod
 from app.gamedata.store import GameData
-from app.optimize.loadout import loadout
-from app.optimize.scoring import max_score
+from app.optimize.fight.loadout import loadout
+from app.optimize.scoring.objectives import max_score
 from app.optimize.search import Option, Result, climb, rounded, search
 
 NONE = Effects(support=Support.FULL, effects=[], unparsed=[])

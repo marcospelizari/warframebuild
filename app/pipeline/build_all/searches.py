@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from app.gamedata.store import GameData
-from app.pipeline import release, search_pool
+from app.pipeline import release_writer, search_pool
 from app.pipeline.answer_files import Answer
 from app.pipeline.build_all.progress import Report
 from app.pipeline.search_pool import Stored
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 def publish(
     paths: "Paths",
     data: GameData,
-    key: release.Key,
+    key: release_writer.Key,
     keys: tuple[dict[str, str], dict[str, str]],  # guns, melee
     todo: list[str],
     kept: Iterator[Stored],
@@ -26,7 +26,7 @@ def publish(
     budget: int,
     report: Report,
     answer: Answer,
-    seeds: dict[str, list[Stored]],
+    seeds: dict[str, Stored],
     improve: tuple[set[str], int],
     reseed: set[str],
     check: Callable[[Path], None],
@@ -37,7 +37,7 @@ def publish(
 
     def publish(searched: Iterator[Stored]) -> Path:
         builds = itertools.chain(kept, map(report, searched))
-        return release.publish(
+        return release_writer.publish(
             paths.releases,
             key,
             paths.gamedata,

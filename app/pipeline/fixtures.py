@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from app.pipeline import staged
-from app.pipeline.sources import export_plus, load_json
+from app.pipeline.sources import de_export, export_plus, load_json, wfcd
 
 WEAPONS = (
     "Angstrum",  # full charge fires the whole magazine (fire_overrides.json)
@@ -111,47 +111,47 @@ def _write(raw_dir: Path, out_dir: Path) -> None:
     (out_dir / "wfcd").mkdir()
     (out_dir / export_plus.DIR).mkdir()
 
-    weapons = load_json(raw_dir / "de/ExportWeapons_en.json")
+    weapons = load_json(de_export.path(raw_dir, de_export.WEAPONS))
     assert isinstance(weapons, dict)
-    de_weapons = _pick(weapons["ExportWeapons"], WEAPONS)
+    de_weapons = _pick(weapons[de_export.WEAPONS], WEAPONS)
     ids = {w["uniqueName"] for w in de_weapons}
-    _save(out_dir / "de/ExportWeapons_en.json", {"ExportWeapons": de_weapons})
+    _save(de_export.path(out_dir, de_export.WEAPONS), {de_export.WEAPONS: de_weapons})
 
-    upgrades = load_json(raw_dir / "de/ExportUpgrades_en.json")
+    upgrades = load_json(de_export.path(raw_dir, de_export.UPGRADES))
     assert isinstance(upgrades, dict)
-    mods = [_lean(m) for m in _pick(upgrades["ExportUpgrades"], MOD_NAMES)]
+    mods = [_lean(m) for m in _pick(upgrades[de_export.UPGRADES], MOD_NAMES)]
     sets = {m["modSet"] for m in mods if m.get("modSet")}
     _save(
-        out_dir / "de/ExportUpgrades_en.json",
+        de_export.path(out_dir, de_export.UPGRADES),
         {
-            "ExportUpgrades": mods,
+            de_export.UPGRADES: mods,
             "ExportModSet": [s for s in upgrades["ExportModSet"] if s["uniqueName"] in sets],
         },
     )
 
-    arcanes = load_json(raw_dir / "de/ExportRelicArcane_en.json")
+    arcanes = load_json(de_export.path(raw_dir, de_export.ARCANES))
     assert isinstance(arcanes, dict)
     _save(
-        out_dir / "de/ExportRelicArcane_en.json",
-        {"ExportRelicArcane": _pick(arcanes["ExportRelicArcane"], ARCANE_NAMES)},
+        de_export.path(out_dir, de_export.ARCANES),
+        {de_export.ARCANES: _pick(arcanes[de_export.ARCANES], ARCANE_NAMES)},
     )
 
-    manifest = load_json(raw_dir / "de/ExportManifest.json")
+    manifest = load_json(de_export.path(raw_dir, de_export.MANIFEST))
     assert isinstance(manifest, dict)
     _save(
-        out_dir / "de/ExportManifest.json",
-        {"Manifest": [m for m in manifest["Manifest"] if m["uniqueName"] in ids]},
+        de_export.path(out_dir, de_export.MANIFEST),
+        {de_export.MANIFEST: [m for m in manifest[de_export.MANIFEST] if m["uniqueName"] in ids]},
     )
-    _save(out_dir / "de/ExportSentinels_en.json", {"ExportSentinels": []})
+    _save(de_export.path(out_dir, de_export.SENTINELS), {de_export.SENTINELS: []})
     shutil.copyfile(raw_dir / "de/index_en.txt.lzma", out_dir / "de/index_en.txt.lzma")
 
-    for name in ("Primary.json", "Secondary.json"):
-        data = load_json(raw_dir / "wfcd" / name)
+    for name in (wfcd.PRIMARY, wfcd.SECONDARY):
+        data = load_json(wfcd.path(raw_dir, name))
         assert isinstance(data, list)
-        _save(out_dir / "wfcd" / name, [w for w in data if w["uniqueName"] in ids])
-    wfcd_arcanes = load_json(raw_dir / "wfcd/Arcanes.json")
+        _save(wfcd.path(out_dir, name), [w for w in data if w["uniqueName"] in ids])
+    wfcd_arcanes = load_json(wfcd.path(raw_dir, wfcd.ARCANES))
     assert isinstance(wfcd_arcanes, list)
-    _save(out_dir / "wfcd/Arcanes.json", _pick(wfcd_arcanes, ARCANE_NAMES))
+    _save(wfcd.path(out_dir, wfcd.ARCANES), _pick(wfcd_arcanes, ARCANE_NAMES))
 
     mod_ids = {m["uniqueName"] for m in mods}
     for name, keep in ((export_plus.WEAPONS, ids), (export_plus.UPGRADES, mod_ids)):

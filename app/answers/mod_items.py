@@ -3,12 +3,12 @@
 from pathlib import Path
 
 from app.answers.schemas.lists import ArcaneItem, ModItem
-from app.gamedata.images import PictureKind, picture_name, picture_path
+from app.gamedata.images import PictureKind, picture_path
 from app.gamedata.models import Arcane, Mod
 
 
 def image(img_dir: Path, kind: PictureKind, item: Mod | Arcane) -> str | None:
-    name = picture_name(item.unique_name, item.texture_location)
+    name = item.picture
     if name is None or not picture_path(img_dir, kind, name).is_file():
         return None
     return f"/img/{kind}/{name}"

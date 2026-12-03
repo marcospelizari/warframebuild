@@ -7,7 +7,6 @@ from fastapi.testclient import TestClient
 
 from app.api.app import create_app
 from app.api.routes import mods
-from app.gamedata.images import picture_name
 from app.gamedata.store import GameData
 
 
@@ -58,7 +57,8 @@ def test_arcane_reason_names_the_arcane_type(client: TestClient, gamedata: GameD
 
 def test_picture_url_only_when_cached(tmp_path: Path, gamedata: GameData) -> None:
     serration = next(m for m in gamedata.mods.mods if m.name == "Serration")
-    name = picture_name(serration.unique_name, serration.texture_location)
+    name = serration.picture
+    assert name is not None
     assert name is not None
     (tmp_path / "img/mods").mkdir(parents=True)
     (tmp_path / "img/mods" / name).write_bytes(b"\xff\xd8\xff")

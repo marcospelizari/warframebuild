@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from app.domain.weapons.kinds import WeaponType
 from app.gamedata.store import GameData
 from app.pipeline.build import auras
 from app.pipeline.errors import RefreshError
@@ -30,12 +31,12 @@ def test_every_row_matches_the_committed_game_text(gamedata: GameData) -> None:
 
 
 def test_a_changed_game_text_leaves_the_aura_out_and_lists_it(paths: Paths) -> None:
-    built, changed = auras.build(_row(paths), DE, {"Rifle"}, TITLES)
+    built, changed = auras.build(_row(paths), DE, {WeaponType.RIFLE}, TITLES)
     assert [a.name for a in built.auras] == ["Rifle Amp"] and changed == []
     moved = [{**DE[0], "levelStats": [{"stats": ["Squad receives +30% Rifle Damage"]}]}]
-    built, changed = auras.build(_row(paths), moved, {"Rifle"}, TITLES)
+    built, changed = auras.build(_row(paths), moved, {WeaponType.RIFLE}, TITLES)
     assert built.auras == [] and changed == ["Rifle Amp"]
-    assert auras.build(_row(paths), [], {"Rifle"}, TITLES)[1] == ["Rifle Amp"]  # gone
+    assert auras.build(_row(paths), [], {WeaponType.RIFLE}, TITLES)[1] == ["Rifle Amp"]  # gone
 
 
 @pytest.mark.parametrize(
@@ -51,4 +52,9 @@ def test_bad_rows_stop_the_refresh(paths: Paths, change: Any, error: str) -> Non
     table = copy.deepcopy(_row(paths))
     change(table["auras"][AMP])
     with pytest.raises(RefreshError, match=error):
-        auras.build(table, DE, {"Rifle", "Bow", "Sniper", "Launcher"}, TITLES)
+        auras.build(
+            table,
+            DE,
+            {WeaponType.RIFLE, WeaponType.BOW, WeaponType.SNIPER, WeaponType.LAUNCHER},
+            TITLES,
+        )

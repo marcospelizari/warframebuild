@@ -75,8 +75,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponArmorPiercingDamageMod",
-     "text": "|val|% Puncture"
+     "name": "Puncture",
+     "shown_as": "percent",
+     "tag": "WeaponArmorPiercingDamageMod"
     },
     {
      "coefficient": 0.016666001,
@@ -116,8 +117,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritChanceMod",
-     "text": "|val|% Critical Chance"
+     "name": "Critical Chance",
+     "shown_as": "percent",
+     "tag": "WeaponCritChanceMod"
     },
     {
      "coefficient": 0.013333,
@@ -157,8 +159,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritDamageMod",
-     "text": "|val|% Critical Damage"
+     "name": "Critical Damage",
+     "shown_as": "percent",
+     "tag": "WeaponCritDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -198,8 +201,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponElectricityDamageMod",
-     "text": "|val|% Electricity"
+     "name": "Electricity",
+     "shown_as": "percent",
+     "tag": "WeaponElectricityDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -239,8 +243,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireDamageMod",
-     "text": "|val|% Heat"
+     "name": "Heat",
+     "shown_as": "percent",
+     "tag": "WeaponFireDamageMod"
     },
     {
      "coefficient": 0.00667,
@@ -282,8 +287,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireRateMod",
-     "text": "|val|% Fire Rate (x2 for Bows)"
+     "name": "Fire Rate (x2 for Bows)",
+     "shown_as": "percent",
+     "tag": "WeaponFireRateMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -323,8 +329,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFreezeDamageMod",
-     "text": "|val|% Cold"
+     "name": "Cold",
+     "shown_as": "percent",
+     "tag": "WeaponFreezeDamageMod"
     },
     {
      "coefficient": 0.013333,
@@ -364,8 +371,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponImpactDamageMod",
-     "text": "|val|% Impact"
+     "name": "Impact",
+     "shown_as": "percent",
+     "tag": "WeaponImpactDamageMod"
     },
     {
      "coefficient": 0.01111,
@@ -405,8 +413,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProcTimeMod",
-     "text": "|val|% Status Duration"
+     "name": "Status Duration",
+     "shown_as": "percent",
+     "tag": "WeaponProcTimeMod"
     },
     {
      "coefficient": 0.013333,
@@ -446,8 +455,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponSlashDamageMod",
-     "text": "|val|% Slash"
+     "name": "Slash",
+     "shown_as": "percent",
+     "tag": "WeaponSlashDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -487,8 +497,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponStunChanceMod",
-     "text": "|val|% Status Chance"
+     "name": "Status Chance",
+     "shown_as": "percent",
+     "tag": "WeaponStunChanceMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -528,8 +539,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponToxinDamageMod",
-     "text": "|val|% Toxin"
+     "name": "Toxin",
+     "shown_as": "percent",
+     "tag": "WeaponToxinDamageMod"
     },
     {
      "coefficient": 0.0055499999,
@@ -541,8 +553,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponAmmoMaxMod",
-     "text": "|val|% Ammo Maximum"
+     "name": "Ammo Maximum",
+     "shown_as": "percent",
+     "tag": "WeaponAmmoMaxMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -582,8 +595,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponClipMaxMod",
-     "text": "|val|% Magazine Capacity"
+     "name": "Magazine Capacity",
+     "shown_as": "percent",
+     "tag": "WeaponClipMaxMod"
     },
     {
      "coefficient": 0.018333299,
@@ -623,8 +637,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponDamageAmountMod",
-     "text": "|val|% Damage"
+     "name": "Damage",
+     "shown_as": "percent",
+     "tag": "WeaponDamageAmountMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -664,8 +679,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireIterationsMod",
-     "text": "|val|% Multishot"
+     "name": "Multishot",
+     "shown_as": "percent",
+     "tag": "WeaponFireIterationsMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -677,8 +693,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProjectileSpeedMod",
-     "text": "|val|% Projectile Speed"
+     "name": "Projectile Speed",
+     "shown_as": "percent",
+     "tag": "WeaponProjectileSpeedMod"
     },
     {
      "coefficient": 0.029999999,
@@ -690,8 +707,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponPunctureDepthMod",
-     "text": "|val| Punch Through"
+     "name": "Punch Through",
+     "shown_as": "plain",
+     "tag": "WeaponPunctureDepthMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -703,8 +721,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponRecoilReductionMod",
-     "text": "|val|% Weapon Recoil"
+     "name": "Weapon Recoil",
+     "shown_as": "percent",
+     "tag": "WeaponRecoilReductionMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -744,8 +763,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponReloadSpeedMod",
-     "text": "|val|% Reload Speed"
+     "name": "Reload Speed",
+     "shown_as": "percent",
+     "tag": "WeaponReloadSpeedMod"
     },
     {
      "coefficient": 0.0049999999,
@@ -785,8 +805,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageCorpus",
-     "text": "|val| Damage to Corpus"
+     "name": "Damage to Corpus",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageCorpus"
     },
     {
      "coefficient": 0.0049999999,
@@ -826,8 +847,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageGrineer",
-     "text": "|val| Damage to Grineer"
+     "name": "Damage to Grineer",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageGrineer"
     },
     {
      "coefficient": 0.0049999999,
@@ -867,8 +889,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageInfested",
-     "text": "|val| Damage to Infested"
+     "name": "Damage to Infested",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageInfested"
     },
     {
      "coefficient": 0.006666,
@@ -880,8 +903,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponZoomFovMod",
-     "text": "|val|% Zoom"
+     "name": "Zoom",
+     "shown_as": "percent",
+     "tag": "WeaponZoomFovMod"
     }
    ]
   },
@@ -932,8 +956,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponArmorPiercingDamageMod",
-     "text": "|val|% Puncture"
+     "name": "Puncture",
+     "shown_as": "percent",
+     "tag": "WeaponArmorPiercingDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -973,8 +998,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritChanceMod",
-     "text": "|val|% Critical Chance"
+     "name": "Critical Chance",
+     "shown_as": "percent",
+     "tag": "WeaponCritChanceMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1014,8 +1040,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritDamageMod",
-     "text": "|val|% Critical Damage"
+     "name": "Critical Damage",
+     "shown_as": "percent",
+     "tag": "WeaponCritDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1055,8 +1082,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponElectricityDamageMod",
-     "text": "|val|% Electricity"
+     "name": "Electricity",
+     "shown_as": "percent",
+     "tag": "WeaponElectricityDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1096,8 +1124,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireDamageMod",
-     "text": "|val|% Heat"
+     "name": "Heat",
+     "shown_as": "percent",
+     "tag": "WeaponFireDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1139,8 +1168,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireRateMod",
-     "text": "|val|% Fire Rate (x2 for Bows)"
+     "name": "Fire Rate (x2 for Bows)",
+     "shown_as": "percent",
+     "tag": "WeaponFireRateMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1180,8 +1210,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFreezeDamageMod",
-     "text": "|val|% Cold"
+     "name": "Cold",
+     "shown_as": "percent",
+     "tag": "WeaponFreezeDamageMod"
     },
     {
      "coefficient": 0.013333,
@@ -1221,8 +1252,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponImpactDamageMod",
-     "text": "|val|% Impact"
+     "name": "Impact",
+     "shown_as": "percent",
+     "tag": "WeaponImpactDamageMod"
     },
     {
      "coefficient": 0.01111,
@@ -1262,8 +1294,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProcTimeMod",
-     "text": "|val|% Status Duration"
+     "name": "Status Duration",
+     "shown_as": "percent",
+     "tag": "WeaponProcTimeMod"
     },
     {
      "coefficient": 0.013333,
@@ -1303,8 +1336,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponSlashDamageMod",
-     "text": "|val|% Slash"
+     "name": "Slash",
+     "shown_as": "percent",
+     "tag": "WeaponSlashDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1344,8 +1378,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponStunChanceMod",
-     "text": "|val|% Status Chance"
+     "name": "Status Chance",
+     "shown_as": "percent",
+     "tag": "WeaponStunChanceMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1385,8 +1420,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponToxinDamageMod",
-     "text": "|val|% Toxin"
+     "name": "Toxin",
+     "shown_as": "percent",
+     "tag": "WeaponToxinDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1398,8 +1434,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponAmmoMaxMod",
-     "text": "|val|% Ammo Maximum"
+     "name": "Ammo Maximum",
+     "shown_as": "percent",
+     "tag": "WeaponAmmoMaxMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -1439,8 +1476,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponClipMaxMod",
-     "text": "|val|% Magazine Capacity"
+     "name": "Magazine Capacity",
+     "shown_as": "percent",
+     "tag": "WeaponClipMaxMod"
     },
     {
      "coefficient": 0.018300001,
@@ -1480,8 +1518,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponDamageAmountMod",
-     "text": "|val|% Damage"
+     "name": "Damage",
+     "shown_as": "percent",
+     "tag": "WeaponDamageAmountMod"
     },
     {
      "coefficient": 0.0133,
@@ -1521,8 +1560,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireIterationsMod",
-     "text": "|val|% Multishot"
+     "name": "Multishot",
+     "shown_as": "percent",
+     "tag": "WeaponFireIterationsMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1534,8 +1574,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProjectileSpeedMod",
-     "text": "|val|% Projectile Speed"
+     "name": "Projectile Speed",
+     "shown_as": "percent",
+     "tag": "WeaponProjectileSpeedMod"
     },
     {
      "coefficient": 0.029999999,
@@ -1547,8 +1588,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponPunctureDepthMod",
-     "text": "|val| Punch Through"
+     "name": "Punch Through",
+     "shown_as": "plain",
+     "tag": "WeaponPunctureDepthMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1560,8 +1602,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponRecoilReductionMod",
-     "text": "|val|% Weapon Recoil"
+     "name": "Weapon Recoil",
+     "shown_as": "percent",
+     "tag": "WeaponRecoilReductionMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -1601,8 +1644,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponReloadSpeedMod",
-     "text": "|val|% Reload Speed"
+     "name": "Reload Speed",
+     "shown_as": "percent",
+     "tag": "WeaponReloadSpeedMod"
     },
     {
      "coefficient": 0.0049999999,
@@ -1642,8 +1686,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageCorpus",
-     "text": "|val| Damage to Corpus"
+     "name": "Damage to Corpus",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageCorpus"
     },
     {
      "coefficient": 0.0049999999,
@@ -1683,8 +1728,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageGrineer",
-     "text": "|val| Damage to Grineer"
+     "name": "Damage to Grineer",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageGrineer"
     },
     {
      "coefficient": 0.0049999999,
@@ -1724,8 +1770,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageInfested",
-     "text": "|val| Damage to Infested"
+     "name": "Damage to Infested",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageInfested"
     },
     {
      "coefficient": 0.0046660001,
@@ -1737,8 +1784,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponZoomFovMod",
-     "text": "|val|% Zoom"
+     "name": "Zoom",
+     "shown_as": "percent",
+     "tag": "WeaponZoomFovMod"
     }
    ]
   },
@@ -1789,8 +1837,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponArmorPiercingDamageMod",
-     "text": "|val|% Puncture"
+     "name": "Puncture",
+     "shown_as": "percent",
+     "tag": "WeaponArmorPiercingDamageMod"
     },
     {
      "coefficient": 0.016666001,
@@ -1830,8 +1879,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritChanceMod",
-     "text": "|val|% Critical Chance"
+     "name": "Critical Chance",
+     "shown_as": "percent",
+     "tag": "WeaponCritChanceMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1871,8 +1921,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponCritDamageMod",
-     "text": "|val|% Critical Damage"
+     "name": "Critical Damage",
+     "shown_as": "percent",
+     "tag": "WeaponCritDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1912,8 +1963,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponElectricityDamageMod",
-     "text": "|val|% Electricity"
+     "name": "Electricity",
+     "shown_as": "percent",
+     "tag": "WeaponElectricityDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -1953,8 +2005,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireDamageMod",
-     "text": "|val|% Heat"
+     "name": "Heat",
+     "shown_as": "percent",
+     "tag": "WeaponFireDamageMod"
     },
     {
      "coefficient": 0.0082999999,
@@ -1994,8 +2047,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireRateMod",
-     "text": "|val|% Fire Rate"
+     "name": "Fire Rate",
+     "shown_as": "percent",
+     "tag": "WeaponFireRateMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2035,8 +2089,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFreezeDamageMod",
-     "text": "|val|% Cold"
+     "name": "Cold",
+     "shown_as": "percent",
+     "tag": "WeaponFreezeDamageMod"
     },
     {
      "coefficient": 0.013333,
@@ -2076,8 +2131,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponImpactDamageMod",
-     "text": "|val|% Impact"
+     "name": "Impact",
+     "shown_as": "percent",
+     "tag": "WeaponImpactDamageMod"
     },
     {
      "coefficient": 0.01111,
@@ -2117,8 +2173,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProcTimeMod",
-     "text": "|val|% Status Duration"
+     "name": "Status Duration",
+     "shown_as": "percent",
+     "tag": "WeaponProcTimeMod"
     },
     {
      "coefficient": 0.013333,
@@ -2158,8 +2215,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponSlashDamageMod",
-     "text": "|val|% Slash"
+     "name": "Slash",
+     "shown_as": "percent",
+     "tag": "WeaponSlashDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2199,8 +2257,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponStunChanceMod",
-     "text": "|val|% Status Chance"
+     "name": "Status Chance",
+     "shown_as": "percent",
+     "tag": "WeaponStunChanceMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2240,8 +2299,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponToxinDamageMod",
-     "text": "|val|% Toxin"
+     "name": "Toxin",
+     "shown_as": "percent",
+     "tag": "WeaponToxinDamageMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2253,8 +2313,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponAmmoMaxMod",
-     "text": "|val|% Ammo Maximum"
+     "name": "Ammo Maximum",
+     "shown_as": "percent",
+     "tag": "WeaponAmmoMaxMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -2294,8 +2355,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponClipMaxMod",
-     "text": "|val|% Magazine Capacity"
+     "name": "Magazine Capacity",
+     "shown_as": "percent",
+     "tag": "WeaponClipMaxMod"
     },
     {
      "coefficient": 0.0244,
@@ -2335,8 +2397,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponDamageAmountMod",
-     "text": "|val|% Damage"
+     "name": "Damage",
+     "shown_as": "percent",
+     "tag": "WeaponDamageAmountMod"
     },
     {
      "coefficient": 0.0133,
@@ -2376,8 +2439,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFireIterationsMod",
-     "text": "|val|% Multishot"
+     "name": "Multishot",
+     "shown_as": "percent",
+     "tag": "WeaponFireIterationsMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2389,8 +2453,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponProjectileSpeedMod",
-     "text": "|val|% Projectile Speed"
+     "name": "Projectile Speed",
+     "shown_as": "percent",
+     "tag": "WeaponProjectileSpeedMod"
     },
     {
      "coefficient": 0.029999999,
@@ -2402,8 +2467,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponPunctureDepthMod",
-     "text": "|val| Punch Through"
+     "name": "Punch Through",
+     "shown_as": "plain",
+     "tag": "WeaponPunctureDepthMod"
     },
     {
      "coefficient": 0.0099999998,
@@ -2415,8 +2481,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponRecoilReductionMod",
-     "text": "|val|% Weapon Recoil"
+     "name": "Weapon Recoil",
+     "shown_as": "percent",
+     "tag": "WeaponRecoilReductionMod"
     },
     {
      "coefficient": 0.0055550002,
@@ -2456,8 +2523,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponReloadSpeedMod",
-     "text": "|val|% Reload Speed"
+     "name": "Reload Speed",
+     "shown_as": "percent",
+     "tag": "WeaponReloadSpeedMod"
     },
     {
      "coefficient": 0.0049999999,
@@ -2497,8 +2565,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageCorpus",
-     "text": "|val| Damage to Corpus"
+     "name": "Damage to Corpus",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageCorpus"
     },
     {
      "coefficient": 0.0049999999,
@@ -2538,8 +2607,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageGrineer",
-     "text": "|val| Damage to Grineer"
+     "name": "Damage to Grineer",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageGrineer"
     },
     {
      "coefficient": 0.0049999999,
@@ -2579,8 +2649,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponFactionDamageInfested",
-     "text": "|val| Damage to Infested"
+     "name": "Damage to Infested",
+     "shown_as": "factor",
+     "tag": "WeaponFactionDamageInfested"
     },
     {
      "coefficient": 0.0088999998,
@@ -2592,8 +2663,9 @@
       "support": "full",
       "unparsed": []
      },
-     "tag": "WeaponZoomFovMod",
-     "text": "|val|% Zoom"
+     "name": "Zoom",
+     "shown_as": "percent",
+     "tag": "WeaponZoomFovMod"
     }
    ]
   }

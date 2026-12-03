@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
+from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.store import GameData
-from app.optimize.primer import MAX_PRIMED
 from app.pipeline import flags
 from app.pipeline.flags import Flagged, Row, check, crowd_ratios, rows
 from app.pipeline.publish import dump
@@ -21,6 +21,32 @@ def test_a_change_far_from_its_kinds_median_is_flagged_up_and_down() -> None:
     now = [_row("a", 2.0), _row("b", 2.0), _row("c", 2.0), _row("paris", 44.0), _row("d", 0.4)]
     before = {(r.slug, r.label): 1.0 for r in now}
     assert [(f.slug, f.rule) for f in check(now, before)] == [("d", 1), ("paris", 1)]
+
+
+def test_what_if_builds_are_left_out_of_rule_1() -> None:
+    """G140: a `what_if` row moves whenever element 1's build changes (release
+    `4d35c97bb77a7cdf`: Bubonico Grineer x6.74, Sobek Infested x8.93), now or before."""
+    steady = [_row(s, 1.0) for s in "abc"]
+    now = [*steady, Row("bubonico", "cold Grineer", "faction", 6.74, what_if=True)]
+    before = {(r.slug, r.label): 1.0 for r in now}
+    assert check(now, before) == []
+    searched = [*steady, Row("plinx", "cold Grineer", "faction", 0.39)]
+    was = frozenset({("plinx", "cold Grineer")})
+    old = {**{(r.slug, r.label): 1.0 for r in steady}, ("plinx", "cold Grineer"): 2.36}
+    assert [f.slug for f in check(searched, old)] == ["plinx"]  # x0.165 against median x1
+    assert check(searched, old, was) == []
+
+
+def test_rows_mark_what_if_builds(built: Built) -> None:
+    w = built("Kuva Ogris", 20)
+    marked = {r.label for r in rows(w) if r.what_if}
+    stored = {
+        f"{v.element.value if v.element else '-'} {f}"
+        for v in w.variants
+        for f, b in v.factions.items()
+        if b.status == "what_if"
+    }
+    assert marked and marked == stored
 
 
 def test_a_build_missing_before_is_not_compared() -> None:

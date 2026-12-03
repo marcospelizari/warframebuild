@@ -4,14 +4,14 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.gamedata.models import Arcane, ModCategory
+from app.domain.weapons.kinds import ModCategory
+from app.gamedata.models import Arcane
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.errors import DataGap, RefreshError
+from app.pipeline.sources.de_export import is_arcane, picture_name
 from app.pipeline.sources.de_text import clean_levels
 from app.pipeline.sources.wfcd import OTHER_ARCANE_TYPES, WEAPON_ARCANE_TYPES
-
-ARCANE_PREFIX = "/Lotus/Upgrades/CosmeticEnhancers/"
 
 
 def build(
@@ -44,9 +44,7 @@ def build(
     if duplicates:
         raise RefreshError(f"arcanes listed twice in WFCD Arcanes.json: {sorted(duplicates)}")
     de = {
-        a["uniqueName"]: a
-        for a in de_entries
-        if a.get("levelStats") and a["uniqueName"].startswith(ARCANE_PREFIX)
+        a["uniqueName"]: a for a in de_entries if a.get("levelStats") and is_arcane(a["uniqueName"])
     }
     missing = sorted(slots.keys() - de.keys())
     if missing:
@@ -71,4 +69,5 @@ def _arcane(a: dict[str, Any], kind: str, overrides: Overrides, texture: str | N
         level_stats=levels,
         effects=overrides.effects(a["uniqueName"], levels[-1], melee=category == ModCategory.MELEE),
         texture_location=texture,
+        picture=picture_name(a["uniqueName"], texture),
     )

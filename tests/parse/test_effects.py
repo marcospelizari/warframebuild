@@ -1,16 +1,8 @@
 """Stat text -> effects (step 3). Text is real DE max-rank text, already plain."""
 
-from app.domain.effects import (
-    DamageType,
-    Effect,
-    Faction,
-    FireRateBoost,
-    Operation,
-    Stat,
-    Support,
-    Trigger,
-    When,
-)
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.faction import Faction
+from app.domain.mods.effects import Effect, FireRateBoost, Operation, Stat, Support, Trigger, When
 from app.parse.effects import parse
 
 

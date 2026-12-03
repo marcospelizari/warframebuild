@@ -1,10 +1,9 @@
 """`GET /api/weapons` and `GET /api/mods`: the home list and the editor's picker (G19, G20)."""
 
-from typing import Literal
-
 from app.answers.schemas.base import ApiModel
 from app.answers.schemas.build import WeaponRef
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
+from app.domain.weapons.forms import PerkForm
 from app.gamedata.models import Category
 
 
@@ -64,7 +63,7 @@ class ArcaneItem(ApiModel):
 
 class PerkItem(ApiModel):
     name: str
-    form: Literal["both", "normal", "incarnon"]
+    form: PerkForm
     support: Support
 
 

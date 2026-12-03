@@ -3,8 +3,8 @@ import pytest
 from app.parse.incarnon import parse_perk
 from app.pipeline.build.incarnon import RESETS_ON_RELOAD, reset_on_reload
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources import wiki_local
-from app.pipeline.sources.wiki_incarnon import (
+from app.pipeline.sources.wiki import local as wiki_local
+from app.pipeline.sources.wiki.incarnon import (
     NATIVE_FEED,
     _fill,
     clean,
@@ -12,7 +12,7 @@ from app.pipeline.sources.wiki_incarnon import (
     native,
     native_stems,
 )
-from app.pipeline.sources.wiki_local import Page
+from app.pipeline.sources.wiki.local import Page
 from tests.conftest import GENESIS_STUB, LAETUM_STUB, ROOT
 
 

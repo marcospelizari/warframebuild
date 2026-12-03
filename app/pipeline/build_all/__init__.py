@@ -7,7 +7,7 @@ does not depend on the worker count or finishing order. Weapons whose input key 
 current release's are copied from it instead of searched (G90 U3, `gun_inputs`,
 `melee_inputs`); guns and melee have their own calculator version. A weapon whose key
 changed only through calculator code goes through the result gate (G108, `triage`,
-`optimize.gate`): its stored builds are re-scored and kept, or searched again where a probe
+`optimize.scoring.gate`): its stored builds are re-scored and kept, or searched again where a probe
 beats them. Every other search climbs first from the weapon's builds in the current release
 (G119), so a data change never loses a better stored build. `improve`: an unchanged or gated
 weapon with builds that ended at the budget is searched on instead, each such build from
@@ -27,11 +27,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.answers.stored_answer import Answers
-from app.gamedata import release as gamedata_release
-from app.gamedata.release import GUN_ANSWERS, MELEE_ANSWERS, MELEE_SEARCH, current
+from app.gamedata import versions
+from app.gamedata.release import current
 from app.gamedata.store import load
+from app.gamedata.versions import GUN_ANSWERS, MELEE_ANSWERS, MELEE_SEARCH
 from app.optimize.search import MAX_EVALUATIONS
-from app.pipeline import flags, release, resume, search_pool, stored, triage
+from app.pipeline import flags, release_writer, resume, search_pool, stored, triage
 from app.pipeline.build_all.plan import slowest_first, triage_all
 from app.pipeline.build_all.progress import Report
 from app.pipeline.build_all.searches import publish
@@ -82,19 +83,19 @@ def run(
     every n-th weapon from the i-th, keep them for a later run to resume (no release; wiki
     buildAll_10 §6). `plan`: stop before any search and report the count to search."""
     started = time.monotonic()
-    with release.lock(paths.releases):  # fail now, not after the night's work
-        release.recover(paths.releases)  # before `current` is read
+    with release_writer.lock(paths.releases):  # fail now, not after the night's work
+        release_writer.recover(paths.releases)  # before `current` is read
         data = load(paths.gamedata)
-        key = release.Key(
+        key = release_writer.Key(
             data.meta.dataset_hash,
-            gamedata_release.tree_hash(paths.reference, "*.json"),
-            gamedata_release.calculator_version(paths.app),
+            versions.tree_hash(paths.reference, "*.json"),
+            versions.calculator_version(paths.app),
             budget,
             rivens,
-            gamedata_release.calculator_version(paths.app, MELEE_SEARCH),
-            gamedata_release.calculator_version(paths.app, GUN_ANSWERS),
-            gamedata_release.calculator_version(paths.app, MELEE_ANSWERS),
-            gamedata_release.search_version(paths.app),
+            versions.calculator_version(paths.app, MELEE_SEARCH),
+            versions.calculator_version(paths.app, GUN_ANSWERS),
+            versions.calculator_version(paths.app, MELEE_ANSWERS),
+            versions.search_version(paths.app),
         )
         keys = gun_keys(data, key.calculator, budget, rivens)
         mkeys = melee_keys(data, key.melee, budget)

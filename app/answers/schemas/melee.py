@@ -1,15 +1,13 @@
 """`/api/melee*`: melee weapons, their stored builds and their tier list (PLAN G98); read-only,
 no /calc. Fields are only added."""
 
-from typing import Literal
-
 from app.answers.schemas.base import ApiModel
 from app.answers.schemas.build import ArcaneRef, Assumption, BonusElement, Combat, Slot
 from app.answers.schemas.lists import ArcaneItem, ModItem
-from app.answers.schemas.tiers import TierBuild
-from app.domain.effects import DamageType
-from app.gamedata.builds import Forma
-from app.gamedata.melee_builds import MeleeMode
+from app.answers.schemas.tiers import RECOMMENDED, TierBuild
+from app.domain.damage.damage_type import DamageType
+from app.gamedata.builds import Forma, SearchStatus
+from app.gamedata.melee.builds import MeleeMode
 
 
 class MeleeItem(ApiModel):
@@ -67,7 +65,7 @@ class MeleeBuild(ApiModel):
 
     mode: MeleeMode
     faction: str | None  # None: Recommended (every enemy) or Single-target
-    status: Literal["optimal", "best_found"]
+    status: SearchStatus
     evaluations: int
     score: float  # stored: 1 / kill time per enemy hit
     kill_time: float  # s: single-target average kill / crowd share (1 / score)
@@ -121,7 +119,7 @@ class MeleeTier(ApiModel):
 
 class MeleeTierList(ApiModel):
     release: str
-    build: TierBuild = "recommended"
+    build: TierBuild = RECOMMENDED
     fastest: float  # s per enemy hit
     level: int
     factions: int

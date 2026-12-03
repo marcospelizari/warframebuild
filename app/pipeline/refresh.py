@@ -19,10 +19,10 @@ from app.pipeline.sources import (
     saved_until_failure,
     scan_downloaded,
     wfcd,
-    wiki_local,
     write_sources,
 )
 from app.pipeline.sources.http import PoliteClient
+from app.pipeline.sources.wiki import local as wiki_local
 
 DOWNLOADED = [
     de_export.INDEX_PATH,

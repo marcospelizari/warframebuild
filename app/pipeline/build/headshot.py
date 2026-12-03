@@ -8,13 +8,14 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from app.domain.weapons.forms import INCARNON, NORMAL
 from app.gamedata.enemies import ReferenceHead
 from app.gamedata.models import Headshot, Weapon
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
 
 FILE = "headshot.json"
-FORMS = ("normal", "incarnon")
+FORMS = (NORMAL, INCARNON)
 PROJECT_DECISION = "project decision"
 CLASS_KEYS = {"reason", "source", "verified"}
 ROW_KEYS = CLASS_KEYS | {"name", "forms"}

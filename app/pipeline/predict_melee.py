@@ -4,18 +4,18 @@ combo x1 and at max, Start / Stacked time to kill one enemy, and the swing's cro
 import math
 from dataclasses import replace
 
-from app.domain.auras import Aura
-from app.domain.combat import armor_reduction
-from app.domain.effects import Stat
-from app.domain.stats import modded
+from app.domain.enemies.combat import armor_reduction
+from app.domain.mods.auras import Aura
+from app.domain.mods.effects import Stat
+from app.domain.mods.stats import modded
 from app.gamedata.enemies import Enemy
-from app.gamedata.melee import MeleeWeapon
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData
-from app.optimize.conditions import resolve
-from app.optimize.loadout import BuildError
-from app.optimize.melee_combat import melee_combat
-from app.optimize.melee_incarnon import chosen, form_entries
-from app.optimize.melee_loadout import MeleeLoadout, melee_loadout
+from app.optimize.fight.conditions import resolve
+from app.optimize.fight.loadout import BuildError
+from app.optimize.melee.combat import melee_combat
+from app.optimize.melee.incarnon import chosen, form_entries
+from app.optimize.melee.loadout import MeleeLoadout, melee_loadout
 from app.pipeline.predict import (
     Phase,
     Prediction,

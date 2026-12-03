@@ -3,10 +3,10 @@ import math
 import pytest
 
 from app.answers.melee_response import _build, arsenal
-from app.gamedata.melee_builds import MeleeBuild
+from app.gamedata.melee.builds import MeleeBuild
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
-from app.optimize.melee_incarnon import chosen
+from app.optimize.melee.incarnon import chosen
 
 BO_MODS = ("Galvanized Steel", "Blood Rush", "Primed Fury", "Primed Fever Strike")
 

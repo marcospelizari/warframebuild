@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.polarity import Polarity
+from app.domain.mods.polarity import Polarity
 from app.gamedata.meta import Exclusion, Join
 from app.gamedata.models import BonusElement, Weapon
 from app.pipeline.build.attacks import attack
@@ -19,12 +19,14 @@ from app.pipeline.sources.de_export import (
     DAMAGE_SLOT_COUNT,
     DAMAGE_SLOTS,
     DEFAULT_MAX_RANK,
+    OTHER_CATEGORIES,
     WEAPON_CATEGORY,
 )
+from app.pipeline.sources.de_export import trigger as de_trigger
 from app.pipeline.sources.export_plus import known
-from app.pipeline.sources.wfcd import POLARITIES
-from app.pipeline.sources.wiki_progenitor import Progenitor
-from app.pipeline.sources.wiki_weapon_data import WeaponData
+from app.pipeline.sources.wfcd import POLARITIES, shot_type, weapon_type
+from app.pipeline.sources.wiki.progenitor import Progenitor
+from app.pipeline.sources.wiki.weapon_data import WeaponData
 
 
 def build(
@@ -41,6 +43,10 @@ def build(
 ) -> tuple[list[Weapon], list[Exclusion], list[Join]]:
     """`gaps` collects new guns whose data is incomplete (U7/U8)."""
     de = {w["uniqueName"]: w for w in de_weapons}
+    known = WEAPON_CATEGORY.keys() | OTHER_CATEGORIES
+    unknown = sorted({str(w.get("productCategory")) for w in de_weapons} - known)
+    if unknown:
+        raise RefreshError(f"unknown DE productCategory {unknown} (architecture_02 P1)")
     by_id: dict[str, dict[str, Any]] = {}
     for w in wfcd:
         if w["uniqueName"] in by_id:
@@ -112,19 +118,20 @@ def _weapon(
     extra = attack_data([a["name"] for a in w.get("attacks") or []], data)
     if w.get("category", "").lower() != category:
         raise DataGap(f"the game files say {category}, WFCD says {w.get('category')}")
+    trigger = de_trigger(d["trigger"], d["name"])
     try:
         return Weapon(
             unique_name=d["uniqueName"],
             slug=slug,
             name=d["name"],
             category=category,
-            weapon_type=w["type"],
-            trigger=d["trigger"],
+            weapon_type=weapon_type(w["type"], d["name"]),
+            trigger=trigger,
             damage=damage,
             critical_chance=d["criticalChance"],
             critical_multiplier=d["criticalMultiplier"],
             status_chance=d["procChance"],
-            fire_rate=fire_rate(d, data),
+            fire_rate=fire_rate(d, data, trigger),
             multishot=d["multishot"],
             magazine_size=_magazine(d, data, fire.magazine_size(d["uniqueName"])),
             reload_time=fire.reload_time(d["uniqueName"], d["reloadTime"]),
@@ -142,10 +149,12 @@ def _weapon(
                     a,
                     d["name"],
                     extra[a["name"]],
-                    direct.behaviour(d["uniqueName"], a["name"], a.get("shot_type")),
-                    fire.attack_beam_start(
-                        d["uniqueName"], d["name"], d["trigger"], extra[a["name"]]
+                    direct.behaviour(
+                        d["uniqueName"],
+                        a["name"],
+                        shot_type(a.get("shot_type"), f"{d['name']} / {a['name']}"),
                     ),
+                    fire.attack_beam_start(d["uniqueName"], d["name"], trigger, extra[a["name"]]),
                 )
                 for a in w.get("attacks") or []
             ],
@@ -157,8 +166,8 @@ def _weapon(
             sniper_combo_min=data.sniper_combo_min if data else None,
             no_reload=fire.no_reload(d["uniqueName"]),
             reload_replaces_shot=fire.reload_replaces_shot(d["uniqueName"]),
-            beam_ramp_start=fire.beam_start(d["uniqueName"], d["name"], d["trigger"]),
-            full_charge_volley=fire.full_charge_volley(d["uniqueName"], d["name"], d["trigger"]),
+            beam_ramp_start=fire.beam_start(d["uniqueName"], d["name"], trigger),
+            full_charge_volley=fire.full_charge_volley(d["uniqueName"], d["name"], trigger),
             bonus_element=None,
         )
     except ValidationError as error:

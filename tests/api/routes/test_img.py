@@ -5,7 +5,6 @@ from fastapi.testclient import TestClient
 
 from app.api.app import create_app
 from app.api.routes.img import icon_url, listed_icon
-from app.gamedata.images import picture_name
 from app.gamedata.store import GameData
 
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -15,7 +14,7 @@ WEBP = b"RIFF\x00\x00\x00\x00WEBP"
 
 def serration(gamedata: GameData) -> str:
     mod = next(m for m in gamedata.mods.mods if m.name == "Serration")
-    name = picture_name(mod.unique_name, mod.texture_location)
+    name = mod.picture
     assert name is not None
     return name
 

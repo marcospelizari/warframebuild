@@ -3,8 +3,9 @@
 import pytest
 
 from app.gamedata.store import load
-from app.pipeline.build.families import derive, stem
+from app.pipeline.build.families import derive
 from app.pipeline.errors import RefreshError
+from app.pipeline.sources.de_export import mod_stem
 from tests.conftest import ROOT
 
 R = "/Lotus/Upgrades/Mods/Rifle/"
@@ -36,8 +37,8 @@ MODS = [
 
 
 def test_stem_drops_variant_suffixes() -> None:
-    assert stem(R + "WeaponFireIterationsSPMod") == "WeaponFireIterationsMod"
-    assert stem(R + "Expert/WeaponFreezeDamageModExpert") == "WeaponFreezeDamageMod"
+    assert mod_stem(R + "WeaponFireIterationsSPMod") == "WeaponFireIterationsMod"
+    assert mod_stem(R + "Expert/WeaponFreezeDamageModExpert") == "WeaponFreezeDamageMod"
 
 
 def test_derived_families() -> None:

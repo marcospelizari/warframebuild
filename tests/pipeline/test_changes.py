@@ -1,12 +1,12 @@
 import json
 from pathlib import Path
 
-from app.domain.effects import Support
+from app.domain.mods.effects import Support
 from app.gamedata.changes import SNAPSHOT, Change, Changes, Kind, Shown, Snapshot, read_changes
 from app.gamedata.updates import Update
 from app.pipeline import changes, reference_rows
 from app.pipeline.refresh import Paths, run
-from app.pipeline.updates import summary
+from app.pipeline.update_entries import summary
 
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
 PH_LINE = "[PH] +1 max Puncture stacks"

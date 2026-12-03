@@ -1,5 +1,5 @@
 """Worker processes for build-all and sample: each weapon's plan (`optimize.builds.plan`
-for guns, `optimize.melee_builds.plan` for melee) is split into single searches, so one
+for guns, `optimize.melee.builds.plan` for melee) is split into single searches, so one
 weapon can use many workers and no long one runs alone at the end. A weapon already started
 gets its next tasks before a new one starts. Slugs are unique across guns and melee."""
 
@@ -12,14 +12,15 @@ from pathlib import Path
 from typing import Any
 
 from app.gamedata.builds import SearchedBuild, WeaponBuilds
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_builds import MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeWeaponBuilds
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.store import GameData, load
-from app.optimize import builds, melee_builds
+from app.optimize import builds
 from app.optimize.build_tasks import Found, Search, Task, run
-from app.optimize.melee_builds import MeleeBuild, MeleeSearch
-from app.pipeline import release
-from app.pipeline.kept import gun_builds, gun_kept, melee_kept
+from app.optimize.melee import builds as melee_builds
+from app.optimize.melee.builds import MeleeBuild, MeleeSearch
+from app.pipeline import release_writer
+from app.pipeline.kept import gun_builds, gun_kept, gun_top, melee_kept, melee_tops
 from app.pipeline.workers import spawned, stop
 
 Stored = WeaponBuilds | MeleeWeaponBuilds
@@ -66,7 +67,7 @@ def search[T](
     rivens: bool = False,
     gated: dict[str, Stored] | None = None,
     tally: dict[str, Tally] | None = None,
-    seeds: dict[str, list[Stored]] | None = None,
+    seeds: dict[str, Stored] | None = None,
     improve: tuple[set[str], int] = (set(), 0),
     reseed: set[str] | None = None,
 ) -> T:
@@ -74,8 +75,8 @@ def search[T](
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
     seconds. `rivens`: each gun plan adds the riven advice (G95). `gated`: stored builds of
     weapons whose searches go through the result gate (G108); `tally`, if given, gets each
-    weapon's `Tally`; `seeds`: stored builds of earlier releases each search of that weapon
-    climbs from first (G119). `improve`: weapons (their stored builds in `gated`) whose
+    weapon's `Tally`; `seeds`: the previous release's builds of each searched weapon, which
+    its searches climb from first (G119). `improve`: weapons (their stored builds in `gated`) whose
     capped builds are searched on from themselves with the given budget, the rest gated
     (G120). `reseed`: guns (stored builds in `gated`) searched again with no gate, each
     search seeded with the task's stored build, then the gun's other builds."""
@@ -102,7 +103,7 @@ class _Seen:
     busy: dict[str, float]
     gated: dict[str, Stored]
     tally: dict[str, Tally]
-    seeds: dict[str, list[Stored]]
+    seeds: dict[str, Stored]
     improved: set[str]
     improve_budget: int
     reseeded: set[str]
@@ -118,8 +119,15 @@ class _Seen:
         if slug in self.reseeded and isinstance(stored, WeaponBuilds):
             siblings = [b for b in gun_builds(stored) if b != kept]
             return budget, None, [kept, *siblings] if kept else siblings
-        seeds = [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
+        seed = self.seeds.get(slug)
+        seeds = [b] if seed is not None and (b := _searched(seed, task)) is not None else []
         return budget, kept, seeds
+
+    def previous(self, slug: str) -> Stored | None:
+        """The weapon's builds in the previous release (gated or seeding): its element 1 is
+        kept on a tie (G141)."""
+        gated = self.gated.get(slug)
+        return gated if gated is not None else self.seeds.get(slug)
 
 
 def _searched(stored: Stored, task: Job) -> SearchedBuild | None:
@@ -156,10 +164,11 @@ def _scheduled(
         while len(running) < workers and (ready or new):
             if not ready:
                 slug = new.popleft()
+                before = seen.previous(slug)
                 plans[slug] = (
-                    _melee_plan(data, melee[slug])
+                    _melee_plan(data, melee[slug], before)
                     if slug in melee
-                    else builds.plan(data, data.weapon_by_slug[slug], rivens)
+                    else builds.plan(data, data.weapon_by_slug[slug], rivens, gun_top(before))
                 )
                 queue(slug, next(plans[slug]))
                 continue
@@ -184,8 +193,9 @@ def _scheduled(
                 yield stop.value
 
 
-def _melee_plan(data: GameData, weapon: MeleeWeapon) -> Plan:
-    return melee_builds.stored((yield from melee_builds.plan(data, weapon)))
+def _melee_plan(data: GameData, weapon: MeleeWeapon, before: Stored | None) -> Plan:
+    previous = melee_tops(before) if isinstance(before, MeleeWeaponBuilds) else None  # G141
+    return melee_builds.stored((yield from melee_builds.plan(data, weapon, previous)))
 
 
 def _load(gamedata: Path, dataset: str) -> None:
@@ -208,7 +218,7 @@ def _task(
     seeds: Sequence[SearchedBuild] = (),
 ) -> tuple[Answer, float]:
     if _error or _data is None:
-        raise release.ReleaseError(_error or "worker started without its dataset")
+        raise release_writer.ReleaseError(_error or "worker started without its dataset")
     started = time.monotonic()
     found: Answer
     if isinstance(task, MeleeSearch):

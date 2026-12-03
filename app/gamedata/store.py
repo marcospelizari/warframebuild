@@ -12,14 +12,14 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from app.domain.archon_shards import ArchonShards
-from app.domain.auras import Auras
-from app.domain.status_rules import StatusRules
+from app.domain.mods.archon_shards import ArchonShards
+from app.domain.mods.auras import Auras
+from app.domain.status.rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.frame_perks import without_frame
-from app.gamedata.images import PictureKind, picture_name
-from app.gamedata.melee import MeleeWeapon
-from app.gamedata.melee_rules import MeleeRules
+from app.gamedata.images import PictureKind
+from app.gamedata.melee.rules import MeleeRules
+from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Join, Meta
 from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, ModsFile, Weapon
 from app.gamedata.rivens import Rivens
@@ -97,8 +97,7 @@ class GameData:
         """Per kind: the picture file names /img may serve (S2)."""
 
         def names(items: list[Mod] | list[Arcane]) -> frozenset[str]:
-            found = (picture_name(i.unique_name, i.texture_location) for i in items)
-            return frozenset(n for n in found if n)
+            return frozenset(i.picture for i in items if i.picture)
 
         return {"mods": names(self.mods.mods), "arcanes": names(self.arcanes)}
 

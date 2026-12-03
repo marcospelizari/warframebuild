@@ -4,7 +4,8 @@ from typing import Annotated
 
 from pydantic import Field
 
-from app.domain.effects import DamageType, Faction
+from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.faction import Faction
 from app.gamedata.models import Model, NonNegative, Positive
 
 

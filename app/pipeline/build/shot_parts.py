@@ -3,8 +3,9 @@
 their sum per damage type. Otherwise the shot stays DE's summary as one part, and a gun
 with children is listed for review."""
 
-from app.domain.effects import DamageType
-from app.gamedata.models import AOE, Attack, Incarnon, Weapon
+from app.domain.damage.damage_type import DamageType
+from app.domain.weapons.kinds import ShotType
+from app.gamedata.models import Attack, Incarnon, Weapon
 
 # WFCD attack damage has at most 2 decimals; DE's summary is float32 (Kuva Ogris Blast
 # 348.99997). Half the last WFCD digit; the closest mismatch is 9 (Acceltra).
@@ -22,7 +23,7 @@ def apply(guns: list[Weapon], incarnon: list[Incarnon]) -> tuple[list[Weapon], l
             out.append(w)
             continue
         parts = [own[0], *kids]
-        if all(a.shot_type == AOE for a in kids) and sums_to(w.damage, parts):
+        if all(a.shot_type == ShotType.AOE for a in kids) and sums_to(w.damage, parts):
             out.append(w.model_copy(update={"shot_parts": [a.name for a in parts]}))
         else:
             left.append(w.name)

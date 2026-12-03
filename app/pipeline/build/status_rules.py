@@ -5,8 +5,8 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.effects import DamageType
-from app.domain.status_rules import StatusRule, StatusRules
+from app.domain.damage.damage_type import DamageType
+from app.domain.status.rules import StatusRule, StatusRules
 from app.pipeline.build.inputs import require_cites, require_verified
 from app.pipeline.errors import RefreshError
 

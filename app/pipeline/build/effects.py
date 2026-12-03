@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.effects import KILL_TRIGGERS, Effect, Parsed, Support
+from app.domain.mods.effects import KILL_TRIGGERS, Effect, Parsed, Support
 from app.gamedata.models import Effects
 from app.parse.effects import parse
 from app.pipeline.build.inputs import require_verified

@@ -5,7 +5,8 @@ pipeline. Every line is either modelled, on the known utility list, or kept in
 `unparsed`, so an unknown rule never passes as full support (R6).
 """
 
-from app.domain.effects import Effect, Parsed
+from app.domain.mods.effects import Effect, Parsed
+from app.domain.weapons.kinds import FireTrigger
 from app.parse.groups import dedupe, groups, sentences, spread_timing
 from app.parse.lines import REQUIRES, TRIGGER_NAMES, Context, line_effects
 from app.parse.utility import unmodelled
@@ -16,7 +17,7 @@ def parse(stats: list[str], description: str = "", melee: bool = False) -> Parse
     melee mod or arcane, whose melee-only lines (Range, Initial Combo, ...) are read too."""
     effects: list[Effect] = []
     unparsed: list[str] = []
-    requires: str | None = None
+    requires: FireTrigger | None = None
     for group in groups(dedupe(stats)):
         group_effects: list[Effect] = []
         for line in group.lines:

@@ -1,9 +1,9 @@
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata.builds import Build, ElementRow, SearchedBuild, Variant, WeaponBuilds
-from app.gamedata.melee_builds import MeleeBuild, MeleeElementRow, MeleeWeaponBuilds
-from app.optimize.build_tasks import Search
-from app.optimize.melee_builds import MeleeSearch
-from app.pipeline.kept import gun_kept, melee_kept
+from app.gamedata.melee.builds import MeleeBuild, MeleeElementRow, MeleeWeaponBuilds
+from app.optimize.build_tasks import Search, SearchKind
+from app.optimize.melee.builds import MeleeSearch
+from app.pipeline.kept import gun_kept, gun_top, melee_kept, melee_tops
 
 H, T, C = DamageType.HEAT, DamageType.TOXIN, DamageType.COLD
 
@@ -62,15 +62,15 @@ def test_each_gun_search_finds_its_stored_build() -> None:
         found = gun_kept(stored, task)
         return found.mods if found else None
 
-    assert mods(Search("combat", H)) == [f"{H}-rec"]
-    assert mods(Search("max", T)) == [f"{T}-max"]
-    assert mods(Search("primer", T)) == [f"{T}-primer"]
-    assert mods(Search("combat", T, single_target=True)) == [f"{T}-single"]
-    assert mods(Search("combat", H, "Grineer")) == [f"{H}-grineer"]
-    assert mods(Search("combat", T, "Grineer")) is None  # a what-if
-    assert mods(Search("combat", C)) == ["cold-rec"]
-    assert mods(Search("max", C)) is None
-    kept = gun_kept(stored, Search("max", H))
+    assert mods(Search(SearchKind.COMBAT, H)) == [f"{H}-rec"]
+    assert mods(Search(SearchKind.MAX, T)) == [f"{T}-max"]
+    assert mods(Search(SearchKind.PRIMER, T)) == [f"{T}-primer"]
+    assert mods(Search(SearchKind.COMBAT, T, single_target=True)) == [f"{T}-single"]
+    assert mods(Search(SearchKind.COMBAT, H, "Grineer")) == [f"{H}-grineer"]
+    assert mods(Search(SearchKind.COMBAT, T, "Grineer")) is None  # a what-if
+    assert mods(Search(SearchKind.COMBAT, C)) == ["cold-rec"]
+    assert mods(Search(SearchKind.MAX, C)) is None
+    kept = gun_kept(stored, Search(SearchKind.MAX, H))
     assert kept is not None and kept.budget_capped and kept.evaluations == 7
 
 
@@ -113,3 +113,24 @@ def test_each_melee_search_finds_its_stored_build() -> None:
     assert mods(MeleeSearch("normal", T)) == ["t"]
     assert mods(MeleeSearch("normal", T, "Grineer")) is None
     assert mods(MeleeSearch("slam", H)) is None
+
+
+def test_element_1_of_a_stored_gun_and_of_each_melee_mode() -> None:
+    """G141: the previous release's element 1, kept on a tie."""
+    assert gun_top(None) is None
+    gun = WeaponBuilds(
+        weapon="g",
+        slug="g",
+        variants=[_variant(C, "best_found"), _variant(H, "what_if")],
+        elements=[],
+    )
+    assert gun_top(gun) == C
+    rows = [
+        MeleeElementRow(mode="normal", element=C, rank=2, searched=1.0),
+        MeleeElementRow(mode="normal", element=H, rank=1, searched=1.0),
+        MeleeElementRow(mode="slam", element=T, rank=1, searched=2.0),
+    ]
+    melee = MeleeWeaponBuilds(
+        weapon="w", slug="w", polarities_unknown=False, builds=[], elements=rows
+    )
+    assert melee_tops(melee) == {"normal": H, "slam": T}

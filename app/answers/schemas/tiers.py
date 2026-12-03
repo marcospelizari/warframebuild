@@ -1,12 +1,14 @@
 """`GET /api/tiers/{category}`: the tier list of one weapon class (PLAN G92)."""
 
-from typing import Literal
+from typing import Final, Literal
 
 from app.answers.schemas.base import ApiModel
 from app.gamedata.models import Category
 
 # The builds a tier list ranks: Recommended, or Single-target (no Galvanized kill stacks, G100).
 TierBuild = Literal["recommended", "single_target"]
+RECOMMENDED: Final = "recommended"
+SINGLE_TARGET: Final = "single_target"
 
 
 class TierGun(ApiModel):
@@ -25,7 +27,7 @@ class Tier(ApiModel):
 class TierList(ApiModel):
     release: str
     category: Category
-    build: TierBuild = "recommended"
+    build: TierBuild = RECOMMENDED
     fastest: float  # s: the class's fastest Recommended kill
     level: int  # the scored enemies' level
     factions: int  # factions the scored enemies come from

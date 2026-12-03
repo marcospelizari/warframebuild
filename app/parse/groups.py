@@ -2,7 +2,8 @@
 
 import re
 
-from app.domain.effects import DamageType, Effect, Trigger
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Effect, Trigger
 from app.parse.lines import STACKS, Context, stack_count
 
 # Header lines ("On Kill:") -> trigger for the lines below them.

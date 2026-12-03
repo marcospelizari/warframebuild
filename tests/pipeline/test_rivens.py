@@ -4,7 +4,8 @@ from typing import Any
 
 import pytest
 
-from app.domain.effects import Stat
+from app.domain.mods.effects import Stat
+from app.domain.mods.rivens import TraitValue
 from app.gamedata.rivens import Rivens
 from app.pipeline.build import rivens
 from app.pipeline.errors import RefreshError
@@ -65,6 +66,20 @@ def test_traits_are_parsed_at_one_unit(paths: Paths) -> None:
     (fire_rate,) = by_tag["WeaponFireRateMod"].effects.effects
     assert fire_rate.class_values == {"Bow": 2.0}
     assert by_tag["WeaponZoomFovMod"].effects.effects == []  # utility: no damage effect
+
+
+def test_traits_store_a_name_and_how_their_value_reads(paths: Paths) -> None:
+    """G146: DE's `|val|` markup stays in the adapter."""
+    rifle = next(t for t in _build(paths, _table(paths)).types if t.name == "Rifle")
+    by_tag = {x.tag: (x.name, x.shown_as) for x in rifle.traits}
+    assert by_tag["WeaponFireIterationsMod"] == ("Multishot", TraitValue.PERCENT)
+    assert by_tag["WeaponFactionDamageCorpus"] == ("Damage to Corpus", TraitValue.FACTOR)
+    assert by_tag["WeaponPunctureDepthMod"] == ("Punch Through", TraitValue.PLAIN)
+
+
+def test_a_trait_text_without_a_leading_value_fails() -> None:
+    with pytest.raises(RefreshError, match="does not start with"):
+        rivens._shape("Critical Chance |val|%", "Rifle riven X")
 
 
 @pytest.mark.parametrize(

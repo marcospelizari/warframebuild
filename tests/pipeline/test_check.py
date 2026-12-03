@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.gamedata import store
 from app.gamedata.meta import Meta, SourceRecord
 from app.pipeline import check, publish, reference_rows
@@ -12,7 +12,7 @@ from app.pipeline.refresh import Paths, load_previous, run
 from app.pipeline.sources import de_export as de
 from app.pipeline.sources import sha256_16, wfcd
 from app.pipeline.sources.http import PoliteClient
-from app.pipeline.sources.wiki_local import MissingWikiPages, pages, scan
+from app.pipeline.sources.wiki.local import MissingWikiPages, pages, scan
 from tests.conftest import FIXTURE_RAW
 
 

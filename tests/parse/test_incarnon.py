@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.effects import Operation, Stat, Support, Trigger
+from app.domain.mods.effects import Operation, Stat, Support, Trigger
 from app.parse.incarnon import met_conditions, parse_perk
 
 

@@ -6,13 +6,20 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.polarity import Polarity
-from app.gamedata.models import Mod, ModCategory, ModSet
+from app.domain.mods.polarity import Polarity
+from app.domain.weapons.kinds import ModCategory
+from app.gamedata.models import Mod, ModSet
 from app.pipeline.build.effects import Overrides, set_bonuses
 from app.pipeline.build.families import derive as derive_families
 from app.pipeline.build.inputs import records, require_verified
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.de_export import MOD_CATEGORY, MOD_POLARITIES
+from app.pipeline.sources.de_export import (
+    MOD_CATEGORY,
+    MOD_POLARITIES,
+    OTHER_MOD_TYPES,
+    UNTYPED_MOD,
+    picture_name,
+)
 from app.pipeline.sources.de_text import clean_levels, clean_text
 from app.pipeline.sources.export_plus import ExportPlus, known
 
@@ -137,10 +144,8 @@ def _mod(
         incompatibility_tags=known(tags.incompatibility, m["name"]) if tags else None,
         compat_class=plus.mod_compat.get(m["uniqueName"]),
         texture_location=texture,
+        picture=picture_name(m["uniqueName"], texture),
     )
-
-
-UNTYPED = "---"  # DE type of a few gun mods (Sniper Ammo Mutation)
 
 
 def _gun_compat(entries: list[dict[str, Any]]) -> dict[str, ModCategory]:
@@ -156,8 +161,10 @@ def _category(m: dict[str, Any], compat: dict[str, ModCategory]) -> ModCategory 
     """DE `type`, or for an untyped mod (`---`: Sniper Ammo Mutation) its gun compat name."""
     if m.get("type") in MOD_CATEGORY:
         return MOD_CATEGORY[m["type"]]
-    if m.get("type") != UNTYPED:
+    if m.get("type") in OTHER_MOD_TYPES:
         return None  # stances and the rest: not a weapon mod we build with
+    if m.get("type") != UNTYPED_MOD:
+        raise RefreshError(f"{m.get('name')}: unknown DE mod type {m.get('type')!r}")
     return compat.get(m.get("compatName") or "")
 
 

@@ -15,7 +15,7 @@ from collections.abc import Sequence
 from pydantic import BaseModel
 
 from app.gamedata.store import GameData
-from app.optimize.candidates import arcane_fits, fits
+from app.optimize.fight.candidates import arcane_fits, fits
 
 INPUTS = "inputs.json"
 # GameData fields: read whole by every gun's search (hashed whole), filtered per gun below,

@@ -4,8 +4,9 @@ import pytest
 import uvicorn
 
 from app import cli
-from app.cli import ROOT
-from app.pipeline import release
+from app.cli import ROOT, jobs
+from app.cli import serve as cli_serve
+from app.pipeline import release_writer
 
 
 @pytest.fixture(autouse=True)
@@ -17,12 +18,12 @@ def recovered(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
         seen.append(releases)
         return True
 
-    monkeypatch.setattr(release, "recover_idle", recover)
+    monkeypatch.setattr(release_writer, "recover_idle", recover)
     return seen
 
 
 def test_root_is_the_project_folder() -> None:
-    """Step 3d moved cli.py up one level; the project root must still resolve."""
+    """The commands work in the project folder: `ROOT` must resolve to it."""
     assert (ROOT / "pyproject.toml").is_file() and (ROOT / "reference").is_dir()
 
 
@@ -30,7 +31,7 @@ def test_interrupted_task_prints_one_line(capsys: pytest.CaptureFixture[str]) ->
     def interrupted() -> list[str]:
         raise KeyboardInterrupt
 
-    assert cli._guarded(interrupted, "build-all failed, current release unchanged") == 130
+    assert jobs.guarded(interrupted, "build-all failed, current release unchanged") == 130
     assert capsys.readouterr().err == "build-all failed, current release unchanged: interrupted\n"
 
 
@@ -55,7 +56,7 @@ def test_serve_off_loopback_needs_the_public_origin(monkeypatch: pytest.MonkeyPa
 
 def test_serve_sample_serves_the_sample_release(monkeypatch: pytest.MonkeyPatch) -> None:
     served: list[object] = []
-    monkeypatch.setattr(cli, "create_app", lambda **kw: served.append(kw["releases"]))
+    monkeypatch.setattr(cli_serve, "create_app", lambda **kw: served.append(kw["releases"]))
     monkeypatch.setattr(uvicorn, "run", lambda app, **kw: None)
     cli.main(["serve"])
     cli.main(["serve", "--sample"])
@@ -68,7 +69,7 @@ def test_serve_recovers_a_half_swapped_release_first(
     """Deep review 01 R3: a crash between a republish's two renames is repaired before the
     app reads `current`."""
     apps: list[int] = []
-    monkeypatch.setattr(cli, "create_app", lambda **kw: apps.append(len(recovered)))
+    monkeypatch.setattr(cli_serve, "create_app", lambda **kw: apps.append(len(recovered)))
     monkeypatch.setattr(uvicorn, "run", lambda app, **kw: None)
     cli.main(["serve"])
     assert recovered == [ROOT / "cache/releases"] and apps == [1]  # recovered, then the app

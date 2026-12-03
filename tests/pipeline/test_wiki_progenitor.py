@@ -1,8 +1,8 @@
 import pytest
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.pipeline.errors import RefreshError
-from app.pipeline.sources.wiki_progenitor import parse
+from app.pipeline.sources.wiki.progenitor import parse
 
 PAGE = """== Kuva Weapons Checklist ==
 === Obtained ===

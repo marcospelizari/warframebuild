@@ -6,14 +6,14 @@ import re
 from collections import defaultdict
 from typing import Any
 
-from app.domain.effects import Parsed, Trigger
+from app.domain.mods.effects import Parsed, Trigger
 from app.gamedata.models import Incarnon, Perk, Weapon
 from app.parse.incarnon import parse_perk
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import DataGap, RefreshError
-from app.pipeline.sources.wiki_incarnon import FORM_TIER, RawPerk
+from app.pipeline.sources.wiki.incarnon import FORM_TIER, RawPerk
 
 FILE = "main_attack.json"
 # In a perk's icon name: its stacks are lost on reload (Stug GainMultishotOnFireResetOnReload,

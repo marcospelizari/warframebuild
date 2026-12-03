@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from app.pipeline.sources import wiki_lua
-from app.pipeline.sources.wiki_lua import LuaError, parse_module
+from app.pipeline.sources.wiki import lua as wiki_lua
+from app.pipeline.sources.wiki.lua import LuaError, parse_module
 
 
 def test_reads_the_module_subset() -> None:

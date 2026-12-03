@@ -15,7 +15,7 @@ from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, remember, served
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
-from app.optimize.candidates import arcane_fits, fits
+from app.optimize.fight.candidates import arcane_fits, fits
 
 ERRORS: dict[int | str, dict[str, object]] = {404: {"model": ApiError}, 429: {"model": ApiError}}
 

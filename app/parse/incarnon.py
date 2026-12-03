@@ -9,13 +9,11 @@ state a stacking rule keep the perk partial until reviewed.
 """
 
 import re
-from typing import Literal
 
-from app.domain.effects import Effect, Operation, Parsed, Per, Stat, Trigger, When
+from app.domain.mods.effects import Effect, Operation, Parsed, Per, Stat, Trigger, When
+from app.domain.weapons.forms import BOTH, INCARNON, NORMAL, Form, PerkForm
 from app.parse.effects import parse
 from app.parse.groups import header, sentences
-
-Form = Literal["both", "normal", "incarnon"]
 
 _BASE_STATS = {
     "damage": Stat.DAMAGE,
@@ -55,14 +53,14 @@ def met_conditions(lines: list[str]) -> list[str]:
     return [m["cond"] for ln in lines if (m := _MET.match(ln))]
 
 
-def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple[Parsed, Form]:
+def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple[Parsed, PerkForm]:
     """`melee`: a melee weapon's perk: melee-only lines (Range, ...) are read too, and lines
     under a `met_conditions` header count as unconditional. Gun lines under a Warframe-state
     header ("With Overshields:") give effects marked `when.frame`."""
     effects: list[Effect] = []
     in_form: list[Effect] = []  # from "... for Incarnon Form" lines
     unparsed: list[str] = []
-    form: Form = "normal" if any(_NORMAL_ONLY.search(n) for n in notes + lines) else "both"
+    form: PerkForm = NORMAL if any(_NORMAL_ONLY.search(n) for n in notes + lines) else BOTH
     plain = False  # a line for both forms was read
     for raw in lines:
         if _NORMAL_ONLY.search(raw):
@@ -74,17 +72,17 @@ def parse_perk(lines: list[str], notes: list[str], melee: bool = False) -> tuple
         got, missed = found
         unparsed += missed
         if line != raw:
-            in_form += [_in(e, "incarnon") for e in got]
+            in_form += [_in(e, INCARNON) for e in got]
         else:
             plain = True
             effects += got
-    if in_form and not plain and form == "both":
-        form = "incarnon"
+    if in_form and not plain and form == BOTH:
+        form = INCARNON
     unparsed += [n for n in notes if _STACKING_NOTE.search(n)]
     # A stat also given "for Incarnon Form" takes that line's value in the form and the
     # other line's in normal form (Strun Prime Brutal Edge, saved Incarnon_Evolutions:3492-3500).
     stats = {e.stat for e in in_form if e.operation == Operation.BASE}
-    effects = [_in(e, "normal") if e.stat in stats else e for e in effects]
+    effects = [_in(e, NORMAL) if e.stat in stats else e for e in effects]
     return Parsed(effects=effects + in_form, unparsed=unparsed), form
 
 
@@ -112,7 +110,7 @@ def _effects(line: str, melee: bool) -> tuple[list[Effect], list[str]] | None:
     return found, [] if found else [line]
 
 
-def _in(e: Effect, form: Literal["normal", "incarnon"]) -> Effect:
+def _in(e: Effect, form: Form) -> Effect:
     return e.model_copy(update={"when": e.when.model_copy(update={"form": form})})
 
 

@@ -135,14 +135,14 @@ import direction inside `optimize`, and rule 4 (size, names, module groups) on e
 
 | Layer | Owns | May import | Files and network |
 |-------|------|------------|-------------------|
-| `app/domain/` | Game rules and their types: effects, damage, elements, status, fire rate, enemies, combat score, families, polarity | nothing in `app` | none (pure) |
+| `app/domain/` | Game rules and their types, one folder per game concept: `weapons/`, `damage/`, `status/`, `mods/`, `enemies/`; `families.py` (mod families) | nothing in `app` | none (pure) |
 | `app/parse/` | Turning stat text into domain effects: mods, arcanes, set bonuses, Incarnon perks | `domain` | none (pure) |
 | `app/gamedata/` | The published data contract: `gamedata/` schema and the loader that reads a dataset or release | `domain` | reads only |
 | `app/optimize/` | Build search and scoring over loaded data | `domain`, `gamedata` | none |
 | `app/answers/` | The page-ready answer per weapon and its response models: stored answers at build time, live `/api/calc` re-scoring; plain errors, no HTTP | `domain`, `gamedata`, `optimize` | none |
 | `app/pipeline/` | Everything offline: downloads, source adapters, building and validating `gamedata/`, publishing, `check`, images, fixtures, `build-all` and releases | `domain`, `parse`, `gamedata`, `optimize`, `answers` | the only layer that downloads or writes files |
 | `app/api/` | HTTP routes, HTTP error shapes and status codes, serving the frontend | `domain`, `gamedata`, `optimize`, `answers` | reads through `gamedata` |
-| `app/cli.py` | The `wfb` command: argument parsing only, calls the layers above | everything | via the layers |
+| `app/cli/` | The `wfb` command: argument parsing only, one module per group of commands, calls the layers above | everything | via the layers |
 
 Rules for placing code:
 
@@ -153,9 +153,13 @@ Rules for placing code:
    factions, enemies, weapon categories and mod rules come from `gamedata/` or `reference/`.
    Code holds only one table per source that maps that source's encoding (DE damage slots,
    DE tags, WFCD type names) to our types, and an unknown value fails the refresh.
-   A domain type such as `DamageType` is the single list of its values.
-3. **Source encodings stay in their adapter** (`pipeline/sources/`). `domain` and `parse`
-   never know about DE or WFCD field names.
+   A domain type such as `DamageType` is the single list of its values. Stable engine rules
+   that no update has changed, such as the element combinations and the armor formula, may
+   stay in `domain` code, each with its wiki source.
+3. **Source encodings stay in `pipeline/`.** `pipeline/sources/` reads and checks the source
+   files; `pipeline/build/` maps their records to `gamedata/`. `domain`, `parse`, `gamedata`,
+   `optimize`, `answers` and `api` never see DE or WFCD field names or values. Mod and
+   arcane stat text is `parse`'s designed input, not a source encoding.
 4. **One module per entity or job.** A module over 300 lines fails the gates; it is split
    by concept into a subpackage named after that concept, not into flat siblings (checked
    in review: a split need not share a name prefix). A module `X` plus modules `X_*`,
@@ -166,13 +170,26 @@ Rules for placing code:
    Inside `optimize`, subpackages import in one direction: `fight` (evaluating a build in
    a fight) ← `scoring` (ranking builds) ← `advice` (shards, auras, rivens, tiers) ← the
    entry points directly under `optimize/` ← `melee`; `search` and `layout` are open to all.
-5. **Tests mirror `app/`**: `tests/domain/test_damage.py` tests `app/domain/damage.py`.
+5. **Tests mirror `app/`**: `tests/domain/damage/test_hit.py` tests `app/domain/damage/hit.py`.
+6. **Inside a layer, code is grouped by game concept, not by kind of code.** Weapons,
+   damage and elements, status, mods, enemies: each concept is one subpackage holding its
+   types, enums and rules together, so a change to one concept stays in one folder. No
+   folder per kind of code (`enums/`, `types/`, `models/`, `constants/`): it spreads one
+   concept over many folders. A module that mixes several concepts is split along them
+   (checked in review: the gates cannot see a flat pile without a shared name prefix).
+7. **One owner per vocabulary and per-kind behaviour.** A value, or a branch on it, used in
+   more than one file has one owner, so adding or changing a value touches one or two
+   places: one definition imported everywhere; a table or one object per kind instead of
+   `if x == "..."` chains in several places; one object that owns a variation (such as a
+   weapon's Incarnon form). A value used in one file only stays local. Game vocabularies
+   (weapon types, elements, status, mods, arcanes, forms, modes) get an owner from the
+   start, since they spread. Review asks: adding one new value, how many files change?
 
 `bench/` holds performance measurements outside `app/`: nothing in `app/` imports it, and its
 stand-in mechanics are not game rules.
 
 The old `app/data/` package was split into these layers in step 3d (models and loader →
-`gamedata`, everything offline → `pipeline`, the command → `app/cli.py`); the gates fail if it
+`gamedata`, everything offline → `pipeline`, the command → `app/cli/`); the gates fail if it
 comes back.
 
 ## Licences

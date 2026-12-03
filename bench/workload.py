@@ -19,20 +19,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.domain import crit
-from app.domain.effects import DamageType, Stat, Trigger
-from app.domain.fire_rate import Firing, effective_fire_rate
-from app.domain.hit import AttackStats, Bonus, modded_hit
-from app.domain.stats import modded, modded_time, value_for
-from app.domain.status import (
-    Dot,
-    dot_seed,
-    dot_tick,
-    dot_ticks,
-    expected_procs,
-    proc_shares,
-)
-from app.domain.status_rules import StatusRules
+from app.domain.damage import crit
+from app.domain.damage.damage_type import DamageType
+from app.domain.damage.hit import AttackStats, Bonus, modded_hit
+from app.domain.mods.effects import Stat, Trigger
+from app.domain.mods.stats import modded, modded_time, value_for
+from app.domain.status.dot import Dot, dot_seed, dot_tick, dot_ticks
+from app.domain.status.procs import expected_procs, proc_shares
+from app.domain.status.rules import StatusRules
+from app.domain.weapons.fire_rate import Firing, effective_fire_rate
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData, load
 
@@ -131,8 +126,9 @@ def bonuses(weapon: Weapon, mods: Sequence[Mod]) -> list[Bonus]:
     out: list[Bonus] = []
     for m in mods:
         for e in m.effects.effects:
-            if e.trigger in USED_TRIGGERS and e.stat not in (Stat.DIRECT_DAMAGE, Stat.FORCED_PROC):
-                out.append((e, value_for(e, weapon.weapon_type, e.max_stacks)))
+            skipped = e.stat in (Stat.DIRECT_DAMAGE, Stat.FORCED_PROC)
+            if e.when.trigger in USED_TRIGGERS and not skipped:
+                out.append(Bonus(e, value_for(e, weapon.weapon_type, e.per.max_stacks)))
     return out
 
 

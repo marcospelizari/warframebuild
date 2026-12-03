@@ -5,7 +5,9 @@ from typing import Literal
 from pydantic import Field
 
 from app.answers.schemas.base import ApiModel
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
+from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.weapons.forms import Form
 from app.gamedata.builds import Forma
 from app.gamedata.models import Category
 
@@ -13,7 +15,7 @@ from app.gamedata.models import Category
 class CalcRequest(ApiModel):
     weapon: str = Field(max_length=100, description="weapon slug")
     mods: list[str] = Field(
-        default_factory=list, max_length=8, description="mod uniqueNames in slot order"
+        default_factory=list, max_length=REGULAR_SLOTS, description="mod uniqueNames in slot order"
     )
     bonus_element: DamageType | None = None
     perks: list[str] = Field(default_factory=list, max_length=4, description="perk names")
@@ -27,9 +29,17 @@ class CalcRequest(ApiModel):
     )
 
 
+WIKI = "https://wiki.warframe.com/w/"
+
+
 class Source(ApiModel):
     kind: Literal["wiki", "reference", "de", "wfcd"]
     url: str
+
+    @classmethod
+    def wiki(cls, page: str) -> "Source":
+        """A saved wiki page by its title (`Armor`, `Gas_Damage`)."""
+        return cls(kind="wiki", url=WIKI + page)
 
 
 class Assumption(ApiModel):
@@ -132,7 +142,7 @@ class Combat(ApiModel):
 class Build(ApiModel):
     dataset_hash: str
     weapon: WeaponRef
-    form: Literal["normal", "incarnon"]
+    form: Form
     perks: list[str]
     slots: list[Slot]
     exilus: Slot | None = None
