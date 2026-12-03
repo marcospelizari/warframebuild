@@ -4,6 +4,7 @@ import pytest
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import capacity
+from app.gamedata.melee.builds import SLAM, MeleeMode
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Mod, Perk
 from app.gamedata.store import GameData, load
@@ -154,3 +155,19 @@ def test_stored_takes_every_field_from_the_search_and_its_result(gamedata: GameD
     assert (b.status, b.evaluations, b.budget_capped) == ("best_found", 42, True)
     assert b.forma == stored_forma(layout)
     assert out.polarities_unknown and (out.weapon, out.slug) == (weapon.unique_name, weapon.slug)
+
+
+def test_a_tied_first_round_keeps_each_mode_s_previous_element_1(gamedata: GameData) -> None:
+    """G141: every element's Recommended scores the same; each mode's element 1 is the listed
+    first one, or that mode's previous one when given."""
+    w = _weapon(gamedata, "Tenet Exec")
+
+    def tops(previous: dict[MeleeMode, DamageType] | None) -> dict[str, DamageType | None]:
+        steps = plan(gamedata, w, previous)
+        second = steps.send([_fake(t) for t in next(steps)])
+        return {t.mode: t.bonus for t in second}
+
+    first = next(plan(gamedata, w))
+    rolls = list(dict.fromkeys(t.bonus for t in first if t.bonus is not None))
+    assert tops(None) == {"normal": rolls[0], "slam": rolls[0]}
+    assert tops({SLAM: rolls[2]}) == {"normal": rolls[0], "slam": rolls[2]}

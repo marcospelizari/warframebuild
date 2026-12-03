@@ -67,7 +67,7 @@ def search[T](
     rivens: bool = False,
     gated: dict[str, Stored] | None = None,
     tally: dict[str, Tally] | None = None,
-    seeds: dict[str, list[Stored]] | None = None,
+    seeds: dict[str, Stored] | None = None,
     improve: tuple[set[str], int] = (set(), 0),
     reseed: set[str] | None = None,
 ) -> T:
@@ -75,8 +75,8 @@ def search[T](
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
     seconds. `rivens`: each gun plan adds the riven advice (G95). `gated`: stored builds of
     weapons whose searches go through the result gate (G108); `tally`, if given, gets each
-    weapon's `Tally`; `seeds`: stored builds of earlier releases each search of that weapon
-    climbs from first (G119). `improve`: weapons (their stored builds in `gated`) whose
+    weapon's `Tally`; `seeds`: the previous release's builds of each searched weapon, which
+    its searches climb from first (G119). `improve`: weapons (their stored builds in `gated`) whose
     capped builds are searched on from themselves with the given budget, the rest gated
     (G120). `reseed`: guns (stored builds in `gated`) searched again with no gate, each
     search seeded with the task's stored build, then the gun's other builds."""
@@ -103,7 +103,7 @@ class _Seen:
     busy: dict[str, float]
     gated: dict[str, Stored]
     tally: dict[str, Tally]
-    seeds: dict[str, list[Stored]]
+    seeds: dict[str, Stored]
     improved: set[str]
     improve_budget: int
     reseeded: set[str]
@@ -119,15 +119,15 @@ class _Seen:
         if slug in self.reseeded and isinstance(stored, WeaponBuilds):
             siblings = [b for b in gun_builds(stored) if b != kept]
             return budget, None, [kept, *siblings] if kept else siblings
-        seeds = [b for s in self.seeds.get(slug, []) if (b := _searched(s, task)) is not None]
+        seed = self.seeds.get(slug)
+        seeds = [b] if seed is not None and (b := _searched(seed, task)) is not None else []
         return budget, kept, seeds
 
     def previous(self, slug: str) -> Stored | None:
-        """The weapon's builds in the previous release (gated, else the first seed): its
-        element 1 is kept on a tie (G141)."""
-        if slug in self.gated:
-            return self.gated[slug]
-        return next(iter(self.seeds.get(slug, [])), None)
+        """The weapon's builds in the previous release (gated or seeding): its element 1 is
+        kept on a tie (G141)."""
+        gated = self.gated.get(slug)
+        return gated if gated is not None else self.seeds.get(slug)
 
 
 def _searched(stored: Stored, task: Job) -> SearchedBuild | None:

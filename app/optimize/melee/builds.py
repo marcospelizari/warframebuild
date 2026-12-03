@@ -10,7 +10,8 @@ score 0 (never chosen). Capacity = 2 x max rank; unknown slot polarities are sol
 and flagged.
 
 Kuva/Tenet/Coda melee: every element's Recommended is searched per mode; the best one's
-element (ties in the listed order, as guns) gets the faction and Single-target builds.
+element gets the faction and Single-target builds; an exact tie keeps the previous release's
+element 1, else the listed order (G141, as guns).
 """
 
 from collections.abc import Callable, Generator, Mapping, Sequence
@@ -22,7 +23,7 @@ from app.domain.mods.polarity import Layout
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee import builds as stored_melee
-from app.gamedata.melee.builds import NORMAL, SLAM, THROW
+from app.gamedata.melee.builds import NORMAL, SLAM, THROW, MeleeMode
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Effects, Mod, ModSet
@@ -49,11 +50,10 @@ from app.optimize.scoring.single_target import single_target
 from app.optimize.scoring.variants import ElementResult, elements, ranked
 from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded
 
-Mode = stored_melee.MeleeMode
 MeleeShooter = MeleeLoadout | SlamLoadout | ThrowLoadout
 
 
-def modes(weapon: MeleeWeapon) -> list[Mode]:
+def modes(weapon: MeleeWeapon) -> list[MeleeMode]:
     if weapon.throw is not None:
         return [THROW]
     return [NORMAL, SLAM] if weapon.slam else [NORMAL]
@@ -64,7 +64,7 @@ class MeleeSearch:
     """One search. faction None: Recommended (every enemy); `single_target`: on the data
     without Galvanized kill stacks (G100)."""
 
-    mode: Mode
+    mode: MeleeMode
     bonus: DamageType | None
     faction: str | None = None
     single_target: bool = False
@@ -83,7 +83,9 @@ class MeleeBuilds:
     weapon: str  # uniqueName
     slug: str
     builds: list[MeleeBuild]  # per mode: Recommended, the factions in order, Single-target
-    elements: dict[Mode, list[tuple[DamageType, Result]]]  # Recommended per element, best first
+    elements: dict[
+        MeleeMode, list[tuple[DamageType, Result]]
+    ]  # Recommended per element, best first
 
 
 Plan = Generator[list[MeleeSearch], list[MeleeBuild], MeleeBuilds]
@@ -128,14 +130,17 @@ def stored(found: MeleeBuilds) -> stored_melee.MeleeWeaponBuilds:
 
 
 def weapon_builds(
-    data: GameData, weapon: MeleeWeapon, budget: int = MAX_EVALUATIONS
+    data: GameData,
+    weapon: MeleeWeapon,
+    budget: int = MAX_EVALUATIONS,
+    previous: Mapping[MeleeMode, DamageType] | None = None,
 ) -> MeleeBuilds:
     """The plan run in this process; a parallel runner answers the same batches."""
-    return drive(plan(data, weapon), lambda t: run(data, weapon, t, budget))
+    return drive(plan(data, weapon, previous), lambda t: run(data, weapon, t, budget))
 
 
 def plan(
-    data: GameData, weapon: MeleeWeapon, previous: Mapping[Mode, DamageType] | None = None
+    data: GameData, weapon: MeleeWeapon, previous: Mapping[MeleeMode, DamageType] | None = None
 ) -> Plan:
     """Batches of independent searches; each batch is answered in order. `previous`: the
     previous release's element 1 per mode, kept on an exact tie (G141)."""
@@ -143,8 +148,8 @@ def plan(
     rolls: list[DamageType | None] = list(elements(weapon)) or [None]
     first = [MeleeSearch(m, e) for m in modes(weapon) for e in rolls]
     recs = yield first
-    tops: dict[Mode, MeleeBuild] = {}
-    rows: dict[Mode, list[tuple[DamageType, Result]]] = {}
+    tops: dict[MeleeMode, MeleeBuild] = {}
+    rows: dict[MeleeMode, list[tuple[DamageType, Result]]] = {}
     for mode in modes(weapon):
         found = [b for b in recs if b.search.mode == mode]
         if rolls == [None]:
@@ -193,7 +198,7 @@ def run(
 def build_loadout(
     data: GameData,
     weapon: MeleeWeapon,
-    mode: Mode,
+    mode: MeleeMode,
     mods: list[Mod],
     exilus: Mod | None,
     picks: Sequence[Option],
@@ -243,7 +248,7 @@ Loadout = Callable[
     ],
     MeleeShooter,
 ]
-_LOADOUTS: dict[Mode, Loadout] = {
+_LOADOUTS: dict[MeleeMode, Loadout] = {
     NORMAL: _normal,
     SLAM: slam_loadout,
     THROW: throw_loadout,

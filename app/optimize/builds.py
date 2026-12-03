@@ -24,10 +24,14 @@ Plan = Generator[list[Task], list[Found], WeaponBuilds]
 
 
 def weapon_builds(
-    data: GameData, weapon: Weapon, budget: int = MAX_EVALUATIONS, rivens: bool = False
+    data: GameData,
+    weapon: Weapon,
+    budget: int = MAX_EVALUATIONS,
+    rivens: bool = False,
+    previous: DamageType | None = None,
 ) -> WeaponBuilds:
     """The plan run in this process; build-all runs the same tasks in parallel."""
-    return drive(plan(data, weapon, rivens), lambda t: run(data, weapon, t, budget))
+    return drive(plan(data, weapon, rivens, previous), lambda t: run(data, weapon, t, budget))
 
 
 def plan(

@@ -395,7 +395,7 @@ def test_a_data_change_searches_from_the_stored_builds(
     files = {n: (gamedata / n).read_bytes() for n in store.DATA_FILES}
     meta["dataset_hash"] = store.dataset_hash(files)
     (gamedata / "meta.json").write_text(json.dumps(meta))
-    seen: list[dict[str, list[search_pool.Stored]]] = []
+    seen: list[dict[str, search_pool.Stored]] = []
     real = search_pool.search
 
     def spy(*args: Any, **kwargs: Any) -> Any:
@@ -407,8 +407,8 @@ def test_a_data_change_searches_from_the_stored_builds(
     build_all.run(paths, workers=2, budget=1, progress=lines.append)
     assert {line.split()[1] for line in lines[1:]} == {"lex-prime"}
     (seeds,) = seen
-    assert list(seeds) == ["lex-prime"] and len(seeds["lex-prime"]) == 1
-    assert seeds["lex-prime"][0] == stored.read(first, "lex-prime")
+    assert list(seeds) == ["lex-prime"]
+    assert seeds["lex-prime"] == stored.read(first, "lex-prime")
 
 
 def _scores(folder: Path) -> dict[tuple[str, str], float]:

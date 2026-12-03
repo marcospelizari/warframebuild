@@ -79,7 +79,7 @@
  ],
  "fetched": "2026-11-20",
  "game_update": "Update 44.0",
- "schema_version": 40,
+ "schema_version": 41,
  "sources": [
   {
    "path": "de/ExportManifest.json",

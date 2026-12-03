@@ -12,7 +12,7 @@ from bisect import bisect_left
 from collections import deque
 from dataclasses import dataclass
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from app.domain.status.blast import blast_detonation
 from bench.workload import CAP_S, ShotModel, dots, status_rules
 

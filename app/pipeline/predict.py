@@ -9,7 +9,7 @@ from pathlib import Path
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.auras import Aura
 from app.domain.mods.effects import Support
-from app.domain.weapons.forms import Form
+from app.domain.weapons.forms import NORMAL, Form
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
@@ -84,7 +84,7 @@ def predict(data: GameData, req: Request) -> Prediction:
 
     # The aura acts in the fight, not on the arsenal screen.
     stacked = _with_aura(build(None), aura)
-    start = replace(_with_aura(build("normal"), aura), kills_held=False)
+    start = replace(_with_aura(build(NORMAL), aura), kills_held=False)
     enemy = weakened(
         only([e for e in data.enemies if e.name == req.enemy], "enemy", req.enemy), aura
     )
@@ -92,7 +92,7 @@ def predict(data: GameData, req: Request) -> Prediction:
         Phase(name, lo.form, *_ttk(lo, data, enemy))
         for name, lo in (("Start (0 kill stacks, normal form)", start), ("Stacked", stacked))
     ]
-    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build("normal")), phases)
+    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build(NORMAL)), phases)
 
 
 def _ttk(lo: Loadout, data: GameData, enemy: Enemy) -> tuple[float | None, float]:

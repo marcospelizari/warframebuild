@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
-from app.domain.effects import DamageType
+from app.domain.damage.damage_type import DamageType
 from bench.evaluate_py import MIN_REMOVED
 from bench.timeline import ARMOR_CAP, HEAT_STEPS, blast_events, heat_start, offsets, shot_times
 from bench.workload import CAP_S, Enemy, ShotModel

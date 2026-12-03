@@ -3,9 +3,9 @@ weapon's element 1, kept on a tie (G141)."""
 
 from app.domain.damage.damage_type import DamageType
 from app.gamedata.builds import WHAT_IF, Build, SearchedBuild, WeaponBuilds
-from app.gamedata.melee.builds import MeleeBuild, MeleeWeaponBuilds
+from app.gamedata.melee.builds import MeleeBuild, MeleeMode, MeleeWeaponBuilds
 from app.optimize.build_tasks import Search, SearchKind
-from app.optimize.melee.builds import MeleeSearch, Mode
+from app.optimize.melee.builds import MeleeSearch
 
 
 def gun_kept(stored: WeaponBuilds, task: Search) -> SearchedBuild | None:
@@ -82,6 +82,6 @@ def gun_top(stored: WeaponBuilds | MeleeWeaponBuilds | None) -> DamageType | Non
     return None
 
 
-def melee_tops(stored: MeleeWeaponBuilds) -> dict[Mode, DamageType]:
+def melee_tops(stored: MeleeWeaponBuilds) -> dict[MeleeMode, DamageType]:
     """A stored melee weapon's element 1 per mode (its rank 1 row)."""
     return {r.mode: r.element for r in stored.elements if r.rank == 1}

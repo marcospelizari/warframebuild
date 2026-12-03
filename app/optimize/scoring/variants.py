@@ -1,7 +1,8 @@
 """Kuva/Tenet/Coda bonus element variants (PLAN Q29/G15, G85).
 
 Every elemental bonus the gun can roll gets a full Recommended search; they rank by that
-score (ties in the gun's listed order). The top 2 are optimized; the others are what-if rows:
+score; an exact tie keeps the previous release's element 1, else the gun's listed order
+(G141). The top 2 are optimized; the others are what-if rows:
 the best build's mods with the element swapped, re-evaluated, not optimized. Impact is not
 offered yet (checklist: progenitor Impact bonus).
 """

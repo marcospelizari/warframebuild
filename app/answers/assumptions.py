@@ -8,6 +8,7 @@ from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
 from app.domain.mods.effects import Support
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
+from app.domain.weapons.forms import INCARNON, NORMAL
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
@@ -15,8 +16,8 @@ from app.optimize.fight.conditions import Resolved
 from app.optimize.fight.evaluate import Evaluation
 
 MAIN_ATTACK = {
-    "normal": "Charge and burst from the first listed attack",
-    "incarnon": "Incarnon Form; magazine and reload of the normal form (no charge count known)",
+    NORMAL: "Charge and burst from the first listed attack",
+    INCARNON: "Incarnon Form; magazine and reload of the normal form (no charge count known)",
 }
 # Saved Incarnon:184 own ammunition, magazine refilled at the end, :1113 not magazine mods;
 # Laetum:42 reverts when spent; Multishot:6 no extra ammo per projectile.

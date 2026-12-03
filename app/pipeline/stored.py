@@ -5,10 +5,13 @@ G120)."""
 from collections.abc import Iterator
 from pathlib import Path
 
+from pydantic import BaseModel, ValidationError
+
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE
 from app.pipeline import triage
+from app.pipeline.errors import RefreshError
 from app.pipeline.search_pool import Stored
 
 
@@ -40,17 +43,15 @@ def to_reseed(previous: Path, guns: triage.Triage) -> None:
         del guns.searched[s]
 
 
-def seeds(
-    previous: Path | None, guns: triage.Triage, melee: triage.Triage
-) -> dict[str, list[Stored]]:
+def seeds(previous: Path | None, guns: triage.Triage, melee: triage.Triage) -> dict[str, Stored]:
     """Each searched weapon's builds in `previous`, where it has them (G119)."""
-    out: dict[str, list[Stored]] = {}
+    out: dict[str, Stored] = {}
     if previous is None:
         return out
     for slugs, folder, reader in ((guns, "builds", read), (melee, MELEE, read_melee)):
         for s in slugs.searched:
             if (previous / folder / f"{s}.json").is_file():
-                out[s] = [reader(previous, s)]
+                out[s] = reader(previous, s)
     return out
 
 
@@ -85,8 +86,21 @@ def every(folder: Path, slugs: set[str] | None = None) -> dict[str, Stored]:
 
 
 def read(previous: Path, slug: str) -> WeaponBuilds:
-    return WeaponBuilds.model_validate_json((previous / "builds" / f"{slug}.json").read_bytes())
+    return _read(WeaponBuilds, previous / "builds" / f"{slug}.json")
 
 
 def read_melee(previous: Path, slug: str) -> MeleeWeaponBuilds:
-    return MeleeWeaponBuilds.model_validate_json((previous / MELEE / f"{slug}.json").read_bytes())
+    return _read(MeleeWeaponBuilds, previous / MELEE / f"{slug}.json")
+
+
+def _read[M: BaseModel](model: type[M], path: Path) -> M:
+    """A stored file in an older format (riven rolls before G146) stops the run plainly."""
+    try:
+        return model.model_validate_json(path.read_bytes())
+    except ValidationError as error:
+        first = error.errors()[0]
+        where = ".".join(map(str, first["loc"]))
+        raise RefreshError(
+            f"{path}: not in this code's build format ({where}: {first['msg']}); move release "
+            f"{path.parent.parent.name} out of releases/ to build without it"
+        ) from error

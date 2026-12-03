@@ -26,7 +26,7 @@ def publish(
     budget: int,
     report: Report,
     answer: Answer,
-    seeds: dict[str, list[Stored]],
+    seeds: dict[str, Stored],
     improve: tuple[set[str], int],
     reseed: set[str],
     check: Callable[[Path], None],
