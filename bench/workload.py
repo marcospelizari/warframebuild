@@ -126,8 +126,9 @@ def bonuses(weapon: Weapon, mods: Sequence[Mod]) -> list[Bonus]:
     out: list[Bonus] = []
     for m in mods:
         for e in m.effects.effects:
-            if e.trigger in USED_TRIGGERS and e.stat not in (Stat.DIRECT_DAMAGE, Stat.FORCED_PROC):
-                out.append((e, value_for(e, weapon.weapon_type, e.max_stacks)))
+            skipped = e.stat in (Stat.DIRECT_DAMAGE, Stat.FORCED_PROC)
+            if e.when.trigger in USED_TRIGGERS and not skipped:
+                out.append(Bonus(e, value_for(e, weapon.weapon_type, e.per.max_stacks)))
     return out
 
 
