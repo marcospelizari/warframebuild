@@ -6,7 +6,7 @@ from app.gamedata.changes import SNAPSHOT, Change, Changes, Kind, Shown, Snapsho
 from app.gamedata.updates import Update
 from app.pipeline import changes, reference_rows
 from app.pipeline.refresh import Paths, run
-from app.pipeline.updates import summary
+from app.pipeline.update_entries import summary
 
 HORNET = "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod"
 PH_LINE = "[PH] +1 max Puncture stacks"

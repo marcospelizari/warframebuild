@@ -24,7 +24,7 @@ from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE, POINTER, PRIMERS, Release, current
 from app.gamedata.store import load
 from app.optimize.scoring.primer import good_primers
-from app.pipeline import answer_files, melee_inputs, staged, updates
+from app.pipeline import answer_files, melee_inputs, staged, update_entries
 from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump
 
@@ -162,7 +162,9 @@ def publish(
             (temp / INPUTS).write_bytes(dump(dict(sorted(inputs.items()))))
         if melee_keys is not None:
             (temp / melee_inputs.INPUTS).write_bytes(dump(dict(sorted(melee_keys.items()))))
-        updates.write(temp, current(releases), key.id, today or datetime.date.today().isoformat())
+        update_entries.write(
+            temp, current(releases), key.id, today or datetime.date.today().isoformat()
+        )
 
     slot = _slot(releases, key.id)  # same key again: the live copy is the backup
     staged.swap_in(slot, fill, sync=True)

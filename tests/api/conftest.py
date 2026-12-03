@@ -13,7 +13,7 @@ from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import Release
 from app.gamedata.store import GameData, load
 from app.optimize.melee import builds as melee_builds
-from app.pipeline import release
+from app.pipeline import release_writer
 from tests.conftest import ANSWER, Built, running_key
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,7 +28,7 @@ def releases(tmp_path_factory: pytest.TempPathFactory, gamedata: GameData, built
     key = running_key(gamedata.meta.dataset_hash, 20)
     stored = [built(w.name, 20) for w in weapons]
     slugs = {w.slug for w in weapons}
-    release.publish(
+    release_writer.publish(
         folder, key, ROOT / "gamedata", ROOT / "reference", stored, slugs, answer=ANSWER
     )
     return folder
@@ -66,7 +66,7 @@ def melee_releases(
     stored: list[WeaponBuilds | MeleeWeaponBuilds] = [built(w.name, 20) for w in guns]
     stored += [melee_builds.stored(melee_builds.weapon_builds(gamedata, w, 20)) for w in melee]
     slugs = {w.slug for w in guns}
-    release.publish(
+    release_writer.publish(
         folder,
         key,
         ROOT / "gamedata",

@@ -5,7 +5,7 @@ from pathlib import Path
 from app.gamedata.release import MELEE
 from app.gamedata.store import GameData
 from app.optimize.melee.builds import modes
-from app.pipeline import melee_inputs, release, triage
+from app.pipeline import melee_inputs, release_writer, triage
 from app.pipeline.gun_inputs import INPUTS, gun_keys
 from app.pipeline.melee_inputs import melee_keys
 
@@ -13,7 +13,7 @@ from app.pipeline.melee_inputs import melee_keys
 def triage_all(
     previous: Path | None,
     data: GameData,
-    key: release.Key,
+    key: release_writer.Key,
     keys: dict[str, str],
     mkeys: dict[str, str],
 ) -> tuple[triage.Triage, triage.Triage]:

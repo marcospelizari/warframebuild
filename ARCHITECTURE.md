@@ -142,7 +142,7 @@ import direction inside `optimize`, and rule 4 (size, names, module groups) on e
 | `app/answers/` | The page-ready answer per weapon and its response models: stored answers at build time, live `/api/calc` re-scoring; plain errors, no HTTP | `domain`, `gamedata`, `optimize` | none |
 | `app/pipeline/` | Everything offline: downloads, source adapters, building and validating `gamedata/`, publishing, `check`, images, fixtures, `build-all` and releases | `domain`, `parse`, `gamedata`, `optimize`, `answers` | the only layer that downloads or writes files |
 | `app/api/` | HTTP routes, HTTP error shapes and status codes, serving the frontend | `domain`, `gamedata`, `optimize`, `answers` | reads through `gamedata` |
-| `app/cli.py` | The `wfb` command: argument parsing only, calls the layers above | everything | via the layers |
+| `app/cli/` | The `wfb` command: argument parsing only, one module per group of commands, calls the layers above | everything | via the layers |
 
 Rules for placing code:
 
@@ -176,7 +176,7 @@ Rules for placing code:
 stand-in mechanics are not game rules.
 
 The old `app/data/` package was split into these layers in step 3d (models and loader →
-`gamedata`, everything offline → `pipeline`, the command → `app/cli.py`); the gates fail if it
+`gamedata`, everything offline → `pipeline`, the command → `app/cli/`); the gates fail if it
 comes back.
 
 ## Licences

@@ -13,7 +13,7 @@ from app.gamedata.release import current
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
 from app.optimize.search import rounded
-from app.pipeline import release
+from app.pipeline import release_writer
 from tests.conftest import ANSWER, Built, running_key
 from tests.test_layers import ALLOWED
 
@@ -210,7 +210,7 @@ def test_riven_advice_is_served_only_from_a_riven_release(
     stored = weapon_builds(gamedata, weapon, 20, rivens=True)
     folder = tmp_path / "riven-releases"
     key = running_key(gamedata.meta.dataset_hash, 20, rivens=True)
-    release.publish(
+    release_writer.publish(
         folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
     )
     app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
@@ -247,7 +247,7 @@ def _published(tmp_path: Path, gamedata: GameData, stored: WeaponBuilds) -> Test
     folder = tmp_path / "st-releases"
     key = running_key(gamedata.meta.dataset_hash, 20)
     weapon = gamedata.weapon_by_slug[stored.slug]
-    release.publish(
+    release_writer.publish(
         folder, key, ROOT / "gamedata", ROOT / "reference", [stored], {weapon.slug}, answer=ANSWER
     )
     app = create_app(web_dist=tmp_path / "missing", data=gamedata, releases=folder)
@@ -340,7 +340,7 @@ def test_tier_list_ranks_by_recommended_not_the_frame_build(
     data = replace(gamedata, weapons=[gamedata.weapon_by_slug["paris-prime"]])
     folder = tmp_path / "frame-releases"
     key = running_key(gamedata.meta.dataset_hash, 20)
-    release.publish(
+    release_writer.publish(
         folder, key, ROOT / "gamedata", ROOT / "reference", [edited], {"paris-prime"}, answer=ANSWER
     )
     app = create_app(web_dist=tmp_path / "missing", data=data, releases=folder)

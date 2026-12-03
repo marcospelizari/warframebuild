@@ -8,12 +8,12 @@ import pytest
 from app.answers.stored_answer import Answers
 from app.api.app import IMG
 from app.domain.status_rules import StatusRules
-from app.gamedata import release as gamedata_release
+from app.gamedata import versions
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData, load
 from app.optimize.builds import weapon_builds
-from app.pipeline import release
+from app.pipeline import release_writer
 from app.pipeline.refresh import Paths
 from app.pipeline.sources import wiki_incarnon, wiki_local
 
@@ -363,19 +363,19 @@ def stub_answer(data: GameData, served: Release, kind: AnswerKind, slug: str) ->
 
 def running_key(
     dataset: str, budget: int, rivens: bool = False, melee: bool = False
-) -> release.Key:
+) -> release_writer.Key:
     """A release key of this checkout's code, so the app serves the release."""
-    app = gamedata_release.APP
-    version = gamedata_release.calculator_version
-    return release.Key(
+    app = versions.APP
+    version = versions.calculator_version
+    return release_writer.Key(
         dataset,
         "ref",
         version(app),
         budget,
         rivens,
-        version(app, gamedata_release.MELEE_SEARCH) if melee else "",
-        version(app, gamedata_release.GUN_ANSWERS),
-        version(app, gamedata_release.MELEE_ANSWERS),
+        version(app, versions.MELEE_SEARCH) if melee else "",
+        version(app, versions.GUN_ANSWERS),
+        version(app, versions.MELEE_ANSWERS),
     )
 
 

@@ -19,7 +19,7 @@ from app.optimize import builds
 from app.optimize.build_tasks import Found, Search, Task, run
 from app.optimize.melee import builds as melee_builds
 from app.optimize.melee.builds import MeleeBuild, MeleeSearch
-from app.pipeline import release
+from app.pipeline import release_writer
 from app.pipeline.kept import gun_builds, gun_kept, melee_kept
 from app.pipeline.workers import spawned, stop
 
@@ -209,7 +209,7 @@ def _task(
     seeds: Sequence[SearchedBuild] = (),
 ) -> tuple[Answer, float]:
     if _error or _data is None:
-        raise release.ReleaseError(_error or "worker started without its dataset")
+        raise release_writer.ReleaseError(_error or "worker started without its dataset")
     started = time.monotonic()
     found: Answer
     if isinstance(task, MeleeSearch):

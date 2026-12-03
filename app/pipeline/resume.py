@@ -18,7 +18,7 @@ from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE
 from app.pipeline.publish import dump
-from app.pipeline.release import ReleaseError
+from app.pipeline.release_writer import ReleaseError
 from app.pipeline.search_pool import Stored
 
 FOLDERS: tuple[tuple[str, type[WeaponBuilds] | type[MeleeWeaponBuilds]], ...] = (

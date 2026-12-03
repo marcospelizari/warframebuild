@@ -26,7 +26,7 @@ from app.pipeline import (
     frozen_data,
     melee_inputs,
     refresh,
-    release,
+    release_writer,
     resume,
     search_pool,
     stored,
@@ -173,7 +173,7 @@ def test_a_worker_with_other_data_fails_with_the_reason(monkeypatch: pytest.Monk
     monkeypatch.setattr(search_pool, "_data", None)  # restored after the test
     monkeypatch.setattr(search_pool, "_error", None)
     search_pool._load(ROOT / "gamedata", "0" * 16)
-    with pytest.raises(release.ReleaseError, match="changed during the run"):
+    with pytest.raises(release_writer.ReleaseError, match="changed during the run"):
         search_pool._task("lenz", Search("max", None), 1)
 
 
@@ -326,10 +326,10 @@ def test_riven_data_is_hashed_only_with_the_flag(gamedata: GameData) -> None:
 
 
 def test_a_riven_release_has_its_own_id() -> None:
-    plain = release.Key("d", "r", "c", 1)
+    plain = release_writer.Key("d", "r", "c", 1)
     text = "\0".join(["d", "r", "c", "1"])
     assert plain.id == hashlib.sha256(text.encode()).hexdigest()[:16]  # ids made before G95
-    assert release.Key("d", "r", "c", 1, rivens=True).id != plain.id
+    assert release_writer.Key("d", "r", "c", 1, rivens=True).id != plain.id
 
 
 def test_build_all_with_rivens_stores_the_advice(tmp_path: Path) -> None:

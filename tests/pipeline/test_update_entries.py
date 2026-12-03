@@ -6,7 +6,7 @@ from app.gamedata.builds import Build, Variant, WeaponBuilds
 from app.gamedata.changes import Change
 from app.gamedata.store import load
 from app.gamedata.updates import read_updates
-from app.pipeline import release
+from app.pipeline import release_writer
 from app.pipeline.refresh import Paths, run
 from tests.conftest import stub_answer
 
@@ -40,8 +40,8 @@ def _gun(mods: list[str], kill: float, grineer: float | None = None) -> WeaponBu
 def _publish(releases: Path, gamedata: Path, calc: str, gun: WeaponBuilds, day: str) -> Path:
     reference = releases.parent / "reference"
     reference.mkdir(exist_ok=True)
-    key = release.Key(load(gamedata).meta.dataset_hash, "ref", calc, 1)
-    return release.publish(
+    key = release_writer.Key(load(gamedata).meta.dataset_hash, "ref", calc, 1)
+    return release_writer.publish(
         releases, key, gamedata, reference, [gun], {gun.slug}, today=day, answer=stub_answer
     )
 
