@@ -2,7 +2,7 @@
 
 import math
 from collections.abc import Sequence
-from typing import Annotated
+from typing import Annotated, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -33,16 +33,22 @@ def blast_proc(
     return max(1.0, blast.proc * modded_base * hit_multiplier * faction * (1 + status_damage))
 
 
+class BlastStack(NamedTuple):
+    """One hit's Blast stacks on the target."""
+
+    time: float
+    stacks: float  # expected stacks
+    damage: float  # one stack's hit on the target (`blast_proc`)
+
+
 Fuse = float | Sequence[float]  # one fuse for every stack, or each stack's own
 
 
-def blast_hits(
-    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int
-) -> list[tuple[float, float]]:
-    """Blast damage on the target: (time, expected stacks, one stack's damage) per hit ->
-    (time, damage). Each stack hits its target when its fuse runs out; at `cap` active stacks
-    they all hit at once. The radial burst never hits the detonating target
-    (Blast_Damage:23, :59), so the target takes the same total, only sooner."""
+def blast_hits(stacks: Sequence[BlastStack], fuse: Fuse, cap: int) -> list[tuple[float, float]]:
+    """Blast damage on the target, (time, damage), from each hit's stacks. Each stack hits its
+    target when its fuse runs out; at `cap` active stacks they all hit at once. The radial
+    burst never hits the detonating target (Blast_Damage:23, :59), so the target takes the
+    same total, only sooner."""
     out: list[tuple[float, float]] = []
     active: list[tuple[float, float, float]] = []  # (fuse end, stacks, one stack's damage)
     for (t, n, damage), f in zip(stacks, _fuses(stacks, fuse), strict=True):
@@ -57,7 +63,7 @@ def blast_hits(
     return out
 
 
-def _fuses(stacks: Sequence[tuple[float, float, float]], fuse: Fuse) -> Sequence[float]:
+def _fuses(stacks: Sequence[BlastStack], fuse: Fuse) -> Sequence[float]:
     return [fuse] * len(stacks) if isinstance(fuse, int | float) else fuse
 
 
@@ -68,9 +74,7 @@ def blast_detonation(blast: Detonation, stack_hits: Sequence[float]) -> float:
     return blast.radial * math.fsum(stack_hits)
 
 
-def blast_bursts(
-    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int
-) -> list[tuple[float, float]]:
+def blast_bursts(stacks: Sequence[BlastStack], fuse: Fuse, cap: int) -> list[tuple[float, float]]:
     """(time, summed stack hits) of each detonation at `cap` active stacks, the ones whose
     radial burst reaches other enemies; stacks that run out their fuse deal no radial damage
     (Blast_Damage:23, :46). `stacks` as in `blast_hits`."""
@@ -85,9 +89,7 @@ def blast_bursts(
     return out
 
 
-def blast_live(
-    stacks: Sequence[tuple[float, float, float]], fuse: Fuse, cap: int, at: float
-) -> float:
+def blast_live(stacks: Sequence[BlastStack], fuse: Fuse, cap: int, at: float) -> float:
     """Summed hits of the stacks live at `at`, the killing hit's own included: they detonate
     radially when the enemy dies (Blast_Damage:23, :65)."""
     active: list[tuple[float, float, float]] = []

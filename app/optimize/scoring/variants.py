@@ -21,7 +21,7 @@ OPTIMIZED = 2
 
 
 @dataclass(frozen=True)
-class Ranked:
+class ElementResult:
     element: DamageType
     recommended: Result  # full Recommended search with this element
 
@@ -32,7 +32,7 @@ def elements(weapon: Slotted) -> list[DamageType]:
     return [e for e in rolls if e in ELEMENTS]
 
 
-def ranked(weapon: Slotted, found: list[Ranked]) -> list[Ranked]:
+def ranked(weapon: Slotted, found: list[ElementResult]) -> list[ElementResult]:
     """Best Recommended score first; ties keep the gun's listed element order."""
     order = {e: i for i, e in enumerate(elements(weapon))}
     return sorted(found, key=lambda r: (-rounded(r.recommended.score), order[r.element]))

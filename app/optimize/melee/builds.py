@@ -43,7 +43,7 @@ from app.optimize.scoring.driver import (
 from app.optimize.scoring.gate import searched
 from app.optimize.scoring.searches import arcane_options, combat_mods
 from app.optimize.scoring.single_target import single_target
-from app.optimize.scoring.variants import Ranked, elements, ranked
+from app.optimize.scoring.variants import ElementResult, elements, ranked
 from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded
 
 Mode = stored_melee.MeleeMode
@@ -145,7 +145,7 @@ def plan(data: GameData, weapon: MeleeWeapon) -> Plan:
             tops[mode] = found[0]
             continue
         by = {b.search.bonus: b for b in found}
-        order = ranked(weapon, [Ranked(e, b.result) for e, b in by.items() if e is not None])
+        order = ranked(weapon, [ElementResult(e, b.result) for e, b in by.items() if e is not None])
         tops[mode] = by[order[0].element]
         rows[mode] = [(r.element, r.recommended) for r in order]
     rest = yield [

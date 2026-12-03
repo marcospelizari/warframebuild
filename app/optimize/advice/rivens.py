@@ -20,7 +20,7 @@ from app.gamedata.models import Effects, Mod, Weapon
 from app.gamedata.rivens import RivenTrait, RivenType
 from app.gamedata.store import GameData
 from app.optimize.layout import orders
-from app.optimize.scoring.objectives import Ranked, combat_ranked
+from app.optimize.scoring.objectives import RankedObjective, combat_ranked
 from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import Result, rounded
 
@@ -131,7 +131,7 @@ class _Context:
     ) -> None:
         self.data, self.weapon, self.kind, self.bonus = data, weapon, kind, bonus
         self.exilus, self.picks = recommended.exilus, recommended.picks
-        self.objective: Ranked = combat_ranked(data)
+        self.objective: RankedObjective = combat_ranked(data)
         mods = recommended.mods
         self.replaces: Mod | None = None
         if len(mods) >= REGULAR_SLOTS:  # no empty slot: free the one that costs least

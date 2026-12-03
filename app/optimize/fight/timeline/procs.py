@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from app.domain.crit import non_crit_chance
 from app.domain.effects import DamageType, Effect, Trigger
@@ -19,6 +20,14 @@ from app.optimize.fight.head import head_args
 from app.optimize.fight.shot import Shot, own_procs
 
 
+class Seeded(NamedTuple):
+    """Expected procs of one type per shot part, seeded by `ratio` x the average hit."""
+
+    type: DamageType
+    procs: float
+    ratio: float  # seed ratio: 1, or the crit ratio for crit-only procs
+
+
 @dataclass(frozen=True)
 class Procs:
     """Expected procs of one shot part per shot."""
@@ -32,10 +41,10 @@ class Procs:
         keys = sorted(self.normal.keys() | self.on_crit.keys())
         return {t: self.normal.get(t, 0.0) + self.on_crit.get(t, 0.0) for t in keys}
 
-    def seeded(self) -> list[tuple[DamageType, float, float]]:
-        """(type, procs, seed ratio) with procs > 0."""
-        out = [(t, p, 1.0) for t, p in self.normal.items() if p]
-        return out + [(t, p, self.crit_ratio) for t, p in self.on_crit.items() if p]
+    def seeded(self) -> list[Seeded]:
+        """Every type with procs > 0."""
+        out = [Seeded(t, p, 1.0) for t, p in self.normal.items() if p]
+        return out + [Seeded(t, p, self.crit_ratio) for t, p in self.on_crit.items() if p]
 
 
 def part_procs(

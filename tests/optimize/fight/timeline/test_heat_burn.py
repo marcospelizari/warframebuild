@@ -1,6 +1,6 @@
 import pytest
 
-from app.optimize.fight.timeline.heat_burn import Burns, HeatHits, joined, pooled_ticks
+from app.optimize.fight.timeline.heat_burn import Burns, HeatHit, HeatHits, joined, pooled_ticks
 
 
 def test_a_reverted_form_keeps_the_heat_burn_going() -> None:
@@ -17,8 +17,8 @@ def test_a_reverted_form_keeps_the_heat_burn_going() -> None:
 def test_one_pooled_heat_tick_over_both_forms() -> None:
     """One tick a second over both forms' procs, the first proc's tick factor (Heat_Damage:66,
     :67): the +1 counts once."""
-    form = HeatHits([(0.5, 1.0, 1.0, 2.0), (1.0, 1.0, 1.0, 2.0)], [0.5, 1.0], 6.0)
-    normal = HeatHits([(1.5, 2.0, 1.0, 3.0), (2.0, 2.0, 1.0, 3.0)], [1.5, 2.0], 6.0)
+    form = HeatHits([HeatHit(0.5, 1.0, 1.0, 2.0), HeatHit(1.0, 1.0, 1.0, 2.0)], [0.5, 1.0], 6.0)
+    normal = HeatHits([HeatHit(1.5, 2.0, 1.0, 3.0), HeatHit(2.0, 2.0, 1.0, 3.0)], [1.5, 2.0], 6.0)
     ticks = dict(pooled_ticks([form, normal], 1.0, 10.0))
     assert ticks[2.5] == pytest.approx((1 + 1 + 2 + 2 + 1) * 2.0)  # every proc live, +1 once
     alone = dict(pooled_ticks([form], 1.0, 10.0))

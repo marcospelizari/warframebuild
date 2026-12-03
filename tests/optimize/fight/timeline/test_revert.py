@@ -71,9 +71,9 @@ def test_the_target_keeps_the_form_s_procs_after_the_revert(gamedata: GameData) 
     tl = Timeline(lo, resolve(lo, False), None, None, gamedata.status_rules)
     assert tl.after is not None
     t, kind = tl.after.times[0], next(iter(tl.procs))
-    live = tl._stacks(kind, t)
+    live = tl.stacks(kind, t)
     assert live > 0
-    assert tl.after._stacks(kind, t) >= live
+    assert tl.after.stacks(kind, t) >= live
 
 
 def test_the_normal_form_s_explosions_reach_the_crowd(gamedata: GameData) -> None:

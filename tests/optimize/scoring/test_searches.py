@@ -57,11 +57,11 @@ def test_max_search_climbs_from_each_element_pair(
     seen: list[Sequence[Sequence[Mod]]] = []
 
     def spy(*args: object) -> None:
-        starts = args[6]
+        starts = args[5]  # search_build(weapon, mods, score, budget, slots, starts, ...)
         assert isinstance(starts, list)
         seen.append(starts)
 
-    monkeypatch.setattr(searches, "_search", spy)
+    monkeypatch.setattr(searches, "search_build", spy)
     best_max(gamedata, _weapon(gamedata, "Soma Prime"))
     (starts,) = seen
     pairs = [frozenset(e.damage_type for m in s for e in m.effects.effects) for s in starts]

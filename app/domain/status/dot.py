@@ -2,7 +2,7 @@
 
 import math
 from collections.abc import Sequence
-from typing import Annotated
+from typing import Annotated, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -57,8 +57,16 @@ def dot_ticks(dot: Dot, base_s: float, duration_bonus: float) -> int:
     return math.ceil(duration - 1e-9)
 
 
+class HeatProc(NamedTuple):
+    """One hit's Heat procs, pooled into one burn."""
+
+    time: float
+    seeds: float  # expected seeds
+    procs: float  # expected procs
+
+
 def heat_ticks(
-    procs: Sequence[tuple[float, float, float]],
+    procs: Sequence[HeatProc],
     tick_factor: float,
     life: float,
     refreshed: bool,
@@ -66,8 +74,8 @@ def heat_ticks(
     first_tick_s: float,
 ) -> list[tuple[float, float]]:
     """Heat's one pooled tick per second (saved Heat_Damage:66; Damage/Calculation, DoT):
-    `(sum of live seeds + 1) x C x M`, from `first_tick_s` after the first proc. `procs`: (time,
-    expected seeds, expected procs) per hit; `tick_factor` = C x M. Each proc refreshes all
+    `(sum of live seeds + 1) x C x M`, from `first_tick_s` after the first proc. `procs`: one per
+    hit; `tick_factor` = C x M. Each proc refreshes all
     stacks, so with `refreshed` every earlier proc stays live; otherwise each lasts `life`.
     Below one expected live proc the +1 scales with it."""
     if not procs:
@@ -85,8 +93,14 @@ def heat_ticks(
     return out
 
 
-# An unpooled DoT proc: (time, expected seeds x C x M, expected procs, procs x C x M, ticks).
-DotProc = tuple[float, float, float, float, int]
+class DotProc(NamedTuple):
+    """One hit's procs of an unpooled DoT type."""
+
+    time: float
+    seeds: float  # expected seeds x C x M
+    procs: float  # expected procs
+    factor: float  # expected procs x C x M
+    ticks: int  # ticks per proc
 
 
 def dot_events(

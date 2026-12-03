@@ -27,10 +27,10 @@ def max_score(lo: Loadout, head: Head, rules: StatusRules) -> float:
 
 
 Objective = Callable[[Loadout], float]
-Ranked = Callable[[Loadout], tuple[float, float]]  # objective, then its tie-break
+RankedObjective = Callable[[Loadout], tuple[float, float]]  # objective, then its tie-break
 
 
-def untied(objective: Objective) -> Ranked:
+def untied(objective: Objective) -> RankedObjective:
     """An objective with no tie-break of its own: ties go to the mod names (G16)."""
     return lambda lo: (objective(lo), 0.0)
 
@@ -48,7 +48,7 @@ def combat_objective(data: GameData, faction: str | None = None) -> Objective:
     return lambda lo: ranked(lo)[0]
 
 
-def combat_ranked(data: GameData, faction: str | None = None) -> Ranked:
+def combat_ranked(data: GameData, faction: str | None = None) -> RankedObjective:
     return enemies_ranked(data, enemies_for(data, faction))
 
 
@@ -58,7 +58,7 @@ def enemies_objective(data: GameData, enemies: Sequence[Enemy]) -> Objective:
     return lambda lo: ranked(lo)[0]
 
 
-def enemies_ranked(data: GameData, enemies: Sequence[Enemy]) -> Ranked:
+def enemies_ranked(data: GameData, enemies: Sequence[Enemy]) -> RankedObjective:
     """1 / combat cost over `enemies`; ties go to the target's overkill (G32)."""
     fought = list(enemies)
     horizon = Horizon()  # early stop: same outcomes, less timeline made

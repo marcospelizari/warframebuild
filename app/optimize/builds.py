@@ -17,7 +17,7 @@ from app.optimize.build_tasks import Found, RivenTask, Search, Swap, Task, WhatI
 from app.optimize.scoring.driver import drive
 from app.optimize.scoring.frame_build import frame_conditions
 from app.optimize.scoring.gate import searched
-from app.optimize.scoring.variants import OPTIMIZED, Ranked, elements, ranked
+from app.optimize.scoring.variants import OPTIMIZED, ElementResult, elements, ranked
 from app.optimize.search import MAX_EVALUATIONS, Result, rounded
 
 Plan = Generator[list[Task], list[Found], WeaponBuilds]
@@ -60,7 +60,7 @@ def plan(data: GameData, weapon: Weapon, rivens: bool = False) -> Plan:
 
     found = yield [Search("combat", e) for e in rolls]
     recs = {e: f for e, f in zip(rolls, found, strict=True)}
-    order = ranked(weapon, [Ranked(e, _result(recs[e])) for e in rolls])
+    order = ranked(weapon, [ElementResult(e, _result(recs[e])) for e in rolls])
     top = order[0].element
     second = order[1].element if len(order) > 1 else None
     done = yield [

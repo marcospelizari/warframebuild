@@ -4,14 +4,14 @@ loadout (G96)."""
 from typing import Protocol
 
 from app.domain.effects import Trigger
-from app.domain.hit import AttackStats, Bonus
-from app.gamedata.models import Attack, Effects, Headshot
-from app.optimize.fight.shot import Shot
+from app.domain.hit import Bonus
+from app.gamedata.models import Effects, Headshot
+from app.optimize.fight.shot import Part, Shot
 
 
 class Shooter(Protocol):
     @property
-    def parts(self) -> list[tuple[AttackStats, Attack | None]]: ...
+    def parts(self) -> list[Part]: ...
 
     @property
     def mark(self) -> Headshot | None: ...  # aimed at heads

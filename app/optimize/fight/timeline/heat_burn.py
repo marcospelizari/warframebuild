@@ -7,11 +7,22 @@ import math
 from bisect import bisect_left
 from dataclasses import dataclass
 from itertools import pairwise
+from typing import NamedTuple
 
 from app.domain.debuffs import HeatStrip
-from app.domain.status.dot import heat_ticks
+from app.domain.status.dot import HeatProc, heat_ticks
 
-Heat = list[tuple[float, float, float, float]]  # time, seeds, procs, tick factor per hit
+
+class HeatHit(NamedTuple):
+    """One hit's Heat procs on the target."""
+
+    time: float
+    seeds: float  # expected seeds
+    procs: float  # expected procs
+    tick_factor: float  # C x M of its tick
+
+
+Heat = list[HeatHit]
 
 
 @dataclass(frozen=True)
@@ -62,17 +73,17 @@ def pooled_ticks(
     lit = [h for h in parts if h.heat]
     if not lit:
         return []
-    procs = [(t, s, p) for h in lit for t, s, p, _ in h.heat]
+    procs = [HeatProc(x.time, x.seeds, x.procs) for h in lit for x in h.heat]
     life = max(h.life for h in lit)
     refreshed = all(_refreshed(h) for h in lit) and all(
-        b.heat[0][0] - a.heat[-1][0] <= life for a, b in pairwise(lit)
+        b.heat[0].time - a.heat[-1].time <= life for a, b in pairwise(lit)
     )
-    return heat_ticks(procs, lit[0].heat[0][3], life, refreshed, until, first_tick_s)
+    return heat_ticks(procs, lit[0].heat[0].tick_factor, life, refreshed, until, first_tick_s)
 
 
 def _refreshed(h: HeatHits) -> bool:
     """Expected Heat procs closer together than the burn keep it going."""
-    per_shot = math.fsum(p for t, _, p, _ in h.heat if t == h.heat[0][0])
+    per_shot = math.fsum(x.procs for x in h.heat if x.time == h.heat[0].time)
     gap = (h.times[1] - h.times[0]) / per_shot if len(h.times) > 1 else h.life
     return gap <= h.life
 

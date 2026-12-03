@@ -6,9 +6,8 @@ from dataclasses import dataclass
 
 from app.domain.conditions import HEAD_HIT
 from app.domain.headshot import Head
-from app.domain.hit import AttackStats
 from app.gamedata.models import AOE, Attack, Headshot
-from app.optimize.fight.shot import Shot
+from app.optimize.fight.shot import Part, Shot
 
 FLAT_HEAD = -2.0  # wiki module ExtraHeadshotDmg: heads at 1x (saved Enemy_Body_Parts, Notes)
 # Hit triggers at max stacks (G70); kill stacks count in the combat score only (G78).
@@ -35,9 +34,7 @@ def head_args(attack: Attack | None, mark: Headshot) -> HeadArgs | None:
     )
 
 
-def head_burst(
-    shot: Shot, parts: list[tuple[AttackStats, Attack | None]], head: Head, mark: Headshot
-) -> float:
+def head_burst(shot: Shot, parts: list[Part], head: Head, mark: Headshot) -> float:
     """Burst DPS on `head`. A positive ExtraHeadshotDmg adds to the headshot bonuses (Kuva
     Chakkhurr, Synapse: Enemy_Body_Parts, Headshot Multiplier Bonuses) unless the table marks
     it as a separate factor (Cernos Prime)."""

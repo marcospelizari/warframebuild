@@ -1,7 +1,7 @@
 """The DoT ticks of a target's timeline that reach the enemies around it (crowd score)."""
 
 from bisect import bisect_right
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from app.domain.combat import INDEX, Event
 from app.domain.crowd import kept_share
@@ -16,9 +16,11 @@ class AreaTicks(Timeline):
     """The target's timeline keeping only its `area_ticks` DoT ticks, what reaches around it.
     Its `blast_stacks` are the target's."""
 
+    reach: dict[DamageType, float] = field(init=False)  # DoT type -> radius, m
+
     def __post_init__(self) -> None:
         super().__post_init__()
-        self.reach = self.rules.area_ticks  # DoT type -> radius, m
+        self.reach = self.rules.area_ticks
 
     def _add(
         self, t: float, dt: DamageType, v: float, *, slash: bool = False, cinematic: bool = False

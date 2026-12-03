@@ -9,6 +9,7 @@ effects. Rates are not re-derived from the second pass (stated in /calc).
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from app.domain.conditions import (
     CAST,
@@ -64,6 +65,14 @@ class Rates:
         return 0.0
 
 
+class Held(NamedTuple):
+    """An entry whose stacks are held at their expected count in a fight."""
+
+    entry: str
+    stacks: float  # expected
+    max_stacks: int
+
+
 @dataclass(frozen=True)
 class Resolved:
     shot: Shot
@@ -72,7 +81,7 @@ class Resolved:
     forced: tuple[Effect, ...]  # forced procs of mods (Hunter Munitions, Internal Bleeding)
     needs_kills: tuple[str, ...]  # entries counted at max kill stacks
     needs_casts: tuple[str, ...]  # entries counted at max ability-cast stacks
-    held: tuple[tuple[str, float, int], ...]  # entry, expected stacks, max stacks
+    held: tuple[Held, ...]
     inactive: tuple[str, ...]  # entries with an effect whose condition a fight never meets
 
 
@@ -110,7 +119,7 @@ class _Pass:
         self.forced: list[Effect] = []
         self.needs_kills: list[str] = []
         self.needs_casts: list[str] = []
-        self.held: list[tuple[str, float, int]] = []
+        self.held: list[Held] = []
         self.inactive: list[str] = []
         for name, entry in entries:
             for e in entry.effects:
@@ -175,7 +184,7 @@ class _Pass:
             and t != Trigger.ON_NONCRIT
             and all(n != name for n, _, _ in self.held)
         ):
-            self.held.append((name, stacks, e.per.max_stacks))
+            self.held.append(Held(name, stacks, e.per.max_stacks))
 
 
 def fight_state(kills: frozenset[Trigger], aiming: bool, on_head: bool, rated: bool) -> FightState:

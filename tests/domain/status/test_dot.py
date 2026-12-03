@@ -6,6 +6,7 @@ from app.domain.elements import Part
 from app.domain.status.dot import (
     Dot,
     DotProc,
+    HeatProc,
     dot_events,
     dot_seed,
     dot_tick,
@@ -68,7 +69,7 @@ def test_dot_element_bonus_is_per_literal_type() -> None:
 def test_heat_pools_into_one_tick_that_grows_with_refreshed_stacks() -> None:
     """Heat_Damage:66: one tick per second from 1 s after the first proc; each proc adds its
     seed and refreshes all; the +1 counts once (Damage/Calculation: Heat example)."""
-    procs = [(0.5, 40.0, 1.0), (1.6, 80.0, 1.0)]
+    procs = [HeatProc(0.5, 40.0, 1.0), HeatProc(1.6, 80.0, 1.0)]
     ticks = heat_ticks(procs, 0.5 * 1.6, life=6.0, refreshed=True, until=10.0, first_tick_s=1.0)
     assert ticks[0] == pytest.approx((1.5, (40 + 1) * 0.8))  # the second proc lands later
     assert ticks[1] == pytest.approx((2.5, (40 + 80 + 1) * 0.8))  # 96.8, the page's example
@@ -76,7 +77,7 @@ def test_heat_pools_into_one_tick_that_grows_with_refreshed_stacks() -> None:
 
 
 def test_heat_without_refresh_drops_old_stacks() -> None:
-    procs = [(0.0, 10.0, 1.0), (5.0, 10.0, 1.0)]
+    procs = [HeatProc(0.0, 10.0, 1.0), HeatProc(5.0, 10.0, 1.0)]
     ticks = dict(heat_ticks(procs, 1.0, life=2.0, refreshed=False, until=10.0, first_tick_s=1.0))
     assert ticks[1.0] == pytest.approx(11.0)
     assert 3.0 not in ticks  # first burn over, second not yet
@@ -85,13 +86,13 @@ def test_heat_without_refresh_drops_old_stacks() -> None:
 
 def test_heat_expected_procs_below_one_scale_the_plus_one() -> None:
     ticks = heat_ticks(
-        [(0.0, 4.0, 0.25)], 1.0, life=6.0, refreshed=True, until=2.0, first_tick_s=1.0
+        [HeatProc(0.0, 4.0, 0.25)], 1.0, life=6.0, refreshed=True, until=2.0, first_tick_s=1.0
     )
     assert ticks[0] == pytest.approx((1.0, 4.0 + 0.25))
 
 
 def _proc(t: float, seed: float, factor: float, p: float = 1.0, ticks: int = 6) -> DotProc:
-    return (t, p * seed * factor, p, p * factor, ticks)
+    return DotProc(t, p * seed * factor, p, p * factor, ticks)
 
 
 def test_gas_nine_consolidated_stacks_add_one_once() -> None:

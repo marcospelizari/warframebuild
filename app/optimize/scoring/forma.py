@@ -9,14 +9,14 @@ from app.gamedata.builds import Forma, FormaSlot
 from app.gamedata.models import Mod
 
 
-class Ranked(Protocol):
+class Moddable(Protocol):
     """An item with a mod capacity: a gun or a melee weapon."""
 
     @property
     def max_rank(self) -> int: ...
 
 
-class Polarized(Ranked, Protocol):
+class Polarized(Moddable, Protocol):
     """An item with built-in slot polarities; None: not known."""
 
     @property
@@ -43,7 +43,7 @@ def forma_layout(weapon: Polarized, mods: Sequence[Mod], exilus: Mod | None) -> 
     )
 
 
-def fits(weapon: Ranked, mods: Sequence[Mod], exilus: Mod | None) -> bool:
+def fits(weapon: Moddable, mods: Sequence[Mod], exilus: Mod | None) -> bool:
     """Some forma layout fits: forma can match every slot (no gun mod is Umbra), so the
     least drain is each mod at half, rounded up (G84); a mod without polarity at full."""
     equipped = [*mods, *([exilus] if exilus else [])]

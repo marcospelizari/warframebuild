@@ -55,7 +55,7 @@ def cost_ranked[L, C: Fought](
 
 
 def search_build(
-    weapon: forma.Ranked,
+    weapon: forma.Moddable,
     mods: Sequence[Mod],
     score: Scorer,
     budget: int,

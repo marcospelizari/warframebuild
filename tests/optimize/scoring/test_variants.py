@@ -5,7 +5,7 @@ from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
 from app.optimize.scoring.objectives import combat_objective
 from app.optimize.scoring.searches import best_combat
-from app.optimize.scoring.variants import Ranked, elements, ranked, what_if
+from app.optimize.scoring.variants import ElementResult, elements, ranked, what_if
 from app.optimize.search import rounded
 
 
@@ -13,9 +13,11 @@ def _weapon(data: GameData, name: str) -> Weapon:
     return next(w for w in data.weapons if w.name == name)
 
 
-def _rank(data: GameData, weapon: Weapon) -> list[Ranked]:
+def _rank(data: GameData, weapon: Weapon) -> list[ElementResult]:
     """One Recommended search per element, ranked (plan's first round, small budget)."""
-    found = [Ranked(e, best_combat(data, weapon, bonus=e, budget=20)) for e in elements(weapon)]
+    found = [
+        ElementResult(e, best_combat(data, weapon, bonus=e, budget=20)) for e in elements(weapon)
+    ]
     return ranked(weapon, found)
 
 

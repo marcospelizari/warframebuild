@@ -15,14 +15,13 @@ from dataclasses import dataclass, replace
 
 from app.domain.combat import effective_hp, geometric_mean
 from app.domain.crowd import DENSITY, MAX_PRIMED
-from app.domain.hit import AttackStats
 from app.domain.status_rules import StatusRules
 from app.gamedata.builds import PrimerNumbers
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import AOE, Attack
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout
-from app.optimize.fight.shot import attack_stats
+from app.optimize.fight.shot import Part, attack_stats
 from app.optimize.fight.timeline import Timeline
 from app.optimize.fight.timeline.table import Debuffs
 from app.optimize.search import rounded
@@ -100,21 +99,21 @@ def primer_shot(lo: Loadout) -> Loadout:
     if not names:
         return lo
     by_name = {a.name: a for a in lo.weapon.attacks}
-    return replace(lo, parts=[(attack_stats(lo.weapon, by_name[n]), by_name[n]) for n in names])
+    return replace(lo, parts=[Part(attack_stats(lo.weapon, by_name[n]), by_name[n]) for n in names])
 
 
 def blast(lo: Loadout) -> Loadout | None:
     """The primer shot's blast part(s) alone: Incarnon Form parts with an AoE attack, else
     the gun's `blasts` (from its `primer_shot` parts when it has one)."""
-    parts: list[tuple[AttackStats, Attack | None]]
+    parts: list[Part]
     if lo.form != "normal":
-        parts = [(s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE]
+        parts = [Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE]
     elif lo.weapon.primer_shot:
-        parts = [(s, a) for s, a in lo.parts if a is not None and a.name in lo.weapon.blasts]
+        parts = [Part(s, a) for s, a in lo.parts if a is not None and a.name in lo.weapon.blasts]
     else:
         by_name = {a.name: a for a in lo.weapon.attacks}
         found = [by_name[n] for n in lo.weapon.blasts if n in by_name]
-        parts = [(attack_stats(lo.weapon, a), a) for a in found]
+        parts = [Part(attack_stats(lo.weapon, a), a) for a in found]
     return replace(lo, parts=parts) if parts else None
 
 

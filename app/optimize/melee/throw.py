@@ -37,7 +37,7 @@ from app.gamedata.melee.weapons import GlaiveThrow, MeleeWeapon
 from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.loadout import bonuses
-from app.optimize.fight.shot import Shot, stats_of
+from app.optimize.fight.shot import Part, Shot, stats_of
 from app.optimize.melee.arcanes import armed
 from app.optimize.melee.loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
 from app.optimize.melee.slam import with_damage
@@ -47,7 +47,7 @@ from app.optimize.melee.slam import with_damage
 class ThrowLoadout:
     weapon: MeleeWeapon
     named: list[tuple[str, Effects]]  # per-combo effects at `combo`
-    parts: list[tuple[AttackStats, Attack | None]]  # the throw, then the explosion
+    parts: list[Part]  # the throw, then the explosion
     bonus_element: tuple[DamageType, float] | None
     combo_points: float  # at each explosion, steady state
     combo: float  # its multiplier
@@ -93,7 +93,7 @@ class ThrowLoadout:
             armed(modded_hit(throw, normal_values(b), self.bonus_element), b),
             armed(modded_hit(scaled, b, self.bonus_element), b),
         ]
-        thrown = self.parts[0][1]
+        thrown = self.parts[0].attack
         assert thrown is not None and thrown.fire_rate is not None
         firing = Firing(
             fire_rate=thrown.fire_rate,
@@ -165,7 +165,7 @@ def throw_loadout(
     return ThrowLoadout(
         weapon=weapon,
         named=at_combo(entries, multiplier),
-        parts=[(_stats(thrown), thrown), (_stats(g.explosion), g.explosion)],
+        parts=[Part(_stats(thrown), thrown), Part(_stats(g.explosion), g.explosion)],
         bonus_element=bonus_element(weapon, bonus),
         combo_points=points,
         combo=multiplier,

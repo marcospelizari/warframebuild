@@ -22,9 +22,8 @@ from app.domain.crowd import (
 )
 from app.domain.effects import DamageType, Faction
 from app.domain.headshot import Head
-from app.domain.hit import AttackStats
 from app.domain.melee import disc_area, enemies_hit
-from app.domain.status.blast import blast_bursts, blast_live
+from app.domain.status.blast import BlastStack, blast_bursts, blast_live
 from app.domain.status_rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.gamedata.models import AOE, Attack
@@ -39,6 +38,7 @@ from app.optimize.fight.combat import (
 )
 from app.optimize.fight.conditions import Resolved, resolve
 from app.optimize.fight.loadout import Loadout
+from app.optimize.fight.shot import Part
 from app.optimize.fight.timeline import Timeline
 from app.optimize.fight.timeline.area_ticks import AreaTicks, capped
 from app.optimize.fight.timeline.revert import normal_form
@@ -59,7 +59,7 @@ class Around:
     """Area damage around a target of one timeline group."""
 
     rings: list[Ring]
-    stacks: list[tuple[float, float, float]]  # the target's Blast stacks (`blast_hits`)
+    stacks: list[BlastStack]  # the target's Blast stacks (`blast_hits`)
     fuses: list[float]  # s, each stack's
     cap: int
     radial: float  # radial burst per stack hit
@@ -92,8 +92,8 @@ def crowd_combat(
 
 def aoe_parts(lo: Loadout) -> Loadout | None:
     """`lo` with only its AoE parts that have a radius (WFCD falloff end); None: none."""
-    parts: list[tuple[AttackStats, Attack | None]] = [
-        (s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE and _end(a)
+    parts: list[Part] = [
+        Part(s, a) for s, a in lo.parts if a is not None and a.shot_type == AOE and _end(a)
     ]
     return replace(lo, parts=parts) if parts else None
 

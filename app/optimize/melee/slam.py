@@ -46,7 +46,7 @@ from app.gamedata.melee.weapons import MeleeWeapon, SlamField
 from app.gamedata.models import AOE, Arcane, Attack, Effects, Headshot, Mod, ModSet
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.loadout import bonuses
-from app.optimize.fight.shot import Shot, stats_of
+from app.optimize.fight.shot import Part, Shot, stats_of
 from app.optimize.melee.arcanes import armed
 from app.optimize.melee.incarnon import FIELD_ATTACK, field_crowd, field_hit, mechanic
 from app.optimize.melee.loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
@@ -56,7 +56,7 @@ from app.optimize.melee.loadout import MELEE_KILLS, at_combo, bonus_element, mel
 class SlamLoadout:
     weapon: MeleeWeapon
     named: list[tuple[str, Effects]]  # per-combo effects at `combo`
-    parts: list[tuple[AttackStats, Attack | None]]  # the heavy slam hit
+    parts: list[Part]  # the heavy slam hit
     bonus_element: tuple[DamageType, float] | None
     combo_points: float  # at each slam, steady state
     combo: float  # its multiplier
@@ -187,7 +187,7 @@ def slam_loadout(
     return SlamLoadout(
         weapon=weapon,
         named=named,
-        parts=[(stats, radial), *([(stats, FIELD_ATTACK)] if field else [])],
+        parts=[Part(stats, radial), *([Part(stats, FIELD_ATTACK)] if field else [])],
         bonus_element=element,
         combo_points=points,
         combo=multiplier,

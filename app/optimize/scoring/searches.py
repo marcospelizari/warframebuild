@@ -13,7 +13,7 @@ from app.optimize.fight.candidates import Slotted, arcane_fits, counted, pool
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.scoring.driver import search_build, split_picks, tier_options
 from app.optimize.scoring.objectives import (
-    Ranked,
+    RankedObjective,
     combat_ranked,
     max_objective,
     primer_objective,
@@ -151,7 +151,7 @@ def _search(
     data: GameData,
     weapon: Weapon,
     mods: Sequence[Mod],
-    objective: Ranked,
+    objective: RankedObjective,
     bonus: DamageType | None,
     budget: int,
     starts: Sequence[Sequence[Mod]] = (),

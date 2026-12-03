@@ -19,9 +19,9 @@ from app.domain.melee import enemies_hit, follow_through_total, swing_area
 from app.domain.stats import modded
 from app.gamedata.melee.rules import MeleeArcaneRules
 from app.gamedata.melee.weapons import MeleeWeapon
-from app.gamedata.models import Arcane, Attack, Effects, Headshot, Mod, ModSet
+from app.gamedata.models import Arcane, Effects, Headshot, Mod, ModSet
 from app.optimize.fight.loadout import bonuses, check, set_entries
-from app.optimize.fight.shot import Shot, stats_of
+from app.optimize.fight.shot import Part, Shot, stats_of
 from app.optimize.melee.arcanes import armed, spread_effect, spread_hits, spread_types, spreads
 from app.optimize.melee.incarnon import FINISHER_ATTACK, Finisher, converted, finisher, finisher_hit
 
@@ -33,7 +33,7 @@ MELEE_KILLS = KILL | {Trigger.ON_MELEE_KILL}  # its kills are melee kills (Berse
 class MeleeLoadout:
     weapon: MeleeWeapon
     named: list[tuple[str, Effects]]  # mods + arcane + set bonuses, per-combo at `combo`
-    parts: list[tuple[AttackStats, Attack | None]]  # the normal hit, then `spread` parts
+    parts: list[Part]  # the normal hit, then `spread` parts
     bonus_element: tuple[DamageType, float] | None
     combo: float  # combo multiplier the per-combo effects count at
     arcanes: MeleeArcaneRules | None = None
@@ -151,7 +151,8 @@ def melee_loadout(
     return MeleeLoadout(
         weapon=weapon,
         named=named,
-        parts=[(stats, None)] * (1 + len(spread)) + ([(stats, FINISHER_ATTACK)] if loop else []),
+        parts=[Part(stats, None)] * (1 + len(spread))
+        + ([Part(stats, FINISHER_ATTACK)] if loop else []),
         bonus_element=element,
         combo=combo,
         arcanes=arcanes,

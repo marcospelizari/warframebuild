@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
-from typing import Literal, Protocol
+from typing import Literal, NamedTuple, Protocol
 
 from app.domain.effects import DamageType, Operation, Stat
 from app.domain.fire_rate import Firing, effective_fire_rate, full_charge_volley
@@ -25,6 +25,13 @@ class Rolled(Protocol):
 
     @property
     def status_chance(self) -> float: ...
+
+
+class Part(NamedTuple):
+    """One part of a shot: its own stats and its WFCD attack (None: the summary stats)."""
+
+    stats: AttackStats
+    attack: Attack | None
 
 
 def stats_of(
@@ -64,7 +71,7 @@ class Shot:
 
 def shot(
     weapon: Weapon,
-    parts: list[tuple[AttackStats, Attack | None]],
+    parts: list[Part],
     no_multishot: set[str],
     b: list[Bonus],
     bonus_element: tuple[DamageType, float] | None,
@@ -81,7 +88,7 @@ def shot(
         if a and a.name in no_multishot:
             own = [x for x in own if x[0].stat != Stat.MULTISHOT]
         hits.append(modded_hit(stats, own, bonus_element))
-    attack = parts[0][1]
+    attack = parts[0].attack
     ammo_cost = attack.ammo_cost if attack and attack.ammo_cost is not None else None
     # Incarnon Form fires its own charges, which magazine mods leave alone (saved
     # Incarnon:184, :1113); without a charge count it uses the normal magazine.

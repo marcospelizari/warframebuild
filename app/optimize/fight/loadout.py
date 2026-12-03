@@ -11,12 +11,11 @@ from app.domain import families
 from app.domain.conditions import KILL, FightState, applies
 from app.domain.effects import DamageType, Trigger
 from app.domain.elements import ELEMENTS
-from app.domain.hit import AttackStats, Bonus
+from app.domain.hit import Bonus
 from app.domain.polarity import REGULAR_SLOTS
 from app.domain.stats import value_for
 from app.gamedata.models import (
     Arcane,
-    Attack,
     Effects,
     Headshot,
     Incarnon,
@@ -27,7 +26,7 @@ from app.gamedata.models import (
 )
 from app.optimize.fight.candidates import Slotted, arcane_fits, fits
 from app.optimize.fight.head import HEAD_TRIGGERS
-from app.optimize.fight.shot import Form, Shot, attack_stats, shot, summary_stats
+from app.optimize.fight.shot import Form, Part, Shot, attack_stats, shot, summary_stats
 
 ZOOM = "Zoom bonus"
 
@@ -122,20 +121,18 @@ def named_perks(perks: Sequence[Perk], names: Sequence[str]) -> list[Perk]:
     return out
 
 
-def form_parts(
-    weapon: Weapon, incarnon: Incarnon | None, form: Form
-) -> list[tuple[AttackStats, Attack | None]]:
+def form_parts(weapon: Weapon, incarnon: Incarnon | None, form: Form) -> list[Part]:
     """(stats, attack) per part of one shot; normal form = its `shot_parts`, else the DE
     summary + first attack."""
     attacks = {a.name: a for a in weapon.attacks}
     if form == "normal":
         if weapon.shot_parts:
-            return [(attack_stats(weapon, attacks[n]), attacks[n]) for n in weapon.shot_parts]
+            return [Part(attack_stats(weapon, attacks[n]), attacks[n]) for n in weapon.shot_parts]
         first = weapon.attacks[0] if weapon.attacks else None
-        return [(summary_stats(weapon), first)]  # main attack: step 8
+        return [Part(summary_stats(weapon), first)]  # main attack: step 8
     if incarnon is None:
         raise ValueError(f"{weapon.name} has no Incarnon Form")
-    return [(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
+    return [Part(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
 
 
 def perk_effects(p: Perk, form: Form) -> Effects:
@@ -168,7 +165,7 @@ class Loadout:
     picked: list[Perk]
     active: list[Perk]
     named: list[tuple[str, Effects]]  # mods + active perks + arcane + set bonuses
-    parts: list[tuple[AttackStats, Attack | None]]
+    parts: list[Part]
     no_multishot: set[str]
     bonus_element: tuple[DamageType, float] | None
     mark: Headshot | None  # this form is aimed at heads

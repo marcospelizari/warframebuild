@@ -8,6 +8,7 @@ from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.conditions import Resolved, resolve
 from app.optimize.fight.loadout import Loadout, loadout
+from app.optimize.fight.shot import Part
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -45,7 +46,7 @@ def _lo(
 
 
 def _with_crit(lo: Loadout, chance: float) -> Loadout:
-    parts = [(replace(s, critical_chance=chance), a) for s, a in lo.parts]
+    parts = [Part(replace(s, critical_chance=chance), a) for s, a in lo.parts]
     return replace(lo, parts=parts)
 
 
