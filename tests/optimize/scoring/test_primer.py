@@ -3,7 +3,7 @@ import math
 import pytest
 
 from app.domain.damage.damage_type import DamageType
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import pool
@@ -70,13 +70,15 @@ def test_heat_armor_comes_back_after_the_last_burning_shot(gamedata: GameData) -
     assert kept == sorted(kept) and kept[0] < kept[-1] == pytest.approx(1.0)
 
 
-def test_a_blast_primes_the_enemies_around_by_its_radius(gamedata: GameData) -> None:
+def test_a_blast_primes_the_enemies_around_by_its_radius(
+    gamedata: GameData, dense_crowd: float
+) -> None:
     """Area_of_Effect:35: every enemy in the blast rolls its own statuses."""
     rules = gamedata.status_rules
     lo = _gun(gamedata, "Torid", "Infected Clip", "Stormbringer", blast="Poison Cloud")
     p = primed(lo, gamedata.enemies, rules)
     assert p.radius == pytest.approx(3.0)
-    assert p.enemies == pytest.approx(DENSITY * math.pi * 9)
+    assert p.enemies == pytest.approx(dense_crowd * math.pi * 9)
     assert p.area_boost > 1.0
     assert p.score == pytest.approx((p.boost - 1) + (p.enemies - 1) * (p.area_boost - 1))
     no_row = primed(

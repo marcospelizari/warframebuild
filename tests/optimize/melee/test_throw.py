@@ -92,9 +92,9 @@ def test_forced_procs(gamedata: GameData) -> None:
 
 
 def test_crowd_is_the_explosion_disc(gamedata: GameData) -> None:
-    """1/8 per m² x pi 4.8² = 9.05 enemies; score = single-target score / that."""
+    """1/32 per m² x pi 4.8² = 2.26 enemies; score = single-target score / that."""
     w = _weapon(gamedata, "Glaive Prime")
-    assert throw_crowd(w) == pytest.approx(math.pi * 4.8**2 / 8)
+    assert throw_crowd(w) == pytest.approx(math.pi * 4.8**2 / 32)
     lo = throw_loadout(w, [], gamedata.melee_rules)
     scored = throw_combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules)
     assert scored.score == pytest.approx(scored.single.score / throw_crowd(w))

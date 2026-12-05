@@ -3,8 +3,10 @@ Recommended = combat score over every faction's representative enemies, faction 
 one faction's (R1); Primer = the damage boost a burst gives follow-up hits (G49)."""
 
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 
 from app.domain.enemies.combat import neutral_dps
+from app.domain.mods.conditions import KillTimes
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy
@@ -12,6 +14,7 @@ from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
+from app.optimize.fight.kill_stacks import clumped, kill_stacked
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.timeline import Timeline
 from app.optimize.scoring.driver import cost_ranked, enemies_for
@@ -36,10 +39,18 @@ def untied(objective: Objective) -> RankedObjective:
 
 
 def max_objective(data: GameData, enemies: Sequence[Enemy] = ()) -> Objective:
-    """`enemies` unused: Max hits a neutral target (G80), no armor or shields to change."""
+    """`enemies` unused: Max hits a neutral target (G80), no armor or shields to change.
+    Kill stacks at the Recommended crowd's kill times, unless `lo` sets them (G154)."""
     ref = data.reference_head
     head = Head(ref.multiplier, critical=ref.critical)
-    return lambda lo: max_score(lo, head, data.status_rules)
+    every = enemies_for(data, None)
+
+    def score(lo: Loadout) -> float:
+        if lo.kill_times is None and kill_stacked(lo):
+            lo = replace(lo, kill_times=kill_schedule(data, lo, every))
+        return max_score(lo, head, data.status_rules)
+
+    return score
 
 
 def combat_objective(data: GameData, faction: str | None = None) -> Objective:
@@ -72,10 +83,23 @@ def _overkill(c: Combat) -> float:
 def combat_of(
     data: GameData, lo: Loadout, enemies: list[Enemy], horizon: Horizon | None = None
 ) -> Combat:
-    """The combat score's fights: over a crowd, one target on Single-target data (G100)."""
-    if data.single_target:
-        return combat(lo, enemies, data.factions, data.status_rules, horizon)
-    return crowd_combat(lo, enemies, data.factions, data.status_rules, horizon)
+    """The combat score's fights: over a crowd, one target on Single-target data (G100).
+    Kill stacks at `lo`'s kill times; without them, over its own kills from 0 stacks
+    (`clumped`, G155)."""
+
+    def fight(x: Loadout, fought: list[Enemy]) -> Combat:
+        if data.single_target:
+            return combat(x, fought, data.factions, data.status_rules, horizon)
+        return crowd_combat(x, fought, data.factions, data.status_rules, horizon)
+
+    return fight(lo, enemies) if lo.kill_times is not None else clumped(lo, enemies, fight)
+
+
+def kill_schedule(data: GameData, lo: Loadout, enemies: Sequence[Enemy]) -> KillTimes:
+    """`lo`'s kill times over `enemies` from 0 stacks."""
+    times = combat_of(data, replace(lo, kill_times=None), list(enemies)).kill_times
+    assert times is not None  # set by `clumped`
+    return times
 
 
 def primer_objective(data: GameData, enemies: Sequence[Enemy] | None = None) -> Objective:

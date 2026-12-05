@@ -4,7 +4,9 @@ Single-target, Primer, frame; melee per mode):
 
 1. score change against the previous release over `CHANGE` times the kind's median change,
    up or down; `what_if` builds (another element's build re-scored) are left out, now and
-   before: they move whenever element 1's build changes (G140);
+   before: they move whenever element 1's build changes (G140); so are gun kill-time builds
+   that killed nothing by the cap before (score under 1 / CAP_S): their cost was `CAP_S / f`
+   from the share removed, floored (`domain.enemies.combat`), no base for a ratio;
 2. a gun crowd build (Recommended, faction, frame) re-scored: its kill rate over the crowd
    over MAX_PRIMED times the same build's on the target alone, which the crowd model cannot
    reach (`crowd_ratio`, G128);
@@ -23,6 +25,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import CAP_S
 from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.builds import WHAT_IF, Build, WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
@@ -34,6 +37,8 @@ from app.pipeline import stored
 from app.pipeline.search_pool import Stored
 
 CHANGE = 4.0
+# Gun build kinds scored 1 / kill-time cost (`objectives.combat_objective`).
+KILL_TIME_KINDS = frozenset({"recommended", "faction", "frame", "single_target"})
 Ratio = Callable[[WeaponBuilds, DamageType | None, str | None, Build], float]
 
 
@@ -173,7 +178,7 @@ def check(
         b = before.get((r.slug, r.label))
         if r.what_if or (r.slug, r.label) in what_if_before:
             continue
-        if b is not None and _sane(b):
+        if b is not None and _sane(b) and not _no_kill(r.kind, b):
             change[r.kind].append((r, r.score / b))
     for kind, pairs in sorted(change.items()):
         median = statistics.median(x for _, x in pairs)
@@ -190,6 +195,11 @@ def check(
 
 def _what_ifs(rows: Iterable[Row]) -> frozenset[tuple[str, str]]:
     return frozenset((r.slug, r.label) for r in rows if r.what_if)
+
+
+def _no_kill(kind: str, score: float) -> bool:
+    """A kill-time build's score that killed nothing by the cap."""
+    return kind in KILL_TIME_KINDS and score < 1 / CAP_S
 
 
 def _sane(score: float) -> bool:

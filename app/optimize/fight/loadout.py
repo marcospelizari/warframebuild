@@ -11,16 +11,16 @@ from app.domain import families
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.elements import ELEMENTS
 from app.domain.damage.hit import Bonus
-from app.domain.mods.conditions import KILL, FightState, applies
+from app.domain.mods.conditions import KILL, FightState, KillTimes, applies
 from app.domain.mods.effects import Trigger
 from app.domain.mods.polarity import REGULAR_SLOTS
 from app.domain.mods.stats import value_for
 from app.domain.weapons.forms import BOTH, INCARNON, NORMAL, Form
+from app.gamedata.incarnon import Incarnon
 from app.gamedata.models import (
     Arcane,
     Effects,
     Headshot,
-    Incarnon,
     Mod,
     ModSet,
     Perk,
@@ -139,7 +139,16 @@ def fired_form(weapon: Weapon, incarnon: Incarnon | None, form: Form) -> FiredFo
         raise ValueError(f"{weapon.name} has no Incarnon Form")
     parts = [Part(attack_stats(weapon, a), a) for a in (attacks[n] for n in incarnon.attacks)]
     no_multishot = frozenset(incarnon.no_multishot)
-    return FiredForm(INCARNON, parts, no_multishot, incarnon.attacks[0], mark, incarnon.note)
+    return FiredForm(
+        INCARNON,
+        parts,
+        no_multishot,
+        incarnon.attacks[0],
+        mark,
+        incarnon.note,
+        incarnon.charges,
+        incarnon.gauge,
+    )
 
 
 def perk_effects(p: Perk, form: Form) -> Effects:
@@ -175,6 +184,7 @@ class Loadout:
     bonus_element: tuple[DamageType, float] | None
     sets: list[str]  # mod set entries in `named`
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
+    kill_times: KillTimes | None = None  # set kill stacks; None: at max (G154)
 
     @property
     def form(self) -> Form:

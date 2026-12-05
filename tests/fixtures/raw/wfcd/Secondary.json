@@ -168,6 +168,133 @@
   "wikiaUrl": "https://wiki.warframe.com/w/Angstrum"
  },
  {
+  "accuracy": 100,
+  "attacks": [
+   {
+    "crit_chance": 10,
+    "crit_mult": 2.2,
+    "damage": {
+     "toxin": 55
+    },
+    "flight": 30,
+    "name": "Spore Impact",
+    "shot_speed": 30,
+    "shot_type": "Projectile",
+    "speed": 2.08,
+    "status_chance": 45
+   },
+   {
+    "crit_chance": 10,
+    "crit_mult": 2.2,
+    "damage": {
+     "toxin": 35
+    },
+    "falloff": {
+     "end": 2.8,
+     "reduction": 0,
+     "start": 0
+    },
+    "name": "Poison Cloud",
+    "shot_type": "AoE",
+    "speed": 1,
+    "status_chance": 45
+   }
+  ],
+  "category": "Secondary",
+  "codexSecret": false,
+  "criticalChance": 0.1,
+  "criticalMultiplier": 2.2,
+  "damage": {
+   "blast": 0,
+   "cinematic": 0,
+   "cold": 0,
+   "corrosive": 0,
+   "electricity": 0,
+   "energyDrain": 0,
+   "gas": 0,
+   "healthDrain": 0,
+   "heat": 0,
+   "impact": 0,
+   "magnetic": 0,
+   "puncture": 0,
+   "radiation": 0,
+   "shieldDrain": 0,
+   "slash": 0,
+   "tau": 0,
+   "total": 90,
+   "toxin": 90,
+   "true": 0,
+   "viral": 0,
+   "void": 0
+  },
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   90,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "These festering, writhing, throwable projectiles of pus and gas have been improved with a greater Magazine Size, Critical Chance, Critical Damage, Status Chance, and Damage.",
+  "disposition": 4,
+  "exilusPolarity": "naramon",
+  "fireRate": 2.0833335,
+  "imageName": "CodaPox.png",
+  "introduced": {
+   "aliases": [
+    "38.5"
+   ],
+   "date": "2025-03-19",
+   "name": "Update 38.5",
+   "parent": "38.0",
+   "url": "https://wiki.warframe.com/w/Update_38%23Update_38.5"
+  },
+  "isPrime": false,
+  "magazineSize": 8,
+  "masterable": true,
+  "masteryReq": 17,
+  "maxLevelCap": 40,
+  "multishot": 1,
+  "name": "Coda Pox",
+  "noise": "Silent",
+  "omegaAttenuation": 1.2,
+  "polarities": [
+   "madurai",
+   "madurai"
+  ],
+  "procChance": 0.44999999,
+  "productCategory": "Pistols",
+  "releaseDate": "2025-03-19",
+  "reloadTime": 1,
+  "slot": 0,
+  "tags": [
+   "Infested",
+   "Technocyte Coda"
+  ],
+  "totalDamage": 90,
+  "tradable": false,
+  "trigger": "Auto",
+  "type": "Pistol",
+  "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox",
+  "wikiAvailable": true,
+  "wikiaThumbnail": "https://wiki.warframe.com/images/CodaPox.png?6edfb",
+  "wikiaUrl": "https://wiki.warframe.com/w/Coda_Pox"
+ },
+ {
   "accuracy": 1.8181819,
   "attacks": [
    {
@@ -1464,6 +1591,161 @@
   "wikiAvailable": true,
   "wikiaThumbnail": "https://wiki.warframe.com/images/LexPrime.png?422f9",
   "wikiaUrl": "https://wiki.warframe.com/w/Lex_Prime"
+ },
+ {
+  "accuracy": 100,
+  "attacks": [
+   {
+    "crit_chance": 1,
+    "crit_mult": 2,
+    "damage": {
+     "toxin": 50
+    },
+    "flight": 30,
+    "name": "Spore Impact",
+    "shot_speed": 30,
+    "shot_type": "Projectile",
+    "speed": 2.08,
+    "status_chance": 35
+   },
+   {
+    "crit_chance": 1,
+    "crit_mult": 2,
+    "damage": {
+     "toxin": 20
+    },
+    "falloff": {
+     "end": 2.5,
+     "reduction": 0,
+     "start": 0
+    },
+    "name": "Poison Cloud",
+    "shot_type": "AoE",
+    "speed": 1,
+    "status_chance": 35
+   }
+  ],
+  "bpCost": 15000,
+  "buildPrice": 30000,
+  "buildQuantity": 1,
+  "buildTime": 86400,
+  "category": "Secondary",
+  "codexSecret": false,
+  "components": [
+   {
+    "itemCount": 1,
+    "uniqueName": "/Lotus/Weapons/ClanTech/Bio/InfProximityStarsBlueprint"
+   },
+   {
+    "itemCount": 4,
+    "uniqueName": "/Lotus/Types/Items/Research/BioComponent"
+   },
+   {
+    "itemCount": 6500,
+    "uniqueName": "/Lotus/Types/Items/MiscItems/Nanospores"
+   },
+   {
+    "itemCount": 2,
+    "uniqueName": "/Lotus/Types/Items/MiscItems/Alertium"
+   },
+   {
+    "itemCount": 1200,
+    "uniqueName": "/Lotus/Types/Items/MiscItems/Rubedo"
+   }
+  ],
+  "consumeOnBuild": true,
+  "criticalChance": 0.0099999998,
+  "criticalMultiplier": 2,
+  "damage": {
+   "blast": 0,
+   "cinematic": 0,
+   "cold": 0,
+   "corrosive": 0,
+   "electricity": 0,
+   "energyDrain": 0,
+   "gas": 0,
+   "healthDrain": 0,
+   "heat": 0,
+   "impact": 0,
+   "magnetic": 0,
+   "puncture": 0,
+   "radiation": 0,
+   "shieldDrain": 0,
+   "slash": 0,
+   "tau": 0,
+   "total": 70,
+   "toxin": 70,
+   "true": 0,
+   "viral": 0,
+   "void": 0
+  },
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   70,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "These festering sacs of pus and gas burst violently on impact.",
+  "disposition": 4,
+  "exilusPolarity": "naramon",
+  "fireRate": 2.0833335,
+  "imageName": "Pox.png",
+  "introduced": {
+   "aliases": [
+    "The Silver Grove",
+    "TSG"
+   ],
+   "date": "2016-08-19",
+   "name": "Update: The Silver Grove",
+   "parent": "18.17",
+   "url": "https://wiki.warframe.com/w/Update_19%23Update%3A_The_Silver_Grove"
+  },
+  "isPrime": false,
+  "magazineSize": 4,
+  "marketCost": 175,
+  "masterable": true,
+  "masteryReq": 9,
+  "multishot": 1,
+  "name": "Pox",
+  "noise": "Silent",
+  "omegaAttenuation": 1.2,
+  "polarities": [
+   "madurai",
+   "madurai"
+  ],
+  "procChance": 0.35000002,
+  "productCategory": "Pistols",
+  "releaseDate": "2016-08-19",
+  "reloadTime": 1,
+  "skipBuildTimePrice": 35,
+  "slot": 0,
+  "tags": [
+   "Infested"
+  ],
+  "totalDamage": 70,
+  "tradable": false,
+  "trigger": "Auto",
+  "type": "Pistol",
+  "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+  "wikiAvailable": true,
+  "wikiaThumbnail": "https://wiki.warframe.com/images/Pox.png?71e2b",
+  "wikiaUrl": "https://wiki.warframe.com/w/Pox"
  },
  {
   "accuracy": 26.666666,

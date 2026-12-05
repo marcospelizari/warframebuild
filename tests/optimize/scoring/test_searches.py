@@ -14,6 +14,10 @@ def _weapon(data: GameData, name: str) -> Weapon:
     return next(w for w in data.weapons if w.name == name)
 
 
+class _Seen(Exception):
+    """The spied search's first call was seen."""
+
+
 def _banes(data: GameData, faction: str | None) -> set[str]:
     mods = combat_mods(data, _weapon(data, "Soma Prime"), faction)
     return {m.name for m in mods if "Bane" in m.name}
@@ -45,9 +49,11 @@ def test_guns_without_incarnon_have_only_the_arcane_slot(gamedata: GameData) -> 
 
 
 def test_combat_search_runs_within_its_budget(gamedata: GameData) -> None:
+    """The budget holds per pass; Rubico Prime can pick a kill-stack arcane, so it runs the
+    kill-times passes (G155)."""
     result = best_combat(gamedata, _weapon(gamedata, "Rubico Prime"), "Grineer", budget=30)
     assert result.status == "best_found"
-    assert result.evaluations == 30
+    assert result.evaluations % 30 == 0 and 30 < result.evaluations <= searches.PASSES * 30
     assert result.score > 0
 
 
@@ -60,9 +66,11 @@ def test_max_search_climbs_from_each_element_pair(
         starts = args[5]  # search_build(weapon, mods, score, budget, slots, starts, ...)
         assert isinstance(starts, list)
         seen.append(starts)
+        raise _Seen
 
     monkeypatch.setattr(searches, "search_build", spy)
-    best_max(gamedata, _weapon(gamedata, "Soma Prime"))
+    with pytest.raises(_Seen):
+        best_max(gamedata, _weapon(gamedata, "Soma Prime"))
     (starts,) = seen
     pairs = [frozenset(e.damage_type for m in s for e in m.effects.effects) for s in starts]
     assert pairs and all(len(p) == 2 for p in pairs)

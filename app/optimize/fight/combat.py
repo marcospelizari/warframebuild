@@ -19,6 +19,7 @@ from typing import NamedTuple
 from app.domain.damage.damage_type import DamageType
 from app.domain.enemies.combat import CAP_S, TYPES, Event, Outcome, Target, fight, geometric_mean
 from app.domain.enemies.faction import Faction
+from app.domain.mods.conditions import KillTimes
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy, FactionModifiers
@@ -32,6 +33,7 @@ class EnemyResult:
     enemy: Enemy
     outcome: Outcome  # the target's own fight
     crowd: float | None = None  # cost with area damage on the enemies around; None: one target
+    around: tuple[tuple[float, float], ...] = ()  # (enemies, cost) of each group around it
 
     @property
     def cost(self) -> float:
@@ -41,9 +43,10 @@ class EnemyResult:
 @dataclass(frozen=True)
 class Combat:
     enemies: list[EnemyResult]
-    factions: dict[str, float]  # geometric mean cost per faction
+    factions: dict[str, float]  # mean cost per faction (G156)
     score: float  # geometric mean over the factions
     conditions: Resolved  # how conditional effects counted (on heads for aimed forms)
+    kill_times: KillTimes | None = None  # kills from 0 stacks (`kill_stacks.clumped`)
 
     @property
     def overkill(self) -> float:
@@ -126,11 +129,12 @@ def combat(
 
 
 def combined(results: list[EnemyResult], conditions: Resolved) -> Combat:
-    """Geometric mean cost per faction, then over the factions."""
+    """Mean cost per faction, so the slowest kills weigh most (G156); geometric mean over
+    the factions."""
     by_faction: dict[str, list[float]] = {}
     for r in results:
         by_faction.setdefault(r.enemy.faction, []).append(r.cost)
-    scores = {f: geometric_mean(c) for f, c in sorted(by_faction.items())}
+    scores = {f: math.fsum(c) / len(c) for f, c in sorted(by_faction.items())}
     return Combat(
         results, scores, geometric_mean(list(scores.values())) if scores else 0.0, conditions
     )

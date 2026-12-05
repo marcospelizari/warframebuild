@@ -11,7 +11,8 @@ has an AoE attack with no parent link besides the scored attack (it keeps the de
 from typing import Any
 
 from app.domain.weapons.kinds import ShotType
-from app.gamedata.models import Attack, Incarnon, Weapon
+from app.gamedata.incarnon import Incarnon
+from app.gamedata.models import Attack, Weapon
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import RefreshError
 

@@ -25,7 +25,7 @@ KEEP = {
 }
 COMBAT = "        return 1 / c.score, tie(c)\n"  # combat ranking of guns and melee
 RANKING = "optimize/scoring/driver.py"
-SCORED = "        return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
+SCORED = "            return objective(lo if times is None else replace(lo, kill_times=times))\n"
 
 
 def _world(root: Path) -> None:
@@ -171,10 +171,10 @@ def test_a_probe_that_beats_a_build_searches_it_again(world: Path) -> None:
     """Hornet Strike, in every stored gun build, now cuts the score to a tenth: the gun is searched
     again from its old builds; each build is at least as good as a fresh full run's."""
     halved = (
-        "        value, tie = objective("
-        "build_loadout(data, weapon, regular, exilus, picks, bonus))\n"
-        '        hit = any(m.name == "Hornet Strike" for m in regular)\n'
-        "        return value * (0.1 if hit else 1), tie\n"
+        "            value, tie = objective("
+        "lo if times is None else replace(lo, kill_times=times))\n"
+        '            hit = any(m.name == "Hornet Strike" for m in regular)\n'
+        "            return value * (0.1 if hit else 1), tie\n"
     )
     _edit(world, "optimize/scoring/searches.py", SCORED, halved)
     lines, _ = _run(_paths(world))

@@ -1,9 +1,10 @@
 """Conditional effects of a build resolved to bonuses (PLAN R2, G78).
 
-Two passes: the first shot counts what needs no rate (unconditional, aiming, kill stacks at
-max, headshot hit stacks at max on a head); its steady-state trigger rates (reloads
-included) then set the stacks of the hit-, status-, reload- and first-shot-triggered
-effects. Rates are not re-derived from the second pass (stated in /calc).
+Two passes: the first shot counts what needs no rate (unconditional, aiming, kill stacks,
+headshot hit stacks at max on a head); its steady-state trigger rates (reloads included)
+then set the stacks of the hit-, status-, reload- and first-shot-triggered effects. Rates
+are not re-derived from the second pass (stated in /calc). Kill stacks follow the
+fight's kill times (G154), at max without them.
 """
 
 import math
@@ -34,6 +35,8 @@ from app.gamedata.models import Effects
 from app.optimize.fight.head import head_args
 from app.optimize.fight.shooter import Shooter
 from app.optimize.fight.shot import Shot, own_procs
+
+_PROCS = frozenset({Stat.FORCED_PROC, Stat.SPLIT_PROC})  # procs the timeline adds per shot
 
 
 @dataclass(frozen=True)
@@ -79,8 +82,9 @@ class Resolved:
     shot: Shot
     bonuses: tuple[Bonus, ...]  # the second pass's, conditional ones at their stacks
     direct: float  # Galvanized-style bonus per status type on the target
-    forced: tuple[Effect, ...]  # forced procs of mods (Hunter Munitions, Internal Bleeding)
-    needs_kills: tuple[str, ...]  # entries counted at max kill stacks
+    # Forced and split procs of mods (Hunter Munitions, Internal Bleeding, Primary Debilitate)
+    forced: tuple[Effect, ...]
+    needs_kills: tuple[str, ...]  # entries counted at max kill stacks (no kill rate)
     needs_casts: tuple[str, ...]  # entries counted at max ability-cast stacks
     held: tuple[Held, ...]
     inactive: tuple[str, ...]  # entries with an effect whose condition a fight never meets
@@ -114,7 +118,14 @@ class _Pass:
     ) -> None:
         self.lo, self.on_head, self.rates = lo, on_head, rates
         self.kills = lo.kill_triggers
-        self.state = fight_state(lo.kill_triggers, lo.mark is not None, on_head, rates is not None)
+        self.kill_times = lo.kill_times
+        self.state = fight_state(
+            lo.kill_triggers,
+            lo.mark is not None,
+            on_head,
+            rates is not None,
+            lo.kill_times is not None,
+        )
         self.bonuses: list[Bonus] = []
         self.direct: list[float] = []
         self.forced: list[Effect] = []
@@ -129,7 +140,7 @@ class _Pass:
     def _add(self, name: str, e: Effect) -> None:
         if e.when.while_aiming and not self.state.aiming:
             return
-        if e.stat == Stat.FORCED_PROC and e.when.trigger != Trigger.ALWAYS:
+        if e.stat in _PROCS and e.when.trigger != Trigger.ALWAYS:
             if applies(e, self.state):
                 self.forced.append(e)
             return
@@ -151,6 +162,9 @@ class _Pass:
             return 1.0
         if w.trigger in self.state.full:
             return float(top)
+        if w.trigger in self.kills:
+            assert self.kill_times is not None  # timed kill trigger
+            return self.kill_times.stacks(w.duration_s, top, w.chance)
         assert self.rates is not None  # a rated trigger
         if w.trigger == Trigger.FIRST_SHOT:
             return self.rates.first_shot
@@ -174,7 +188,7 @@ class _Pass:
         t = e.when.trigger
         if t == Trigger.ALWAYS or self.rates is None:
             return
-        if t in self.kills and stacks > 0:
+        if t in self.kills and self.kill_times is None and stacks > 0:
             _once(self.needs_kills, name)
         elif t in CAST and stacks > 0:
             _once(self.needs_casts, name)
@@ -188,17 +202,26 @@ class _Pass:
             self.held.append(Held(name, stacks, e.per.max_stacks))
 
 
-def fight_state(kills: frozenset[Trigger], aiming: bool, on_head: bool, rated: bool) -> FightState:
-    """Kill triggers the shooter's kills meet are held at max (head kills only when aimed at
-    heads), ability casts always (G106), head-hit triggers only on a head; every other
-    trigger but `NEVER` follows the trigger rates once they are known (`rated`)."""
-    full = frozenset(t for t in kills if t not in HEAD_KILL or aiming) | CAST
+def fight_state(
+    kills: frozenset[Trigger],
+    aiming: bool,
+    on_head: bool,
+    rated: bool,
+    timed: bool = False,
+) -> FightState:
+    """Kill triggers the shooter's kills meet (head kills only when aimed at heads) follow
+    the fight's kill times in both passes (`timed`), at max without them; ability casts at
+    max (G106), head-hit triggers only on a head; every other trigger but `NEVER` follows
+    the trigger rates once they are known (`rated`)."""
+    met = frozenset(t for t in kills if t not in HEAD_KILL or aiming)
+    full = (frozenset() if timed else met) | CAST
     full |= HEAD_HIT if on_head else frozenset()
     off = {Trigger.ALWAYS} | NEVER | HEAD_HIT | kills | CAST
+    others = frozenset(t for t in Trigger if t not in off) if rated else frozenset()
     return FightState(
         aiming=aiming,
         full=full,
-        rated=frozenset(t for t in Trigger if t not in off) if rated else frozenset(),
+        rated=others | (met if timed else frozenset()),
     )
 
 

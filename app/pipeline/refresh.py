@@ -196,6 +196,7 @@ def _run(paths: Paths, *, offline: bool, fetch_images: bool, client: PoliteClien
         + check.module_gap_lines(dataset)
         + check.incarnon_gap_lines(dataset)
         + check.charge_gap_lines(dataset)
+        + check.gauge_gap_lines(dataset.incarnon)
         + check.blast_gap_lines(dataset)
         + check.split_gap_lines(dataset)
         + check.aura_lines(dataset),
@@ -251,6 +252,7 @@ def check_lines(paths: Paths, *, offline: bool) -> list[str]:
     )
     lines += check.wiki_lines(paths.raw, paths.reference)
     lines += check.export_plus_lines(paths.raw)
+    lines += check.gauge_gap_lines(current.incarnon)
     lines += [f"no builds for {e.name}: {e.reason}" for e in meta.excluded_weapons]  # U7
     if changes:
         lines.append("next: `uv run wfb refresh`, then re-check the rows it lists")

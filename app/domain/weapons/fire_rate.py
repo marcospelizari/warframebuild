@@ -13,6 +13,9 @@ import math
 from dataclasses import dataclass
 
 CHARGE_CAP = 10  # charge time never exceeds 10x its base (Fire_Rate:29)
+# Semi-auto shots per second a player clicks: the owner's rate on Strun Prime, 4.0-5.5/s
+# against caps of 6.5-8 (clips 2026-12-04, cache/builds-to-test.md; PLAN G158).
+CLICK_RATE = 5.0
 
 
 @dataclass(frozen=True)
@@ -30,6 +33,7 @@ class Firing:
     # Incarnon Form: `magazine` is its own charges, no reload; its shots end when they are
     # spent and the gun reverts to its normal form (saved Incarnon:184, Laetum:42).
     ends_when_empty: bool = False
+    clicked: bool = False  # semi-auto: at most CLICK_RATE shots/s
 
 
 def charge_time(f: Firing, rate_factor: float) -> float | None:
@@ -66,7 +70,7 @@ def effective_fire_rate(f: Firing, rate_factor: float) -> float:
     if f.burst_count and f.burst_count > 1:
         delay = (f.burst_delay or 0.0) / max(rate_factor, 1.0)
         return f.burst_count / (1 / rate + (f.burst_count - 1) * delay)
-    return rate
+    return min(rate, CLICK_RATE) if f.clicked else rate
 
 
 def shots_per_magazine(f: Firing) -> int | None:

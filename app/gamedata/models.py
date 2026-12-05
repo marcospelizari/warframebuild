@@ -69,8 +69,10 @@ class Attack(Model):
     # headshot factor (Cernos Prime 0.5 -> x1.5; saved Enemy_Body_Parts, Notes).
     extra_headshot: float | None = None
     parent: str | None = None  # wiki AttackParentIndex: the attack this blast belongs to
-    # Wiki IncarnonCharges: the Incarnon Form's own ammunition (saved Incarnon:184).
-    incarnon_charges: Annotated[int, Field(ge=1)] | None = None
+    # Damage instances per shot: a lingering cloud ticks this many times per shot, each a
+    # whole hit (reference/fire_overrides.json `cloud_ticks`, e.g. Pox 4: saved
+    # Damage_over_Time:83-84). The 1 s delay before the first tick is not modelled.
+    ticks: Annotated[int, Field(ge=1)] = 1
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon) when this attack is a
     # beam: its own Held trigger, or the gun's when the attack has none; None = not a beam.
     beam_ramp_start: Fraction | None = None
@@ -217,17 +219,6 @@ class Perk(Model):
     form: PerkForm
     text: list[str]  # wiki description lines (values filled in), then its notes
     effects: Effects
-
-
-class Incarnon(Model):
-    """Evolution perks of one gun (saved Incarnon_Evolutions / native weapon pages)."""
-
-    unique_name: str
-    name: str
-    attacks: list[str]  # Incarnon Form shot parts (reference/main_attack.json)
-    no_multishot: list[str] = []  # parts that ignore Multishot bonuses
-    note: str | None = None  # modelling limit shown in /calc assumptions
-    perks: list[Perk]
 
 
 class ModsFile(Model):

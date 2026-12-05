@@ -1,5 +1,5 @@
 {
-  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `magazine_size`: replaces DE magazineSize. `full_charge_volley`: a full charge fires the whole magazine as one volley, one rocket per base charge time (CHARGE guns only). `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
+  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `magazine_size`: replaces DE magazineSize. `full_charge_volley`: a full charge fires the whole magazine as one volley, one rocket per base charge time (CHARGE guns only). `cloud_ticks`: {attack, ticks}: a lingering AoE child attack deals its damage `ticks` times per shot, each a whole hit. `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
   "defaults": {
     "beam_ramp_start": {
       "value": 0.2,
@@ -81,6 +81,24 @@
       "full_charge_volley": true,
       "source": "Prisma_Angstrum:29 'magazine size of 3 rounds' and Module_Weapons_data_secondary Magazine = 3 (DE magazineSize 1); Prisma_Angstrum:16 'Fully charged shot consumes the entire magazine, even when magazine mods are used'; Prisma_Angstrum:51-52 a rocket per 0.2 s held, 'limited by the current magazine capacity', each consuming magazine; Fire_Rate:111 '0.20/0.60 sec single/3 rocket(s), scales with magazine size'",
       "verified": "2026-11-30"
+    },
+    "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars": {
+      "name": "Pox",
+      "cloud_ticks": {
+        "attack": "Poison Cloud",
+        "ticks": 4
+      },
+      "source": "Damage_over_Time:83-84: 'Pox (4 ticks over 4 seconds, 1-second delay)', 'Coda Pox (4 ticks over 4 seconds, 1-second delay)'; Coda_Pox:8-9: spores linger 4 s dealing continuous Toxin, the hit and the cloud apply status separately",
+      "verified": "2026-12-05"
+    },
+    "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox": {
+      "name": "Coda Pox",
+      "cloud_ticks": {
+        "attack": "Poison Cloud",
+        "ticks": 4
+      },
+      "source": "Damage_over_Time:83-84: 'Pox (4 ticks over 4 seconds, 1-second delay)', 'Coda Pox (4 ticks over 4 seconds, 1-second delay)'; Coda_Pox:8-9: spores linger 4 s dealing continuous Toxin, the hit and the cloud apply status separately",
+      "verified": "2026-12-05"
     }
   }
 }

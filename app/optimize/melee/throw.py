@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
 from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.mods.conditions import KillTimes
 from app.domain.mods.effects import HEAVY_ATTACK, Operation, Stat, Trigger
 from app.domain.mods.stats import modded
 from app.domain.status.rules import StatusRules
@@ -70,6 +71,10 @@ class ThrowLoadout:
     @property
     def fight_start(self) -> bool:
         return False
+
+    @property
+    def kill_times(self) -> KillTimes | None:
+        return None
 
     @property
     def beam_ramp_start(self) -> float | None:

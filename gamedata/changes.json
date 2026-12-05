@@ -1,7 +1,37 @@
 {
- "entries": [],
- "from_hash": "baf32867707d4513",
+ "entries": [
+  {
+   "after": [
+    "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.",
+    "category: secondary",
+    "picture: a4117d2ccf0cb659.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "before": [
+    "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.",
+    "category: secondary",
+    "picture: a4117d2ccf0cb659.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
+   "kind": "arcane",
+   "name": "Secondary Enervate",
+   "support_after": "partial",
+   "support_before": "unsupported",
+   "unparsed": [
+    "the average (AFCC) is derived for hitscan weapons with no multishot (Secondary_Enervate, Notes); projectiles and multishot hits count otherwise, and the climb from 0 stacks at a fight's start is not counted"
+   ],
+   "unparsed_before": [
+    "Increase Critical Chance by 10%.",
+    "Resets after 6 Big Critical Hit."
+   ]
+  }
+ ],
+ "from_hash": "c03aa55438ee1a30",
  "sources_changed": false,
- "to_hash": "ddc324cbaf36185a",
+ "to_hash": "e174eb3b79ae9b5d",
  "unavailable": null
 }

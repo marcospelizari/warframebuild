@@ -19,6 +19,7 @@ WEAPON_KEYS = {
     "reload_time",
     "magazine_size",
     "full_charge_volley",
+    "cloud_ticks",
     "source",
     "verified",
 }
@@ -84,6 +85,18 @@ class FireOverrides:
         if volley and trigger != CHARGE:
             raise RefreshError(f"reference/{FILE} {name}: full_charge_volley on a non-charge gun")
         return volley
+
+    def cloud_ticks(self, uid: str, name: str, attack: str) -> int:
+        """Damage instances per shot of `attack` (a lingering cloud); 1 without a row."""
+        row = self.weapons.get(uid, {}).get("cloud_ticks")
+        if row is None or row.get("attack") != attack:
+            return 1
+        ticks = row.get("ticks")
+        if isinstance(ticks, bool) or not isinstance(ticks, int) or ticks < 1:
+            raise RefreshError(
+                f"reference/{FILE} {name}: cloud_ticks.ticks must be a whole number >= 1"
+            )
+        return ticks
 
     def beam_start(self, uid: str, name: str, trigger: FireTrigger) -> float | None:
         value = self.weapons.get(uid, {}).get("beam_ramp_start")

@@ -111,7 +111,9 @@ def test_influence_uptime_cannot_refresh() -> None:
     assert uptime(0.0, 18.0) == 0.0
 
 
-def test_influence_spreads_the_skana_example_elements(gamedata: GameData) -> None:
+def test_influence_spreads_the_skana_example_elements(
+    gamedata: GameData, dense_crowd: float
+) -> None:
     """Melee_Influence:53-57: Pressure Point, Vicious Frost, Virulent Scourge, Voltaic Strike:
     Electricity 1.2 x 0.6 and Viral 2.2 x (0.6 + 0.6) of the base spread; Slash never."""
     w = _weapon(gamedata, "Skana Prime")
@@ -211,7 +213,9 @@ def test_careen_leaves_damage_over_time_unscaled(gamedata: GameData) -> None:
     assert 1 < after[last] / before[last] < 1.5  # frozen bleed: +1.0x critical damage only
 
 
-def test_influence_reaches_unstruck_enemies_up_to_the_cap(gamedata: GameData) -> None:
+def test_influence_reaches_unstruck_enemies_up_to_the_cap(
+    gamedata: GameData, dense_crowd: float
+) -> None:
     """The spread reaches every enemy within 20 m of the enemy hit (Melee_Influence:21, :39,
     :44): density x pi 20² enemies, the crowd cap of 12 included. The unstruck ones take only
     the spread, from every struck enemy's hit, and add to the crowd's throughput."""

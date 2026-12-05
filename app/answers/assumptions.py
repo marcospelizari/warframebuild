@@ -4,11 +4,13 @@ from collections.abc import Sequence
 
 from app.answers.schemas.build import Assumption, Combat, Source
 from app.domain.damage.damage_type import DamageType
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import CLOUD_DENSITY, DENSITY, MAX_PRIMED
 from app.domain.mods.effects import Support
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
+from app.domain.weapons.fire_rate import CLICK_RATE
 from app.domain.weapons.forms import INCARNON, NORMAL
+from app.domain.weapons.kinds import FireTrigger
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
@@ -23,10 +25,26 @@ MAIN_ATTACK = {
 # Laetum:42 reverts when spent; Multishot:6 no extra ammo per projectile.
 CHARGES = (
     "Incarnon Form; its own charges are the magazine ({:g}, magazine mods do not change them), "
-    "one per ammo cost of a shot, multishot free; no reload; each fight starts with full "
-    "charges; once they are spent the gun reverts at once to its normal form, with a full "
-    "magazine, the perks of that form and the procs already on the target"
+    "one per ammo cost of a shot, multishot free; no reload; {}; once they are spent the gun "
+    "reverts at once to its normal form, with a full magazine, the perks of that form and the "
+    "procs already on the target{}"
 )
+FULL_START = ("each fight starts with full charges", "")
+# Saved <gun>_Incarnon_Genesis: fill count; Strun_Incarnon_Genesis:19, :75 the transmute.
+GAUGE_START = (
+    "each fight starts in the normal form, whose shots fill the gauge ({} {} hits{}, every "
+    "one landing), then it transmutes (an animation of the normal form's reload)",
+    ", then fills the gauge again",
+)
+
+
+def _charges(e: Evaluation) -> str:
+    g = e.gauge
+    if g is None:
+        return CHARGES.format(e.magazine, *FULL_START)
+    pellets = ", a pellet each" if g.per_pellet else ""
+    start, back = GAUGE_START[0].format(g.hits, g.kind, pellets), GAUGE_START[1]
+    return CHARGES.format(e.magazine, start, back)
 
 
 def assumptions(
@@ -60,7 +78,7 @@ def assumptions(
         ),
         Assumption(
             id="main_attack",
-            text=CHARGES.format(e.magazine) if e.charges else MAIN_ATTACK[e.form],
+            text=_charges(e) if e.charges else MAIN_ATTACK[e.form],
             source=source("Incarnon") if e.charges else None,
         ),
         Assumption(id="direct_only", text="DPS figures: direct hits on the body; no DoT or Blast"),
@@ -142,13 +160,26 @@ def assumptions(
                     f"Combat over a crowd: 1 enemy per {1 / DENSITY:g} m² around each target, at "
                     f"most {MAX_PRIMED:g} per area, take AoE parts (linear falloff), Gas and "
                     f"Electricity ticks ({crowd.area_ticks[DamageType.GAS]:g} m) and Blast "
-                    f"detonations ({crowd.blast.radius_m:g} m); the cost is the time per kill "
-                    "over target and crowd"
+                    f"detonations ({crowd.blast.radius_m:g} m); an enemy around with Blast "
+                    "stacks detonates too, on the target and its neighbours, at the cap and on "
+                    "death; a detonation deals damage only, it adds no Blast stacks; the cost "
+                    "is the time per kill over target and crowd"
                 ),
                 value=DENSITY,
                 source=Source.wiki("Gas_Damage"),
             )
         )
+        if any(a.ticks > 1 for a in weapon.attacks):
+            out.append(
+                Assumption(
+                    id="cloud_crowd",
+                    text=(
+                        f"Within the lingering cloud: 1 enemy per {1 / CLOUD_DENSITY:g} m² (the "
+                        "clump stands in it; fitted to in-game kill times)"
+                    ),
+                    value=CLOUD_DENSITY,
+                )
+            )
     if e.note:
         out.append(Assumption(id="incarnon_note", text=e.note))
     if e.inactive_perks:
@@ -157,6 +188,9 @@ def assumptions(
     if e.sets:
         text = "Mod set bonuses count only the set mods on this gun: " + ", ".join(e.sets)
         out.append(Assumption(id="set_pieces", text=text))
+    if weapon.trigger == FireTrigger.SEMI and (e.fire_rate_stat or 0) > CLICK_RATE:
+        text = f"Semi-auto fired at most {CLICK_RATE:g} shots/s (a player's click rate)"
+        out.append(Assumption(id="click_rate", text=text, value=CLICK_RATE))
     if e.ammo_cost_assumed:
         out.append(Assumption(id="ammo_cost", text="1 ammo per shot", value=1))
     if e.bonus_element and weapon.bonus_element:

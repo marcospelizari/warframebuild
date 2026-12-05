@@ -6,9 +6,18 @@ import math
 from collections.abc import Sequence
 
 # Assumptions (shown with the build): a Steel Path crowd, enemies per m² of blast area,
-# and the most one blast reaches (model choices, 2026-11-13).
-DENSITY = 1 / 8
+# and the most one blast reaches (model choices, 2026-11-13). Density fitted to in-game
+# kill times of 20 Heavy Gunners (TESTS.md, Strun Prime 2026-12-03/04; PLAN G157).
+DENSITY = 1 / 32
+# Within a lingering cloud's radius (`Attack.ticks` > 1): the clump stands in it. Fitted to
+# Coda Pox clips 175415 and 074820 (2026-12-05, PLAN G164); every other area keeps DENSITY.
+CLOUD_DENSITY = 1 / 12
 MAX_PRIMED = 12.0
+
+
+def crowd_density(radius: float, cloud: float | None) -> float:
+    """Enemies per m² out to `radius` m: `CLOUD_DENSITY` within a lingering cloud's `cloud` m."""
+    return CLOUD_DENSITY if cloud is not None and radius <= cloud else DENSITY
 
 
 def kept_share(live: float, cap: float) -> float:
@@ -44,3 +53,13 @@ def crowd_cost(own: float, around: Sequence[tuple[float, float]]) -> float:
     1 / (1/own + sum n/max(cost, own))."""
     rate = 1 / own + math.fsum(n / max(c, own) for n, c in around if n > 0)
     return 1 / rate
+
+
+def ring_neighbours(
+    near: float, sizes: Sequence[float], around: float, inside: Sequence[bool]
+) -> list[list[float]]:
+    """[i][j]: expected enemies of ring j within a radial burst's reach of one enemy of ring
+    i. Each enemy has `near` neighbours in reach: the target first when ring i is `inside`
+    the reach, the rest spread over the rings by their share of the `around` enemies (an
+    even crowd, PLAN G163)."""
+    return [[max(0.0, near - inn) * n / around for n in sizes] for inn in inside]

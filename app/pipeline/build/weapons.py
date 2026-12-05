@@ -155,6 +155,7 @@ def _weapon(
                         shot_type(a.get("shot_type"), f"{d['name']} / {a['name']}"),
                     ),
                     fire.attack_beam_start(d["uniqueName"], d["name"], trigger, extra[a["name"]]),
+                    fire.cloud_ticks(d["uniqueName"], d["name"], a["name"]),
                 )
                 for a in w.get("attacks") or []
             ],

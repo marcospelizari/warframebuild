@@ -6,9 +6,11 @@ sources, reference rows verified before the last data change, and the wiki pages
 `wfb refresh` adds, after building, new/changed/removed entries and the rows they touch.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from app.domain.mods.effects import Support
+from app.gamedata.incarnon import Incarnon
 from app.gamedata.meta import SourceRecord
 from app.pipeline.build import Dataset
 from app.pipeline.changes import EntryDiff
@@ -158,17 +160,25 @@ def incarnon_gap_lines(dataset: Dataset) -> list[str]:
 def charge_gap_lines(dataset: Dataset) -> list[str]:
     """Incarnon guns whose form's first attack has no IncarnonCharges in the saved wiki
     weapon modules: the form keeps the normal magazine and reload."""
-    attacks = {w.unique_name: {a.name: a for a in w.attacks} for w in dataset.weapons}
-    names = sorted(
-        i.name
-        for i in dataset.incarnon
-        if attacks[i.unique_name][i.attacks[0]].incarnon_charges is None
-    )
+    names = sorted(i.name for i in dataset.incarnon if i.charges is None)
     if not names:
         return []
     return [
         "Incarnon Form with no IncarnonCharges in the saved wiki weapon modules (form uses the "
         "normal magazine and reload; re-save the modules):",
+        f"  weapons ({len(names)}): {_names(names)}",
+    ]
+
+
+def gauge_gap_lines(incarnon: Sequence[Incarnon]) -> list[str]:
+    """Incarnon guns with no saved Genesis (or own) page fill count: their fights start in
+    Incarnon Form with full charges, no normal-form lead-in."""
+    names = sorted(i.name for i in incarnon if i.gauge is None)
+    if not names:
+        return []
+    return [
+        "Incarnon gun with no gauge fill count (fight starts in Incarnon Form; save "
+        "cache/raw/wiki/<Name>_Incarnon_Genesis.wikitext):",
         f"  weapons ({len(names)}): {_names(names)}",
     ]
 

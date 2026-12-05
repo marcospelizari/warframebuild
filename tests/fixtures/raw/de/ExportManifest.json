@@ -29,8 +29,16 @@
    "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind"
   },
   {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/CodaPox.png!00_BDsVM7LxIRe-1M6tOepz-Q",
+   "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox"
+  },
+  {
    "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/PrimaryWeapons/Weapons/Phage.png!00_DegY9RdqdwSNYBcWsOEA9A",
    "uniqueName": "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun"
+  },
+  {
+   "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Pox.png!00_6SSSXuvEn1Z+FAQLolGFVg",
+   "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars"
   },
   {
    "textureLocation": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Embolist.png!00_LzDAjhHJGkXHGntQmwpsBA",

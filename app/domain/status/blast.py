@@ -101,3 +101,14 @@ def blast_live(stacks: Sequence[BlastStack], fuse: Fuse, cap: int, at: float) ->
         if math.fsum(s[1] for s in active) >= cap:
             active.clear()
     return math.fsum(n * d for e, n, d in active if e > at)
+
+
+def blast_detonations(
+    stacks: Sequence[BlastStack], fuse: Fuse, cap: int, death: float | None
+) -> list[tuple[float, float]]:
+    """(time, summed stack hits) of an enemy's radial detonations: at `cap` stacks while it
+    lives, and the stacks live when it dies at `death` (None: alive) (Blast_Damage:23, :46,
+    :65)."""
+    out = [(t, v) for t, v in blast_bursts(stacks, fuse, cap) if death is None or t <= death]
+    live = blast_live(stacks, fuse, cap, death) if death is not None else 0.0
+    return [*out, (death, live)] if death is not None and live > 0 else out

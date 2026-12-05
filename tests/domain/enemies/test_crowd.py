@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.enemies.crowd import crowd_cost, kept_share, ring_falloff
+from app.domain.enemies.crowd import crowd_cost, kept_share, ring_falloff, ring_neighbours
 from app.domain.weapons.melee import disc_falloff_average
 
 
@@ -36,3 +36,11 @@ def test_a_group_killed_before_the_target_counts_once_per_target_fight() -> None
 def test_kept_share_caps_live_instances() -> None:
     assert kept_share(4.0, 10) == 1.0
     assert kept_share(20.0, 10) == pytest.approx(0.5)
+
+
+def test_ring_neighbours_count_the_target_first_inside_the_reach() -> None:
+    """2.5 neighbours in reach: an enemy inside it has the target and 1.5 around it; one
+    outside has 2.5; both spread over the rings by their share of the 4 enemies around."""
+    out = ring_neighbours(2.5, [1.0, 3.0], 4.0, [True, False])
+    assert out == [[0.375, 1.125], [0.625, 1.875]]
+    assert ring_neighbours(0.5, [1.0], 1.0, [True]) == [[0.0]]  # the target is its only one

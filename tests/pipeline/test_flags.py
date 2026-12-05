@@ -23,6 +23,17 @@ def test_a_change_far_from_its_kinds_median_is_flagged_up_and_down() -> None:
     assert [(f.slug, f.rule) for f in check(now, before)] == [("d", 1), ("paris", 1)]
 
 
+def test_a_build_that_killed_nothing_before_is_left_out_of_rule_1() -> None:
+    """A kill-time score under 1 / CAP_S killed nothing by the cap: its cost was the floored
+    `CAP_S / f` (budget-1 Lex Prime Sentient 0.001 to 1.2, x1.2e3 against median x253)."""
+    now = [_row(s, 253.0) for s in "abc"] + [_row("lex", 1.2)]
+    before: dict[tuple[str, str], float] = {(r.slug, r.label): 1.0 for r in now}
+    before[("lex", "- The Murmur")] = 0.001
+    assert check(now, before) == []
+    before[("lex", "- The Murmur")] = 0.2  # killed by the cap: x6 is flagged
+    assert [f.slug for f in check(now, before)] == ["lex"]
+
+
 def test_what_if_builds_are_left_out_of_rule_1() -> None:
     """G140: a `what_if` row moves whenever element 1's build changes (release
     `4d35c97bb77a7cdf`: Bubonico Grineer x6.74, Sobek Infested x8.93), now or before."""

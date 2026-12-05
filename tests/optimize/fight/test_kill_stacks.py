@@ -1,0 +1,54 @@
+from dataclasses import replace
+
+import pytest
+
+from app.domain.mods.conditions import NO_KILLS
+from app.gamedata.enemies import Enemy
+from app.gamedata.store import GameData
+from app.optimize.fight.combat import Combat
+from app.optimize.fight.crowd import crowd_combat
+from app.optimize.fight.kill_stacks import CLUMP, Fight, clumped, kill_stacked
+from app.optimize.fight.loadout import Loadout, loadout
+
+
+def _strun(data: GameData, arcane: str | None) -> Loadout:
+    w = data.weapon_by_slug["strun-prime"]
+    by_name = {m.name: m for m in data.mods.mods}
+    arcanes = {a.name: a for a in data.arcanes}
+    mods = [by_name[n] for n in ("Point Blank", "Blaze", "Shotgun Barrage")]
+    return loadout(w, mods, arcane=arcanes[arcane] if arcane else None)
+
+
+def _gunners(data: GameData) -> list[Enemy]:
+    return [e for e in data.enemies if e.name == "Heavy Gunner"]
+
+
+def _fight(data: GameData) -> Fight:
+    def fight(lo: Loadout, enemies: list[Enemy]) -> Combat:
+        return crowd_combat(lo, enemies, data.factions, data.status_rules)
+
+    return fight
+
+
+def test_kill_stacks_start_at_zero_and_ramp(gamedata: GameData) -> None:
+    """Primary Merciless from 0 stacks (G155): the first fight has none, so it lasts the
+    fight at no kills; the clump costs more than at max stacks, less than at none."""
+    lo, gunners, fight = _strun(gamedata, "Primary Merciless"), _gunners(gamedata), _fight(gamedata)
+    assert kill_stacked(lo)
+    c = clumped(lo, gunners, fight)
+    cold = fight(replace(lo, kill_times=NO_KILLS), gunners).enemies[0].outcome.cost
+    assert c.kill_times is not None
+    assert c.kill_times.kills[0][0] == pytest.approx(cold)
+    assert sum(n for _, n in c.kill_times.kills) == pytest.approx(CLUMP)
+    at_max = fight(lo, gunners).score
+    assert at_max < c.score <= fight(replace(lo, kill_times=NO_KILLS), gunners).score
+
+
+def test_no_kill_stacks_fight_once(gamedata: GameData) -> None:
+    """Without a kill-stack effect stacks change no fight: the plain score, with the clump's
+    kill times."""
+    lo, gunners, fight = _strun(gamedata, None), _gunners(gamedata), _fight(gamedata)
+    assert not kill_stacked(lo)
+    c = clumped(lo, gunners, fight)
+    assert c.score == fight(lo, gunners).score
+    assert c.kill_times is not None and c.kill_times.window_s > 0

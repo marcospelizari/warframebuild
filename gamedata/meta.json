@@ -1,13 +1,13 @@
 {
- "changed_on": "2026-12-03",
+ "changed_on": "2026-12-05",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
   "arcanes_melee": 12,
-  "arcanes_partial": 0,
+  "arcanes_partial": 2,
   "arcanes_primary": 16,
   "arcanes_secondary": 18,
-  "arcanes_unsupported": 26,
+  "arcanes_unsupported": 24,
   "enemies": 16,
   "excluded_melee": 4,
   "excluded_weapons": 2,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "ddc324cbaf36185a",
+ "dataset_hash": "e174eb3b79ae9b5d",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -79,7 +79,7 @@
  ],
  "fetched": "2026-11-20",
  "game_update": "Update 44.0",
- "schema_version": 41,
+ "schema_version": 44,
  "sources": [
   {
    "path": "de/ExportManifest.json",
@@ -148,6 +148,12 @@
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
   {
+   "path": "wiki/Ack_&_Brunt_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "1b0a0bdb19ba7066",
+   "url": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Aksondol.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "ae362eb6d1bdfa66",
@@ -164,6 +170,18 @@
    "retrieved": "2026-11-30",
    "sha256_16": "18b224d0773b8509",
    "url": "https://wiki.warframe.com/w/Angstrum"
+  },
+  {
+   "path": "wiki/Angstrum_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "569c20945d698eb4",
+   "url": "https://wiki.warframe.com/w/Angstrum_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Anku_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "12e8c273c3264dbf",
+   "url": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis"
   },
   {
    "path": "wiki/Arcane_Enhancement.wikitext",
@@ -214,6 +232,18 @@
    "url": "https://wiki.warframe.com/w/Assets"
   },
   {
+   "path": "wiki/Atomos_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "10279447b2371c36",
+   "url": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Ballistica_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "455980bf402f4648",
+   "url": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Battalyst.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "d4abcdff2f7effa8",
@@ -238,6 +268,24 @@
    "url": "https://wiki.warframe.com/w/Blood_Rush"
   },
   {
+   "path": "wiki/Bo_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "f856bc97ac06e2e7",
+   "url": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Boar_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "37ffa7a432b6cb1e",
+   "url": "https://wiki.warframe.com/w/Boar_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Boltor_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "75baa8623e3371d2",
+   "url": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Bow.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "ea61a6fedfbf4751",
@@ -248,6 +296,24 @@
    "retrieved": "2026-11-10",
    "sha256_16": "ee532807f8787e6e",
    "url": "https://wiki.warframe.com/w/Bow_Mods"
+  },
+  {
+   "path": "wiki/Braton_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "8d3f67cc5e20ca91",
+   "url": "https://wiki.warframe.com/w/Braton_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Bronco_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "126155e538967619",
+   "url": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Burston_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "f5819b9b0681e981",
+   "url": "https://wiki.warframe.com/w/Burston_Incarnon_Genesis"
   },
   {
    "path": "wiki/Calculating_Bonuses.wikitext",
@@ -274,6 +340,18 @@
    "url": "https://wiki.warframe.com/w/Cascadia_Flare"
   },
   {
+   "path": "wiki/Ceramic_Dagger_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "dc8e69f9abb034a7",
+   "url": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Cestra_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "fc619ffdac1c69aa",
+   "url": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Charger.wikitext",
    "retrieved": "2026-11-08",
    "sha256_16": "b8cce0736bd2a182",
@@ -284,6 +362,12 @@
    "retrieved": "2026-11-09",
    "sha256_16": "cdb8b3616d41a9da",
    "url": "https://wiki.warframe.com/w/Damage/Cinematic_Damage"
+  },
+  {
+   "path": "wiki/Coda_Pox.wikitext",
+   "retrieved": "2026-12-05",
+   "sha256_16": "721291656176ea58",
+   "url": "https://wiki.warframe.com/w/Coda_Pox"
   },
   {
    "path": "wiki/Coda_Weapons.wikitext",
@@ -418,6 +502,42 @@
    "url": "https://wiki.warframe.com/w/Dead_Eye"
   },
   {
+   "path": "wiki/Dera_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "60bbed4043431d6d",
+   "url": "https://wiki.warframe.com/w/Dera_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Despair_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "6358c65787f79197",
+   "url": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Destreza_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "5bfb35aacd4a042f",
+   "url": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Dread_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "f3a9c8dba12643bc",
+   "url": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Dual_Ichor_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "97783c09525b736b",
+   "url": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Dual_Toxocyst_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "d3d3481d7779e5c1",
+   "url": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Electricity_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "635554ffb593d637",
@@ -502,6 +622,18 @@
    "url": "https://wiki.warframe.com/w/Fire_Rate"
   },
   {
+   "path": "wiki/Furax_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "4d143898c025797e",
+   "url": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Furis_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "f0b7eaa2996280ae",
+   "url": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Fury.wikitext",
    "retrieved": "2026-11-17",
    "sha256_16": "f394577764226842",
@@ -550,6 +682,12 @@
    "url": "https://wiki.warframe.com/w/Galvanized_Steel"
   },
   {
+   "path": "wiki/Gammacor_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "dc2a420778b0d3e3",
+   "url": "https://wiki.warframe.com/w/Gammacor_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Gas_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "205d92fca58c0cc0",
@@ -580,6 +718,12 @@
    "url": "https://wiki.warframe.com/w/Gorgon"
   },
   {
+   "path": "wiki/Gorgon_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "7f19739efa094bc0",
+   "url": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Grineer.wikitext",
    "retrieved": "2026-11-07",
    "sha256_16": "2fc64c599b63cb99",
@@ -590,6 +734,12 @@
    "retrieved": "2026-12-02",
    "sha256_16": "2118f536d15eb9d9",
    "url": "https://wiki.warframe.com/w/Haalvu"
+  },
+  {
+   "path": "wiki/Hate_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "29d8ca88cdf2be56",
+   "url": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis"
   },
   {
    "path": "wiki/Heat_Damage.wikitext",
@@ -664,6 +814,12 @@
    "url": "https://wiki.warframe.com/w/Komorex"
   },
   {
+   "path": "wiki/Kunai_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "38bf6295c8f0e761",
+   "url": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Kuva_Weapons.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "5a49eb998bbb6e87",
@@ -688,10 +844,28 @@
    "url": "https://wiki.warframe.com/w/Lanka"
   },
   {
+   "path": "wiki/Lato_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "4030cb705d13c401",
+   "url": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Latron_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "df217456a5cfe74b",
+   "url": "https://wiki.warframe.com/w/Latron_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Launcher.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "d9cb6a6cd70ef66f",
    "url": "https://wiki.warframe.com/w/Launcher"
+  },
+  {
+   "path": "wiki/Lex_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "1865b57affe7f249",
+   "url": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis"
   },
   {
    "path": "wiki/List_of_Mods.wikitext",
@@ -704,6 +878,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "348e1ec11cd5a6ea",
    "url": "https://wiki.warframe.com/w/Lumbering_Fragment"
+  },
+  {
+   "path": "wiki/Magistar_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "5f44b750357a6d77",
+   "url": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis"
   },
   {
    "path": "wiki/Magnetic_Damage.wikitext",
@@ -776,6 +956,12 @@
    "retrieved": "2026-11-17",
    "sha256_16": "d76b3fbe5d78e361",
    "url": "https://wiki.warframe.com/w/Melee_Retaliation"
+  },
+  {
+   "path": "wiki/Miter_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "dd4bf5bccdcd5d4a",
+   "url": "https://wiki.warframe.com/w/Miter_Incarnon_Genesis"
   },
   {
    "path": "wiki/Mod.wikitext",
@@ -886,10 +1072,28 @@
    "url": "https://wiki.warframe.com/w/Multishot"
   },
   {
+   "path": "wiki/Nami_Solo_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "3170c6eb482cc182",
+   "url": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Nunchasa.wikitext",
    "retrieved": "2026-11-10",
    "sha256_16": "cdf69e03f3716f4a",
    "url": "https://wiki.warframe.com/w/Nunchasa"
+  },
+  {
+   "path": "wiki/Obex_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "19e5e42ce6c8d850",
+   "url": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Okina_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "1370ccdb5f7c7be4",
+   "url": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis"
   },
   {
    "path": "wiki/Onos.wikitext",
@@ -908,6 +1112,12 @@
    "retrieved": "2026-11-07",
    "sha256_16": "f460701c6d9acf4a",
    "url": "https://wiki.warframe.com/w/Damage/Overview_Table"
+  },
+  {
+   "path": "wiki/Paris_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "abf9d4b3021de5a4",
+   "url": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis"
   },
   {
    "path": "wiki/Phenmor.wikitext",
@@ -992,6 +1202,12 @@
    "retrieved": "2026-11-09",
    "sha256_16": "0915247582329d8e",
    "url": "https://wiki.warframe.com/w/Radiation_Damage"
+  },
+  {
+   "path": "wiki/Reload.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "e76573f2de9ed50b",
+   "url": "https://wiki.warframe.com/w/Reload"
   },
   {
    "path": "wiki/Rifle.wikitext",
@@ -1108,6 +1324,24 @@
    "url": "https://wiki.warframe.com/w/Shotgun_Mods"
   },
   {
+   "path": "wiki/Sibear_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "09f9ccbbae570af3",
+   "url": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Sicarus_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "7f17ac7ebaab38a5",
+   "url": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Skana_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "e85f6b3fb6249d65",
+   "url": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Slash_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "2df104ec04320613",
@@ -1118,6 +1352,12 @@
    "retrieved": "2026-11-08",
    "sha256_16": "93d486031c974f46",
    "url": "https://wiki.warframe.com/w/Sniper_Rifle"
+  },
+  {
+   "path": "wiki/Soma_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "97f6f035cd77d9fe",
+   "url": "https://wiki.warframe.com/w/Soma_Incarnon_Genesis"
   },
   {
    "path": "wiki/Speargun.wikitext",
@@ -1148,6 +1388,24 @@
    "retrieved": "2026-11-10",
    "sha256_16": "5804a44e2e7238ff",
    "url": "https://wiki.warframe.com/w/Steflos_Prime"
+  },
+  {
+   "path": "wiki/Strun_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "57e104e400afe42c",
+   "url": "https://wiki.warframe.com/w/Strun_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Stug_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "046260e605137090",
+   "url": "https://wiki.warframe.com/w/Stug_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Sybaris_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "65b1182bb640fe2e",
+   "url": "https://wiki.warframe.com/w/Sybaris_Incarnon_Genesis"
   },
   {
    "path": "wiki/Tainted_Mag.wikitext",
@@ -1210,10 +1468,28 @@
    "url": "https://wiki.warframe.com/w/The_Steel_Path"
   },
   {
+   "path": "wiki/Torid_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "897ccc6fb8b9ced0",
+   "url": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis"
+  },
+  {
    "path": "wiki/Toxin_Damage.wikitext",
    "retrieved": "2026-11-09",
    "sha256_16": "7f5a1c92cb96ac54",
    "url": "https://wiki.warframe.com/w/Toxin_Damage"
+  },
+  {
+   "path": "wiki/Vasto_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "707bd59531dffc6c",
+   "url": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Vectis_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "dd7ac4e146c60c85",
+   "url": "https://wiki.warframe.com/w/Vectis_Incarnon_Genesis"
   },
   {
    "path": "wiki/Viral_Damage.wikitext",
@@ -1244,6 +1520,12 @@
    "retrieved": "2026-11-13",
    "sha256_16": "8a3c7676080b9469",
    "url": "https://wiki.warframe.com/w/Worthy_Comradery"
+  },
+  {
+   "path": "wiki/Zylok_Incarnon_Genesis.wikitext",
+   "retrieved": "2026-12-04",
+   "sha256_16": "8d9684f32cd211b1",
+   "url": "https://wiki.warframe.com/w/Zylok_Incarnon_Genesis"
   }
  ]
 }

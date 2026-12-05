@@ -18,10 +18,11 @@ from app.domain.status.rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
 from app.gamedata.frame_perks import without_frame
 from app.gamedata.images import PictureKind
+from app.gamedata.incarnon import Incarnon
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Join, Meta
-from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, ModsFile, Weapon
+from app.gamedata.models import Arcane, Mod, ModSet, ModsFile, Weapon
 from app.gamedata.rivens import Rivens
 
 DATA_FILES = (

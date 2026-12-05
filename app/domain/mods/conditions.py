@@ -11,7 +11,9 @@ GainMultishotOnFireResetOnReload) build up again over each magazine.
 """
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from app.domain.mods.effects import Effect, Operation, Trigger, When
 
@@ -80,6 +82,54 @@ def steady_stacks(
         return float(max_stacks)
     held = grants * duration_s
     return float(max_stacks) if held >= 1 else held
+
+
+class KillTimes(NamedTuple):
+    """Kills from the fight's start at 0 stacks: (time, kills) in time order; stacks are
+    read over `window_s` from `start_s`."""
+
+    kills: tuple[tuple[float, float], ...]
+    window_s: float
+    start_s: float = 0.0
+
+    def stacks(self, duration_s: float | None, max_stacks: int, chance: float = 1.0) -> float:
+        return ramp_stacks(self.kills, duration_s, max_stacks, self.window_s, chance, self.start_s)
+
+
+NO_KILLS = KillTimes((), 1.0)
+
+
+def ramp_stacks(
+    kills: Sequence[tuple[float, float]],
+    duration_s: float | None,
+    max_stacks: int,
+    window_s: float,
+    chance: float = 1.0,
+    start_s: float = 0.0,
+) -> float:
+    """Mean stacks over `window_s` from `start_s`, from 0 stacks at time 0, `kills` = (time,
+    kills) in time order: each kill adds a stack and resets the timer; each timeout removes
+    one and resets it (Primary_Merciless:36). No duration: stacks are never lost."""
+    if window_s <= 0:
+        return 0.0
+    end = start_s + window_s
+    stacks, expires, last, area = 0.0, math.inf, 0.0, 0.0
+
+    def held(a: float, b: float) -> float:
+        return stacks * max(0.0, min(b, end) - max(a, start_s))
+
+    for t, n in [*kills, (end, 0.0)]:
+        t = min(t, end)
+        while duration_s is not None and stacks > 0 and expires <= t:
+            area += held(last, expires)
+            stacks, last = max(0.0, stacks - 1), expires
+            expires += duration_s
+        area += held(last, t)
+        last = t
+        if n > 0 and t < end:
+            stacks = min(float(max_stacks), stacks + n * chance)
+            expires = t + duration_s if duration_s is not None else math.inf
+    return area / window_s
 
 
 def magazine_stacks(per_shot: float, shots: int, max_stacks: int) -> float:

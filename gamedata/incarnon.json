@@ -3,6 +3,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 170,
+  "gauge": {
+   "hits": 5,
+   "kind": "direct",
+   "per_pellet": true,
+   "source": "Torid_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Torid",
   "no_multishot": [],
   "note": null,
@@ -344,6 +353,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 50,
+  "gauge": {
+   "hits": 25,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Dera_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Dera Vandal",
   "no_multishot": [],
   "note": null,
@@ -704,6 +722,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 50,
+  "gauge": {
+   "hits": 25,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Dera_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Dera",
   "no_multishot": [],
   "note": null,
@@ -1064,6 +1091,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 150,
+  "gauge": {
+   "hits": 15,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Cestra_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Cestra",
   "no_multishot": [],
   "note": null,
@@ -1369,6 +1405,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 120,
+  "gauge": {
+   "hits": 3,
+   "kind": "direct",
+   "per_pellet": true,
+   "source": "Angstrum_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Angstrum",
   "no_multishot": [],
   "note": null,
@@ -1785,6 +1830,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 120,
+  "gauge": {
+   "hits": 3,
+   "kind": "direct",
+   "per_pellet": true,
+   "source": "Angstrum_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Prisma Angstrum",
   "no_multishot": [],
   "note": null,
@@ -2202,6 +2256,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": null,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Miter_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Miter",
   "no_multishot": [],
   "note": null,
@@ -2547,6 +2610,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 30,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Gorgon_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Prisma Gorgon",
   "no_multishot": [],
   "note": null,
@@ -2911,6 +2983,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 30,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Gorgon_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Gorgon Wraith",
   "no_multishot": [],
   "note": null,
@@ -3275,6 +3356,15 @@
    "Incarnon Form Blob Embed",
    "Incarnon Form Blob Explosion"
   ],
+  "charges": null,
+  "gauge": {
+   "hits": 30,
+   "kind": "direct",
+   "per_pellet": false,
+   "source": "Stug_Incarnon_Genesis:14, :19",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Stug",
   "no_multishot": [],
   "note": "Blob embed damage over time counted as one hit",
@@ -3706,6 +3796,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 21,
+  "gauge": {
+   "hits": 21,
+   "kind": "weakpoint",
+   "per_pellet": false,
+   "source": "Atomos_Incarnon_Genesis:17, :21",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Atomos",
   "no_multishot": [],
   "note": null,
@@ -4071,6 +4170,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 270,
+  "gauge": {
+   "hits": 9,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Dual_Toxocyst_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Dual Toxocyst",
   "no_multishot": [],
   "note": null,
@@ -4402,6 +4510,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 280,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Furis_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "MK1-Furis",
   "no_multishot": [],
   "note": null,
@@ -4712,6 +4829,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Kunai_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "MK1-Kunai",
   "no_multishot": [],
   "note": null,
@@ -5133,6 +5259,15 @@
   "attacks": [
    "Incarnon Form Charged Shot"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Paris_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "MK1-Paris",
   "no_multishot": [],
   "note": null,
@@ -5447,6 +5582,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Strun_Incarnon_Genesis:14",
+   "transmute_s": 2.0,
+   "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)"
+  },
   "name": "MK1-Strun",
   "no_multishot": [],
   "note": null,
@@ -5877,6 +6021,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 160,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Boltor_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Telos Boltor",
   "no_multishot": [],
   "note": null,
@@ -6239,6 +6392,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 15,
+  "gauge": {
+   "hits": 15,
+   "kind": "weakpoint",
+   "per_pellet": false,
+   "source": "Gammacor_Incarnon_Genesis:14, :18",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Gammacor",
   "no_multishot": [],
   "note": null,
@@ -6629,6 +6791,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 15,
+  "gauge": {
+   "hits": 15,
+   "kind": "weakpoint",
+   "per_pellet": false,
+   "source": "Gammacor_Incarnon_Genesis:14, :18",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Synoid Gammacor",
   "no_multishot": [],
   "note": null,
@@ -7018,6 +7189,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 18,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Ballistica_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Rakta Ballistica",
   "no_multishot": [],
   "note": null,
@@ -7466,6 +7646,15 @@
   "attacks": [
    "Incarnon Form Charged Shot"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Paris_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Paris",
   "no_multishot": [],
   "note": null,
@@ -7779,6 +7968,15 @@
   "attacks": [
    "Incarnon Form Charged Shot"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Paris_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Paris Prime",
   "no_multishot": [],
   "note": null,
@@ -8092,6 +8290,15 @@
   "attacks": [
    "Incarnon Form Charged Shot"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Dread_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Dread",
   "no_multishot": [],
   "note": null,
@@ -8401,6 +8608,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 25,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Sybaris_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Dex Sybaris",
   "no_multishot": [],
   "note": null,
@@ -8766,6 +8982,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 160,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Boltor_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Boltor Prime",
   "no_multishot": [],
   "note": null,
@@ -9128,6 +9353,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 600,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Burston_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Burston Prime",
   "no_multishot": [
    "Incarnon Form Radial Attack"
@@ -9441,6 +9675,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Soma_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Soma Prime",
   "no_multishot": [],
   "note": null,
@@ -9753,6 +9996,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Strun_Incarnon_Genesis:14",
+   "transmute_s": 2.0,
+   "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)"
+  },
   "name": "Strun Prime",
   "no_multishot": [],
   "note": null,
@@ -10183,6 +10435,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 25,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Sybaris_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Sybaris Prime",
   "no_multishot": [],
   "note": null,
@@ -10551,6 +10812,15 @@
    "Incarnon Form Embed AoE",
    "Incarnon Form Embed AoE"
   ],
+  "charges": 45,
+  "gauge": {
+   "hits": 5,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Vectis_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Vectis Prime",
   "no_multishot": [],
   "note": "Body hit: direct hit + 3 embed hits, all counted when the shot lands; headshot explosion not counted",
@@ -10860,6 +11130,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 25,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Sybaris_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Sybaris",
   "no_multishot": [],
   "note": null,
@@ -11226,6 +11505,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 8,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Latron_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Latron Wraith",
   "no_multishot": [],
   "note": null,
@@ -11589,6 +11877,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 280,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Furis_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Furis",
   "no_multishot": [],
   "note": null,
@@ -11899,6 +12196,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Bronco_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Bronco Prime",
   "no_multishot": [],
   "note": null,
@@ -12179,6 +12485,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 120,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Sicarus_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Sicarus",
   "no_multishot": [],
   "note": null,
@@ -12473,6 +12788,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Bronco_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Bronco",
   "no_multishot": [],
   "note": null,
@@ -12753,6 +13077,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 10,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Lex_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Lex",
   "no_multishot": [],
   "note": null,
@@ -13113,6 +13446,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 24,
+  "gauge": {
+   "hits": 6,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Lato_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Lato Prime",
   "no_multishot": [],
   "note": null,
@@ -13506,6 +13848,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 24,
+  "gauge": {
+   "hits": 6,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Lato_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Lato Vandal",
   "no_multishot": [],
   "note": null,
@@ -13899,6 +14250,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 24,
+  "gauge": {
+   "hits": 6,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Lato_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Lato",
   "no_multishot": [],
   "note": null,
@@ -14292,6 +14652,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 24,
+  "gauge": {
+   "hits": 8,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Vasto_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Vasto",
   "no_multishot": [],
   "note": null,
@@ -14738,6 +15107,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 18,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Ballistica_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Ballistica",
   "no_multishot": [],
   "note": null,
@@ -15187,6 +15565,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 12,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Zylok_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Zylok",
   "no_multishot": [],
   "note": null,
@@ -15604,6 +15991,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 18,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Ballistica_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Ballistica Prime",
   "no_multishot": [],
   "note": null,
@@ -16052,6 +16448,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 10,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Lex_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Lex Prime",
   "no_multishot": [],
   "note": null,
@@ -16412,6 +16817,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 120,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Sicarus_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Sicarus Prime",
   "no_multishot": [],
   "note": null,
@@ -16706,6 +17120,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 24,
+  "gauge": {
+   "hits": 8,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Vasto_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Vasto Prime",
   "no_multishot": [],
   "note": null,
@@ -17153,6 +17576,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 12,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Zylok_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Zylok Prime",
   "no_multishot": [],
   "note": null,
@@ -17570,6 +18002,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 160,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Boltor_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Boltor",
   "no_multishot": [],
   "note": null,
@@ -17932,6 +18373,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Braton_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Braton Prime",
   "no_multishot": [],
   "note": null,
@@ -18333,6 +18783,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 600,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Burston_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Burston",
   "no_multishot": [
    "Incarnon Form Radial Attack"
@@ -18647,6 +19106,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 30,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Gorgon_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Gorgon",
   "no_multishot": [],
   "note": null,
@@ -19011,6 +19479,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 8,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Latron_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Latron Prime",
   "no_multishot": [],
   "note": null,
@@ -19375,6 +19852,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Braton_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Braton",
   "no_multishot": [],
   "note": null,
@@ -19776,6 +20262,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 8,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Latron_Incarnon_Genesis:12",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Latron",
   "no_multishot": [],
   "note": null,
@@ -20140,6 +20635,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Braton_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "MK1-Braton",
   "no_multishot": [],
   "note": null,
@@ -20540,6 +21044,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Soma_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Soma",
   "no_multishot": [],
   "note": null,
@@ -20854,6 +21367,15 @@
    "Incarnon Form Embed AoE",
    "Incarnon Form Embed AoE"
   ],
+  "charges": 45,
+  "gauge": {
+   "hits": 5,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Vectis_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Vectis",
   "no_multishot": [],
   "note": "Body hit: direct hit + 3 embed hits, all counted when the shot lands; headshot explosion not counted",
@@ -21164,6 +21686,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 200,
+  "gauge": {
+   "hits": 20,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Braton_Incarnon_Genesis:13",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Braton Vandal",
   "no_multishot": [],
   "note": null,
@@ -21564,6 +22095,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 150,
+  "gauge": {
+   "hits": 50,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Boar_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Boar",
   "no_multishot": [],
   "note": null,
@@ -22014,6 +22554,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 150,
+  "gauge": {
+   "hits": 50,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Boar_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Boar Prime",
   "no_multishot": [],
   "note": null,
@@ -22465,6 +23014,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Strun_Incarnon_Genesis:14",
+   "transmute_s": 2.0,
+   "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)"
+  },
   "name": "Strun",
   "no_multishot": [],
   "note": null,
@@ -22896,6 +23454,15 @@
    "Incarnon Form",
    "Incarnon Form AoE"
   ],
+  "charges": 40,
+  "gauge": {
+   "hits": 40,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Strun_Incarnon_Genesis:14",
+   "transmute_s": 2.0,
+   "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)"
+  },
   "name": "Strun Wraith",
   "no_multishot": [],
   "note": null,
@@ -23326,6 +23893,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Kunai_Incarnon_Genesis:14",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Kunai",
   "no_multishot": [],
   "note": null,
@@ -23748,6 +24324,15 @@
    "Incarnon Form",
    "Incarnon Form Radial Attack"
   ],
+  "charges": 20,
+  "gauge": {
+   "hits": 4,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Despair_Incarnon_Genesis:16",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Despair",
   "no_multishot": [],
   "note": null,
@@ -24139,6 +24724,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 60,
+  "gauge": {
+   "hits": 30,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Felarx:31",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Felarx",
   "no_multishot": [],
   "note": null,
@@ -24476,6 +25070,15 @@
   "attacks": [
    "Incarnon Form"
   ],
+  "charges": 408,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Phenmor:29",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Phenmor",
   "no_multishot": [],
   "note": null,
@@ -24887,6 +25490,15 @@
    "Incarnon Form",
    "Auto Radial Attack"
   ],
+  "charges": 216,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Laetum:36",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Laetum",
   "no_multishot": [],
   "note": null,
@@ -25266,6 +25878,15 @@
    "Incarnon Form Charge Attack",
    "Incarnon Form Charge Radial Attack"
   ],
+  "charges": null,
+  "gauge": {
+   "hits": 12,
+   "kind": "weakpoint",
+   "per_pellet": true,
+   "source": "Onos:35",
+   "transmute_s": null,
+   "transmute_source": null
+  },
   "name": "Onos",
   "no_multishot": [],
   "note": "Full charge shot; Incarnon magazine (30 rounds per charge) not modelled",

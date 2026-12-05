@@ -13,7 +13,7 @@ from dataclasses import dataclass, replace
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
 from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
-from app.domain.mods.conditions import KILL
+from app.domain.mods.conditions import KILL, KillTimes
 from app.domain.mods.effects import Stat, Trigger
 from app.domain.mods.stats import modded
 from app.domain.weapons.fire_rate import Firing, effective_fire_rate
@@ -42,6 +42,7 @@ class MeleeLoadout:
     finisher: Finisher | None = None  # the Obex finisher loop: the last part
     spread_only: bool = False  # scored target is in Influence range, not struck
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
+    kill_times: KillTimes | None = None  # set kill stacks; None: at max (G154)
 
     @property
     def mark(self) -> Headshot | None:

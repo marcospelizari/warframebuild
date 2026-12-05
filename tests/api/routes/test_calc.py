@@ -110,6 +110,7 @@ def test_incarnon_form_states_its_charges(client: TestClient) -> None:
         return str(next(a["text"] for a in shown if a["id"] == "main_attack"))
 
     assert "its own charges are the magazine (200," in main("soma-prime")
+    assert "fill the gauge (20 weakpoint hits, a pellet each" in main("soma-prime")
     assert "magazine and reload of the normal form" in main("onos")
 
 

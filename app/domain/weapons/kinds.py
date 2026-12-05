@@ -41,3 +41,11 @@ class FireTrigger(StrEnum):
     HELD = "HELD"  # continuous (beam) weapons
     ACTIVE = "ACTIVE"
     DUPLEX = "DUPLEX"
+
+
+class FillKind(StrEnum):
+    """Hits that fill a gun's Incarnon Transmutation gauge (saved Strun_Incarnon_Genesis:14,
+    Stug_Incarnon_Genesis:14)."""
+
+    WEAKPOINT = "weakpoint"
+    DIRECT = "direct"

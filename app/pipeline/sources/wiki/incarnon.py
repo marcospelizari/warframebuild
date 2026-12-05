@@ -43,6 +43,7 @@ class RawPerk:
     lines: list[str]
     notes: list[str]
     icon: str = ""  # the name cell's icon file ("GainMultishotOnFireResetOnReload")
+    block: str = ""  # its Genesis block ("Ack & Brunt") or native weapon page
 
 
 def native_stems(pages: list[Page]) -> list[str]:
@@ -117,7 +118,7 @@ def _table(block: str, body: str, single: str | None) -> list[RawPerk]:
         for i, weapon in enumerate(variants):
             filled = _fill(desc, values[i] if values else {})
             lines = _stat_bullets(filled) if tier == FORM_TIER else _bullets(filled)
-            out.append(RawPerk(str(weapon), tier, name, lines, notes, icon))
+            out.append(RawPerk(str(weapon), tier, name, lines, notes, icon, block))
     return out
 
 

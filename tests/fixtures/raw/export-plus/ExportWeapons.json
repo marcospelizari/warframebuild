@@ -656,6 +656,83 @@
   "trigger": "BURST",
   "variantType": "VT_NORMAL"
  },
+ "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox": {
+  "accuracy": 100,
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_POISON": 77,
+     "procChance": 0.25
+    },
+    "projectile": {
+     "attack": {
+      "DT_POISON": 55,
+      "procChance": 0.45
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerAuto"
+   }
+  ],
+  "codexSecret": false,
+  "compatibilityTags": [
+   "PROJECTILE",
+   "AOE"
+  ],
+  "criticalChance": 0.1,
+  "criticalMultiplier": 2.2,
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   90,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "defaultUpgrades": [
+   {
+    "ItemType": "/Lotus/Weapons/Grineer/KuvaLich/Upgrades/InnateDamageRandomMod",
+    "Slot": -1
+   }
+  ],
+  "description": "/Lotus/Language/1999Echoes/CodaPoxDesc",
+  "excludeFromMarket": true,
+  "fireRate": 2.083334,
+  "holsterCategory": "SMG",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/CodaPox.png",
+  "introducedAt": 1742364222,
+  "magazineSize": 8,
+  "masteryReq": 17,
+  "maxLevelCap": 40,
+  "multishot": 1,
+  "name": "/Lotus/Language/1999Echoes/CodaPoxName",
+  "noise": "SILENT",
+  "omegaAttenuation": 1,
+  "parentName": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+  "platinumCost": 175,
+  "procChance": 0.45,
+  "productCategory": "Pistols",
+  "reloadTime": 1,
+  "slot": 0,
+  "totalDamage": 90,
+  "tradable": false,
+  "trigger": "AUTO",
+  "variantType": "VT_KUVA"
+ },
  "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun": {
   "accuracy": 50,
   "behaviours": [
@@ -716,6 +793,83 @@
   "totalDamage": 5,
   "tradable": false,
   "trigger": "HELD",
+  "variantType": "VT_NORMAL"
+ },
+ "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars": {
+  "accuracy": 100,
+  "behaviours": [
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_POISON": 77,
+     "procChance": 0.25
+    },
+    "projectile": {
+     "attack": {
+      "DT_POISON": 50,
+      "procChance": 0.35
+     }
+    },
+    "stateName": "/Lotus/Language/Menu/Loadout_TriggerAuto"
+   },
+   {
+    "fireIterations": 1,
+    "impact": {
+     "DT_IMPACT": 40,
+     "procChance": 0.1
+    }
+   }
+  ],
+  "codexSecret": false,
+  "compatibilityTags": [
+   "PROJECTILE",
+   "AOE",
+   "SINGLESHOT"
+  ],
+  "criticalChance": 0.01,
+  "criticalMultiplier": 2,
+  "damagePerShot": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   70,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "description": "/Lotus/Language/Items/InfProximityStarsDesc",
+  "fireRate": 2.083334,
+  "holsterCategory": "SMG",
+  "icon": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Pox.png",
+  "introducedAt": 1471627975,
+  "magazineSize": 4,
+  "masteryReq": 9,
+  "multishot": 1,
+  "name": "/Lotus/Language/Items/InfProximityStarsName",
+  "noise": "SILENT",
+  "omegaAttenuation": 1.2,
+  "parentName": "/Lotus/Weapons/Tenno/Akimbo/LotusThrown",
+  "platinumCost": 175,
+  "procChance": 0.35,
+  "productCategory": "Pistols",
+  "reloadTime": 1,
+  "slot": 0,
+  "totalDamage": 70,
+  "tradable": false,
+  "trigger": "AUTO",
   "variantType": "VT_NORMAL"
  },
  "/Lotus/Weapons/Infested/Pistols/InfestedPistol": {

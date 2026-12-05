@@ -1,19 +1,24 @@
 """Incarnon perks joined to guns by name (melee and unknown names drop out), plus the
 Incarnon Form shot parts from reference/main_attack.json (`hits`: a part landing more than
-once per shot is listed that many times)."""
+once per shot is listed that many times), the form's charges (its first part's, wiki weapon
+modules) and the gauge fill count of the gun's Genesis or own page."""
 
 import re
 from collections import defaultdict
+from collections.abc import Mapping
 from typing import Any
 
 from app.domain.mods.effects import Parsed, Trigger
-from app.gamedata.models import Incarnon, Perk, Weapon
+from app.gamedata.incarnon import Gauge, Incarnon
+from app.gamedata.models import Perk, Weapon
 from app.parse.incarnon import parse_perk
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.gaps import Gaps
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import DataGap, RefreshError
 from app.pipeline.sources.wiki.incarnon import FORM_TIER, RawPerk
+from app.pipeline.sources.wiki.incarnon_gauge import RawGauge
+from app.pipeline.sources.wiki.weapon_data import WeaponData
 
 FILE = "main_attack.json"
 # In a perk's icon name: its stacks are lost on reload (Stug GainMultishotOnFireResetOnReload,
@@ -32,15 +37,32 @@ def reset_on_reload(parsed: Parsed) -> Parsed:
     return Parsed(effects=effects, unparsed=parsed.unparsed)
 
 
+def gun_blocks(raw: list[RawPerk], guns: list[Weapon]) -> set[str]:
+    """The Genesis blocks (or native pages) that give perks to guns."""
+    names = {w.name.casefold() for w in guns}
+    return {r.block for r in raw if r.weapon.casefold() in names}
+
+
 def build(
-    raw: list[RawPerk], guns: list[Weapon], overrides: Overrides, table: dict[str, Any], gaps: Gaps
+    raw: list[RawPerk],
+    guns: list[Weapon],
+    overrides: Overrides,
+    table: dict[str, Any],
+    gaps: Gaps,
+    gauges: Mapping[str, RawGauge],
+    module: Mapping[str, WeaponData],
 ) -> list[Incarnon]:
-    """A gun with perks but no main_attack row is a gap (new gun: excluded, U7)."""
+    """A gun with perks but no main_attack row is a gap (new gun: excluded, U7); `module`:
+    the saved wiki weapon modules by unique name (the form's `IncarnonCharges`)."""
     by_name = {w.name.casefold(): w for w in guns}
     perks: dict[str, list[Perk]] = defaultdict(list)
+    blocks: dict[str, str] = {}
     for r in raw:
         gun = by_name.get(r.weapon.casefold())
-        if gun is None or r.tier == FORM_TIER:
+        if gun is None:
+            continue
+        blocks[gun.unique_name] = r.block
+        if r.tier == FORM_TIER:
             continue
         parsed, form = parse_perk(r.lines, r.notes)
         if RESETS_ON_RELOAD.search(r.icon):
@@ -56,11 +78,11 @@ def build(
         gaps.exclude(uid, gun.name, DataGap(f"Incarnon perks but no row in reference/{FILE}"))
         del perks[uid]
     _check(rows, {w.unique_name: w for w in guns}, set(perks) | gaps.ids)
-    names = {w.unique_name: w.name for w in guns}
+    by_id = {w.unique_name: w for w in guns}
     return [
         Incarnon(
             unique_name=u,
-            name=names[u],
+            name=by_id[u].name,
             attacks=[
                 part
                 for part in rows[u]["incarnon"]
@@ -69,9 +91,29 @@ def build(
             no_multishot=rows[u].get("no_multishot", []),
             note=rows[u].get("note"),
             perks=p,
+            charges=_charges(module.get(u), rows[u]["incarnon"][0]),
+            gauge=_gauge(gauges.get(blocks[u]), rows[u]),
         )
         for u, p in sorted(perks.items())
     ]
+
+
+def _charges(data: WeaponData | None, part: str) -> int | None:
+    attack = data.attacks.get(part) if data else None
+    return attack.incarnon_charges if attack else None
+
+
+def _gauge(raw: RawGauge | None, row: dict[str, Any]) -> Gauge | None:
+    if raw is None:
+        return None
+    return Gauge(
+        hits=raw.hits,
+        kind=raw.kind,
+        per_pellet=raw.per_pellet,
+        source=raw.source,
+        transmute_s=row.get("transmute_s"),
+        transmute_source=row.get("transmute_source"),
+    )
 
 
 def _check(rows: dict[str, dict[str, Any]], guns: dict[str, Weapon], known: set[str]) -> None:
@@ -102,5 +144,14 @@ def _check(rows: dict[str, dict[str, Any]], guns: dict[str, Weapon], known: set[
             )
             and isinstance(row.get("source"), str)
             and isinstance(row.get("note"), str | None)
+            and _transmute_ok(row)
         ):
             raise RefreshError(f"reference/{FILE} {guns[uid].name}: invalid row {row}")
+
+
+def _transmute_ok(row: dict[str, Any]) -> bool:
+    """A measured transmute time comes with its source, or neither is set."""
+    t, src = row.get("transmute_s"), row.get("transmute_source")
+    if t is None:
+        return src is None
+    return isinstance(t, int | float) and not isinstance(t, bool) and t > 0 and isinstance(src, str)

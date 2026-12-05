@@ -605,13 +605,13 @@
      "impact",
      "electricity"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.18
+    "status_chance": 0.18,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -633,13 +633,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.18
+    "status_chance": 0.18,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
@@ -708,13 +708,13 @@
     "forced_procs": [
      "electricity"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.36
+    "status_chance": 0.36,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -737,13 +737,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.36
+    "status_chance": 0.36,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
@@ -2739,13 +2739,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.31
+    "status_chance": 0.31,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -2767,13 +2767,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.31
+    "status_chance": 0.31,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
@@ -2846,13 +2846,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.39
+    "status_chance": 0.39,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -2874,13 +2874,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.39
+    "status_chance": 0.39,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/HalikarWraithWeapon",
@@ -3716,13 +3716,13 @@
      "impact",
      "viral"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.36
+    "status_chance": 0.36,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -3743,13 +3743,13 @@
     "falloff": null,
     "fire_rate": 0.667,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.36
+    "status_chance": 0.36,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaPathocyst/CodaPathocyst",
@@ -3878,13 +3878,13 @@
      "toxin",
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -3905,13 +3905,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.33
+    "status_chance": 0.33,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
@@ -3984,13 +3984,13 @@
      "impact",
      "viral"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.33
+    "status_chance": 0.33,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -4011,13 +4011,13 @@
     "falloff": null,
     "fire_rate": 0.667,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.33
+    "status_chance": 0.33,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfBoomerang/InfBoomerangWeapon",
@@ -8664,13 +8664,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.12
+    "status_chance": 0.12,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -8692,13 +8692,13 @@
     "forced_procs": [
      "ragdoll"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.12
+    "status_chance": 0.12,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
@@ -8769,13 +8769,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.14
+    "status_chance": 0.14,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -8795,13 +8795,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.14
+    "status_chance": 0.14,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -8874,13 +8874,13 @@
      "impact",
      "slash"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.32
+    "status_chance": 0.32,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -8903,13 +8903,13 @@
      "impact",
      "slash"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.32
+    "status_chance": 0.32,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
@@ -8981,13 +8981,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.4
+    "status_chance": 0.4,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -9009,13 +9009,13 @@
     "forced_procs": [
      "ragdoll"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.4
+    "status_chance": 0.4,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeKestrel/PrimeKestrel",
@@ -9086,13 +9086,13 @@
     "forced_procs": [
      "cold"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -9112,13 +9112,13 @@
     "falloff": null,
     "fire_rate": 0.75,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/TeshinGlaive/TnTeshinGlaiveWep",

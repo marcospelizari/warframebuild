@@ -38,10 +38,11 @@ build against one chosen enemy (for information; builds stay optimized per facti
 - Recommended and faction builds are scored by **expected-damage time-to-kill** against a fixed
   set of representative Steel Path enemies (level 120), including armor, shields, armor strip,
   status effects, damage over time, reload and faction damage modifiers.
-- A faction build minimizes the geometric mean time-to-kill over that faction's enemies.
-  Recommended maximizes the geometric mean, over the factions, of how close it gets to each
-  faction's own build. Because those reference times are fixed, the search simply minimizes a
-  weighted geometric mean of time-to-kill; the ratios are only shown on the page.
+- A faction build minimizes the mean time-to-kill over that faction's enemies, so the slowest
+  kills weigh most. Recommended maximizes the geometric mean, over the factions, of how close
+  it gets to each faction's own build. Because those reference times are fixed, the search
+  simply minimizes a weighted geometric mean of the factions' mean time-to-kill; the ratios
+  are only shown on the page.
 - Time-to-kill is the time of the event that kills: delayed damage (damage over time, Blast)
   counts when it lands. Fights are capped at 10 seconds; an enemy still alive scores by the share
   of its health removed, always worse than any kill, and is shown as "not killed in 10 s".
@@ -50,12 +51,18 @@ build against one chosen enemy (for information; builds stay optimized per facti
   detonations and a shot's explosion, with radial falloff. Kill rates on the target and the
   crowd add up into one cost per kill. Area radii and instance caps are status rules in
   `reference/`.
+- Kill-triggered stacks (Merciless, Galvanized mods) follow the build's own kills: each enemy
+  kind is fought as a clump of 20 from 0 stacks, kinds one after another, and each fight runs
+  at the stacks the kills before it left, each stack timing out on its own timer. An enemy's
+  time-to-kill is its clump's time per kill. Max takes its kill stacks from the Recommended
+  fight. The search scores candidates at the kill times of the last search's winner, then
+  searches again from the new winner until it repeats.
 - A shot is scored in parts when the data splits it (impact and explosion), each with its own
   damage, status chance and area. Incarnon Form fires its own charges and then reverts to the
   normal form, carrying the target's status state across.
 - The calculation is deterministic. Monte Carlo simulation is used only for testing and to show
   the spread of real fights.
-- Every build lists its assumptions (headshots or body shots, enemy level, falloff, maximum stacks
+- Every build lists its assumptions (headshots or body shots, enemy level, falloff, expected stacks
   for conditional effects, and similar), each with a link to its public source. The list is open
   by default, next to the results.
 - A per-hit list shows each shot, damage-over-time tick and reload, so results can be compared

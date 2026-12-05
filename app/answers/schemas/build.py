@@ -128,7 +128,7 @@ class EnemyFight(ApiModel):
 
 class FactionScore(ApiModel):
     faction: str
-    score: float  # geometric mean cost of its enemies; lower is better
+    score: float  # mean cost of its enemies; lower is better
 
 
 class Combat(ApiModel):

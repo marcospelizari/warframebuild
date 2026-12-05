@@ -1,4 +1,5 @@
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -12,7 +13,7 @@ from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.fight.combat import Horizon, Key, combat, group_key, timeline
+from app.optimize.fight.combat import Horizon, Key, combat, combined, group_key, timeline
 from app.optimize.fight.loadout import BuildError, Loadout, loadout
 
 
@@ -193,9 +194,11 @@ def test_bane_multiplies_hits_against_its_faction_only(gamedata: GameData) -> No
 @pytest.mark.parametrize(("name", "beam"), [("Torid", True), ("Atomos", False)])
 def test_beam_ramp_follows_the_scored_form(gamedata: GameData, name: str, beam: bool) -> None:
     """Continuous_Weapon:47-71: Torid is a beam only in Incarnon Form, Atomos only in its
-    normal form (its Incarnon Form is Semi-Auto in the saved module)."""
+    normal form (its Incarnon Form is Semi-Auto in the saved module). No gauge: the fight
+    opens in the form, no normal-form lead-in (`timeline.cycle`)."""
     weapon = _weapon(gamedata, name)
-    lo = loadout(weapon, [], None, gamedata.incarnon_by_id[weapon.unique_name])
+    form = gamedata.incarnon_by_id[weapon.unique_name].model_copy(update={"gauge": None})
+    lo = loadout(weapon, [], None, form)
     assert lo.form == "incarnon"
     events = timeline(lo, _enemy(gamedata, "Charger"), gamedata.status_rules)
     full = math.fsum(h.average_shot() for h in lo.shot(lo.body_bonuses()).hits)
@@ -280,3 +283,21 @@ def _keys(enemies: list[Enemy], lo: Loadout) -> set[Key]:
     """Every timeline group key `combat` can use for `lo`, Bane dropped or not."""
     keys = {group_key(lo, e) for e in enemies}
     return keys | {Key(k.head, None) for k in keys}
+
+
+def test_faction_score_is_the_mean_cost(gamedata: GameData) -> None:
+    """G156: a faction scores its enemies' mean cost, so the slowest kills weigh most; the
+    factions combine by geometric mean."""
+    lancer = _enemy(gamedata, "Lancer")
+    other = next(e for e in gamedata.enemies if e.faction != lancer.faction)
+    c = combat(
+        loadout(_weapon(gamedata, "Rubico Prime"), []),
+        [lancer],
+        gamedata.factions,
+        gamedata.status_rules,
+    )
+    one = replace(c.enemies[0], crowd=1.0)
+    rows = [one, replace(one, crowd=9.0), replace(one, enemy=other, crowd=4.0)]
+    scored = combined(rows, c.conditions)
+    assert scored.factions[lancer.faction] == pytest.approx(5.0)
+    assert scored.score == pytest.approx(math.sqrt(5.0 * 4.0))

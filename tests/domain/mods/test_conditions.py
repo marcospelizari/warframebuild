@@ -1,9 +1,12 @@
 import pytest
 
 from app.domain.mods.conditions import (
+    NO_KILLS,
     FightState,
+    KillTimes,
     applies,
     first_shot_share,
+    ramp_stacks,
     reload_uptime,
     single_target_kept,
     steady_stacks,
@@ -75,3 +78,20 @@ def test_applies_by_trigger_aiming_and_target() -> None:
     assert applies(frozen, FightState())  # target unknown before the timeline
     assert not applies(frozen, FightState(cold_stacks=9.5))
     assert applies(frozen, FightState(cold_stacks=10 - 1e-12))
+
+
+def test_ramp_stacks_play_each_timer_out() -> None:
+    """A kill adds a stack and resets the timer; a timeout drops one and resets it."""
+    assert ramp_stacks([(0.0, 1.0)], 4.0, 12, 10.0) == pytest.approx(0.4)
+    assert ramp_stacks([(0.0, 1.0), (2.0, 1.0)], 4.0, 12, 10.0) == pytest.approx(1.4)
+    assert ramp_stacks([(0.0, 20.0)], None, 12, 5.0) == pytest.approx(12.0)  # capped
+    assert ramp_stacks([(0.0, 1.0)], 4.0, 12, 10.0, chance=0.5) == pytest.approx(0.2)
+
+
+def test_ramp_stacks_read_from_the_window_start() -> None:
+    """Kills before the window still count: 4 stacks at 0, one lost at 4 s, so 3 over
+    4-8 s; a kill at the window's end adds nothing to it."""
+    assert ramp_stacks([(0.0, 4.0)], 4.0, 12, 4.0, start_s=4.0) == pytest.approx(3.0)
+    assert ramp_stacks([(3.0, 1.0)], 4.0, 12, 3.0) == 0.0
+    assert KillTimes(((0.0, 4.0),), 4.0, 4.0).stacks(4.0, 12) == pytest.approx(3.0)
+    assert NO_KILLS.stacks(4.0, 12) == 0.0

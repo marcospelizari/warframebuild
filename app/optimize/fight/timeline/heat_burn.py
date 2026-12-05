@@ -1,12 +1,13 @@
 """Heat on a target: when burns start and the armor they strip (saved Heat_Damage:79-81),
-and the pooled tick, over one timeline or an Incarnon Form and the normal form it reverts
-to, which keep one burn: every proc refreshes all stacks (Heat_Damage:66), the longest
-status duration is used (:72) and the first proc's modifiers stay (:67)."""
+and the pooled tick, over one timeline or the stretches of an Incarnon gun's fight in either
+form (`timeline.cycle`), which keep one burn: every proc refreshes all stacks
+(Heat_Damage:66), the longest status duration is used (:72) and the first proc's modifiers
+stay (:67)."""
 
 import math
 from bisect import bisect_left
 from dataclasses import dataclass
-from itertools import pairwise
+from itertools import accumulate, pairwise
 from typing import NamedTuple
 
 from app.domain.status.debuffs import HeatStrip
@@ -47,10 +48,23 @@ def burns(times: list[float], p: float, life: float, duration: float) -> Burns:
     return Burns(sparse, starts, times[-1], life, duration, times[0])
 
 
+def burns_by_shot(times: list[float], procs: list[float], life: float, duration: float) -> Burns:
+    """`burns` with each shot's own expected Heat procs; sparse by the last shot's."""
+    lit = [i for i, p in enumerate(procs) if p]
+    if not lit or not times:
+        return Burns(False, [], 0.0, life, duration)
+    cum = list(accumulate(procs, initial=0.0))
+    gap = (times[1] - times[0]) / procs[-1] if len(times) > 1 and procs[-1] else math.inf
+    landed = [i for i in range(len(times)) if _whole(cum[i + 1]) > _whole(cum[i])]
+    sparse = gap > life
+    starts = [times[i] for i in (landed if sparse else landed[:1])]
+    return Burns(sparse, starts, times[-1], life, duration, times[lit[0]])
+
+
 def joined(form: Burns, normal: Burns) -> Burns:
-    """The normal form's burns after the revert: one burn from the form's start when both
-    forms' procs come often enough to keep it going and the normal form's first lands
-    before the form's burn ends."""
+    """A stretch's burns after the one before it (`form`) in the other form: one burn from
+    the earlier start when both stretches' procs come often enough to keep it going and the
+    later one's first lands before the earlier burn ends."""
     life, duration = max(form.life, normal.life), max(form.duration, normal.duration)
     if not form.starts or form.sparse or normal.first is None or normal.sparse:
         return normal

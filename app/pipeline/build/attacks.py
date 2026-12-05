@@ -19,6 +19,7 @@ def attack(
     extra: AttackData | None,
     direct: DirectBonus = DirectBonus.ADDING,
     beam_start: float | None = None,
+    ticks: int = 1,
 ) -> Attack:
     known = {t.value for t in DamageType}
     unknown = set(a.get("damage", {})) - known
@@ -27,7 +28,7 @@ def attack(
     falloff = a.get("falloff")
     shot = shot_type(a.get("shot_type"), f"{weapon} / {a.get('name')}")
     try:
-        return _model(a, falloff, extra, direct, beam_start, shot)
+        return _model(a, falloff, extra, direct, beam_start, shot, ticks)
     except ValidationError as error:
         raise RefreshError(f"{weapon} / {a.get('name')}: invalid values: {error}") from error
 
@@ -39,6 +40,7 @@ def _model(
     direct: DirectBonus,
     beam_start: float | None,
     shot: ShotType | None,
+    ticks: int,
 ) -> Attack:
     return Attack(
         name=a["name"],
@@ -59,7 +61,7 @@ def _model(
         multishot=extra.multishot if extra else None,
         extra_headshot=extra.extra_headshot if extra else None,
         parent=extra.parent if extra else None,
-        incarnon_charges=extra.incarnon_charges if extra else None,
+        ticks=ticks,
         beam_ramp_start=beam_start,
         direct_bonus=direct,
     )

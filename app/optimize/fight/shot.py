@@ -11,7 +11,8 @@ from app.domain.mods.stats import modded, modded_time
 from app.domain.status.procs import expected_procs, proc_shares
 from app.domain.weapons.fire_rate import Firing, effective_fire_rate, full_charge_volley
 from app.domain.weapons.forms import INCARNON, Form
-from app.domain.weapons.kinds import WeaponType
+from app.domain.weapons.kinds import FireTrigger, WeaponType
+from app.gamedata.incarnon import Gauge
 from app.gamedata.models import Attack, Headshot, Weapon
 
 
@@ -47,13 +48,10 @@ class FiredForm:
     main: str | None = None
     mark: Headshot | None = None  # this form is aimed at heads
     note: str | None = None
-
-    @property
-    def charges(self) -> int | None:
-        """Magazine mods leave them alone (saved Incarnon:184, :1113); None: the normal
-        magazine."""
-        attack = self.parts[0].attack
-        return attack.incarnon_charges if self.name == INCARNON and attack else None
+    # The Incarnon Form's own charges, magazine mods leave them alone (saved Incarnon:184,
+    # :1113); None: the normal magazine.
+    charges: int | None = None
+    gauge: Gauge | None = None  # the Incarnon Form's fill count; None: the fight starts in it
 
     @property
     def fire_rate(self) -> float | None:
@@ -80,8 +78,9 @@ def summary_stats(weapon: Weapon) -> AttackStats:
 
 
 def attack_stats(weapon: Weapon, a: Attack) -> AttackStats:
-    """One WFCD attack's own stats (Incarnon Form parts, the primer's blast)."""
-    return stats_of(a, a.damage, a.multishot or weapon.multishot)
+    """One WFCD attack's own stats (Incarnon Form parts, the primer's blast); a lingering
+    cloud's ticks count as hits of the shot."""
+    return stats_of(a, a.damage, (a.multishot or weapon.multishot) * a.ticks)
 
 
 @dataclass(frozen=True)
@@ -140,6 +139,7 @@ def shot(
         no_reload=weapon.no_reload,
         reload_replaces_shot=weapon.reload_replaces_shot,
         ends_when_empty=charges is not None,
+        clicked=weapon.trigger == FireTrigger.SEMI and not (attack and attack.beam_ramp_start),
     )
     factor = modded(1.0, Stat.FIRE_RATE, b)
     rate = effective_fire_rate(firing, factor)
