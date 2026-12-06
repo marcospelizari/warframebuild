@@ -11,8 +11,8 @@ from app.domain import families
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.elements import ELEMENTS
 from app.domain.damage.hit import Bonus
-from app.domain.mods.conditions import KILL, FightState, KillTimes, applies
-from app.domain.mods.effects import Trigger
+from app.domain.mods.conditions import FightState, KillTimes, applies
+from app.domain.mods.effects import KILL, Trigger
 from app.domain.mods.polarity import REGULAR_SLOTS
 from app.domain.mods.stats import value_for
 from app.domain.weapons.forms import BOTH, INCARNON, NORMAL, Form

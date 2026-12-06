@@ -14,10 +14,6 @@ from app.gamedata.builds import WeaponBuilds
 from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData, load
 from app.optimize.builds import weapon_builds
-from app.optimize.fight import crowd as fight_crowd
-from app.optimize.melee import incarnon as melee_incarnon
-from app.optimize.melee import loadout as melee_loadout
-from app.optimize.scoring import primer
 from app.pipeline import release_writer
 from app.pipeline.refresh import Paths
 from app.pipeline.sources.wiki import incarnon as wiki_incarnon
@@ -271,8 +267,7 @@ DENSE_CROWD = 1 / 8  # enemies per m²: several around a 3 m blast (DENSITY fits
 @pytest.fixture
 def dense_crowd(monkeypatch: pytest.MonkeyPatch) -> float:
     """A crowd denser than `DENSITY`, for tests of what the enemies around a target get."""
-    for module in (domain_crowd, fight_crowd, primer, melee_loadout, melee_incarnon):
-        monkeypatch.setattr(module, "DENSITY", DENSE_CROWD)
+    monkeypatch.setattr(domain_crowd, "DENSITY", DENSE_CROWD)
     return DENSE_CROWD
 
 

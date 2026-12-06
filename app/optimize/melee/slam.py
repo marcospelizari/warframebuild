@@ -29,18 +29,16 @@ from dataclasses import dataclass
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import enemies_within
 from app.domain.mods.conditions import KillTimes
-from app.domain.mods.effects import HEAVY_ATTACK, Effect, Operation, Stat, Trigger
+from app.domain.mods.effects import ANY_KILL, HEAVY_ATTACK, Effect, Operation, Stat, Trigger
 from app.domain.mods.stats import modded
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.fire_rate import Firing, effective_fire_rate
 from app.domain.weapons.kinds import ShotType
 from app.domain.weapons.melee import (
     combo_multiplier,
-    disc_area,
     disc_falloff_average,
-    enemies_hit,
     slam_combo,
 )
 from app.gamedata.enemies import Enemy, FactionModifiers
@@ -52,7 +50,7 @@ from app.optimize.fight.loadout import bonuses
 from app.optimize.fight.shot import Part, Shot, stats_of
 from app.optimize.melee.arcanes import armed
 from app.optimize.melee.incarnon import FIELD_ATTACK, field_crowd, field_hit, mechanic
-from app.optimize.melee.loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
+from app.optimize.melee.loadout import at_combo, bonus_element, melee_entries
 
 
 @dataclass(frozen=True)
@@ -77,7 +75,7 @@ class SlamLoadout:
 
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
-        return MELEE_KILLS
+        return ANY_KILL
 
     @property
     def fight_start(self) -> bool:
@@ -168,7 +166,7 @@ def slam_loadout(
     """`incarnon`: Incarnon Form and perk entries (`melee.incarnon.form_entries`)."""
     entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     # Initial Combo and efficiency: unconditional, melee-kill stacks at max (G78).
-    b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=MELEE_KILLS)
+    b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=ANY_KILL)
     combo, slam = rules.combo, rules.heavy_slam
     form = mechanic(weapon)
     own = form.slam_efficiency if form else 0.0
@@ -216,7 +214,7 @@ class SlamCombat:
 
 
 def slam_crowd(weapon: MeleeWeapon) -> float:
-    return enemies_hit(DENSITY, disc_area(weapon.heavy_slam_radius), MAX_PRIMED)
+    return enemies_within(weapon.heavy_slam_radius)
 
 
 def slam_combat(

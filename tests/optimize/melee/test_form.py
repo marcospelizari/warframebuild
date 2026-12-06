@@ -5,10 +5,10 @@ import math
 import pytest
 
 from app.domain.damage.damage_type import DamageType
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
-from app.domain.mods.effects import HEAVY_ATTACK, Stat
+from app.domain.enemies.crowd import enemies_within
+from app.domain.mods.effects import ANY_KILL, HEAVY_ATTACK, Stat
 from app.domain.mods.stats import modded
-from app.domain.weapons.melee import disc_area, enemies_hit, slam_combo
+from app.domain.weapons.melee import slam_combo
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
@@ -17,7 +17,7 @@ from app.optimize.fight.loadout import bonuses
 from app.optimize.melee.builds import modes
 from app.optimize.melee.combat import melee_combat, swing_crowd
 from app.optimize.melee.incarnon import chosen, form_entries
-from app.optimize.melee.loadout import MELEE_KILLS, MeleeLoadout, melee_loadout
+from app.optimize.melee.loadout import MeleeLoadout, melee_loadout
 from app.optimize.melee.slam import slam_crowd, slam_loadout
 
 TOP = 12.0
@@ -61,7 +61,7 @@ def test_finisher_damage_and_its_animation(gamedata: GameData) -> None:
     shot = lo.shot(lo.body_bonuses())
     hit, fin = shot.hits
     _, n, share = swing_crowd(lo)
-    crowd = enemies_hit(DENSITY, disc_area(12), MAX_PRIMED)
+    crowd = enemies_within(12)
     one = hit.modded_base * 8 * (1 + (1 + 0.2 * 30) + hit.critical_chance * hit.critical_multiplier)
     assert fin.multishot == pytest.approx(0.2 * n)
     assert fin.projectile_damage == pytest.approx(one * crowd / share, rel=1e-3)
@@ -112,7 +112,7 @@ def test_furax_slam_field(gamedata: GameData) -> None:
     furax = _weapon(gamedata, "Furax")
     form = form_entries(furax, [])
     rules = gamedata.melee_rules
-    crowd = enemies_hit(DENSITY, disc_area(5), MAX_PRIMED) / slam_crowd(furax)
+    crowd = enemies_within(5) / slam_crowd(furax)
     lo = slam_loadout(furax, [], rules, incarnon=form)
     assert lo.field is not None
     _, field = lo.shot(lo.body_bonuses()).hits
@@ -139,7 +139,7 @@ def test_furax_slams_keep_90_percent_of_the_combo(gamedata: GameData) -> None:
     mods, rules = _mods(gamedata, "Corrupt Charge", "Galvanized Reflex"), gamedata.melee_rules
     form = slam_loadout(furax, mods, rules, incarnon=form_entries(furax, []))
     bare = slam_loadout(furax.model_copy(update={"evolutions": None}), mods, rules)
-    b = bonuses(HEAVY_ATTACK, [e for _, e in form.named], triggers=MELEE_KILLS)
+    b = bonuses(HEAVY_ATTACK, [e for _, e in form.named], triggers=ANY_KILL)
     initial = modded(0.0, Stat.INITIAL_COMBO, b)
     efficiency = min(0.9, modded(0.0, Stat.HEAVY_ATTACK_EFFICIENCY, b) + 0.9)
     assert initial > 0

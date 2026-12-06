@@ -4,9 +4,7 @@ import pytest
 
 from app.domain.weapons.melee import (
     combo_multiplier,
-    disc_area,
     disc_falloff_average,
-    enemies_hit,
     follow_through_total,
     slam_combo,
     swing_area,
@@ -53,11 +51,8 @@ def test_follow_through_closed_form_matches_the_skana_example() -> None:
     assert follow_through_total(0.6, 1000) == pytest.approx(2.5)  # 1 / (1 - FT), Melee:837
 
 
-def test_enemies_hit_stays_between_one_and_the_cap() -> None:
-    assert enemies_hit(1 / 8, swing_area(2.5), 12) == pytest.approx(math.pi * 6.25 / 16)
-    assert enemies_hit(1 / 8, swing_area(0.5), 12) == 1.0
-    assert enemies_hit(1 / 8, disc_area(7), 12) == 12.0
-    assert disc_area(4) == pytest.approx(2 * swing_area(4))
+def test_a_swing_covers_half_the_disc() -> None:
+    assert swing_area(4) == pytest.approx(math.pi * 16 / 2)
 
 
 def test_disc_falloff_average_is_0_8_for_a_70_percent_edge() -> None:

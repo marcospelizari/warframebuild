@@ -18,7 +18,6 @@ from app.domain.damage.hit import Bonus
 from app.domain.mods.conditions import (
     CAST,
     HEAD_HIT,
-    HEAD_KILL,
     NEVER,
     FightState,
     applies,
@@ -28,7 +27,7 @@ from app.domain.mods.conditions import (
     steady_stacks,
     value_at,
 )
-from app.domain.mods.effects import Effect, Operation, Stat, Trigger
+from app.domain.mods.effects import HEAD_KILL, Effect, Operation, Stat, Trigger
 from app.domain.mods.stats import value_for
 from app.domain.weapons.fire_rate import reload_cycle, shooting_share, shots_per_magazine
 from app.gamedata.models import Effects

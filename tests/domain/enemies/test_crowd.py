@@ -1,6 +1,18 @@
+import math
+
 import pytest
 
-from app.domain.enemies.crowd import crowd_cost, kept_share, ring_falloff, ring_neighbours
+from app.domain.enemies.crowd import (
+    MAX_PRIMED,
+    Footprint,
+    crowd_cost,
+    disc_area,
+    enemies_in,
+    enemies_within,
+    kept_share,
+    ring_falloff,
+    ring_neighbours,
+)
 from app.domain.weapons.melee import disc_falloff_average
 
 
@@ -44,3 +56,17 @@ def test_ring_neighbours_count_the_target_first_inside_the_reach() -> None:
     out = ring_neighbours(2.5, [1.0, 3.0], 4.0, [True, False])
     assert out == [[0.375, 1.125], [0.625, 1.875]]
     assert ring_neighbours(0.5, [1.0], 1.0, [True]) == [[0.0]]  # the target is its only one
+
+
+def test_enemies_hit_stay_between_one_and_the_cap() -> None:
+    assert enemies_in(disc_area(2.5) / 2, 1 / 8) == pytest.approx(math.pi * 6.25 / 16)
+    assert enemies_in(disc_area(0.5) / 2, 1 / 8) == 1.0
+    assert enemies_within(7, 1 / 8) == MAX_PRIMED
+    assert enemies_within(4) == enemies_in(disc_area(4))
+
+
+def test_a_footprint_shares_its_falloff_over_a_ring() -> None:
+    f = Footprint(2.0, 4.0, 0.5)
+    assert f.share(0.0, 2.0) == pytest.approx(1.0)
+    assert f.share(1.0, 3.0) == ring_falloff(2.0, 4.0, 0.5, 1.0, 3.0)
+    assert f.share(4.0, 5.0) == 0.0

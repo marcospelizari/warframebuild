@@ -169,7 +169,7 @@ def assumptions(
                 source=Source.wiki("Gas_Damage"),
             )
         )
-        if any(a.ticks > 1 for a in weapon.attacks):
+        if any(a.cloud for a in weapon.attacks):
             out.append(
                 Assumption(
                     id="cloud_crowd",

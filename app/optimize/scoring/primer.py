@@ -14,13 +14,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.domain.enemies.combat import effective_hp, geometric_mean
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED, enemies_within
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.forms import NORMAL
 from app.domain.weapons.kinds import ShotType
 from app.gamedata.builds import PrimerNumbers
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Attack
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.shot import Part, attack_stats
@@ -123,21 +122,15 @@ def radius(lo: Loadout) -> float | None:
     """The largest radius of `lo`'s AoE parts after radius mods (WFCD falloff end)."""
     hits = lo.shot(lo.body_bonuses()).hits
     sizes = [
-        end * (1 + hit.blast_radius)
+        f.end
         for hit, (_, a) in zip(hits, lo.parts, strict=True)
-        if (end := _end(a))
+        if a is not None and (f := a.footprint(hit.blast_radius))
     ]
     return max(sizes) if sizes else None
 
 
-def _end(a: Attack | None) -> float | None:
-    return a.falloff.end if a is not None and a.falloff is not None else None
-
-
 def enemies_reached(r: float | None) -> float:
-    if r is None:
-        return 1.0
-    return min(MAX_PRIMED, max(1.0, DENSITY * math.pi * r * r))
+    return 1.0 if r is None else enemies_within(r)
 
 
 def primed(lo: Loadout, enemies: Sequence[Enemy], rules: StatusRules) -> Primed:

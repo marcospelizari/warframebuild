@@ -22,11 +22,10 @@ enemy-equivalent over the struck and the reached enemies.
 import math
 from dataclasses import dataclass, replace
 
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import enemies_within
 from app.domain.mods.effects import Stat
 from app.domain.mods.stats import modded
 from app.domain.status.rules import StatusRules
-from app.domain.weapons.melee import disc_area, enemies_hit
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.conditions import resolve
@@ -92,4 +91,4 @@ def reached(lo: MeleeLoadout, struck: float) -> float:
     only = resolve(replace(lo, spread_only=True), False).shot.hits[lo.spread_at()]
     if not any(h.multishot * math.fsum(h.damage.values()) > 0 for h in only):
         return 0.0
-    return max(0.0, enemies_hit(DENSITY, disc_area(radius), MAX_PRIMED) - struck)
+    return max(0.0, enemies_within(radius) - struck)

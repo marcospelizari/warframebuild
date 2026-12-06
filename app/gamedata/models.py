@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.enemies.crowd import Footprint
 from app.domain.mods.effects import Effect, Support
 from app.domain.mods.polarity import Polarity
 from app.domain.status.procs import ForcedProc
@@ -79,6 +80,20 @@ class Attack(Model):
     # How a Galvanized-style bonus joins this attack's damage (G56): default from the shot
     # type, exceptions from reference/galvanized_behaviour.json.
     direct_bonus: DirectBonus = DirectBonus.ADDING
+
+    @property
+    def cloud(self) -> bool:
+        """A lingering cloud: it ticks more than once per shot."""
+        return self.ticks > 1
+
+    def footprint(self, blast_radius: float = 0.0) -> Footprint | None:
+        """Where this attack reaches after `blast_radius` mods; None: no known radius (WFCD
+        falloff end)."""
+        f = self.falloff
+        if f is None or not f.end:
+            return None
+        grow = 1 + blast_radius
+        return Footprint((f.start or 0.0) * grow, f.end * grow, f.reduction or 0.0, self.cloud)
 
 
 class BonusElement(Model):

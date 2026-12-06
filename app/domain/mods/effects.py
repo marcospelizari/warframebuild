@@ -96,9 +96,11 @@ class Trigger(StrEnum):
 
 # Forced procs the combat timeline models; any other trigger would be dropped there.
 _PROC_TRIGGERS = frozenset({Trigger.ALWAYS, Trigger.ON_CRIT, Trigger.ON_STATUS})
-KILL_TRIGGERS = frozenset(
-    {Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL, Trigger.ON_MELEE_KILL}
-)
+# Kill triggers, one owner (G151): any weapon's kills fire `KILL`; a melee weapon's kills are
+# melee kills too (Berserker Fury), so they fire every one, `ANY_KILL`.
+KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+ANY_KILL = KILL | {Trigger.ON_MELEE_KILL}
 
 
 class Support(StrEnum):
@@ -142,7 +144,7 @@ class When(BaseModel):
     def _shape(self) -> "When":
         if (self.trigger_damage_type is not None) and self.trigger != Trigger.ON_STATUS:
             raise ValueError("trigger_damage_type only on on_status")
-        if not self.single_target and self.trigger not in KILL_TRIGGERS:
+        if not self.single_target and self.trigger not in ANY_KILL:
             raise ValueError("single_target false only on kill triggers")
         if self.resets_on_reload and self.trigger in (Trigger.ALWAYS, Trigger.ON_RELOAD):
             raise ValueError("resets_on_reload only on stacks built while firing")

@@ -4,6 +4,7 @@ The area radii and instance caps are status rules (`StatusRules.area_ticks`,
 
 import math
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 # Assumptions (shown with the build): a Steel Path crowd, enemies per m² of blast area,
 # and the most one blast reaches (model choices, 2026-11-13). Density fitted to in-game
@@ -18,6 +19,39 @@ MAX_PRIMED = 12.0
 def crowd_density(radius: float, cloud: float | None) -> float:
     """Enemies per m² out to `radius` m: `CLOUD_DENSITY` within a lingering cloud's `cloud` m."""
     return CLOUD_DENSITY if cloud is not None and radius <= cloud else DENSITY
+
+
+def disc_area(radius: float) -> float:
+    """A blast, cloud, slam or glaive explosion covers the full circle of its radius
+    (Melee:61)."""
+    return math.pi * radius**2
+
+
+def enemies_in(area: float, density: float | None = None) -> float:
+    """Expected enemies in `area` m² at `density` per m² (default `DENSITY`), the target
+    included: between 1 and `MAX_PRIMED` (not rounded)."""
+    return min(MAX_PRIMED, max(1.0, (DENSITY if density is None else density) * area))
+
+
+def enemies_within(radius: float, density: float | None = None) -> float:
+    """`enemies_in` the disc of `radius` m around the target."""
+    return enemies_in(disc_area(radius), density)
+
+
+@dataclass(frozen=True)
+class Footprint:
+    """Where one radial attack reaches, after radius mods: full damage out to `start` m,
+    linear down to 1 - `reduction` at `end` m, none past it (`ring_falloff`); `cloud`: a
+    lingering cloud, whose crowd stands at `CLOUD_DENSITY` (G164)."""
+
+    start: float
+    end: float
+    reduction: float
+    cloud: bool = False
+
+    def share(self, inner: float, outer: float) -> float:
+        """Average damage share over the ring `inner`..`outer` m."""
+        return ring_falloff(self.start, self.end, self.reduction, inner, outer)
 
 
 def kept_share(live: float, cap: float) -> float:

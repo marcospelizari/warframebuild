@@ -26,10 +26,8 @@ NEVER = frozenset(
         Trigger.NEXT_HEAVY_ATTACK,
     }
 )
-KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 # The player casts abilities: their buffs are held at max stacks, like kill stacks (G106).
 CAST = frozenset({Trigger.ON_ABILITY_CAST})
-HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
 HEAD_HIT = frozenset({Trigger.ON_HEADSHOT, Trigger.ON_WEAK_POINT_HIT})
 _COLD_EPS = 1e-9  # expected Cold stacks a hair below the threshold still count as reached
 

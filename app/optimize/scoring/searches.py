@@ -8,8 +8,8 @@ from itertools import combinations
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.elements import PRIMER_ORDER
 from app.domain.enemies.faction import Faction
-from app.domain.mods.conditions import KILL, NO_KILLS, KillTimes
-from app.domain.mods.effects import Stat
+from app.domain.mods.conditions import NO_KILLS, KillTimes
+from app.domain.mods.effects import KILL, Stat
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData

@@ -22,18 +22,15 @@ from dataclasses import dataclass, replace
 from app.domain.damage.damage_type import DamageType
 from app.domain.enemies.combat import INDEX, TYPES, Event, Outcome, Target, fight
 from app.domain.enemies.crowd import (
-    DENSITY,
-    MAX_PRIMED,
     crowd_cost,
     crowd_density,
-    ring_falloff,
+    enemies_within,
     ring_neighbours,
 )
 from app.domain.enemies.faction import Faction
 from app.domain.status.blast import BlastStack, blast_bursts, blast_detonations, blast_live
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.headshot import Head
-from app.domain.weapons.melee import disc_area, enemies_hit
 from app.gamedata.enemies import Enemy, FactionModifiers
 from app.optimize.fight.area import Area, aoe_parts, area_of
 from app.optimize.fight.combat import (
@@ -180,12 +177,12 @@ class _Crowd:
         areas = [(a, times) for a, times in segments if a is not None and times]
         reaching = {r for k, r in tl.reach.items() if k in kinds} if ticks else set()
         burst = blast.radius_m if stacks else None
-        reach = max((end for a, _ in areas for _, end, _ in a.radii), default=None)
+        reach = max((a.reach for a, _ in areas), default=None)
         cloud = max((a.cloud_m for a, _ in areas if a.cloud_m), default=None)
         rings: list[Ring] = []
         inner, reached = 0.0, 1.0  # the target itself
         for outer in sorted({r for r in (reach, burst, *reaching) if r}):
-            n = max(reached, enemies_hit(crowd_density(outer, cloud), disc_area(outer), MAX_PRIMED))
+            n = max(reached, enemies_within(outer, crowd_density(outer, cloud)))
             events, on = self._blast(areas, inner, outer, bane)
             kept = {k for k, r in tl.reach.items() if k in kinds and r >= outer}
             if ticks and kept:
@@ -196,7 +193,7 @@ class _Crowd:
             if n > reached and (events or inside):
                 rings.append(Ring(n - reached, sorted(events, key=lambda e: e.time), on, inside))
             inner, reached = outer, n
-        near = enemies_hit(DENSITY, disc_area(blast.radius_m), MAX_PRIMED) - 1
+        near = enemies_within(blast.radius_m) - 1
         sizes, within = [r.enemies for r in rings], [r.burst for r in rings]
         stacked = any(r.on is not None and r.on.blast_stacks for r in rings)
         neighbours = ring_neighbours(near, sizes, reached - 1, within) if stacked else []
@@ -213,7 +210,7 @@ class _Crowd:
         gun's stretches chain in time order, each in its form's AoE parts."""
         chain: list[Timeline] = []
         for area, times in areas:
-            shares = [ring_falloff(s, e, red, inner, outer) for s, e, red in area.radii]
+            shares = [f.share(inner, outer) for f in area.footprints]
             if not any(shares):
                 continue
             hits = [
