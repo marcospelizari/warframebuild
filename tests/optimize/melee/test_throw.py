@@ -4,6 +4,7 @@ import pytest
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.weapons.kinds import MeleeClass
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod
 from app.gamedata.store import GameData
@@ -26,7 +27,9 @@ def test_glaive_prime_throw_data_comes_from_the_module(gamedata: GameData) -> No
     assert g.throw.fire_rate == 1.25
     assert g.explosion.damage == {DamageType.BLAST: 592.0}
     assert g.radius == 4.8 and g.edge_damage == pytest.approx(1.0)
-    assert all((w.throw is not None) == (w.weapon_class == "Glaive") for w in gamedata.melee)
+    assert all(
+        (w.throw is not None) == (w.weapon_class == MeleeClass.GLAIVE) for w in gamedata.melee
+    )
 
 
 def test_one_throw_and_explosion_per_cycle(gamedata: GameData) -> None:

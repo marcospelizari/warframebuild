@@ -37,6 +37,12 @@ def test_an_unknown_polarity_stops_the_refresh(tmp_path: Path) -> None:
         wiki_melee.load(folder)
 
 
+def test_an_unknown_class_stops_the_refresh(tmp_path: Path) -> None:
+    folder = _module(tmp_path, ROW.format(name="A", extra="").replace("Sword", "Greatsword"))
+    with pytest.raises(RefreshError, match="unknown Class 'Greatsword'"):
+        wiki_melee.load(folder)
+
+
 GLAIVE = '\t["G"] = {{ Class = "Glaive", InternalName = "/G", Attacks = {{ {attacks} }} }},\n'
 THROW = (
     '{ AttackName = "Throw", CritChance = 0.2, CritMultiplier = 2, StatusChance = 0.3, '

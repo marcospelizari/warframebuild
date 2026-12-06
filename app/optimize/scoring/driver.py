@@ -4,6 +4,7 @@ what differs: its plan, its tasks, its loadout, its fight and its choice slots."
 from collections.abc import Callable, Generator, Sequence
 from typing import Protocol
 
+from app.domain.enemies.combat import combat_score
 from app.gamedata.builds import SearchedBuild
 from app.gamedata.enemies import Enemy
 from app.gamedata.models import Arcane, Mod, Perk
@@ -49,7 +50,7 @@ def cost_ranked[L, C: Fought](
 
     def ranked(lo: L) -> Rank:
         c = fight(lo)
-        return 1 / c.score, tie(c)
+        return combat_score(c.score), tie(c)
 
     return ranked
 

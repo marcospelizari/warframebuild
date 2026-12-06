@@ -10,7 +10,7 @@ from fastapi.responses import PlainTextResponse, Response
 from app.api.page_meta import PRIMER
 from app.api.pages import site
 from app.api.serving import served
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 
 router = APIRouter()
 

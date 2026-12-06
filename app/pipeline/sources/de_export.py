@@ -7,8 +7,7 @@ from pathlib import Path
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import Polarity
-from app.domain.weapons.kinds import FireTrigger, ModCategory
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category, FireTrigger, ModCategory
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources import Fetched
 from app.pipeline.sources.http import PoliteClient

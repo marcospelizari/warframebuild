@@ -6,6 +6,7 @@ from app.answers.schemas.build import ArcaneRef, Assumption, BonusElement, Comba
 from app.answers.schemas.lists import ArcaneItem, ModItem
 from app.answers.schemas.tiers import RECOMMENDED, TierBuild
 from app.domain.damage.damage_type import DamageType
+from app.domain.weapons.kinds import MeleeClass
 from app.gamedata.builds import Forma, SearchStatus
 from app.gamedata.melee.builds import MeleeMode
 
@@ -13,7 +14,7 @@ from app.gamedata.melee.builds import MeleeMode
 class MeleeItem(ApiModel):
     slug: str
     name: str
-    weapon_type: str  # wiki class: Sword, Polearm, Glaive, ...
+    weapon_type: MeleeClass
     modes: list[MeleeMode]  # modes with builds, in tab order
     incarnon: bool  # in Incarnon Form; its weapon-specific mechanics not calculated yet (G99)
     progenitor: bool  # Kuva/Tenet/Coda bonus element
@@ -30,7 +31,7 @@ class MeleeList(ApiModel):
 class MeleeRef(ApiModel):
     slug: str
     name: str
-    weapon_type: str
+    weapon_type: MeleeClass
 
 
 class Crowd(ApiModel):

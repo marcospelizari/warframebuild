@@ -10,8 +10,10 @@ from app.domain.weapons.kinds import ModCategory
 from app.gamedata.models import Weapon
 from app.gamedata.store import load
 from app.pipeline.build import build
+from app.pipeline.build.incarnon import check_owners
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
+from app.pipeline.sources.wiki.incarnon import RawPerk
 from tests.conftest import ROOT
 
 
@@ -655,6 +657,14 @@ def test_incarnon_perks_join_guns(paths: Paths) -> None:
         (Stat.CRITICAL_DAMAGE, 0.4),
     ]
     assert perks[("Lex Prime", "Executioner's Dawn")].form == "normal"
+
+
+def test_incarnon_perks_of_an_unknown_weapon_fail() -> None:
+    """A renamed or misspelt weapon on a perk page fails instead of losing its perks."""
+    rows = [RawPerk("Lex Prime", 4, "P", [], []), RawPerk("lex primo", 4, "P", [], [])]
+    check_owners(rows[:1], {"Lex Prime", "Skana"})
+    with pytest.raises(RefreshError, match="Incarnon perks of no gun or melee weapon: lex primo"):
+        check_owners(rows, {"Lex Prime", "Skana"})
 
 
 def test_laetum_non_crit_perks_carry_their_conditions(paths: Paths) -> None:

@@ -1,13 +1,9 @@
 """gamedata/ schema: melee weapons (PLAN G96), apart from guns so a melee change keys only
 melee (wiki buildAll/buildAll_04.md finding 4)."""
 
-from typing import Annotated
-
-from pydantic import Field
-
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import Polarity
-from app.domain.weapons.kinds import ModCategory, WeaponType
+from app.domain.weapons.kinds import MeleeClass, ModCategory, WeaponType
 from app.gamedata.models import (
     Attack,
     BonusElement,
@@ -16,9 +12,8 @@ from app.gamedata.models import (
     Model,
     NonNegative,
     Perk,
+    Positive,
 )
-
-Positive = Annotated[float, Field(gt=0)]
 
 
 class GlaiveThrow(Model):
@@ -94,7 +89,7 @@ class MeleeWeapon(Model):
     unique_name: str
     name: str
     slug: str  # unique across guns and melee (page URLs)
-    weapon_class: str  # wiki module `Class` (Sword, Polearm, ...)
+    weapon_class: MeleeClass
     damage: dict[DamageType, Positive]  # per normal hit (DE damagePerShot)
     critical_chance: NonNegative
     critical_multiplier: NonNegative

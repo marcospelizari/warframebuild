@@ -5,9 +5,7 @@ from typing import Annotated
 from pydantic import Field
 
 from app.domain.mods.rivens import TraitValue
-from app.gamedata.models import Effects, Model
-
-Positive = Annotated[float, Field(gt=0)]
+from app.gamedata.models import Effects, Model, Positive
 
 
 class RivenTrait(Model):

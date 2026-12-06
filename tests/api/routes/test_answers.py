@@ -12,7 +12,7 @@ from app.answers.builds_response import expand
 from app.answers.melee_response import expand as expand_melee
 from app.api.app import IMG, create_app
 from app.api.rate_limit import RateLimit
-from app.gamedata.release import answer_path, current, open_current
+from app.gamedata.release import AnswerKind, answer_path, current, open_current
 from app.gamedata.store import GameData, load
 from tests.api.conftest import GUNS, MELEE
 
@@ -35,11 +35,11 @@ def test_stored_answers_equal_the_request_time_path(
     assert len(guns) == len(GUNS) and len(melee) == len(MELEE)
     for slug in guns:
         old = expand(data, release, slug)
-        assert gzip.decompress(release.answer("guns", slug)) == old
+        assert gzip.decompress(release.answer(AnswerKind.GUNS, slug)) == old
         assert client.get(f"/api/weapons/{slug}/builds").content == old
     for slug in melee:
         old = expand_melee(data, release, slug, IMG)
-        assert gzip.decompress(release.answer("melee", slug)) == old
+        assert gzip.decompress(release.answer(AnswerKind.MELEE, slug)) == old
         assert client.get(f"/api/melee/{slug}/builds").content == old
 
 
@@ -48,7 +48,7 @@ def test_gzip_clients_get_the_stored_bytes(
 ) -> None:
     folder = current(releases)
     assert folder is not None
-    stored = answer_path(folder, "guns", "soma-prime").read_bytes()
+    stored = answer_path(folder, AnswerKind.GUNS, "soma-prime").read_bytes()
     response = _client(tmp_path, gamedata, releases).get(
         "/api/weapons/soma-prime/builds", headers={"Accept-Encoding": "gzip"}
     )

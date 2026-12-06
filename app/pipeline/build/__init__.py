@@ -164,6 +164,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         gauges,
         module,
     )
+    gun_names = {w.name for w in gun_list} | {e.name for e in excluded}
     gun_list = [w for w in gun_list if w.unique_name not in gun_gaps.ids]
     titles = {p.stem: p.title for p in saved_pages}
     gun_list, head = headshot.apply(
@@ -210,6 +211,8 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         reference(reference_dir / melee_incarnon.FILE),
         titles,
     )
+    melee_names = {w.name for w in melee_list} | {e.name for e in melee_out}
+    incarnon.check_owners(raw_perks, gun_names | melee_names)
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
         reference(reference_dir / rivens.FILE), records(upgrades, de_export.UPGRADES), plus, titles

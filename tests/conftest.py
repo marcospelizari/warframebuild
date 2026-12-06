@@ -21,6 +21,16 @@ from app.pipeline.sources.wiki import local as wiki_local
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_RAW = ROOT / "tests/fixtures/raw"
+TIMED = ROOT / "tests" / "api"  # job runner limits and the API's 5 s request timeout
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Tests under `TIMED` get the `timing` mark: a loaded machine can break their clocks."""
+    for item in items:
+        if item.path.is_relative_to(TIMED):
+            item.add_marker(pytest.mark.timing)
+
+
 # Saved wiki copies stay private (G23): tests use this hand-written module in the format
 # of Module:Weapons/data/<slot>, with the values of the saved pages for a few guns.
 MODULE_STUBS = {
@@ -248,9 +258,16 @@ GENESIS_STUB = """{{CustomCollapsible|Lex|Lex|expand=false|notlist=true}}
 {{CustomCollapsible/End}}
 """
 
+# The trimmed world (`paths`) holds Lex Prime only: its page names no gun outside it.
+PRIME_GENESIS_STUB = (
+    GENESIS_STUB.replace("! class=unsortable | {{Weapon|Lex}}\n", "")
+    .replace('| style="text-align:center" | X = 20%\n', "")
+    .replace('| colspan="2" style="text-align:center" | -', '| style="text-align:center" | -')
+)
+
 # Family pages in the shape of the saved Kuva/Tenet/Coda_Weapons pages.
 PAGE_STUBS = {
-    "Incarnon_Evolutions": GENESIS_STUB,
+    "Incarnon_Evolutions": PRIME_GENESIS_STUB,
     "Laetum": LAETUM_STUB,
     "Kuva_Weapons": _family_page("Kuva Hind"),
     "Tenet_Weapons": _family_page("Tenet Example"),

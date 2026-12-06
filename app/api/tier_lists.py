@@ -7,9 +7,10 @@ from collections.abc import Iterable
 
 from app.answers.schemas.melee import MeleeTier, MeleeTierList, MeleeTierRow
 from app.answers.schemas.tiers import RECOMMENDED, SINGLE_TARGET, Tier, TierBuild, TierGun, TierList
-from app.domain.enemies.combat import CAP_S
+from app.domain.enemies.combat import CAP_S, kill_time
+from app.domain.weapons.kinds import Category
 from app.gamedata.melee.builds import MeleeBuild
-from app.gamedata.models import PERK, Category, Weapon
+from app.gamedata.models import EntryKind, Weapon
 from app.gamedata.release import Release
 from app.gamedata.store import GameData
 from app.optimize.advice.tiers import TIERS, tier
@@ -63,9 +64,9 @@ def _gun(data: GameData, release: Release, weapon: Weapon, single: bool) -> Tier
     rec = stand_in(single, v.single_target, v.recommended)
     return TierGun(
         slug=weapon.slug,
-        kill_time=1 / rec.score,
+        kill_time=kill_time(rec.score),
         capped=any(cost > CAP_S for cost in rec.costs.values()),
-        partial=any(u.kind == PERK for u in unmodelled(data, weapon)),
+        partial=any(u.kind == EntryKind.PERK for u in unmodelled(data, weapon)),
     )
 
 
@@ -90,4 +91,6 @@ def _melee_row(release: Release, slug: str, incarnon: bool, single: bool) -> Mel
     recs = [b for b in own if not b.single_target]
     ranked = stand_in(single, singles, recs) or own  # no Recommended stored: any mode's build
     best = max(ranked, key=lambda b: b.score)  # ties: the first mode
-    return MeleeTierRow(slug=slug, mode=best.mode, kill_time=1 / best.score, partial=incarnon)
+    return MeleeTierRow(
+        slug=slug, mode=best.mode, kill_time=kill_time(best.score), partial=incarnon
+    )

@@ -9,7 +9,7 @@ from app.answers.schemas.tiers import RECOMMENDED, TierBuild, TierList
 from app.api import jobs
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 
 ERRORS: dict[int | str, dict[str, object]] = {429: {"model": ApiError}, 503: {"model": ApiError}}
 

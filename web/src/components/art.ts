@@ -1,4 +1,4 @@
-import type { DamageType } from "@/api/client";
+import type { DamageType, Rarity } from "@/api/client";
 
 // Wiki card art served by /img/art (known folders and names only, S2).
 const art = (folder: string, name: string) => `url(/img/art/${folder}/${name})`;
@@ -14,13 +14,14 @@ const parts = (metal: string): CardParts => ({
   tab: card(`${metal}LowerTab.webp`),
 });
 
-export const COMMON_PARTS = parts("Bronze");
+const COMMON_PARTS = parts("Bronze");
 
-export const RARITY_PARTS: Record<string, CardParts> = {
+export const RARITY_PARTS: Record<Rarity, CardParts> = {
   COMMON: COMMON_PARTS,
   UNCOMMON: parts("Silver"),
   RARE: parts("Gold"),
   LEGENDARY: parts("Legendary"),
+  RIVEN: COMMON_PARTS, // no saved riven frame
 };
 
 export const GALVANIZED_PARTS: CardParts = {
@@ -41,15 +42,16 @@ export const SLOT_ART = {
   arcaneBlank: art("arcane", "ArcaneBlank.png"),
 };
 
-const ARCANE_METAL: Record<string, string> = {
+const ARCANE_METAL: Record<Rarity, string> = {
   COMMON: "Common",
   UNCOMMON: "Uncommon",
   RARE: "Rare",
   LEGENDARY: "Legendary",
+  RIVEN: "Rare", // arcanes have no riven rarity
 };
 
-export function arcaneFrame(rarity: string | null): string {
-  return art("arcane", `ArcaneBackground${ARCANE_METAL[rarity ?? ""] ?? "Rare"}.png`);
+export function arcaneFrame(rarity: Rarity | null): string {
+  return art("arcane", `ArcaneBackground${ARCANE_METAL[rarity ?? "RARE"]}.png`);
 }
 
 export function damageIcon(type: DamageType): string | null {

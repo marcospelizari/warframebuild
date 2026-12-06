@@ -1,7 +1,7 @@
 """gamedata/ schema (E12): one set of models for refresh validation and the app loader."""
 
 from enum import StrEnum
-from typing import Annotated, Final, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -10,23 +10,24 @@ from app.domain.damage.direct_bonus import DirectBonus
 from app.domain.enemies.crowd import Footprint
 from app.domain.mods.effects import Effect, Support
 from app.domain.mods.polarity import Polarity
+from app.domain.mods.rarity import Rarity
 from app.domain.status.procs import ForcedProc
 from app.domain.weapons.fire_rate import Spool
 from app.domain.weapons.forms import Form, PerkForm
-from app.domain.weapons.kinds import FireTrigger, ModCategory, ShotType, WeaponType
-
-# What a choice entry is (G151: one owner): the search's not-modelled list, the API's.
-EntryKind = Literal["perk", "mod", "arcane"]
-PERK: Final = "perk"
-MOD: Final = "mod"
-ARCANE: Final = "arcane"
+from app.domain.weapons.kinds import Category, FireTrigger, ModCategory, ShotType, WeaponType
 
 
-class Category(StrEnum):
-    """A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96)."""
+class EntryKind(StrEnum):
+    """What a dataset entry is (G151: one owner): change lists, not-modelled lists."""
 
-    PRIMARY = "primary"
-    SECONDARY = "secondary"
+    WEAPON = "weapon"
+    MOD = "mod"
+    ARCANE = "arcane"
+    PERK = "perk"
+
+
+# A choice in a build: the search's not-modelled list, the API's.
+ChoiceKind = Literal[EntryKind.PERK, EntryKind.MOD, EntryKind.ARCANE]
 
 
 NonNegative = Annotated[float, Field(ge=0)]
@@ -197,7 +198,7 @@ class Weapon(Model):
     @property
     def mod_category(self) -> ModCategory:
         """The mod and arcane slot this gun takes."""
-        return ModCategory(self.category.value)
+        return self.category.mod_category
 
 
 class ModSet(Model):
@@ -213,7 +214,7 @@ class Mod(Model):
     category: ModCategory
     compat_name: str
     polarity: Polarity | None  # None: a riven advised without a polarity (G95)
-    rarity: str
+    rarity: Rarity
     base_drain: int  # negative for some mods that add capacity
     fusion_limit: Annotated[int, Field(ge=0)]
     is_utility: bool  # DE flag
@@ -237,7 +238,7 @@ class Arcane(Model):
     name: str
     category: ModCategory
     weapon_type: WeaponType | None  # slot limited to this weapon type (Shotgun, Bow)
-    rarity: str | None
+    rarity: Rarity | None
     level_stats: list[list[str]]
     effects: Effects  # max rank
     texture_location: str | None  # DE ExportManifest picture, cached by refresh

@@ -7,7 +7,7 @@ import pytest
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import Polarity
 from app.domain.weapons import compatibility
-from app.domain.weapons.kinds import ModCategory
+from app.domain.weapons.kinds import MeleeClass, ModCategory
 from app.gamedata.melee.rules import HeavySlamRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod
@@ -75,7 +75,7 @@ def test_one_pressure_point_and_families_never_mix_guns_and_melee(refreshed: Pat
 
 
 def _row(name: str) -> MeleeRow:
-    return MeleeRow(name, "Sword", [], None, native_incarnon=False)
+    return MeleeRow(name, MeleeClass.SWORD, [], None, native_incarnon=False)
 
 
 def _de(uid: str, name: str) -> dict[str, Any]:

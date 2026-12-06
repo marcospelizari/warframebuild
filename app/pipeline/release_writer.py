@@ -21,7 +21,7 @@ from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
-from app.gamedata.release import MELEE, POINTER, PRIMERS, Release, current
+from app.gamedata.release import MELEE, POINTER, PRIMERS, AnswerKind, Release, current
 from app.gamedata.store import load
 from app.optimize.scoring.primer import good_primers
 from app.pipeline import answer_files, melee_inputs, staged, update_entries
@@ -131,8 +131,8 @@ def publish(
         _validate(temp / "builds", expected, WeaponBuilds)
         _validate(temp / MELEE, melee or set(), MeleeWeaponBuilds)
         (temp / PRIMERS).write_bytes(dump({"good": good_primers(primers)}))
-        weapons: list[answer_files.Weapon] = [("guns", s) for s in sorted(expected)]
-        weapons += [("melee", s) for s in sorted(melee or ())]
+        weapons: list[answer_files.Weapon] = [(AnswerKind.GUNS, s) for s in sorted(expected)]
+        weapons += [(AnswerKind.MELEE, s) for s in sorted(melee or ())]
         served = Release(temp, key.id, key.dataset, melee is not None)
         answer_files.write(served, data, weapons, answer, workers)
         answer_files.validate(temp, key.id, weapons)

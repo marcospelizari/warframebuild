@@ -23,7 +23,7 @@ KEEP = {
     *("Pressure Point", "Organ Shatter", "Fury", "Blood Rush", "Condition Overload"),
     *("Molten Impact", "North Wind", "Fever Strike", "Voltaic Strike", "Smite Grineer"),
 }
-COMBAT = "        return 1 / c.score, tie(c)\n"  # combat ranking of guns and melee
+COMBAT = "        return combat_score(c.score), tie(c)\n"  # combat ranking of guns and melee
 RANKING = "optimize/scoring/driver.py"
 SCORED = "            return objective(lo if times is None else replace(lo, kill_times=times))\n"
 
@@ -152,7 +152,7 @@ def test_two_gated_runs_are_byte_identical(world: Path, tmp_path: Path) -> None:
     other = tmp_path / "other"
     shutil.copytree(world, other, symlinks=True)
     for root in (world, other):  # the workers run `world`'s code for both
-        _edit(root, RANKING, COMBAT, "        return 2 / c.score, tie(c)\n")
+        _edit(root, RANKING, COMBAT, "        return 2 * combat_score(c.score), tie(c)\n")
         _run(_paths(root))
     assert _files(_release(world)) == _files(_release(other))
 
@@ -160,7 +160,7 @@ def test_two_gated_runs_are_byte_identical(world: Path, tmp_path: Path) -> None:
 def test_a_score_change_keeps_the_builds_and_equals_a_full_run(world: Path) -> None:
     """Every combat score doubles, no best build moves: the loadouts are kept and their
     numbers rewritten, exactly as a fresh full run of the new code writes them."""
-    _edit(world, RANKING, COMBAT, "        return 2 / c.score, tie(c)\n")
+    _edit(world, RANKING, COMBAT, "        return 2 * combat_score(c.score), tie(c)\n")
     lines, _ = _run(_paths(world))
     assert dict(_gate_lines(lines)) == {"lex-prime": "updated", "skana-prime": "updated"}
     _run(_paths(world, "fresh"))
@@ -197,7 +197,7 @@ def test_a_tie_after_rounding_copies(world: Path) -> None:
         world,
         RANKING,
         COMBAT,
-        "        return 1 / c.score * (1 + 1e-13), tie(c)\n",
+        "        return combat_score(c.score) * (1 + 1e-13), tie(c)\n",
     )
     lines, _ = _run(_paths(world))
     assert dict(_gate_lines(lines)) == {"lex-prime": "unchanged", "skana-prime": "unchanged"}

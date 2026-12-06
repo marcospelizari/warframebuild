@@ -293,4 +293,4 @@ def test_a_wrong_or_missing_answer_leaves_current_unchanged(tmp_path: Path) -> N
     shutil.copytree(first, folder)
     (folder / "answers/guns/a.json.gz").unlink()
     with pytest.raises(answer_files.AnswerError, match=r"missing \['answers/guns/a.json.gz'\]"):
-        answer_files.validate(folder, first.name, [("guns", "a")])
+        answer_files.validate(folder, first.name, [(AnswerKind.GUNS, "a")])

@@ -24,7 +24,7 @@ def _values(alias: Any) -> set[str]:
         (builds.Status, {builds.OPTIMAL, builds.BEST_FOUND, builds.WHAT_IF}),
         (melee.MeleeMode, {melee.NORMAL, melee.SLAM, melee.THROW}),
         (forms.PerkForm, {forms.NORMAL, forms.INCARNON, forms.BOTH}),
-        (models.EntryKind, {models.PERK, models.MOD, models.ARCANE}),
+        (models.ChoiceKind, {models.EntryKind.PERK, models.EntryKind.MOD, models.EntryKind.ARCANE}),
         (tiers.TierBuild, {tiers.RECOMMENDED, tiers.SINGLE_TARGET}),
     ],
 )

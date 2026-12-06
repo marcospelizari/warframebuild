@@ -7,7 +7,7 @@ not optimized). Single-target: Recommended searched without Galvanized kill stac
 element 1's Recommended searched with Warframe-state perk effects met, only for guns with one.
 """
 
-from collections.abc import Generator
+from collections.abc import Generator, Hashable
 
 from app.domain.damage.damage_type import DamageType
 from app.gamedata.builds import Build, ElementRow, RivenAdvice, Variant, WeaponBuilds
@@ -21,6 +21,16 @@ from app.optimize.scoring.variants import OPTIMIZED, ElementResult, elements, ra
 from app.optimize.search import MAX_EVALUATIONS, Result, rounded
 
 Plan = Generator[list[Task], list[Found], WeaponBuilds]
+Key = Hashable  # names a task in its batch: a constant or (kind, element/faction)
+REC, MAX, PRIMER, SINGLE, FRAME, RIVEN = "rec", "max", "primer", "single", "frame", "riven"
+MAX_2, PRIMER_2, SINGLE_2 = "max 2", "primer 2", "single 2"  # element 2's
+FACTION, WHAT_IF, SWAP = "faction", "what if", "swap"
+
+
+def _batch(tasks: dict[Key, Task]) -> Generator[list[Task], list[Found], dict[Key, Found]]:
+    """Runs `tasks` as one batch; answers by the same keys."""
+    found = yield list(tasks.values())
+    return dict(zip(tasks, found, strict=True))
 
 
 def weapon_builds(
@@ -45,66 +55,85 @@ def plan(
     rolls = elements(weapon)
     framed = bool(frame_conditions(data, weapon))
     if not rolls:
-        rec, plain_max, primer, single, *per_faction = yield [
-            Search(SearchKind.COMBAT, None),
-            Search(SearchKind.MAX, None),
-            Search(SearchKind.PRIMER, None),
-            Search(SearchKind.COMBAT, None, single_target=True),
-            *(Search(SearchKind.COMBAT, None, f) for f in factions),
-            *([Search(SearchKind.COMBAT, None, frame=True)] if framed else []),
-        ]
-        frame = per_faction.pop() if framed else None
-        by = dict(zip(factions, per_faction, strict=True))
-        advice: list[RivenAdvice | None] = [None, None]
+        got = yield from _batch(
+            {
+                REC: Search(SearchKind.COMBAT, None),
+                MAX: Search(SearchKind.MAX, None),
+                PRIMER: Search(SearchKind.PRIMER, None),
+                SINGLE: Search(SearchKind.COMBAT, None, single_target=True),
+                **{(FACTION, f): Search(SearchKind.COMBAT, None, f) for f in factions},
+                **({FRAME: Search(SearchKind.COMBAT, None, frame=True)} if framed else {}),
+            }
+        )
+        by = {f: got[FACTION, f] for f in factions}
+        advice: dict[Key, RivenAdvice | None] = {REC: None, SINGLE: None}
         if rivens:
-            found = yield [
-                RivenTask(_result(rec), None),
-                RivenTask(_result(single), None, single_target=True),
-            ]
-            advice = [f.riven for f in found]
-        variant = _variant(None, plain_max, rec, by, primer, advice[0])
-        return _stored(weapon, [_frame(_single(variant, single, advice[1]), frame)])
+            told = yield from _batch(
+                {
+                    REC: RivenTask(_result(got[REC]), None),
+                    SINGLE: RivenTask(_result(got[SINGLE]), None, single_target=True),
+                }
+            )
+            advice = {k: f.riven for k, f in told.items()}
+        variant = _variant(None, got[MAX], got[REC], by, got[PRIMER], advice[REC])
+        single = _single(variant, got[SINGLE], advice[SINGLE])
+        return _stored(weapon, [_frame(single, got.get(FRAME))])
 
     found = yield [Search(SearchKind.COMBAT, e) for e in rolls]
     recs = {e: f for e, f in zip(rolls, found, strict=True)}
     order = ranked(weapon, [ElementResult(e, _result(recs[e])) for e in rolls], previous)
     top = order[0].element
     second = order[1].element if len(order) > 1 else None
-    done = yield [
-        Search(SearchKind.MAX, top),
-        Search(SearchKind.PRIMER, top),
-        *(Search(SearchKind.COMBAT, top, f) for f in factions),
-        Search(SearchKind.COMBAT, top, single_target=True),
-        *([Search(SearchKind.COMBAT, second, single_target=True)] if second else []),
-        *([Search(SearchKind.MAX, second), Search(SearchKind.PRIMER, second)] if second else []),
-        *([Search(SearchKind.COMBAT, top, frame=True)] if framed else []),
-        *([RivenTask(_result(recs[top]), top)] if rivens else []),
-    ]
-    riven = done.pop().riven if rivens else None
-    frame = done.pop() if framed else None
-    top_max, top_primer = done[0], done[1]
-    n = len(factions)
-    by = dict(zip(factions, done[2 : 2 + n], strict=True))
-    single = done[2 + n]
+    done = yield from _batch(
+        {
+            MAX: Search(SearchKind.MAX, top),
+            PRIMER: Search(SearchKind.PRIMER, top),
+            **{(FACTION, f): Search(SearchKind.COMBAT, top, f) for f in factions},
+            SINGLE: Search(SearchKind.COMBAT, top, single_target=True),
+            **(
+                {
+                    SINGLE_2: Search(SearchKind.COMBAT, second, single_target=True),
+                    MAX_2: Search(SearchKind.MAX, second),
+                    PRIMER_2: Search(SearchKind.PRIMER, second),
+                }
+                if second
+                else {}
+            ),
+            **({FRAME: Search(SearchKind.COMBAT, top, frame=True)} if framed else {}),
+            **({RIVEN: RivenTask(_result(recs[top]), top)} if rivens else {}),
+        }
+    )
+    by = {f: done[FACTION, f] for f in factions}
     base = _result(recs[top])
-    swaps = [Swap(_result(by[f]), top, second, f) for f in factions] if second else []
-    single_riven = [RivenTask(_result(single), top, single_target=True)] if rivens else []
-    last = yield [*(WhatIf(base, r.element) for r in order), *swaps, *single_riven]
-    variant = _variant(top, top_max, recs[top], by, top_primer, riven)
-    variants = [_frame(_single(variant, single, last[-1].riven if rivens else None), frame)]
+    last = yield from _batch(
+        {
+            **{(WHAT_IF, r.element): WhatIf(base, r.element) for r in order},
+            **(
+                {(SWAP, f): Swap(_result(by[f]), top, second, f) for f in factions}
+                if second
+                else {}
+            ),
+            **(
+                {RIVEN: RivenTask(_result(done[SINGLE]), top, single_target=True)} if rivens else {}
+            ),
+        }
+    )
+    riven = done[RIVEN].riven if rivens else None
+    variant = _variant(top, done[MAX], recs[top], by, done[PRIMER], riven)
+    single = _single(variant, done[SINGLE], last[RIVEN].riven if rivens else None)
+    variants = [_frame(single, done.get(FRAME))]
     if second:
-        cut = len(order)
-        swapped = {f: _build_of(x) for f, x in zip(factions, last[cut : cut + n], strict=True)}
+        swapped = {f: _build_of(last[SWAP, f]) for f in factions}
         variants.append(
             Variant(
                 element=second,
-                max=_build_of(done[-2]),
+                max=_build_of(done[MAX_2]),
                 recommended=_build_of(recs[second]),
                 factions=swapped,
                 denominators=_denominators(swapped),
-                primer=_build_of(done[-1]),
-                primer_numbers=done[-1].primer,
-                single_target=_build_of(done[3 + n]),
+                primer=_build_of(done[PRIMER_2]),
+                primer_numbers=done[PRIMER_2].primer,
+                single_target=_build_of(done[SINGLE_2]),
             )
         )
     rows = [
@@ -116,7 +145,7 @@ def plan(
             optimized=i < OPTIMIZED,
             recommended=searched(r.recommended),
         )
-        for i, (r, x) in enumerate(zip(order, last[: len(order)], strict=True))
+        for i, (r, x) in enumerate((r, last[WHAT_IF, r.element]) for r in order)
     ]
     return _stored(weapon, variants, rows)
 

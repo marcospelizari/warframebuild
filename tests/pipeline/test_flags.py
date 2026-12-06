@@ -7,12 +7,14 @@ from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.store import GameData
 from app.pipeline import flags
-from app.pipeline.flags import Flagged, Row, check, crowd_ratios, rows
+from app.pipeline.flags import Flagged, Row, RowKind, check, crowd_ratios, rows
 from app.pipeline.publish import dump
 from tests.conftest import Built
 
 
-def _row(slug: str, score: float, kind: str = "faction", ratio: float | None = None) -> Row:
+def _row(
+    slug: str, score: float, kind: RowKind = RowKind.FACTION, ratio: float | None = None
+) -> Row:
     return Row(slug, "- The Murmur", kind, score, ratio)
 
 
@@ -38,10 +40,10 @@ def test_what_if_builds_are_left_out_of_rule_1() -> None:
     """G140: a `what_if` row moves whenever element 1's build changes (release
     `4d35c97bb77a7cdf`: Bubonico Grineer x6.74, Sobek Infested x8.93), now or before."""
     steady = [_row(s, 1.0) for s in "abc"]
-    now = [*steady, Row("bubonico", "cold Grineer", "faction", 6.74, what_if=True)]
+    now = [*steady, Row("bubonico", "cold Grineer", RowKind.FACTION, 6.74, what_if=True)]
     before = {(r.slug, r.label): 1.0 for r in now}
     assert check(now, before) == []
-    searched = [*steady, Row("plinx", "cold Grineer", "faction", 0.39)]
+    searched = [*steady, Row("plinx", "cold Grineer", RowKind.FACTION, 0.39)]
     was = frozenset({("plinx", "cold Grineer")})
     old = {**{(r.slug, r.label): 1.0 for r in steady}, ("plinx", "cold Grineer"): 2.36}
     assert [f.slug for f in check(searched, old)] == ["plinx"]  # x0.165 against median x1
@@ -115,5 +117,5 @@ def test_a_zero_primer_is_not_flagged_without_a_previous_release() -> None:
     """A gun with no AoE part primes nothing: its Primer scores 0 on the first release."""
     w = WeaponBuilds(weapon="/a", slug="a", variants=[], elements=[])
     assert flags.flags([w], None) == []
-    zero = [Row("a", "- Primer", "primer", 0.0), Row("a", "- Max", "max", 0.0)]
+    zero = [Row("a", "- Primer", RowKind.PRIMER, 0.0), Row("a", "- Max", RowKind.MAX, 0.0)]
     assert [f.label for f in check(zero, {("a", "- Primer"): 0.0})] == ["- Max"]

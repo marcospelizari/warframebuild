@@ -3,8 +3,9 @@
 from app.answers.schemas.base import ApiModel
 from app.answers.schemas.build import WeaponRef
 from app.domain.mods.effects import Support
+from app.domain.mods.rarity import Rarity
 from app.domain.weapons.forms import PerkForm
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 
 
 class WeaponItem(ApiModel):
@@ -36,7 +37,7 @@ class ModItem(ApiModel):
     unique_name: str
     name: str
     polarity: str
-    rarity: str
+    rarity: Rarity
     rank: int  # max rank (builds use max rank, Q33)
     drain: int  # at max rank, before polarity
     exilus: bool  # fits the exilus slot
@@ -53,7 +54,7 @@ class ModItem(ApiModel):
 class ArcaneItem(ApiModel):
     unique_name: str
     name: str
-    rarity: str | None
+    rarity: Rarity | None
     support: Support
     stats: list[str]  # max-rank text
     image: str | None  # /img URL; None when the picture is not cached

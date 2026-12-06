@@ -8,8 +8,8 @@ from app.answers.schemas.base import ApiModel
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import REGULAR_SLOTS
 from app.domain.weapons.forms import Form
+from app.domain.weapons.kinds import Category
 from app.gamedata.builds import Forma
-from app.gamedata.models import Category
 
 
 class CalcRequest(ApiModel):

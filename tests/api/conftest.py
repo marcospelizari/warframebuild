@@ -10,7 +10,7 @@ import pytest
 from app.gamedata import release as gamedata_release
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
-from app.gamedata.release import Release
+from app.gamedata.release import AnswerKind, Release
 from app.gamedata.store import GameData, load
 from app.optimize.melee import builds as melee_builds
 from app.pipeline import release_writer
@@ -46,8 +46,8 @@ def soma_primer(tmp_path: Path, releases: Path) -> Path:
     assert served is not None
     data = load(served.gamedata)
     for slug in ("soma-prime", "kuva-hind"):  # the answers build-all makes with these primers
-        body = ANSWER(data, served, "guns", slug)
-        gamedata_release.answer_path(folder, "guns", slug).write_bytes(gzip.compress(body))
+        body = ANSWER(data, served, AnswerKind.GUNS, slug)
+        gamedata_release.answer_path(folder, AnswerKind.GUNS, slug).write_bytes(gzip.compress(body))
     return copy
 
 

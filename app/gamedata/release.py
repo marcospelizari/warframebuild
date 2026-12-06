@@ -3,9 +3,9 @@ stored /builds answers (G101 R6)."""
 
 import json
 from dataclasses import dataclass
+from enum import StrEnum
 from functools import cached_property
 from pathlib import Path
-from typing import Literal
 
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
@@ -23,7 +23,13 @@ POINTER = "current"
 PRIMERS = "primers.json"  # {"good": [slugs]}: guns shown as good primers (G49)
 MELEE = "melee"  # melee builds folder (G96)
 ANSWERS = "answers"  # answers/<kind>/<slug>.json.gz: each weapon's finished /builds answer
-AnswerKind = Literal["guns", "melee"]
+
+
+class AnswerKind(StrEnum):
+    """Which answers folder a weapon's finished answer is in."""
+
+    GUNS = "guns"
+    MELEE = "melee"
 
 
 def current(releases: Path) -> Path | None:

@@ -14,7 +14,7 @@ from app.answers.schemas.tiers import RECOMMENDED, TierBuild
 from app.api.errors import ApiFailure
 from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
 from app.api.tier_lists import melee_tier_list, tier_list
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 from app.gamedata.release import Release, StaleRelease
 from app.gamedata.store import GameData, load
 

@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.effects import Support
 from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.mods.rarity import Rarity
 from app.domain.mods.rivens import at_value, trait_value
 from app.domain.weapons import compatibility
 from app.gamedata.builds import RivenAdvice, RivenRoll, RivenScore
@@ -162,7 +163,7 @@ class _Context:
             category=self.weapon.mod_category,
             compat_name=self.kind.name,
             polarity=None,  # capacity is not checked (module docstring)
-            rarity="RIVEN",
+            rarity=Rarity.RIVEN,
             base_drain=self.kind.base_drain,
             fusion_limit=self.data.rivens.max_rank,
             is_utility=False,

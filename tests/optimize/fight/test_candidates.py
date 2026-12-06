@@ -1,7 +1,7 @@
 import pytest
 
 from app.domain.mods.effects import Support
-from app.gamedata.models import Weapon
+from app.gamedata.models import EntryKind, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import counted, fits, pool, unmodelled
 
@@ -52,7 +52,7 @@ def test_unmodelled_lists_what_the_gun_can_use_but_the_search_leaves_out(
     assert "Lasting Purity" not in names  # Vulkar augment: does not fit
     assert "Serration" not in names  # fully modelled
     assert all(u.effects.support != Support.FULL for u in found)
-    mods = [u for u in found if u.kind == "mod"]
+    mods = [u for u in found if u.kind == EntryKind.MOD]
     assert mods and all(fits(weapon, m) for m in gamedata.mods.mods if m.name in names)
     kinds = [u.kind for u in found]
     assert kinds == sorted(kinds, key=["perk", "mod", "arcane"].index)
@@ -89,7 +89,7 @@ def test_split_flights_never_on_an_aoe_bow(gamedata: GameData, bow: str) -> None
 def test_unsupported_items_stay_out_and_are_listed(gamedata: GameData) -> None:
     """R6/G13: unsupported entries never join the pool and stay in the not-modelled list."""
     soma = _weapon(gamedata, "Soma Prime")
-    left = [u for u in unmodelled(gamedata, soma) if u.kind == "mod"]
+    left = [u for u in unmodelled(gamedata, soma) if u.kind == EntryKind.MOD]
     unsupported = {u.name for u in left if u.effects.support == Support.UNSUPPORTED}
     assert unsupported
     names = {m.name for m in pool(soma, gamedata.mods.mods, gamedata.mods.sets).mods}

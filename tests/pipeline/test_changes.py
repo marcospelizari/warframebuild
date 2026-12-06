@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 
 from app.domain.mods.effects import Support
-from app.gamedata.changes import SNAPSHOT, Change, Changes, Kind, Shown, Snapshot, read_changes
+from app.gamedata.changes import SNAPSHOT, Change, Changes, Shown, Snapshot, read_changes
+from app.gamedata.models import EntryKind
 from app.gamedata.updates import Update
 from app.pipeline import changes, reference_rows
 from app.pipeline.refresh import Paths, run
@@ -72,7 +73,11 @@ def test_mod_text_change_shows_old_and_new_with_support_drop_first(paths: Paths)
     found = read_changes(paths.gamedata)
     assert found is not None
     first = found.entries[0]
-    assert (first.name, first.kind, first.change) == ("Hornet Strike", Kind.MOD, Change.CHANGED)
+    assert (first.name, first.kind, first.change) == (
+        "Hornet Strike",
+        EntryKind.MOD,
+        Change.CHANGED,
+    )
     assert first.support_dropped and first.support_after != Support.FULL
     assert first.before[0] == "+220% Damage" and first.after[:2] == ["+240% Damage", PH_LINE]
     assert PH_LINE in first.unparsed
@@ -130,7 +135,7 @@ def test_dataset_without_snapshot_is_reported_unavailable(paths: Paths) -> None:
 def test_perk_change_touches_its_gun() -> None:
     def perk(lines: list[str]) -> Snapshot:
         shown = Shown(
-            kind=Kind.PERK, name="Laetum: X", lines=lines, support=Support.FULL, unparsed=[]
+            kind=EntryKind.PERK, name="Laetum: X", lines=lines, support=Support.FULL, unparsed=[]
         )
         return Snapshot(entries={"/Gun#X": shown})
 
@@ -151,7 +156,7 @@ def test_parser_only_change_is_a_calculator_change() -> None:
 
     def stug(unparsed: list[str]) -> Snapshot:
         shown = Shown(
-            kind=Kind.PERK,
+            kind=EntryKind.PERK,
             name="Stug: Overcharge Blast",
             lines=["same text"],
             support=Support.PARTIAL,
@@ -226,7 +231,7 @@ def test_a_format_change_is_not_a_game_change() -> None:
     """R5: a renamed field after a schema change is not reported; a changed value is."""
 
     def gun(lines: list[str]) -> Snapshot:
-        shown = Shown(kind=Kind.WEAPON, name="Gun", lines=lines, support=None, unparsed=[])
+        shown = Shown(kind=EntryKind.WEAPON, name="Gun", lines=lines, support=None, unparsed=[])
         return Snapshot(entries={"/Gun": shown})
 
     before = gun(["fire_rate: 10", "reload: 2.0"])

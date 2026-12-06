@@ -16,6 +16,7 @@ from app.api.errors import ApiFailure
 from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served, stored_answer
+from app.gamedata.release import AnswerKind
 from app.gamedata.store import GameData
 from app.optimize.melee.builds import modes
 
@@ -83,4 +84,4 @@ async def melee_builds(slug: str, request: Request) -> Response:
     now = served(request)
     if slug not in now.data.melee_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such melee weapon", "slug")
-    return stored_answer(request, now, fresh(now, melee=True), "melee", slug)
+    return stored_answer(request, now, fresh(now, melee=True), AnswerKind.MELEE, slug)

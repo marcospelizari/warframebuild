@@ -13,8 +13,10 @@ from typing import Literal
 from pydantic import ValidationError
 
 from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import kill_time
 from app.gamedata.builds import Build, Variant, WeaponBuilds
-from app.gamedata.changes import Change, EntryChange, Kind, Snapshot, read_snapshot
+from app.gamedata.changes import Change, EntryChange, Snapshot, read_snapshot
+from app.gamedata.models import EntryKind
 from app.gamedata.updates import UPDATES, BuildChange, GunChange, Update, Updates, read_updates
 from app.pipeline.changes import compare, read_previous
 from app.pipeline.publish import dump
@@ -55,11 +57,11 @@ def _entry(new: Path, previous: Path, release_id: str, today: str) -> Update | N
         same_format = before.schema_version == meta.get("schema_version")
         entries = compare(before.snapshot, after, same_format)
     names = _names(before.snapshot, after)
-    stats = {c.key for c in entries if c.kind == Kind.WEAPON}
+    stats = {c.key for c in entries if c.kind == EntryKind.WEAPON}
     guns, builds_note = _guns(new, previous, names, stats)
     if builds_note:
         unavailable.append(builds_note)
-    text = [c for c in entries if c.kind != Kind.WEAPON]
+    text = [c for c in entries if c.kind != EntryKind.WEAPON]
     if not text and not guns and not unavailable:
         return None
     kind: Literal["game", "calculator"] = "game" if sources != before.sources else "calculator"
@@ -172,12 +174,16 @@ def _build_change(
 
 
 def _kill(b: Build) -> float | None:
-    return 1 / b.score if b.score > 0 else None  # combat scores are 1 / average kill time
+    return kill_time(b.score) if b.score > 0 else None
 
 
 # ---------- summary ----------
 
-_KIND_WORDS = {Kind.MOD: "mod", Kind.ARCANE: "arcane", Kind.PERK: "Incarnon evolution"}
+_KIND_WORDS = {
+    EntryKind.MOD: "mod",
+    EntryKind.ARCANE: "arcane",
+    EntryKind.PERK: "Incarnon evolution",
+}
 
 
 def summary(u: Update) -> list[str]:

@@ -8,7 +8,8 @@ echo "== python"
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
-uv run pytest -q
+uv run pytest -q -n 6 --dist worksteal -m "not timing"  # 6 workers at most
+uv run pytest -q -m timing  # wall-clock limits: on an idle machine
 req=$(mktemp)
 trap 'rm -f "$req" "$req.ts"' EXIT
 uv export --frozen --no-dev --no-emit-project -o "$req" >/dev/null

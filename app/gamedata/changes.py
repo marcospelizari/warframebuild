@@ -11,7 +11,7 @@ from typing import Literal
 from pydantic import Field
 
 from app.domain.mods.effects import Support
-from app.gamedata.models import Model
+from app.gamedata.models import EntryKind, Model
 
 SNAPSHOT = "snapshot.json"
 CHANGES = "changes.json"
@@ -19,17 +19,10 @@ CHANGES = "changes.json"
 _RANK = {Support.FULL: 0, Support.PARTIAL: 1, Support.UNSUPPORTED: 2}
 
 
-class Kind(StrEnum):
-    WEAPON = "weapon"
-    MOD = "mod"
-    ARCANE = "arcane"
-    PERK = "perk"
-
-
 class Shown(Model):
     """One entry as text: max-rank stat lines (mods, arcanes, perks) or stat fields (guns)."""
 
-    kind: Kind
+    kind: EntryKind
     name: str
     lines: list[str]
     support: Support | None  # None for guns
@@ -49,7 +42,7 @@ class Change(StrEnum):
 
 class EntryChange(Model):
     key: str
-    kind: Kind
+    kind: EntryKind
     name: str
     change: Change
     before: list[str]  # [] for new entries

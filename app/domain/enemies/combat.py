@@ -18,6 +18,18 @@ CAP_S = 10.0  # G33
 MIN_REMOVED = 0.01  # C3
 ARMOR_MAX_REDUCTION = 0.9
 ARMOR_SCALE = 2700.0
+
+
+def combat_score(cost: float) -> float:
+    """A build's combat score: 1 / its combat cost (s per kill), higher is better."""
+    return 1 / cost
+
+
+def kill_time(score: float) -> float:
+    """The combat cost (s per kill) behind a combat score."""
+    return 1 / score
+
+
 TYPES = tuple(DamageType)
 INDEX = {t: i for i, t in enumerate(TYPES)}
 

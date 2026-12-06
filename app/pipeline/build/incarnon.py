@@ -43,6 +43,15 @@ def gun_blocks(raw: list[RawPerk], guns: list[Weapon]) -> set[str]:
     return {r.block for r in raw if r.weapon.casefold() in names}
 
 
+def check_owners(raw: list[RawPerk], names: set[str]) -> None:
+    """Every perk row names a gun or melee weapon, kept or excluded: a renamed or misspelt
+    weapon fails instead of losing its perks."""
+    known = {n.casefold() for n in names}
+    unknown = sorted({r.weapon for r in raw if r.weapon.casefold() not in known})
+    if unknown:
+        raise RefreshError(f"Incarnon perks of no gun or melee weapon: {', '.join(unknown)}")
+
+
 def build(
     raw: list[RawPerk],
     guns: list[Weapon],

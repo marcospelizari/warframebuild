@@ -22,6 +22,7 @@ import statistics
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from pathlib import Path
 
 from app.domain.damage.damage_type import DamageType
@@ -30,6 +31,7 @@ from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.builds import WHAT_IF, Build, WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.store import GameData, load
+from app.optimize.build_tasks import SearchKind
 from app.optimize.fight.combat import Combat, combined
 from app.optimize.fight.crowd import crowd_combat
 from app.optimize.fight.loadout import loadout
@@ -37,8 +39,27 @@ from app.pipeline import stored
 from app.pipeline.search_pool import Stored
 
 CHANGE = 4.0
+
+
+class RowKind(StrEnum):
+    """A build kind for the medians: finer than `SearchKind` (Recommended, factions, frame
+    and Single-target are all combat searches)."""
+
+    MAX = SearchKind.MAX.value
+    PRIMER = SearchKind.PRIMER.value
+    RECOMMENDED = "recommended"
+    FACTION = "faction"
+    FRAME = "frame"
+    SINGLE_TARGET = "single_target"
+    MELEE_RECOMMENDED = "melee_recommended"
+    MELEE_FACTION = "melee_faction"
+    MELEE_SINGLE_TARGET = "melee_single_target"
+
+
 # Gun build kinds scored 1 / kill-time cost (`objectives.combat_objective`).
-KILL_TIME_KINDS = frozenset({"recommended", "faction", "frame", "single_target"})
+KILL_TIME_KINDS = frozenset(
+    {RowKind.RECOMMENDED, RowKind.FACTION, RowKind.FRAME, RowKind.SINGLE_TARGET}
+)
 Ratio = Callable[[WeaponBuilds, DamageType | None, str | None, Build], float]
 
 
@@ -60,7 +81,7 @@ class Row:
 
     slug: str
     label: str
-    kind: str
+    kind: RowKind
     score: float
     ratio: float | None = None  # crowd / one-target kill rate (`crowd_ratio`); None: not scored
     what_if: bool = False  # re-scored, not searched: rule 1 skips it (G140)
@@ -88,31 +109,31 @@ def rows(stored: Stored, ratio: Ratio | None = None) -> Iterator[Row]:
 def _guns(w: WeaponBuilds, ratio: Ratio | None) -> Iterator[Row]:
     for v in w.variants:
         at = v.element.value if v.element else "-"
-        crowd: list[tuple[str, str, str | None, Build]] = [
-            ("recommended", "Recommended", None, v.recommended)
+        crowd: list[tuple[RowKind, str, str | None, Build]] = [
+            (RowKind.RECOMMENDED, "Recommended", None, v.recommended)
         ]
-        crowd += [("faction", f, f, b) for f, b in sorted(v.factions.items())]
+        crowd += [(RowKind.FACTION, f, f, b) for f, b in sorted(v.factions.items())]
         if v.frame is not None:
-            crowd.append(("frame", "frame", None, v.frame))
-        yield Row(w.slug, f"{at} Max", "max", v.max.score)
+            crowd.append((RowKind.FRAME, "frame", None, v.frame))
+        yield Row(w.slug, f"{at} Max", RowKind.MAX, v.max.score)
         for kind, name, faction, b in crowd:
             r = ratio(w, v.element, faction, b) if ratio else None
             yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF)
         if v.single_target is not None:
-            yield Row(w.slug, f"{at} Single-target", "single_target", v.single_target.score)
+            yield Row(w.slug, f"{at} Single-target", RowKind.SINGLE_TARGET, v.single_target.score)
         if v.primer is not None:
-            yield Row(w.slug, f"{at} Primer", "primer", v.primer.score)
+            yield Row(w.slug, f"{at} Primer", RowKind.PRIMER, v.primer.score)
 
 
 def _melee(w: MeleeWeaponBuilds) -> Iterator[Row]:
     for b in w.builds:
         at = f"{b.mode} {b.element.value if b.element else '-'}"
         if b.single_target:
-            yield Row(w.slug, f"{at} Single-target", "melee_single_target", b.score)
+            yield Row(w.slug, f"{at} Single-target", RowKind.MELEE_SINGLE_TARGET, b.score)
         elif b.faction is None:
-            yield Row(w.slug, f"{at} Recommended", "melee_recommended", b.score)
+            yield Row(w.slug, f"{at} Recommended", RowKind.MELEE_RECOMMENDED, b.score)
         else:
-            yield Row(w.slug, f"{at} {b.faction}", "melee_faction", b.score)
+            yield Row(w.slug, f"{at} {b.faction}", RowKind.MELEE_FACTION, b.score)
 
 
 def crowd_ratio(c: Combat) -> float:
@@ -154,7 +175,7 @@ def flags(
     now = [r for s in new for r in rows(s, ratio)]
     if old is None:
         return check(
-            now, {(r.slug, r.label): 0.0 for r in now if r.kind == "primer" and r.score == 0}
+            now, {(r.slug, r.label): 0.0 for r in now if r.kind == RowKind.PRIMER and r.score == 0}
         )
     before = [r for s in old.values() for r in rows(s)]
     return check(now, {(r.slug, r.label): r.score for r in before}, _what_ifs(before))
@@ -197,7 +218,7 @@ def _what_ifs(rows: Iterable[Row]) -> frozenset[tuple[str, str]]:
     return frozenset((r.slug, r.label) for r in rows if r.what_if)
 
 
-def _no_kill(kind: str, score: float) -> bool:
+def _no_kill(kind: RowKind, score: float) -> bool:
     """A kill-time build's score that killed nothing by the cap."""
     return kind in KILL_TIME_KINDS and score < 1 / CAP_S
 

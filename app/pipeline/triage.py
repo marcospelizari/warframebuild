@@ -11,6 +11,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from app.gamedata.release import AnswerKind
+
 NEW = "new"
 SEARCH_CHANGED = "search code changed"
 
@@ -82,7 +84,7 @@ def changed_reason(old: dict[str, object], dataset: str, reference: str, budget:
 
 def start_line(guns: Triage, melee: Triage, capped: int, recorded: bool) -> str:
     """The reasons part of build-all's first line."""
-    classes = [n for n, t in (("guns", guns), ("melee", melee)) if t.gated]
+    classes = [n for n, t in ((AnswerKind.GUNS, guns), (AnswerKind.MELEE, melee)) if t.gated]
     gated = len(guns.gated) + len(melee.gated)
     parts = [f"calculator code changed ({' and '.join(classes)}): {gated} gated"] if gated else []
     reasons = Counter([*guns.searched.values(), *melee.searched.values()])
