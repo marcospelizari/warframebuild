@@ -9,11 +9,12 @@ counts). An enemy's cost is its clump's time per kill.
 """
 
 from collections.abc import Callable
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 
 from app.domain.mods.conditions import KillTimes
 from app.gamedata.enemies import Enemy
 from app.optimize.fight.combat import Combat, EnemyResult, combined
+from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout
 
 CLUMP = 20  # enemies of each kind
@@ -24,9 +25,31 @@ Fight = Callable[[Loadout, list[Enemy]], Combat]
 
 
 def kill_stacked(lo: Loadout) -> bool:
-    """`lo` has an effect its kills trigger."""
-    kills = lo.kill_triggers
-    return any(e.when.trigger in kills for _, entry in lo.named for e in entry.effects)
+    """`lo` has an effect its kills trigger (its entries as `resolve` counts them)."""
+    aiming = lo.mark is not None
+    entries = lo.aimed() if aiming else lo.named
+    return kill_triggered((e for _, e in entries), met_kills(lo.kill_triggers, aiming))
+
+
+@dataclass
+class _Clock:
+    """Kills from 0 stacks so far: all of them and the targets' own (one per fight)."""
+
+    now: float = 0.0
+    kills: list[tuple[float, float]] = field(default_factory=list)
+    heads: list[tuple[float, float]] = field(default_factory=list)
+
+    def fights(self, length: float, per: float, left: float) -> float:
+        """Fights of `length` s killing `per` each, to at most `left` kills; the kills."""
+        n = min(left, per)
+        self.now += length * n / per
+        self.kills.append((self.now, n))
+        self.heads.append((self.now, n / per))
+        return n
+
+    def times(self, window_s: float | None = None, start_s: float = 0.0) -> KillTimes:
+        window = self.now if window_s is None else window_s
+        return KillTimes(tuple(self.kills), window, start_s, tuple(self.heads))
 
 
 def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
@@ -35,54 +58,40 @@ def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
     if not kill_stacked(lo):
         c = fight(lo, enemies)
         return replace(c, kill_times=steady(c))
-    kills: list[tuple[float, float]] = []
-    now = 0.0
+    clock = _Clock()
     results: list[EnemyResult] = []
     for e in enemies:
-        start, left, length = now, float(CLUMP), None
+        start, left, length = clock.now, float(CLUMP), None
         while left > 0:
-            r = _settled(lo, e, kills, now, length, fight)
-            length, per = r.outcome.cost, _per_fight(r)
-            n = min(left, per)
-            now += length * n / per
-            kills.append((now, n))
-            left -= n
-        results.append(replace(r, crowd=(now - start) / CLUMP))
-    times = KillTimes(tuple(kills), now)
+            r = _settled(lo, e, clock, length, fight)
+            length = r.outcome.cost
+            left -= clock.fights(length, _per_fight(r), left)
+        results.append(replace(r, crowd=(clock.now - start) / CLUMP))
+    times = clock.times()
     held = fight(replace(lo, kill_times=times), enemies).conditions  # mean stacks, shown
     return replace(combined(results, held), kill_times=times)
 
 
 def steady(c: Combat) -> KillTimes:
     """`c`'s kills in clumps when stacks change no fight."""
-    kills: list[tuple[float, float]] = []
-    now = 0.0
+    clock = _Clock()
     for r in c.enemies:
-        own, per = r.outcome.cost, _per_fight(r)
         left = float(CLUMP)
         while left > 0:
-            n = min(left, per)
-            now += own * n / per
-            kills.append((now, n))
-            left -= n
-    return KillTimes(tuple(kills), now)
+            left -= clock.fights(r.outcome.cost, _per_fight(r), left)
+    return clock.times()
 
 
 def _settled(
-    lo: Loadout,
-    e: Enemy,
-    kills: list[tuple[float, float]],
-    now: float,
-    length: float | None,
-    fight: Fight,
+    lo: Loadout, e: Enemy, clock: _Clock, length: float | None, fight: Fight
 ) -> EnemyResult:
-    """The target fight from `now`, at the stacks its own length gives."""
+    """The target fight from `clock.now`, at the stacks its own length gives."""
     guess = length or 1.0
     for _ in range(SETTLE):
-        times = KillTimes(tuple(kills), guess, now)
+        times = clock.times(guess, clock.now)
         r = fight(replace(lo, kill_times=times), [e]).enemies[0]
         cost = r.outcome.cost
-        if not kills or abs(cost - guess) <= TOLERANCE * cost:
+        if not clock.kills or abs(cost - guess) <= TOLERANCE * cost:
             break
         guess = cost
     return r

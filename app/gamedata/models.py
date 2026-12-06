@@ -11,6 +11,7 @@ from app.domain.enemies.crowd import Footprint
 from app.domain.mods.effects import Effect, Support
 from app.domain.mods.polarity import Polarity
 from app.domain.status.procs import ForcedProc
+from app.domain.weapons.fire_rate import Spool
 from app.domain.weapons.forms import Form, PerkForm
 from app.domain.weapons.kinds import FireTrigger, ModCategory, ShotType, WeaponType
 
@@ -47,6 +48,17 @@ class Falloff(Model):
     reduction: NonNegative | None = None
 
 
+class SpoolDown(Model):
+    """`Spool` from reference/fire_overrides.json, with its source."""
+
+    floor: Annotated[float, Field(gt=0, le=1)]
+    shots: Annotated[int, Field(ge=1)]
+    source: str
+
+    def spool(self) -> Spool:
+        return Spool(self.floor, self.shots)
+
+
 class Attack(Model):
     """One WFCD attack; chances as fractions (WFCD gives percent). Chances may exceed 1."""
 
@@ -77,6 +89,10 @@ class Attack(Model):
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon) when this attack is a
     # beam: its own Held trigger, or the gun's when the attack has none; None = not a beam.
     beam_ramp_start: Fraction | None = None
+    # Own wiki Trigger; None = the gun's (Phenmor Incarnon Form: Auto on a Semi gun).
+    trigger: FireTrigger | None = None
+    # Fire-rate spool-down while the trigger is held (reference/fire_overrides.json).
+    spool_down: SpoolDown | None = None
     # How a Galvanized-style bonus joins this attack's damage (G56): default from the shot
     # type, exceptions from reference/galvanized_behaviour.json.
     direct_bonus: DirectBonus = DirectBonus.ADDING

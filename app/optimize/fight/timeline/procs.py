@@ -76,7 +76,7 @@ def part_procs(
     crit: dict[DamageType, list[float]] = {}
     other: dict[DamageType, list[float]] = {}
     for e in forced:
-        if e.damage_type is None:  # split procs: `split_procs`
+        if e.damage_type is None or e.stat == Stat.SPLIT_PROC:  # `split_procs`
             continue
         value = boosted(e.value, e.fire_rate_boost, rate)
         if e.when.trigger == Trigger.ON_CRIT:

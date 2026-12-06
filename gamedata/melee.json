@@ -610,8 +610,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -638,8 +640,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
@@ -713,8 +717,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -742,8 +748,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
@@ -2744,8 +2752,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -2772,8 +2782,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
@@ -2851,8 +2863,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -2879,8 +2893,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/HalikarWraithWeapon",
@@ -3721,8 +3737,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -3748,8 +3766,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Melee/CodaPathocyst/CodaPathocyst",
@@ -3883,8 +3903,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -3910,8 +3932,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
@@ -3989,8 +4013,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -4016,8 +4042,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Infested/Melee/InfBoomerang/InfBoomerangWeapon",
@@ -8669,8 +8697,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -8697,8 +8727,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
@@ -8774,8 +8806,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -8800,8 +8834,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -8879,8 +8915,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -8908,8 +8946,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
@@ -8986,8 +9026,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -9014,8 +9056,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeKestrel/PrimeKestrel",
@@ -9091,8 +9135,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -9117,8 +9163,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/TeshinGlaive/TnTeshinGlaiveWep",

@@ -67,6 +67,10 @@ class ThrowLoadout:
         return ANY_KILL
 
     @property
+    def head_fill(self) -> bool:
+        return False
+
+    @property
     def fight_start(self) -> bool:
         return False
 

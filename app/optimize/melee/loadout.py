@@ -56,6 +56,10 @@ class MeleeLoadout:
         return ANY_KILL if self.kills_held else frozenset()
 
     @property
+    def head_fill(self) -> bool:
+        return False
+
+    @property
     def fight_start(self) -> bool:
         return not self.kills_held
 

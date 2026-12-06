@@ -4,6 +4,7 @@ import pytest
 
 from app.domain.weapons.fire_rate import (
     Firing,
+    Spool,
     charge_shots,
     effective_fire_rate,
     full_charge_volley,
@@ -11,6 +12,7 @@ from app.domain.weapons.fire_rate import (
     shooting_share,
     shot_times,
     shots_per_magazine,
+    spooled,
 )
 
 AUTO = Firing(
@@ -184,3 +186,20 @@ def test_a_charge_per_ammo_cost_multishot_free() -> None:
     """Multishot:6: projectiles per shot use no extra ammo; a shot costs its ammo cost."""
     assert charge_shots(replace(INCARNON, ammo_cost=0.5)) == 48
     assert charge_shots(replace(INCARNON, ammo_cost=0)) is None
+
+
+def test_spool_down_mean_over_the_held_charges() -> None:
+    """Phenmor Incarnon: 100% to 60% over 51 shots (saved Phenmor:14); 408 charges spend
+    most at 60%, so the mean factor sits just above it."""
+    held = replace(AUTO, magazine=408, ends_when_empty=True, spool=Spool(0.6, 51))
+    factor = spooled(held)
+    assert 0.6 < factor < 0.65
+    assert effective_fire_rate(held, 1.0) == pytest.approx(10 * factor)
+    one = replace(held, magazine=1)
+    assert spooled(one) == pytest.approx(1.0)  # the first shot is at full rate
+    assert spooled(AUTO) == 1.0
+
+
+def test_semi_cap_applies_after_the_spool() -> None:
+    f = replace(AUTO, fire_rate=20, clicked=True, spool=Spool(0.6, 51))
+    assert effective_fire_rate(f, 1.0) == pytest.approx(5.0)

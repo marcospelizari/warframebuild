@@ -68,7 +68,7 @@ class Key(NamedTuple):
 
 
 def group_key(lo: Shooter, enemy: Enemy) -> Key:
-    head = enemy.head if lo.mark is not None else None
+    head = enemy.head if lo.mark is not None or lo.head_fill else None
     return Key(Head(head.multiplier, head.critical) if head else None, enemy.bane)
 
 

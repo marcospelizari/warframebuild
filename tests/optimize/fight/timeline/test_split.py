@@ -11,7 +11,7 @@ from app.gamedata.store import GameData
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.fight.timeline import Timeline
-from app.optimize.fight.timeline.procs import split_procs
+from app.optimize.fight.timeline.procs import part_procs, split_procs
 
 DEBILITATE = "Primary Debilitate"
 
@@ -70,6 +70,7 @@ def test_no_split_procs_below_ten_stacks_then_on(gamedata: GameData) -> None:
     tl = Timeline(lo, resolve(lo, on_head=False), None, None, rules)
     plain_lo = _gas(gamedata, None)
     plain = Timeline(plain_lo, resolve(plain_lo, on_head=False), None, None, rules)
+    assert tl.split is not None
     on = [i for i, s in enumerate(tl.split.on) if s]
     assert on and on[0] > 0
     first = on[0]
@@ -92,3 +93,13 @@ def test_without_split_procs_nothing_changes(gamedata: GameData) -> None:
     lo = _gas(gamedata, None)
     tl = Timeline(lo, resolve(lo, on_head=False), None, None, gamedata.status_rules)
     assert tl.split is None and tl.landed.split is None
+
+
+def test_a_split_proc_with_a_damage_type_counts_once(gamedata: GameData) -> None:
+    """Only `split_procs` counts it: a damage type on it adds no forced proc."""
+    lo = _gas(gamedata, DEBILITATE)
+    res = resolve(lo, on_head=False)
+    hit, attack = res.shot.hits[0], lo.parts[0][1]
+    typed = tuple(e.model_copy(update={"damage_type": D.GAS}) for e in res.forced)
+    plain = part_procs(hit, attack, None, None, res.shot, res.forced)
+    assert part_procs(hit, attack, None, None, res.shot, typed) == plain

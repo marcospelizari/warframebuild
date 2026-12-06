@@ -23,8 +23,8 @@ from app.optimize.scoring.primer import primed
 
 def max_score(lo: Loadout, head: Head, rules: StatusRules) -> float:
     """Conditions held as mid-mission (G78); forms aimed at heads hit `head` (the reference
-    head), body forms the body."""
-    on_head = head if lo.mark is not None else None
+    head), body forms the body; weak-point gauge fills hit `head` too."""
+    on_head = head if lo.mark is not None or lo.head_fill else None
     res = resolve(lo, on_head is not None)
     return neutral_dps(Timeline(lo, res, on_head, None, rules).events())
 

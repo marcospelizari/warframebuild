@@ -20,8 +20,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -44,8 +46,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -74,8 +78,10 @@
     "parent": "Orb Launch",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -157,8 +163,10 @@
     "parent": null,
     "shot_speed": 65.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -228,8 +236,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.23,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -256,8 +266,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -280,8 +292,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -360,8 +374,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -434,8 +450,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -509,8 +527,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -537,8 +557,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -619,8 +641,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -695,8 +719,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -767,8 +793,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -843,8 +871,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -870,8 +900,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -948,8 +980,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -975,8 +1009,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1054,8 +1090,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -1078,8 +1116,10 @@
     "parent": null,
     "shot_speed": 250.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1199,8 +1239,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1288,8 +1330,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -1318,8 +1362,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -1346,8 +1392,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -1370,8 +1418,10 @@
     "parent": "Spear Throw",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1463,8 +1513,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1549,8 +1601,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -1634,8 +1688,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 10.0,
@@ -1658,8 +1714,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 1.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -1686,8 +1744,10 @@
     "parent": "Cube (direct hit)",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -1714,8 +1774,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -1806,8 +1868,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 80.0,
@@ -1830,8 +1894,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 80.0,
@@ -1858,8 +1924,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -1946,8 +2014,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -2037,8 +2107,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -2065,8 +2137,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -2150,8 +2224,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 10.0,
@@ -2176,8 +2252,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -2206,8 +2284,10 @@
     "parent": "Alt-Fire",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -2297,8 +2377,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -2327,8 +2409,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -2355,8 +2439,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -2448,8 +2534,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -2478,8 +2566,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -2506,8 +2596,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -2599,8 +2691,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -2673,8 +2767,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -2748,8 +2844,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -2823,8 +2921,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 16.0,
@@ -2847,8 +2947,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -2875,8 +2977,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -2951,8 +3055,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -2979,8 +3085,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -3005,8 +3113,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -3033,8 +3143,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -3117,8 +3229,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -3145,8 +3259,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -3171,8 +3287,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -3199,8 +3317,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -3280,8 +3400,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -3308,8 +3430,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -3400,8 +3524,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -3472,8 +3598,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -3547,8 +3675,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 20.0,
@@ -3575,8 +3705,10 @@
     "parent": null,
     "shot_speed": 300.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -3603,8 +3735,10 @@
     "parent": "Alt-Fire",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -3686,8 +3820,10 @@
     "parent": null,
     "shot_speed": 250.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -3714,8 +3850,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -3915,8 +4053,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "Auto Burst"
    },
    {
     "ammo_cost": null,
@@ -3939,8 +4079,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -3967,8 +4109,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4047,8 +4191,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4125,8 +4271,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 10.0,
@@ -4149,8 +4297,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -4177,8 +4327,10 @@
     "parent": "Cube (direct hit)",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4205,8 +4357,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -4280,8 +4434,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.45,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 10.0,
@@ -4304,8 +4460,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -4332,8 +4490,10 @@
     "parent": "Cube (direct hit)",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4360,8 +4520,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -4442,8 +4604,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4518,8 +4682,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.45,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 0.5,
@@ -4544,8 +4710,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.45,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.6,
@@ -4619,8 +4787,10 @@
     "parent": null,
     "shot_speed": 20.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4647,8 +4817,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4729,8 +4901,10 @@
     "parent": null,
     "shot_speed": 20.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4757,8 +4931,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4840,8 +5016,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -4921,8 +5099,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4949,8 +5129,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -4977,8 +5159,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -5001,8 +5185,10 @@
     "parent": "Spear Throw",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -5083,8 +5269,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1286,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -5157,8 +5345,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -5182,8 +5372,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -5254,8 +5446,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -5328,8 +5522,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -5406,8 +5602,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -5433,8 +5631,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -5508,8 +5708,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 2.0,
@@ -5534,8 +5736,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -5620,8 +5824,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -5696,8 +5902,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -5724,8 +5932,10 @@
     "parent": "Uncharged Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 5.0,
@@ -5748,8 +5958,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -5776,8 +5988,10 @@
     "parent": "Fully Charged Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -5851,8 +6065,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -5879,8 +6095,10 @@
     "parent": "Single Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -5903,8 +6121,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -5982,8 +6202,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -6010,8 +6232,10 @@
     "parent": "Single Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -6034,8 +6258,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -6118,8 +6344,10 @@
     "parent": null,
     "shot_speed": 260.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -6146,8 +6374,10 @@
     "parent": "Slug Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -6240,8 +6470,10 @@
     "parent": null,
     "shot_speed": 24.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -6268,8 +6500,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -6294,8 +6528,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -6371,8 +6607,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -6444,8 +6682,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.04,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -6518,8 +6758,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -6592,8 +6834,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -6620,8 +6864,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -6644,8 +6890,10 @@
     "parent": null,
     "shot_speed": 30.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -6672,8 +6920,10 @@
     "parent": "Cluster Bomb Contact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -6778,8 +7028,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -6854,8 +7106,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.11,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -6928,8 +7182,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.13,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7000,8 +7256,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.13,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7075,8 +7333,10 @@
     "parent": null,
     "shot_speed": 130.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -7101,8 +7361,10 @@
     "parent": null,
     "shot_speed": 190.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7193,8 +7455,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.133,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -7223,8 +7487,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.0332,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7311,8 +7577,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 3.0,
@@ -7337,8 +7605,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -7363,8 +7633,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -7453,8 +7725,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7548,8 +7822,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.9,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -7578,8 +7854,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.075,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7667,8 +7945,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.47,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -7697,8 +7977,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.47,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -7796,8 +8078,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 1.0,
@@ -7822,8 +8106,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -7918,8 +8204,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8004,8 +8292,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.17,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -8034,8 +8324,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.17,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8129,8 +8421,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -8157,8 +8451,10 @@
     "parent": "Cannon Mode Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -8181,8 +8477,10 @@
     "parent": null,
     "shot_speed": 8.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -8209,8 +8507,10 @@
     "parent": "Cannon Mode Cluster Bomb Contact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -8239,8 +8539,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.09699999999999999,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8344,8 +8646,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.111,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8435,8 +8739,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -8461,8 +8767,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -8544,8 +8852,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -8629,8 +8939,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -8657,8 +8969,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8751,8 +9065,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.31,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -8837,8 +9153,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -8863,8 +9181,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -8940,8 +9260,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9016,8 +9338,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.165,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9090,8 +9414,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.063,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -9116,8 +9442,10 @@
     "parent": null,
     "shot_speed": 160.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.069,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9191,8 +9519,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9270,8 +9600,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9350,8 +9682,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9428,8 +9762,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9507,8 +9843,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -9533,8 +9871,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -9559,8 +9899,10 @@
     "parent": null,
     "shot_speed": 48.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.56,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -9587,8 +9929,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.56,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9673,8 +10017,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9797,8 +10143,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -9916,8 +10264,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -9944,8 +10294,10 @@
     "parent": "Cannon Mode Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -9968,8 +10320,10 @@
     "parent": null,
     "shot_speed": 8.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -9996,8 +10350,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -10022,8 +10378,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.087,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10107,8 +10465,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -10135,8 +10495,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -10164,8 +10526,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -10195,8 +10559,10 @@
     "parent": "Spear Throw Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10279,8 +10645,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10358,8 +10726,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -10382,8 +10752,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -10467,8 +10839,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -10495,8 +10869,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10578,8 +10954,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.17,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 1.0,
@@ -10606,8 +10984,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.13,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -10684,8 +11064,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -10716,8 +11098,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10814,8 +11198,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -10895,8 +11281,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.75,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -10925,8 +11313,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.0625,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11000,8 +11390,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -11026,8 +11418,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11104,8 +11498,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -11130,8 +11526,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -11160,8 +11558,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11237,8 +11637,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -11263,8 +11665,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -11293,8 +11697,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11370,8 +11776,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.23,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11449,8 +11857,10 @@
     "parent": null,
     "shot_speed": 35.0,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -11477,8 +11887,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -11505,8 +11917,10 @@
     "parent": null,
     "shot_speed": 35.0,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -11533,8 +11947,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -11561,8 +11977,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11643,8 +12061,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.051,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11722,8 +12142,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -11796,8 +12218,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -11869,8 +12293,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.27,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -11896,8 +12322,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -11976,8 +12404,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.69,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.67,
@@ -12006,8 +12436,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.138,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12086,8 +12518,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.69,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.67,
@@ -12116,8 +12550,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.138,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12193,8 +12629,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.01,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12272,8 +12710,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.066,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12350,8 +12790,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -12378,8 +12820,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -12402,8 +12846,10 @@
     "parent": null,
     "shot_speed": 8.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -12430,8 +12876,10 @@
     "parent": "Cluster Bombs",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12511,8 +12959,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.13,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12581,8 +13031,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -12605,8 +13057,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.41,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -12633,8 +13087,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.41,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": 0.2,
@@ -12707,8 +13163,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12782,8 +13240,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12857,8 +13317,10 @@
     "parent": null,
     "shot_speed": 30.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -12885,8 +13347,10 @@
     "parent": "Direct Hit",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -12971,8 +13435,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.49,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -12997,8 +13463,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.49,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -13027,8 +13495,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.49,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13110,8 +13580,10 @@
     "parent": null,
     "shot_speed": 62.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -13137,8 +13609,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13230,8 +13704,10 @@
     "parent": null,
     "shot_speed": 57.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1014,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 3.0,
@@ -13254,8 +13730,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.61,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 3.0,
@@ -13282,8 +13760,10 @@
     "parent": "Burst",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.57,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13374,8 +13854,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13469,8 +13951,10 @@
     "parent": null,
     "shot_speed": 270.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.55,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -13498,8 +13982,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.55,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13633,8 +14119,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -13721,8 +14209,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -13808,8 +14298,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": null,
@@ -13832,8 +14324,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -13860,8 +14354,10 @@
     "parent": "Partial Reload Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -13884,8 +14380,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.59,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -13912,8 +14410,10 @@
     "parent": "Reload From Empty Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.59,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -13998,8 +14498,10 @@
     "parent": null,
     "shot_speed": 30.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.45,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -14026,8 +14528,10 @@
     "parent": "Spore Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.45,
-    "ticks": 4
+    "ticks": 4,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14120,8 +14624,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -14144,8 +14650,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "DoT",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14240,8 +14748,10 @@
     "parent": null,
     "shot_speed": 57.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.0929,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 3.0,
@@ -14264,8 +14774,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.57,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 3.0,
@@ -14292,8 +14804,10 @@
     "parent": "Burst",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.57,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14371,8 +14885,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 5.0,
@@ -14399,8 +14915,10 @@
     "parent": null,
     "shot_speed": 5.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 1.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -14427,8 +14945,10 @@
     "parent": "Infested Orb",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14510,8 +15030,10 @@
     "parent": null,
     "shot_speed": 270.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.53,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -14539,8 +15061,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.53,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14661,8 +15185,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14736,8 +15262,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.13,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -14808,8 +15336,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": null,
@@ -14832,8 +15362,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": null,
@@ -14856,8 +15388,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -14931,8 +15465,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.155,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.7,
@@ -15008,8 +15544,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": null,
@@ -15032,8 +15570,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15060,8 +15600,10 @@
     "parent": "Partial Reload Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15084,8 +15626,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.59,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15112,8 +15656,10 @@
     "parent": "Reload From Empty Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.59,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -15185,8 +15731,10 @@
     "parent": null,
     "shot_speed": 30.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15213,8 +15761,10 @@
     "parent": "Spore Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 4
+    "ticks": 4,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -15296,8 +15846,10 @@
     "parent": null,
     "shot_speed": 79.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -15324,8 +15876,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15354,8 +15908,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15381,8 +15937,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15409,8 +15967,10 @@
     "parent": "Homing Spore Contact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -15488,8 +16048,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -15514,8 +16076,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -15604,8 +16168,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -15628,8 +16194,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "DoT",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -15702,8 +16270,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.41,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.3,
@@ -15775,8 +16345,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -15852,8 +16424,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 15.0,
@@ -15884,8 +16458,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.057300000000000004,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -15962,8 +16538,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.17,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 3.0,
@@ -15986,8 +16564,10 @@
     "parent": null,
     "shot_speed": 22.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -16014,8 +16594,10 @@
     "parent": "Alt-Fire",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -16089,8 +16671,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -16167,8 +16751,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -16243,8 +16829,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.01,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -16271,8 +16859,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -16361,8 +16951,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.025,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -16387,8 +16979,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -16466,8 +17060,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -16492,8 +17088,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -16517,8 +17115,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -16615,8 +17215,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -16641,8 +17243,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -16673,8 +17277,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -16747,8 +17353,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.5,
@@ -16769,8 +17377,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -16844,8 +17454,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -16872,8 +17484,10 @@
     "parent": "Auto",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -16896,8 +17510,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -16978,8 +17594,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.23,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17006,8 +17624,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -17090,8 +17710,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17116,8 +17738,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1067,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -17195,8 +17819,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -17269,8 +17895,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17297,8 +17925,10 @@
     "parent": "Orb Launch",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17327,8 +17957,10 @@
     "parent": "Orb Launch",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17355,8 +17987,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "DoT",
+    "spool_down": null,
     "status_chance": 0.0,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -17436,8 +18070,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -17462,8 +18098,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -17492,8 +18130,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": 0.2,
@@ -17564,8 +18204,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -17590,8 +18232,10 @@
     "parent": null,
     "shot_speed": 0.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -17620,8 +18264,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": 0.2,
@@ -17700,8 +18346,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -17782,8 +18430,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17812,8 +18462,10 @@
     "parent": "Mid-Flight Detonation",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -17892,8 +18544,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -17920,8 +18574,10 @@
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18007,8 +18663,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18084,8 +18742,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -18110,8 +18770,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -18199,8 +18861,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 1.0,
@@ -18225,8 +18889,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": 1.0,
@@ -18249,8 +18915,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -18346,8 +19014,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.107,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18425,8 +19095,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18503,8 +19175,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18577,8 +19251,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18652,8 +19328,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18725,8 +19403,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.022000000000000002,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18801,8 +19481,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18879,8 +19561,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.031400000000000004,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -18957,8 +19641,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.11,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19031,8 +19717,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19105,8 +19793,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19183,8 +19873,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19261,8 +19953,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1286,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19339,8 +20033,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -19417,8 +20113,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -19443,8 +20141,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -19531,8 +20231,10 @@
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.46,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -19617,8 +20319,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -19642,8 +20346,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -19666,8 +20372,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -19750,8 +20458,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": 1.0,
@@ -19776,8 +20486,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -19863,8 +20575,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -19889,8 +20603,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -19914,8 +20630,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20008,8 +20726,10 @@
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -20033,8 +20753,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20058,8 +20780,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20148,8 +20872,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -20174,8 +20900,10 @@
     "parent": null,
     "shot_speed": 95.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20264,8 +20992,10 @@
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": 1.0,
@@ -20292,8 +21022,10 @@
     "parent": null,
     "shot_speed": 180.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20381,8 +21113,10 @@
     "parent": null,
     "shot_speed": 45.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20412,8 +21146,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20440,8 +21176,10 @@
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.43,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20531,8 +21269,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -20557,8 +21297,10 @@
     "parent": null,
     "shot_speed": 95.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20582,8 +21324,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20677,8 +21421,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -20703,8 +21449,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20729,8 +21477,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -20822,8 +21572,10 @@
     "parent": null,
     "shot_speed": 95.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -20847,8 +21599,10 @@
     "parent": null,
     "shot_speed": 110.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -20876,8 +21630,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -20962,8 +21718,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -20990,8 +21748,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -21016,8 +21776,10 @@
     "parent": null,
     "shot_speed": 6.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -21046,8 +21808,10 @@
     "parent": "Active Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -21127,8 +21891,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -21155,8 +21921,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -21251,8 +22019,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.168,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -21326,8 +22096,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -21408,8 +22180,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -21529,8 +22303,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -21557,8 +22333,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -21636,8 +22414,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 0.0,
@@ -21660,8 +22440,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -21735,8 +22517,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -21761,8 +22545,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "ACTIVE"
    },
    {
     "ammo_cost": null,
@@ -21789,8 +22575,10 @@
     "parent": "Alt-Fire Contact",
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -21817,8 +22605,10 @@
     "parent": "Alt-Fire Contact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "ACTIVE"
    }
   ],
   "beam_ramp_start": null,
@@ -21894,8 +22684,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 3.0,
@@ -21920,8 +22712,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -21998,8 +22792,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 1.0,
@@ -22026,8 +22822,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -22110,8 +22908,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -22188,8 +22988,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22217,8 +23019,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -22305,8 +23109,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22336,8 +23142,10 @@
     "parent": "Semi",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22364,8 +23172,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -22447,8 +23257,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -22473,8 +23285,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "ACTIVE"
    },
    {
     "ammo_cost": null,
@@ -22501,8 +23315,10 @@
     "parent": "Alt-Fire Contact",
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22529,8 +23345,10 @@
     "parent": "Alt-Fire Contact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "ACTIVE"
    }
   ],
   "beam_ramp_start": null,
@@ -22611,8 +23429,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22640,8 +23460,10 @@
     "parent": "Slug Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -22729,8 +23551,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -22808,8 +23632,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -22834,8 +23660,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -22914,8 +23742,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 1.0,
@@ -22938,8 +23768,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -22966,8 +23798,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -23047,8 +23881,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.02,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 0.0,
@@ -23071,8 +23907,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 0.0,
@@ -23099,8 +23937,10 @@
     "parent": "Alt-Fire Glaive",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -23181,8 +24021,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 4.0,
@@ -23207,8 +24049,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -23235,8 +24079,10 @@
     "parent": "Air Burst Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -23315,8 +24161,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 10.0,
@@ -23346,8 +24194,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -23423,8 +24273,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -23508,8 +24360,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -23536,8 +24390,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.39,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -23617,8 +24473,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -23645,8 +24503,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -23671,8 +24531,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -23762,8 +24624,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -23876,8 +24740,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.222,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 2.0,
@@ -23902,8 +24768,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -23932,8 +24800,10 @@
     "parent": "Plasma Bomb Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -23958,8 +24828,10 @@
     "parent": null,
     "shot_speed": 6.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -23984,8 +24856,10 @@
     "parent": "Cluster Bombs Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -24061,8 +24935,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -24089,8 +24965,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -24115,8 +24993,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -24145,8 +25025,10 @@
     "parent": "Spear Throw",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -24231,8 +25113,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -24261,8 +25145,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.03,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -24344,8 +25230,10 @@
     "parent": null,
     "shot_speed": 20.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -24424,8 +25312,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 2.0,
@@ -24450,8 +25340,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -24534,8 +25426,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.0667,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -24560,8 +25454,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.46,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -24592,8 +25488,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.46,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -24672,8 +25570,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -24700,8 +25600,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -24796,8 +25698,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 10.0,
@@ -24822,8 +25726,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -24901,8 +25807,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -24927,8 +25835,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -24953,8 +25863,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25038,8 +25950,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1125,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25116,8 +26030,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -25144,8 +26060,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25168,8 +26086,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -25196,8 +26116,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25284,8 +26206,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -25310,8 +26234,10 @@
     "parent": null,
     "shot_speed": 300.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25340,8 +26266,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25370,8 +26298,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25501,8 +26431,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25531,8 +26463,10 @@
     "parent": "Arrow Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25616,8 +26550,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -25695,8 +26631,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.222,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 2.0,
@@ -25721,8 +26659,10 @@
     "parent": null,
     "shot_speed": 25.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -25751,8 +26691,10 @@
     "parent": "Plasma Bomb Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25777,8 +26719,10 @@
     "parent": null,
     "shot_speed": 6.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -25803,8 +26747,10 @@
     "parent": "Cluster Bombs Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.37,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -25884,8 +26830,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26007,8 +26955,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26036,8 +26986,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26117,8 +27069,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -26143,8 +27097,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -26223,8 +27179,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.003,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 0.0,
@@ -26247,8 +27205,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 0.0,
@@ -26275,8 +27235,10 @@
     "parent": "Alt-Fire Glaive",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26351,8 +27313,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 10.0,
@@ -26377,8 +27341,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.11,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -26451,8 +27417,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26533,8 +27501,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26562,8 +27532,10 @@
     "parent": "Slug Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26649,8 +27621,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -26675,8 +27649,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26705,8 +27681,10 @@
     "parent": "Air Burst Projectile",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -26786,8 +27764,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26816,8 +27796,10 @@
     "parent": "Semi",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26844,8 +27826,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -26927,8 +27911,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26952,8 +27938,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -26981,8 +27969,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": 0.2,
@@ -27057,8 +28047,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27133,8 +28125,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -27161,8 +28155,10 @@
     "parent": "Projectile Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -27187,8 +28183,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -27217,8 +28215,10 @@
     "parent": "Spear Throw Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27304,8 +28304,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -27426,8 +28428,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.38,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 50.0,
@@ -27457,8 +28461,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -27537,8 +28543,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27618,8 +28626,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 10.0,
@@ -27646,8 +28656,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -27674,8 +28686,10 @@
     "parent": "Alt-Fire",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.33,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27759,8 +28773,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27836,8 +28852,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 10.0,
@@ -27867,8 +28885,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -27943,8 +28963,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -27971,8 +28993,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28065,8 +29089,10 @@
     "parent": null,
     "shot_speed": 20.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28143,8 +29169,10 @@
     "parent": null,
     "shot_speed": 90.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28223,8 +29251,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -28247,8 +29277,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -28276,8 +29308,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28371,8 +29405,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -28399,8 +29435,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -28492,8 +29530,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1286,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -28522,8 +29562,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2571,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28599,8 +29641,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -28625,8 +29669,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28713,8 +29759,10 @@
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.022000000000000002,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28793,8 +29841,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.0943,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -28823,8 +29873,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1886,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -28899,8 +29951,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -28924,8 +29978,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -29015,8 +30071,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29041,8 +30099,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29119,8 +30179,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29145,8 +30207,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29222,8 +30286,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29248,8 +30314,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29322,8 +30390,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29352,8 +30422,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.026699999999999998,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -29439,8 +30511,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -29467,8 +30541,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29545,8 +30621,10 @@
     "parent": null,
     "shot_speed": 500.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.02,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29575,8 +30653,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29656,8 +30736,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.025,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29682,8 +30764,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29706,8 +30790,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -29797,8 +30883,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -29822,8 +30910,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -29850,8 +30940,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -29937,8 +31029,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30011,8 +31105,10 @@
     "parent": null,
     "shot_speed": 110.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30087,8 +31183,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30161,8 +31259,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30237,8 +31337,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30312,8 +31414,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -30340,8 +31444,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.34,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30423,8 +31529,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30504,8 +31612,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30580,8 +31690,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30657,8 +31769,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -30732,8 +31846,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 1.0,
@@ -30756,8 +31872,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.35,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -30834,8 +31952,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 4.0,
@@ -30860,8 +31980,10 @@
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.15,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -30884,8 +32006,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -30981,8 +32105,10 @@
     "parent": null,
     "shot_speed": 300.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": 1.0,
@@ -31009,8 +32135,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -31039,8 +32167,10 @@
     "parent": "Uncharged Direct Hit",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31126,8 +32256,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31154,8 +32286,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31182,8 +32316,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31210,8 +32346,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31286,8 +32424,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31362,8 +32502,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -31390,8 +32532,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31469,8 +32613,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.25,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31500,8 +32646,10 @@
     "parent": null,
     "shot_speed": 110.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -31592,8 +32740,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31669,8 +32819,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31695,8 +32847,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -31774,8 +32928,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.036000000000000004,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31852,8 +33008,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -31878,8 +33036,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -31968,8 +33128,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32046,8 +33208,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -32076,8 +33240,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.0667,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -32167,8 +33333,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -32245,8 +33413,10 @@
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.42,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -32273,8 +33443,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.42,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32355,8 +33527,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.36,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -32380,8 +33554,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -32408,8 +33584,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32501,8 +33679,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -32529,8 +33709,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -32557,8 +33739,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -32585,8 +33769,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32657,8 +33843,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -32685,8 +33873,10 @@
     "parent": "Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32770,8 +33960,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.025,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32844,8 +34036,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -32918,8 +34112,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 75.0,
@@ -32942,8 +34138,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33017,8 +34215,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33091,8 +34291,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33165,8 +34367,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -33191,8 +34395,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -33264,8 +34470,10 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -33292,8 +34500,10 @@
     "parent": "Dart Impact",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33372,8 +34582,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 1.0,
@@ -33396,8 +34608,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    }
   ],
   "beam_ramp_start": null,
@@ -33471,8 +34685,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -33546,8 +34762,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33622,8 +34840,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.04,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": 1.0,
@@ -33650,8 +34870,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -33680,8 +34902,10 @@
     "parent": "Uncharged Direct Hit",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33762,8 +34986,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -33790,8 +35016,10 @@
     "parent": "Normal Attack",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -33867,8 +35095,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -33893,8 +35123,10 @@
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.0933,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -33972,8 +35204,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -33998,8 +35232,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -34026,8 +35262,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34103,8 +35341,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "BURST"
    },
    {
     "ammo_cost": 1.0,
@@ -34127,8 +35367,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -34155,8 +35397,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -34233,8 +35477,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.09,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -34259,8 +35505,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -34289,8 +35537,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.19,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34365,8 +35615,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -34391,8 +35643,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -34420,8 +35674,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34516,8 +35772,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.06,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -34542,8 +35800,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -34570,8 +35830,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34646,8 +35908,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -34670,8 +35934,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -34699,8 +35965,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34797,8 +36065,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -34918,8 +36188,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -34944,8 +36216,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -34972,8 +36246,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35049,8 +36325,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.07,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -35079,8 +36357,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.025,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35162,8 +36442,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -35188,8 +36470,10 @@
     "parent": null,
     "shot_speed": 300.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -35218,8 +36502,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -35248,8 +36534,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35378,8 +36666,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -35404,8 +36694,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -35432,8 +36724,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35515,8 +36809,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35641,8 +36937,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.162,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -35718,8 +37016,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.075,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -35742,8 +37042,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -35819,8 +37121,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.1125,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -35843,8 +37147,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.24,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    }
   ],
   "beam_ramp_start": null,
@@ -35921,8 +37227,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.107,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36001,8 +37309,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.05,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -36027,8 +37337,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -36059,8 +37371,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.4,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36142,8 +37456,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.12,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -36168,8 +37484,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -36200,8 +37518,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.44,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36277,8 +37597,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.29,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 3.0,
@@ -36302,8 +37624,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.12300000000000001,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -36378,8 +37702,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -36404,8 +37730,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36482,8 +37810,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.08,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36560,8 +37890,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36639,8 +37971,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.28,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36718,8 +38052,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.16,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -36744,8 +38080,10 @@
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -36772,8 +38110,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36852,8 +38192,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -36882,8 +38224,10 @@
     "parent": "Mid-Flight Detonation",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -36962,8 +38306,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -37039,8 +38385,10 @@
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -37115,8 +38463,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -37139,8 +38489,10 @@
     "parent": "Auto",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -37216,8 +38568,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 1.0,
@@ -37247,8 +38601,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.1,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -37331,8 +38687,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.055,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -37358,8 +38716,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    }
   ],
   "beam_ramp_start": null,
@@ -37449,8 +38809,10 @@
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -37474,8 +38836,14 @@
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
+    "spool_down": {
+     "floor": 0.6,
+     "shots": 51,
+     "source": "Phenmor:14, :58: Incarnon Form fire rate decreases from 100% to 60% over 51 shots as the trigger is held; resets once the player stops firing"
+    },
     "status_chance": 0.2,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    }
   ],
   "beam_ramp_start": null,
@@ -37567,8 +38935,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": 1.0,
@@ -37591,8 +38961,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -37619,8 +38991,10 @@
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -37708,8 +39082,10 @@
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.22,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": 1.0,
@@ -37732,8 +39108,10 @@
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.18,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "HELD"
    },
    {
     "ammo_cost": 50.0,
@@ -37758,8 +39136,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    },
    {
     "ammo_cost": null,
@@ -37786,8 +39166,10 @@
     "parent": "Incarnon Form Held Damage",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "CHARGE"
    }
   ],
   "beam_ramp_start": null,
@@ -37876,8 +39258,10 @@
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -37904,8 +39288,10 @@
     "parent": "Primary-Fire",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.14,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": 0.0,
@@ -37932,8 +39318,10 @@
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -37960,8 +39348,10 @@
     "parent": "Lock-On Mode",
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.26,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -38039,8 +39429,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "AUTO"
    },
    {
     "ammo_cost": null,
@@ -38067,8 +39459,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.3,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    {
     "ammo_cost": null,
@@ -38091,8 +39485,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": "SEMI"
    },
    {
     "ammo_cost": null,
@@ -38119,8 +39515,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.5,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -38197,8 +39595,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
+    "spool_down": null,
     "status_chance": 0.21,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,
@@ -38276,8 +39676,10 @@
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
+    "spool_down": null,
     "status_chance": 0.1371,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   ],
   "beam_ramp_start": null,

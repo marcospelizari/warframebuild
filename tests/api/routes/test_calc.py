@@ -8,10 +8,11 @@ from app.api import jobs
 from app.api.app import create_app
 from app.api.rate_limit import RateLimit
 from app.api.runner import Runner
+from app.domain.weapons.headshot import Head
 from app.gamedata.release import open_current
 from app.gamedata.store import GameData
 from app.optimize.builds import weapon_builds
-from app.optimize.scoring.objectives import combat_objective, max_objective
+from app.optimize.scoring.objectives import combat_objective, max_objective, max_score
 from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import rounded
 from tests.api.conftest import GUNS
@@ -328,3 +329,23 @@ def test_single_target_scores_galvanized_mods_without_kill_stacks(
     assert cost(plain, True) == cost(plain, False)
     response = client.post("/api/calc", json={"weapon": "soma-prime", "single_target": [1]})
     assert (response.status_code, response.json()["field"]) == (422, "single_target")
+
+
+def test_calc_max_counts_kill_stacks_as_the_search_ranks_them(
+    client: TestClient, gamedata: GameData
+) -> None:
+    """Kill stacks from 0 (G154, G155), not at max: the shown Max is the ranked one."""
+    lex = next(w for w in gamedata.weapons if w.name == "Lex Prime")
+    mods = [next(m for m in gamedata.mods.mods if m.name == "Hornet Strike")]
+    arcane = next(a for a in gamedata.arcanes if a.name == "Secondary Merciless")
+    lo = build_loadout(gamedata, lex, mods, None, (arcane,))
+    body = {
+        "weapon": lex.slug,
+        "mods": [m.unique_name for m in mods],
+        "arcane": arcane.unique_name,
+    }
+    out = client.post("/api/calc", json=body).json()
+    assert rounded(out["dps"]["max_score"]) == rounded(max_objective(gamedata)(lo))
+    ref = gamedata.reference_head
+    at_max = max_score(lo, Head(ref.multiplier, ref.critical), gamedata.status_rules)
+    assert out["dps"]["max_score"] < at_max

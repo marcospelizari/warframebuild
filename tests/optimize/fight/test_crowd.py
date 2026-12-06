@@ -72,6 +72,17 @@ def test_area_statuses_raise_recommended_and_faction_scores(
         assert objective(lo) > combat_objective(_one(data), faction)(lo)
 
 
+def test_area_statuses_count_when_the_form_never_starts(
+    gamedata: GameData, dense_crowd: float
+) -> None:
+    """A gauge that fills after the fight: the normal form's Gas ticks still reach around."""
+    lo = _lo(gamedata, "Soma Prime", GAS)
+    assert lo.fired.gauge is not None
+    slow = lo.fired.gauge.model_copy(update={"hits": 1000})
+    lo = replace(lo, fired=replace(lo.fired, gauge=slow))
+    assert combat_objective(gamedata)(lo) > combat_objective(_one(gamedata))(lo)
+
+
 def test_area_status_crowd_keeps_each_targets_own_fight(
     gamedata: GameData, dense_crowd: float
 ) -> None:

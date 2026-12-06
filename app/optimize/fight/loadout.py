@@ -16,6 +16,7 @@ from app.domain.mods.effects import KILL, Trigger
 from app.domain.mods.polarity import REGULAR_SLOTS
 from app.domain.mods.stats import value_for
 from app.domain.weapons.forms import BOTH, INCARNON, NORMAL, Form
+from app.domain.weapons.kinds import FillKind
 from app.gamedata.incarnon import Incarnon
 from app.gamedata.models import (
     Arcane,
@@ -209,6 +210,13 @@ class Loadout:
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
         return KILL if self.kills_held else frozenset()
+
+    @property
+    def head_fill(self) -> bool:
+        """A weak-point gauge: the normal-form shots that fill it hit heads (owner,
+        2026-12-06; saved Strun_Incarnon_Genesis:14)."""
+        gauge = self.fired.gauge
+        return gauge is not None and gauge.kind == FillKind.WEAKPOINT
 
     @property
     def fight_start(self) -> bool:

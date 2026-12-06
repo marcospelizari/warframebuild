@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from app.domain.mods.conditions import KillTimes
 from app.domain.mods.effects import Effect, Operation, Per, Stat, Support, Trigger, When
 from app.domain.weapons.fire_rate import shots_per_magazine
 from app.gamedata.models import Arcane, Effects, Mod, Weapon
@@ -91,6 +92,17 @@ def test_weak_point_kill_stacks_only_on_forms_aimed_at_heads(gamedata: GameData)
     body = _body(_lo(gamedata, "Braton Prime", arcane="Primary Deadhead", form="normal"))
     assert body.shot.hits[0].damage_multiplier == 1
     assert body.inactive == ("Primary Deadhead",)
+
+
+def test_head_kill_stacks_count_only_the_targets_kills(gamedata: GameData) -> None:
+    """Area kills trigger no head-kill effect (saved Laetum:23): Deadhead reads `head`."""
+    lo = _lo(gamedata, "Rubico Prime", arcane="Primary Deadhead")
+    area_only = KillTimes(((0.0, 6.0),), 1.0)
+    on_heads = KillTimes(((0.0, 6.0),), 1.0, head=((0.0, 3.0),))
+    hit = resolve(replace(lo, kill_times=area_only), on_head=True).shot.hits[0]
+    assert hit.damage_multiplier == pytest.approx(1.0)
+    hit = resolve(replace(lo, kill_times=on_heads), on_head=True).shot.hits[0]
+    assert hit.damage_multiplier == pytest.approx(4.6)
 
 
 def test_melee_kill_buffs_never_count(gamedata: GameData) -> None:

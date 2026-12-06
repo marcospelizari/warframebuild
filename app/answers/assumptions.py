@@ -10,7 +10,6 @@ from app.domain.status.rules import StatusRules
 from app.domain.weapons.class_mechanics import BEAM_DECAY_DELAY_S, BEAM_DECAY_S, BEAM_RAMP_S
 from app.domain.weapons.fire_rate import CLICK_RATE
 from app.domain.weapons.forms import INCARNON, NORMAL
-from app.domain.weapons.kinds import FireTrigger
 from app.gamedata.enemies import Enemy
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Effects, Perk, Weapon
@@ -188,9 +187,16 @@ def assumptions(
     if e.sets:
         text = "Mod set bonuses count only the set mods on this gun: " + ", ".join(e.sets)
         out.append(Assumption(id="set_pieces", text=text))
-    if weapon.trigger == FireTrigger.SEMI and (e.fire_rate_stat or 0) > CLICK_RATE:
+    if e.firing.clicked and (e.fire_rate_stat or 0) > CLICK_RATE:
         text = f"Semi-auto fired at most {CLICK_RATE:g} shots/s (a player's click rate)"
         out.append(Assumption(id="click_rate", text=text, value=CLICK_RATE))
+    if e.firing.spool:
+        floor, shots = e.firing.spool
+        text = (
+            f"Fire rate falls to {floor:.0%} over {shots} shots with the trigger held; "
+            "the mean over its charges is used"
+        )
+        out.append(Assumption(id="spool_down", text=text, value=floor))
     if e.ammo_cost_assumed:
         out.append(Assumption(id="ammo_cost", text="1 ammo per shot", value=1))
     if e.bonus_element and weapon.bonus_element:

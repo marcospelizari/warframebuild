@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
 from app.domain.weapons.kinds import ShotType
-from app.gamedata.models import Attack, Falloff
+from app.gamedata.models import Attack, Falloff, SpoolDown
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.wfcd import shot_type
 from app.pipeline.sources.wiki.weapon_data import AttackData
@@ -20,6 +20,7 @@ def attack(
     direct: DirectBonus = DirectBonus.ADDING,
     beam_start: float | None = None,
     ticks: int = 1,
+    spool: SpoolDown | None = None,
 ) -> Attack:
     known = {t.value for t in DamageType}
     unknown = set(a.get("damage", {})) - known
@@ -28,7 +29,7 @@ def attack(
     falloff = a.get("falloff")
     shot = shot_type(a.get("shot_type"), f"{weapon} / {a.get('name')}")
     try:
-        return _model(a, falloff, extra, direct, beam_start, shot, ticks)
+        return _model(a, falloff, extra, direct, beam_start, shot, ticks, spool)
     except ValidationError as error:
         raise RefreshError(f"{weapon} / {a.get('name')}: invalid values: {error}") from error
 
@@ -41,6 +42,7 @@ def _model(
     beam_start: float | None,
     shot: ShotType | None,
     ticks: int,
+    spool: SpoolDown | None,
 ) -> Attack:
     return Attack(
         name=a["name"],
@@ -63,5 +65,7 @@ def _model(
         parent=extra.parent if extra else None,
         ticks=ticks,
         beam_ramp_start=beam_start,
+        trigger=extra.trigger if extra else None,
+        spool_down=spool,
         direct_bonus=direct,
     )

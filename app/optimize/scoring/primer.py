@@ -24,6 +24,7 @@ from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.shot import Part, attack_stats
 from app.optimize.fight.timeline import Timeline
+from app.optimize.fight.timeline.cycle import Stretch, normal_form
 from app.optimize.fight.timeline.table import Debuffs
 from app.optimize.search import rounded
 
@@ -118,6 +119,25 @@ def blast(lo: Loadout) -> Loadout | None:
     return lo.with_parts(parts) if parts else None
 
 
+def _around(
+    lo: Loadout, target: Timeline, rules: StatusRules
+) -> tuple[Timeline | None, float | None]:
+    """An enemy near the target: each form's stretch fires its own blast parts (the normal
+    form's on an Incarnon gun's normal stretches); the largest radius among them."""
+    chain = target.chain()
+    areas = {True: blast(lo), False: blast(normal_form(lo)) if len(chain) > 1 else None}
+    stretches: list[Stretch] = []
+    sizes: list[float] = []
+    for p in chain:
+        area = areas[p.lo is lo]
+        size = radius(area) if area and p.times else None
+        if area is None or not size:
+            continue
+        stretches.append(Stretch(area, resolve(area, False), None, tuple(p.times)))
+        sizes.append(size)
+    return Timeline.chained(stretches, None, rules), max(sizes, default=None)
+
+
 def radius(lo: Loadout) -> float | None:
     """The largest radius of `lo`'s AoE parts after radius mods (WFCD falloff end)."""
     hits = lo.shot(lo.body_bonuses()).hits
@@ -137,13 +157,7 @@ def primed(lo: Loadout, enemies: Sequence[Enemy], rules: StatusRules) -> Primed:
     lo = primer_shot(lo)
     times = follow_up_times()
     target = Timeline(lo, resolve(lo, False), None, None, rules, until=BURST_S)
-    area = blast(lo)
-    r = radius(area) if area else None
-    around = (
-        Timeline(area, resolve(area, False), None, None, rules, shots=tuple(target.times))
-        if area and r
-        else None
-    )
+    around, r = _around(lo, target, rules)
     return Primed(
         boost=_combined(enemies, [target.debuffs_at(t) for t in times]),
         area_boost=_combined(enemies, [around.debuffs_at(t) for t in times]) if around else 1.0,

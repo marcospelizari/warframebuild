@@ -5,11 +5,12 @@ counts and debuff stacks are those counts over each debuff's window. Conditional
 resolved (`fight.conditions`); the Galvanized bonus follows the target's status types.
 An Incarnon gun switches between its normal form and its Incarnon Form (`timeline.cycle`):
 one timeline per stretch in one form, chained by `before` and `after`, each keeping the
-procs, debuffs, Heat burn, Blast stacks and sniper combo of the ones before it (`_pooled`).
+procs, debuffs, Heat burn, Blast stacks and sniper combo of the ones before it (`pooled`).
 Damage is summed per moment in a `timeline.table.Table`.
 """
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 
 from app.domain.damage.damage_type import DamageType
@@ -17,10 +18,10 @@ from app.domain.damage.direct_bonus import DirectBonus, with_direct_bonus
 from app.domain.damage.hit import ModdedHit
 from app.domain.enemies.combat import CAP_S, Event
 from app.domain.enemies.faction import Faction
-from app.domain.status.blast import BlastStack, blast_proc
+from app.domain.status.blast import BlastStack
 from app.domain.status.debuffs import Stacking, armor_kept
-from app.domain.status.dot import Dot, DotProc, dot_seed, dot_tick, dot_ticks
-from app.domain.status.rules import POOLED, StatusRules
+from app.domain.status.dot import Dot, DotProc
+from app.domain.status.rules import StatusRules
 from app.domain.weapons.class_mechanics import beam_level
 from app.domain.weapons.fire_rate import shot_times
 from app.domain.weapons.headshot import Head
@@ -33,21 +34,15 @@ from app.optimize.fight.timeline.cycle import Stretch, cycle
 from app.optimize.fight.timeline.heat_burn import (
     Burns,
     Heat,
-    HeatHit,
     burns,
     burns_by_shot,
     joined,
     strip_at,
 )
-from app.optimize.fight.timeline.landed import (
-    TAU,
-    Landed,
-    at_cap,
-    landed,
-    mixed,
-)
+from app.optimize.fight.timeline.landed import TAU, Landed, at_cap, landed, mixed
 from app.optimize.fight.timeline.pooled import pooled
 from app.optimize.fight.timeline.procs import Procs, missed_per_shot, part_procs
+from app.optimize.fight.timeline.seeds import seeded
 from app.optimize.fight.timeline.split_plan import SplitPlan, split_plan
 from app.optimize.fight.timeline.table import Debuffs, Table
 
@@ -96,8 +91,9 @@ class Timeline:
         f, own = self.shot, self.shots if plan is None else plan.form
         self.times = shot_times(f.firing, f.rate_factor, self.until) if own is None else list(own)
         if plan and plan.lead_in:  # normal-form shots that fill the gauge first
-            self.before = self._stretch(plan.lead_in, rules, None)
-            self.before.after = self
+            self.before = lead = type(self).chained([plan.lead_in], self.bane, rules, self.until)
+            assert lead is not None
+            lead.after = self
         self.own = self._own(self.shot.hits)
         self.duration = 1 + self.shot.hits[0].status_duration if self.shot.hits else 1.0
         self.landed = self._landed()
@@ -115,10 +111,9 @@ class Timeline:
         self.debuff_rules = tuple(
             stacking(t) for t in (DamageType.CORROSIVE, DamageType.VIRAL, DamageType.MAGNETIC)
         )
-        self.after, prev = None, self
-        for stretch in plan.after if plan else ():
-            prev.after = self._stretch(stretch, rules, prev)
-            prev = prev.after
+        self.after = type(self).chained(
+            plan.after if plan else (), self.bane, rules, self.until, self
+        )
 
     def _own(self, hits: list[ModdedHit]) -> list[Procs]:
         parts = zip(hits, self.lo.parts, strict=True)
@@ -147,8 +142,24 @@ class Timeline:
         self.landed = replace(self.landed, split=plan.split)
         return plan.heat(self.procs.get(HEAT, 0.0))
 
-    def _stretch(self, s: Stretch, rules: StatusRules, before: "Timeline | None") -> "Timeline":
-        return type(self)(s.lo, s.res, s.head, self.bane, rules, self.until, s.times, before=before)
+    @classmethod
+    def chained(
+        cls,
+        stretches: Sequence[Stretch],
+        bane: Faction | None,
+        rules: StatusRules,
+        until: float = CAP_S,
+        before: "Timeline | None" = None,
+    ) -> "Timeline | None":
+        """One timeline per stretch in time order, each carrying on from the one before
+        (`before` first); the first, None without any."""
+        first, prev = None, before
+        for s in stretches:
+            tl = cls(s.lo, s.res, s.head, bane, rules, until, s.times, before=prev)
+            if prev is not None:
+                prev.after = tl
+            first, prev = first or tl, tl
+        return first
 
     def chain(self) -> "list[Timeline]":
         """The fight's stretches in time order, this one among them."""
@@ -173,7 +184,10 @@ class Timeline:
             p._fill()
             if p is not self:
                 self.table.merge(p.table)
-        pooled(self, parts)
+        pool = pooled(self.dots, parts)
+        for at, dt, v, slash in pool.adds:
+            self._add(at, dt, v, slash=slash)
+        self.blast_stacks, self.blast_fuses, self.blast_cap = pool.blast
         return self.table.events(self.debuffs_at)
 
     def _fill(self) -> None:
@@ -226,25 +240,11 @@ class Timeline:
                     factor *= level  # one target from the first tick (V10)
                 for dt, v in hit.damage.items():  # the target factor scales the hit, not DoT
                     self._add(t, dt, v * hit.multishot * factor * target, cinematic=hit.cinematic)
-                seed = dot_seed(hit.modded_base, factor)  # Bane already in `factor`
-                bane = hit.faction_multiplier.get(self.bane, 1.0) if self.bane else 1.0
-                for dt, p, ratio in own.seeded():
-                    if (dot := self.dots.get(dt)) is None:
-                        continue
-                    s = seed * ratio
-                    bonus = hit.element_bonus.get(dt, 0.0)
-                    status = hit.status_damage + hit.type_status_damage.get(dt, 0.0)
-                    tick = dot_tick(dot, s, dt, bonus, bane, status)
-                    if dt in POOLED:
-                        heat.append(HeatHit(t, p * s, p, tick / (s + 1)))
-                        continue
-                    n, f = dot_ticks(dot, self.window[dt], hit.status_duration), tick / (s + 1)
-                    self.ticking.setdefault(dt, []).append(DotProc(t, p * s * f, p, p * f, n))
-                if own.total.get(DamageType.BLAST):
-                    stack = blast_proc(
-                        rules.blast, hit.modded_base, factor, bane, hit.status_damage
-                    )
-                    blast.append(BlastStack(t, own.total[DamageType.BLAST], stack))
+                done = seeded(t, hit, own, factor, self.bane, rules, self.dots, self.window)
+                heat += done.heat
+                blast += done.blast
+                for dt, proc in done.ticking:
+                    self.ticking.setdefault(dt, []).append(proc)
         self.heat, self.combo_hits = heat, combo_hits
         self.blast_stacks = blast  # per shot part
 

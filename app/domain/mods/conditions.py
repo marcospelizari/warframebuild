@@ -84,14 +84,19 @@ def steady_stacks(
 
 class KillTimes(NamedTuple):
     """Kills from the fight's start at 0 stacks: (time, kills) in time order; stacks are
-    read over `window_s` from `start_s`."""
+    read over `window_s` from `start_s`. `head`: the shot targets' kills alone, those a
+    head-kill trigger can count (area kills never: saved Laetum:23)."""
 
     kills: tuple[tuple[float, float], ...]
     window_s: float
     start_s: float = 0.0
+    head: tuple[tuple[float, float], ...] = ()
 
-    def stacks(self, duration_s: float | None, max_stacks: int, chance: float = 1.0) -> float:
-        return ramp_stacks(self.kills, duration_s, max_stacks, self.window_s, chance, self.start_s)
+    def stacks(
+        self, duration_s: float | None, max_stacks: int, chance: float = 1.0, head: bool = False
+    ) -> float:
+        kills = self.head if head else self.kills
+        return ramp_stacks(kills, duration_s, max_stacks, self.window_s, chance, self.start_s)
 
 
 NO_KILLS = KillTimes((), 1.0)

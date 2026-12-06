@@ -5,9 +5,11 @@ import pytest
 
 from app.domain.mods.conditions import KillTimes
 from app.domain.weapons.fire_rate import shot_times
+from app.domain.weapons.headshot import Head
 from app.gamedata.incarnon import Incarnon
 from app.gamedata.models import Weapon
 from app.gamedata.store import GameData
+from app.optimize.fight.combat import group_key
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
 from app.optimize.fight.loadout import Loadout, loadout
@@ -236,3 +238,23 @@ def test_a_measured_transmute_replaces_the_reload(gamedata: GameData) -> None:
     assert plan is not None and plan.lead_in is not None
     first = shot_times(res.shot.firing, res.shot.rate_factor, 10.0)[0]
     assert plan.form[0] == pytest.approx(plan.lead_in.times[-1] + 0.3 + first)
+
+
+def test_weak_point_gauge_fills_on_heads_direct_gauge_on_the_body(gamedata: GameData) -> None:
+    """The normal shots that fill a weak-point gauge hit heads (owner, 2026-12-06); Torid's
+    gauge needs only hits (Torid_Incarnon_Genesis:14): its lead-in stays on the body."""
+    head = Head(3.0, True)
+    strun = _incarnon(gamedata, _gun(gamedata, "Strun Prime"))
+    assert strun.mark is None and strun.head_fill
+    plan = cycle(strun, resolve(strun, False), 10.0, head)
+    assert plan is not None and plan.lead_in is not None
+    assert plan.lead_in.head == head and isinstance(plan.lead_in.lo, Loadout)
+    assert plan.lead_in.lo.mark is not None
+    torid = _incarnon(gamedata, _gun(gamedata, "Torid"))
+    assert not torid.head_fill
+    plan = cycle(torid, resolve(torid, False), 10.0, head)
+    assert plan is not None and plan.lead_in is not None and plan.lead_in.head is None
+    enemy = next(e for e in gamedata.enemies if e.head)
+    assert group_key(strun, enemy).head is not None
+    assert group_key(torid, enemy).head is None
+    assert resolve(strun, True) == resolve(strun, False)  # the form itself stays on the body

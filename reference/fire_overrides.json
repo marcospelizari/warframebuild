@@ -1,5 +1,5 @@
 {
-  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `magazine_size`: replaces DE magazineSize. `full_charge_volley`: a full charge fires the whole magazine as one volley, one rocket per base charge time (CHARGE guns only). `cloud_ticks`: {attack, ticks}: a lingering AoE child attack deals its damage `ticks` times per shot, each a whole hit. `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
+  "about": "Fire data DE and WFCD lack (G10), each row from a saved wiki page. `exclude` keeps a gun out with a reason until real values are known. `no_reload`: shots come straight from the ammo pool, no reload between shots. `reload_replaces_shot`: the reload takes the place of one shot interval (sustained DPS). `reload_time`: replaces DE reloadTime. `magazine_size`: replaces DE magazineSize. `full_charge_volley`: a full charge fires the whole magazine as one volley, one rocket per base charge time (CHARGE guns only). `cloud_ticks`: {attack, ticks}: a lingering AoE child attack deals its damage `ticks` times per shot, each a whole hit. `spool_down`: {attack, floor, shots}: the attack's fire rate falls linearly from 100% to `floor` over `shots` shots of one held burst. `beam_ramp_start`: beam damage at the start of the 0.6 s ramp-up (HELD guns only); `defaults` applies to every beam without its own row. Forced procs, burst count/delay and Lanka's no-delay rule come from the wiki weapon data modules, not from here.",
   "defaults": {
     "beam_ramp_start": {
       "value": 0.2,
@@ -99,6 +99,16 @@
       },
       "source": "Damage_over_Time:83-84: 'Pox (4 ticks over 4 seconds, 1-second delay)', 'Coda Pox (4 ticks over 4 seconds, 1-second delay)'; Coda_Pox:8-9: spores linger 4 s dealing continuous Toxin, the hit and the cloud apply status separately",
       "verified": "2026-12-05"
+    },
+    "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle": {
+      "name": "Phenmor",
+      "spool_down": {
+        "attack": "Incarnon Form",
+        "floor": 0.6,
+        "shots": 51
+      },
+      "source": "Phenmor:14, :58: Incarnon Form fire rate decreases from 100% to 60% over 51 shots as the trigger is held; resets once the player stops firing",
+      "verified": "2026-12-06"
     }
   }
 }

@@ -79,7 +79,8 @@ def test_haalvu_calculator_build(frozen: GameData) -> None:
 
 
 def test_strun_prime_owner_build(frozen: GameData) -> None:
-    """Clips 162309 / 162427 (2026-12-04): first kill 3-5 s, 12th 18.5 s (G157 density fit)."""
+    """Clips 162309 / 162427 (2026-12-04): first kill 3-5 s, 12th 18.5 s (G157 density fit).
+    Gauge-filling shots on heads (2026-12-06): 5.75 / 21.9 s -> 4.75 / 20.9 s, nearer the clips."""
     first, twelfth, cost = _clump(
         frozen,
         "strun-prime",
@@ -89,13 +90,14 @@ def test_strun_prime_owner_build(frozen: GameData) -> None:
         "Primary Merciless",
         ["Blazing Barrel", "Galvanic Reload", "Brutal Edge"],
     )  # fmt: skip
-    assert (first, twelfth) == pytest.approx((5.749999962500001, 21.87499998125), rel=EXACT)
-    assert cost == pytest.approx(1.5593361177140503, rel=EXACT)
+    assert (first, twelfth) == pytest.approx((4.749999962500002, 20.87499998125), rel=EXACT)
+    assert cost == pytest.approx(1.5181019749153628, rel=EXACT)
 
 
 def test_strun_prime_blast_build(frozen: GameData) -> None:
     """Clip 051756 (2026-12-04): first kill 9.0 s, 12th 23.0 s after the first shot. Open:
-    the model is ~1.5x slow on later kills (G163)."""
+    the model is ~1.5x slow on later kills (G163). Gauge-filling shots on heads (2026-12-06):
+    9.8 / 38.8 s -> 9.0 / 36.8 s."""
     first, twelfth, cost = _clump(
         frozen,
         "strun-prime",
@@ -105,8 +107,8 @@ def test_strun_prime_blast_build(frozen: GameData) -> None:
         "Primary Merciless",
         ["Blazing Barrel"],
     )  # fmt: skip
-    assert (first, twelfth) == pytest.approx((9.8, 38.8), rel=EXACT)
-    assert cost == pytest.approx(2.4975672082962888, rel=EXACT)
+    assert (first, twelfth) == pytest.approx((9.0, 36.8), rel=EXACT)
+    assert cost == pytest.approx(2.4188680299452647, rel=EXACT)
 
 
 def test_coda_pox_calculator_build(frozen: GameData) -> None:

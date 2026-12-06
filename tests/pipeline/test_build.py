@@ -547,6 +547,16 @@ def test_fire_override_with_unknown_key_or_gun_fails(paths: Paths) -> None:
         build(paths.raw, paths.reference)
 
 
+def test_a_per_attack_fire_row_must_name_an_attack_of_the_gun(paths: Paths) -> None:
+    """A typo in `cloud_ticks` or `spool_down` would drop the mechanic: it fails instead."""
+    path, fire = _fire_rows(paths)
+    pox = next(r for r in fire["weapons"].values() if r["name"] == "Coda Pox")
+    pox["cloud_ticks"]["attack"] = "Poison Clod"
+    path.write_text(json.dumps(fire))
+    with pytest.raises(RefreshError, match="cloud_ticks names no attack"):
+        build(paths.raw, paths.reference)
+
+
 def test_module_attacks_must_match_wfcd(paths: Paths) -> None:
     module = paths.raw / "wiki/Module_Weapons_data_secondary.lua"
     module.write_text(module.read_text().replace('"Uncharged AoE"', '"Uncharged Cloud"'))

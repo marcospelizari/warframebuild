@@ -19,6 +19,7 @@ from typing import Any
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.status.procs import CrowdControl, ForcedProc
+from app.domain.weapons.kinds import FireTrigger
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.wiki.lua import LuaError, parse_module
 
@@ -52,6 +53,24 @@ FORCED_PROCS: dict[str, ForcedProc] = {
 }
 
 
+# Each wiki attack Trigger of one mode; several ("Auto / Semi") or "DoT": the gun's.
+TRIGGERS: dict[str, FireTrigger] = {
+    "Auto": FireTrigger.AUTO,
+    "Auto-Spool": FireTrigger.AUTO,
+    "Semi": FireTrigger.SEMI,
+    "Semi-Auto": FireTrigger.SEMI,
+    "Burst": FireTrigger.BURST,
+    "Mag Burst": FireTrigger.BURST,
+    "Auto-Burst": FireTrigger.AUTO_BURST,
+    "Charge": FireTrigger.CHARGE,
+    "Auto-Charge": FireTrigger.CHARGE,
+    "Charged Auto": FireTrigger.CHARGE,
+    "Held": FireTrigger.HELD,
+    "Active": FireTrigger.ACTIVE,
+    "Duplex": FireTrigger.DUPLEX,
+}
+
+
 @dataclass(frozen=True)
 class AttackData:
     forced_procs: list[ForcedProc]
@@ -61,7 +80,7 @@ class AttackData:
     ammo_cost: float | None  # ammo per shot (0.5 per beam tick, 0 = none); None = not listed
     multishot: float | None = None  # projectiles per shot; None = not listed
     extra_headshot: float | None = None  # -2 = 1x heads; > 0 = extra headshot factor
-    held: bool | None = None  # own Trigger is Held (a beam); None = no own Trigger
+    trigger: FireTrigger | None = None  # own Trigger of one mode; None = the gun's
     parent: str | None = None  # AttackParentIndex: the attack this one is part of (a blast)
     incarnon_charges: int | None = None  # IncarnonCharges: Incarnon Form ammo; None = not listed
 
@@ -169,7 +188,7 @@ def _attack(where: str, a: dict[str, Any]) -> AttackData:
         ammo_cost=_ammo_cost(where, a),
         multishot=_multishot(where, a),
         extra_headshot=_extra_headshot(where, a),
-        held=_held(where, a),
+        trigger=_trigger(where, a),
         incarnon_charges=_charges(where, a),
     )
 
@@ -183,14 +202,14 @@ def _charges(where: str, a: dict[str, Any]) -> int | None:
     return value
 
 
-def _held(where: str, a: dict[str, Any]) -> bool | None:
-    """Incarnon Forms carry their own Trigger (Torid's is Held; Atomos's is Semi-Auto)."""
+def _trigger(where: str, a: dict[str, Any]) -> FireTrigger | None:
+    """The attack's own Trigger (Torid Incarnon's is Held; Phenmor Incarnon's Auto)."""
     trigger = a.get("Trigger")
-    if trigger is None:
+    if trigger is None or trigger == "DoT" or (isinstance(trigger, str) and "/" in trigger):
         return None
-    if not isinstance(trigger, str) or not trigger:
-        raise RefreshError(f"{where}: Trigger must be a string")
-    return trigger == "Held"
+    if not isinstance(trigger, str) or trigger not in TRIGGERS:
+        raise RefreshError(f"{where}: unknown Trigger {trigger!r}")
+    return TRIGGERS[trigger]
 
 
 def _extra_headshot(where: str, a: dict[str, Any]) -> float | None:

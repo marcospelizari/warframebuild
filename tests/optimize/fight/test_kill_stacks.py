@@ -52,3 +52,18 @@ def test_no_kill_stacks_fight_once(gamedata: GameData) -> None:
     c = clumped(lo, gunners, fight)
     assert c.score == fight(lo, gunners).score
     assert c.kill_times is not None and c.kill_times.window_s > 0
+
+
+def test_head_kill_effects_need_a_form_aimed_at_heads(gamedata: GameData) -> None:
+    arcane = next(a for a in gamedata.arcanes if a.name == "Primary Deadhead")
+    body = loadout(gamedata.weapon_by_slug["braton-prime"], [], arcane=arcane, form="normal")
+    assert not kill_stacked(body)
+    aimed = loadout(gamedata.weapon_by_slug["rubico-prime"], [], arcane=arcane)
+    assert kill_stacked(aimed)
+
+
+def test_head_kills_are_one_per_target_fight(gamedata: GameData) -> None:
+    lo, gunners, fight = _strun(gamedata, "Primary Merciless"), _gunners(gamedata), _fight(gamedata)
+    times = clumped(lo, gunners, fight).kill_times
+    assert times is not None and len(times.head) == len(times.kills)
+    assert all(h <= k for (_, h), (_, k) in zip(times.head, times.kills, strict=True))

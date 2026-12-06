@@ -46,7 +46,7 @@ from app.optimize.fight.conditions import Resolved, resolve
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.timeline import Timeline
 from app.optimize.fight.timeline.area_ticks import AreaTicks, capped
-from app.optimize.fight.timeline.cycle import normal_form
+from app.optimize.fight.timeline.cycle import Stretch, normal_form
 
 BLAST = DamageType.BLAST
 
@@ -166,7 +166,7 @@ class _Crowd:
         if len(chain) > 1 and self.normal is None:
             self.normal = area_of(aoe_parts(normal_form(self.lo)))
         kinds = [t for t in (*tl.reach, BLAST) if any(p.procs.get(t) for p in chain)]
-        busy = bool(tl.times and kinds)
+        busy = bool(kinds and any(p.times for p in chain))  # either form's shots
         ticks = capped(tl.events(), tl) if busy else []
         stacks, fuses = (tl.blast_stacks, tl.blast_fuses) if busy else ([], [])
         blast = tl.rules.blast
@@ -208,7 +208,7 @@ class _Crowd:
     ) -> tuple[list[Event], Timeline | None]:
         """AoE part damage on one enemy of the ring and its timeline; none outside. An Incarnon
         gun's stretches chain in time order, each in its form's AoE parts."""
-        chain: list[Timeline] = []
+        stretches: list[Stretch] = []
         for area, times in areas:
             shares = [f.share(inner, outer) for f in area.footprints]
             if not any(shares):
@@ -218,13 +218,9 @@ class _Crowd:
                 for h, share in zip(area.res.shot.hits, shares, strict=True)
             ]
             res = replace(area.res, shot=replace(area.res.shot, hits=hits))
-            before = chain[-1] if chain else None
-            chain.append(Timeline(area.lo, res, None, bane, self.rules, shots=times, before=before))
-            if before is not None:
-                before.after = chain[-1]
-        if not chain:
-            return [], None
-        return chain[0].events(), chain[0]
+            stretches.append(Stretch(area.lo, res, None, times))
+        tl = Timeline.chained(stretches, bane, self.rules)
+        return ([], None) if tl is None else (tl.events(), tl)
 
 
 def _only(events: list[Event], kept: set[DamageType]) -> list[Event]:

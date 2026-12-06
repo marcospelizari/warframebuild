@@ -139,13 +139,21 @@ def shot(
         no_reload=weapon.no_reload,
         reload_replaces_shot=weapon.reload_replaces_shot,
         ends_when_empty=charges is not None,
-        clicked=weapon.trigger == FireTrigger.SEMI and not (attack and attack.beam_ramp_start),
+        clicked=_clicked(weapon, attack),
+        spool=attack.spool_down.spool() if attack and attack.spool_down else None,
     )
     factor = modded(1.0, Stat.FIRE_RATE, b)
     rate = effective_fire_rate(firing, factor)
     return Shot(
         hits, rate, factor, magazine, firing, ammo_cost is None, rockets, charges is not None
     )
+
+
+def _clicked(weapon: Weapon, attack: Attack | None) -> bool:
+    """Semi-auto, a click per shot: the attack's own trigger, else the gun's; beams never."""
+    if attack is None:
+        return weapon.trigger == FireTrigger.SEMI
+    return (attack.trigger or weapon.trigger) == FireTrigger.SEMI and not attack.beam_ramp_start
 
 
 def own_procs(hit: ModdedHit, attack: Attack | None) -> dict[DamageType, float]:

@@ -20,7 +20,7 @@ from dataclasses import dataclass, replace
 from app.domain.weapons.fire_rate import charge_shots, shot_times
 from app.domain.weapons.forms import BOTH, NORMAL
 from app.domain.weapons.headshot import Head
-from app.gamedata.models import Effects
+from app.gamedata.models import Effects, Headshot
 from app.optimize.fight.conditions import Resolved, resolve
 from app.optimize.fight.loadout import Loadout, fired_form, perk_effects
 from app.optimize.fight.shooter import Shooter
@@ -77,7 +77,7 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     charges = charge_shots(shot.firing) if shot.firing.ends_when_empty else None
     if charges is None or not isinstance(lo, Loadout):
         return None
-    normal = normal_form(lo)
+    normal = _filling(lo, normal_form(lo))
     aimed = head if normal.mark is not None else None
     n = resolve(normal, aimed is not None)
     gauge = lo.fired.gauge
@@ -107,6 +107,14 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     form = kept[first][1] if first < len(kept) else ()
     after = tuple(stretch(*k) for k in kept[first + 1 :])
     return Cycle(lead_in, form, after, fill, period)
+
+
+def _filling(lo: Loadout, normal: Loadout) -> Loadout:
+    """The normal form that fills a weak-point gauge aims at heads (`Loadout.head_fill`)."""
+    if not lo.head_fill or normal.mark is not None:
+        return normal
+    mark = Headshot(form=NORMAL, reason="weak-point gauge fill", source=None)
+    return replace(normal, fired=replace(normal.fired, mark=mark))
 
 
 def _run(

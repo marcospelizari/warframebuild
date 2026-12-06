@@ -14,6 +14,7 @@ from app.gamedata.builds import SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import Slotted, arcane_fits, counted, pool
+from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.scoring.driver import (
     Scorer,
@@ -213,7 +214,7 @@ def _search(
 
         return score
 
-    if schedule is None or not _kill_stacks(mods, slots):
+    if schedule is None or not _kill_stacks(data, weapon, mods, slots):
         return search_build(weapon, mods, scored(None), budget, slots, starts, kept, seeds)
     times, last, spent = NO_KILLS, None, 0
     best: tuple[tuple[float, float], Result] | None = None
@@ -233,10 +234,19 @@ def _search(
     return replace(found, score=best[0][0], evaluations=found.evaluations if found.kept else spent)
 
 
-def _kill_stacks(mods: Sequence[Mod], slots: Sequence[Sequence[Option]]) -> bool:
-    """A mod or option the search may pick has a kill-triggered effect."""
-    entries = [*mods, *(o for slot in slots for o in slot if isinstance(o, Arcane | Perk))]
-    return any(e.when.trigger in KILL for x in entries for e in x.effects.effects)
+def _kill_stacks(
+    data: GameData, weapon: Weapon, mods: Sequence[Mod], slots: Sequence[Sequence[Option]]
+) -> bool:
+    """A build the search may make has an effect its kills trigger: a mod, an option, a mod
+    set's bonus or, aimed at heads, the gun's zoom (`kill_stacks.kill_stacked`)."""
+    aiming = build_loadout(data, weapon, [], None, ()).mark is not None
+    picked = [*mods, *(o for slot in slots for o in slot if isinstance(o, Arcane | Perk))]
+    entries = [x.effects for x in picked]
+    entries += [
+        b for m in mods if m.mod_set in data.set_by_id for b in data.set_by_id[m.mod_set].bonuses
+    ]
+    entries += [weapon.zoom] if aiming and weapon.zoom else []
+    return kill_triggered(entries, met_kills(KILL, aiming))
 
 
 def _build(r: Result) -> tuple[object, ...]:

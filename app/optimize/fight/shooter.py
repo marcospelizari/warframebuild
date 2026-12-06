@@ -29,6 +29,9 @@ class Shooter(Protocol):
     def kill_triggers(self) -> frozenset[Trigger]: ...  # triggers its kills meet
 
     @property
+    def head_fill(self) -> bool: ...  # gauge-filling shots land on heads (weak-point gauge)
+
+    @property
     def fight_start(self) -> bool: ...  # Start of a fight: no stacks from earlier (G109)
 
     @property

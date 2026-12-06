@@ -8,7 +8,7 @@ fight's kill times (G154), at max without them.
 """
 
 import math
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -91,6 +91,7 @@ class Resolved:
 
 def resolve(lo: Shooter, on_head: bool) -> Resolved:
     """`on_head`: the shots land on a headshot spot (forms aimed at heads only)."""
+    on_head = on_head and lo.mark is not None
     entries = lo.aimed() if lo.mark else lo.named
     first = _Pass(lo, on_head, None, entries)
     rates = _rates(lo, lo.shot(first.bonuses), on_head)
@@ -163,7 +164,7 @@ class _Pass:
             return float(top)
         if w.trigger in self.kills:
             assert self.kill_times is not None  # timed kill trigger
-            return self.kill_times.stacks(w.duration_s, top, w.chance)
+            return self.kill_times.stacks(w.duration_s, top, w.chance, w.trigger in HEAD_KILL)
         assert self.rates is not None  # a rated trigger
         if w.trigger == Trigger.FIRST_SHOT:
             return self.rates.first_shot
@@ -201,6 +202,16 @@ class _Pass:
             self.held.append(Held(name, stacks, e.per.max_stacks))
 
 
+def met_kills(kills: frozenset[Trigger], aiming: bool) -> frozenset[Trigger]:
+    """The kill triggers a shooter's kills meet: head kills only when aimed at heads."""
+    return frozenset(t for t in kills if t not in HEAD_KILL or aiming)
+
+
+def kill_triggered(entries: Iterable[Effects], kills: frozenset[Trigger]) -> bool:
+    """An entry has an effect one of `kills` triggers."""
+    return any(e.when.trigger in kills for x in entries for e in x.effects)
+
+
 def fight_state(
     kills: frozenset[Trigger],
     aiming: bool,
@@ -212,7 +223,7 @@ def fight_state(
     the fight's kill times in both passes (`timed`), at max without them; ability casts at
     max (G106), head-hit triggers only on a head; every other trigger but `NEVER` follows
     the trigger rates once they are known (`rated`)."""
-    met = frozenset(t for t in kills if t not in HEAD_KILL or aiming)
+    met = met_kills(kills, aiming)
     full = (frozenset() if timed else met) | CAST
     full |= HEAD_HIT if on_head else frozenset()
     off = {Trigger.ALWAYS} | NEVER | HEAD_HIT | kills | CAST
