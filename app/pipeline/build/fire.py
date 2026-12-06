@@ -4,7 +4,10 @@ modules (no delay between shots, per-attack forced procs and burst values)."""
 from dataclasses import dataclass
 from typing import Any
 
+from pydantic import ValidationError
+
 from app.domain.weapons.kinds import FireTrigger
+from app.gamedata.models import SpoolDown
 from app.pipeline.build.inputs import require_verified
 from app.pipeline.errors import DataGap, RefreshError
 from app.pipeline.sources.wiki.weapon_data import AttackData, WeaponData
@@ -19,10 +22,13 @@ WEAPON_KEYS = {
     "reload_time",
     "magazine_size",
     "full_charge_volley",
+    "cloud_ticks",
+    "spool_down",
     "source",
     "verified",
 }
 FLAGS = ("no_reload", "reload_replaces_shot", "full_charge_volley")
+ATTACK_ROWS = ("cloud_ticks", "spool_down")  # rows of one attack, by its WFCD name
 HELD = FireTrigger.HELD  # continuous (beam) weapons
 CHARGE = FireTrigger.CHARGE
 
@@ -48,6 +54,19 @@ class FireOverrides:
                 if flag in row and not isinstance(row[flag], bool):
                     raise RefreshError(f"reference/{FILE} {uid}: {flag} must be true or false")
         return cls(weapons, _fraction(default.get("value"), "defaults.beam_ramp_start"))
+
+    def check_attacks(self, attacks: dict[str, list[str]]) -> None:
+        """Every per-attack row names an attack of its gun; guns not in `attacks` (excluded)
+        are not checked."""
+        for uid, row in self.weapons.items():
+            names = attacks.get(uid)
+            for key in ATTACK_ROWS:
+                part = row.get(key)
+                if names is not None and part is not None and part.get("attack") not in names:
+                    raise RefreshError(
+                        f"reference/{FILE} {row.get('name', uid)}: {key} names no attack of "
+                        f"the gun: {part.get('attack')!r}"
+                    )
 
     def excluded(self, uid: str) -> str | None:
         reason = self.weapons.get(uid, {}).get("exclude")
@@ -85,6 +104,31 @@ class FireOverrides:
             raise RefreshError(f"reference/{FILE} {name}: full_charge_volley on a non-charge gun")
         return volley
 
+    def cloud_ticks(self, uid: str, name: str, attack: str) -> int:
+        """Damage instances per shot of `attack` (a lingering cloud); 1 without a row."""
+        row = self.weapons.get(uid, {}).get("cloud_ticks")
+        if row is None or row.get("attack") != attack:
+            return 1
+        ticks = row.get("ticks")
+        if isinstance(ticks, bool) or not isinstance(ticks, int) or ticks < 1:
+            raise RefreshError(
+                f"reference/{FILE} {name}: cloud_ticks.ticks must be a whole number >= 1"
+            )
+        return ticks
+
+    def spool_down(self, uid: str, name: str, attack: str) -> SpoolDown | None:
+        """`attack`'s fire-rate spool-down; None without a row."""
+        weapon = self.weapons.get(uid, {})
+        row = weapon.get("spool_down")
+        if row is None or row.get("attack") != attack:
+            return None
+        try:
+            return SpoolDown(
+                floor=row.get("floor"), shots=row.get("shots"), source=weapon["source"]
+            )
+        except ValidationError as error:
+            raise RefreshError(f"reference/{FILE} {name}: spool_down: {error}") from error
+
     def beam_start(self, uid: str, name: str, trigger: FireTrigger) -> float | None:
         value = self.weapons.get(uid, {}).get("beam_ramp_start")
         if trigger != HELD:
@@ -98,10 +142,10 @@ class FireOverrides:
     ) -> float | None:
         """An attack's own Held trigger makes it a beam (Torid Incarnon); an own non-Held
         trigger makes it not one (Atomos Incarnon); without one it follows the gun."""
-        held = attack.held if attack is not None else None
-        if held is None:
+        own = attack.trigger if attack is not None else None
+        if own is None:
             return self.beam_start(uid, name, trigger)
-        if not held:
+        if own != HELD:
             return None
         value = self.weapons.get(uid, {}).get("beam_ramp_start")
         return self.beam_ramp_start if value is None else _fraction(value, name)

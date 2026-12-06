@@ -50,6 +50,16 @@
   "wfcd_name": "Atomos"
  },
  {
+  "de_name": "Coda Pox",
+  "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox",
+  "wfcd_name": "Coda Pox"
+ },
+ {
+  "de_name": "Pox",
+  "unique_name": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+  "wfcd_name": "Pox"
+ },
+ {
   "de_name": "Haalvu",
   "unique_name": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
   "wfcd_name": "Haalvu"

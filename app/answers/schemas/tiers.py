@@ -3,7 +3,7 @@
 from typing import Final, Literal
 
 from app.answers.schemas.base import ApiModel
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 
 # The builds a tier list ranks: Recommended, or Single-target (no Galvanized kill stacks, G100).
 TierBuild = Literal["recommended", "single_target"]

@@ -20,6 +20,27 @@
       ],
       "verified": "2026-11-19"
     },
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit": {
+      "effects": [
+        {
+          "stat": "split_proc",
+          "value": 1.0,
+          "when": {
+            "trigger": "on_status"
+          }
+        }
+      ],
+      "support": "partial",
+      "unparsed": [
+        "the extra proc is its own damage instance, so the faction bonus multiplies its Heat/Electricity/Toxin DoT three times (Primary_Debilitate:31): not counted",
+        "Blast's 10-stack detonation is not counted in the stacks that turn it on; split procs get no Tau bonus and do not reach the crowd's area ticks"
+      ],
+      "note": "Primary Debilitate: DE 'inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects' at 10 stacks of a combined status (max rank, Primary_Debilitate:20); once per damage instance (:32); the page does not say which base status is picked: half the chance each (rule in status.split)",
+      "text": [
+        "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects it is composed of."
+      ],
+      "verified": "2026-12-05"
+    },
     "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll": {
       "effects": [
         {
@@ -464,6 +485,27 @@
         "Bonuses are added after mods as a flat value."
       ],
       "verified": "2026-11-20"
+    },
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "operation": "enervate",
+          "value": 0.1,
+          "when": {
+            "trigger": "always"
+          }
+        }
+      ],
+      "support": "partial",
+      "unparsed": [
+        "the average (AFCC) is derived for hitscan weapons with no multishot (Secondary_Enervate, Notes); projectiles and multishot hits count otherwise, and the climb from 0 stacks at a fight's start is not counted"
+      ],
+      "note": "Secondary Enervate: DE 'On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.' (max rank); scored as the page's average final crit chance AFCC(modded crit chance) (rule in damage.enervate)",
+      "text": [
+        "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit."
+      ],
+      "verified": "2026-12-05"
     }
   }
 }

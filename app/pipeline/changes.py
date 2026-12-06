@@ -17,18 +17,17 @@ from app.gamedata.changes import (
     Change,
     Changes,
     EntryChange,
-    Kind,
     Shown,
     Snapshot,
     read_changes,
     read_snapshot,
 )
 from app.gamedata.meta import Meta
-from app.gamedata.models import Effects, Model
+from app.gamedata.models import Effects, EntryKind, Model
 from app.pipeline.build import Dataset
 from app.pipeline.build.effects import SwitchedOff
 
-_PLURAL = {Kind.WEAPON: "weapons", Kind.MOD: "mods", Kind.ARCANE: "arcanes", Kind.PERK: "perks"}
+_PLURAL = {k: f"{k}s" for k in EntryKind}  # report order: the enum's
 _KIND_ORDER = list(_PLURAL)
 _CHANGE_ORDER = [Change.CHANGED, Change.NEW, Change.REMOVED]
 # Identity, picture and parsed effects are not compared; text comes first, then the fields.
@@ -43,21 +42,23 @@ def snapshot(dataset: Dataset) -> Snapshot:
     entries: dict[str, Shown] = {}
     for w in dataset.weapons:
         entries[w.unique_name] = Shown(
-            kind=Kind.WEAPON, name=w.name, lines=_fields(w, _SKIP), support=None, unparsed=[]
+            kind=EntryKind.WEAPON, name=w.name, lines=_fields(w, _SKIP), support=None, unparsed=[]
         )
     for m in dataset.mods:
         text = ([m.description] if m.description else []) + _max_rank(m.level_stats)
-        entries[m.unique_name] = _shown(Kind.MOD, m.name, text + _fields(m, _SKIP_MOD), m.effects)
+        entries[m.unique_name] = _shown(
+            EntryKind.MOD, m.name, text + _fields(m, _SKIP_MOD), m.effects
+        )
     for a in dataset.arcanes:
         text = _max_rank(a.level_stats) + _fields(a, _SKIP)
-        entries[a.unique_name] = _shown(Kind.ARCANE, a.name, text, a.effects)
+        entries[a.unique_name] = _shown(EntryKind.ARCANE, a.name, text, a.effects)
     for i in dataset.incarnon:
         for p in i.perks:
             key = f"{i.unique_name}#{p.name}"
             if key in entries:  # same name on two tiers
                 key = f"{key} (tier {p.tier})"
             text = p.text + _fields(p, _SKIP_PERK)
-            entries[key] = _shown(Kind.PERK, f"{i.name}: {p.name}", text, p.effects)
+            entries[key] = _shown(EntryKind.PERK, f"{i.name}: {p.name}", text, p.effects)
     return Snapshot(entries=entries)
 
 
@@ -65,7 +66,7 @@ def _fields(entry: BaseModel, skip: set[str]) -> list[str]:
     return _flat({k: v for k, v in entry.model_dump(mode="json").items() if k not in skip}, "")
 
 
-def _shown(kind: Kind, name: str, lines: list[str], e: Effects) -> Shown:
+def _shown(kind: EntryKind, name: str, lines: list[str], e: Effects) -> Shown:
     return Shown(kind=kind, name=name, lines=lines, support=e.support, unparsed=e.unparsed)
 
 
@@ -227,7 +228,7 @@ def entry_diff(found: Changes) -> EntryDiff:
             )
     for c in found.entries:
         diff.ids.add(c.key)
-        if c.kind == Kind.PERK:
+        if c.kind == EntryKind.PERK:
             diff.ids.add(c.key.split("#", 1)[0])  # the gun's rows may read its perks
     return diff
 

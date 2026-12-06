@@ -20,16 +20,15 @@ from dataclasses import dataclass
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
-from app.domain.mods.effects import HEAVY_ATTACK, Operation, Stat, Trigger
+from app.domain.enemies.crowd import enemies_within
+from app.domain.mods.conditions import KillTimes
+from app.domain.mods.effects import ANY_KILL, HEAVY_ATTACK, Operation, Stat, Trigger
 from app.domain.mods.stats import modded
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.fire_rate import Firing, effective_fire_rate
 from app.domain.weapons.melee import (
     combo_multiplier,
-    disc_area,
     disc_falloff_average,
-    enemies_hit,
     slam_combo,
 )
 from app.gamedata.enemies import Enemy, FactionModifiers
@@ -40,7 +39,7 @@ from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.loadout import bonuses
 from app.optimize.fight.shot import Part, Shot, stats_of
 from app.optimize.melee.arcanes import armed
-from app.optimize.melee.loadout import MELEE_KILLS, at_combo, bonus_element, melee_entries
+from app.optimize.melee.loadout import at_combo, bonus_element, melee_entries
 from app.optimize.melee.slam import with_damage
 
 
@@ -65,11 +64,19 @@ class ThrowLoadout:
 
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
-        return MELEE_KILLS
+        return ANY_KILL
+
+    @property
+    def head_fill(self) -> bool:
+        return False
 
     @property
     def fight_start(self) -> bool:
         return False
+
+    @property
+    def kill_times(self) -> KillTimes | None:
+        return None
 
     @property
     def beam_ramp_start(self) -> float | None:
@@ -156,7 +163,7 @@ def throw_loadout(
     assert g.throw.fire_rate is not None
     entries = melee_entries(weapon, mods, bonus, arcane, sets, exilus, incarnon)
     # Attack speed, Initial Combo and efficiency: unconditional, melee-kill stacks at max (G78).
-    b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=MELEE_KILLS)
+    b = bonuses(HEAVY_ATTACK, [e for _, e in entries], triggers=ANY_KILL)
     combo = rules.combo
     cycle = 1 / (g.throw.fire_rate * modded(1.0, Stat.FIRE_RATE, b))
     efficiency = min(combo.efficiency_cap, modded(0.0, Stat.HEAVY_ATTACK_EFFICIENCY, b))
@@ -187,7 +194,7 @@ class ThrowCombat:
 
 
 def throw_crowd(weapon: MeleeWeapon) -> float:
-    return enemies_hit(DENSITY, disc_area(glaive(weapon).radius), MAX_PRIMED)
+    return enemies_within(glaive(weapon).radius)
 
 
 def throw_combat(

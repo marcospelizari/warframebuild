@@ -15,6 +15,6 @@ class Answers:
     img_dir: Path  # melee answers list the mod and arcane pictures found here
 
     def __call__(self, data: GameData, release: Release, kind: AnswerKind, slug: str) -> bytes:
-        if kind == "melee":
+        if kind == AnswerKind.MELEE:
             return expand_melee(data, release, slug, self.img_dir)
         return expand(data, release, slug)

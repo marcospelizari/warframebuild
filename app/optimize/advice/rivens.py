@@ -9,11 +9,12 @@ best positive (utility traits such as Zoom cost nothing).
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.effects import Support
 from app.domain.mods.polarity import REGULAR_SLOTS
+from app.domain.mods.rarity import Rarity
 from app.domain.mods.rivens import at_value, trait_value
 from app.domain.weapons import compatibility
 from app.gamedata.builds import RivenAdvice, RivenRoll, RivenScore
@@ -21,7 +22,8 @@ from app.gamedata.models import Effects, Mod, Weapon
 from app.gamedata.rivens import RivenTrait, RivenType
 from app.gamedata.store import GameData
 from app.optimize.layout import orders
-from app.optimize.scoring.objectives import RankedObjective, combat_ranked
+from app.optimize.scoring.driver import enemies_for
+from app.optimize.scoring.objectives import RankedObjective, combat_ranked, kill_schedule
 from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import Result, rounded
 
@@ -135,6 +137,8 @@ class _Context:
         self.data, self.weapon, self.kind, self.bonus = data, weapon, kind, bonus
         self.exilus, self.picks = recommended.exilus, recommended.picks
         self.objective: RankedObjective = combat_ranked(data)
+        base = build_loadout(data, weapon, recommended.mods, self.exilus, self.picks, bonus)
+        self.times = kill_schedule(data, base, enemies_for(data, None))  # one rule (G155)
         mods = recommended.mods
         self.replaces: Mod | None = None
         if len(mods) >= REGULAR_SLOTS:  # no empty slot: free the one that costs least
@@ -159,7 +163,7 @@ class _Context:
             category=self.weapon.mod_category,
             compat_name=self.kind.name,
             polarity=None,  # capacity is not checked (module docstring)
-            rarity="RIVEN",
+            rarity=Rarity.RIVEN,
             base_drain=self.kind.base_drain,
             fusion_limit=self.data.rivens.max_rank,
             is_utility=False,
@@ -181,7 +185,12 @@ class _Context:
         return max(
             (
                 self.objective(
-                    build_loadout(self.data, self.weapon, o, self.exilus, self.picks, self.bonus)
+                    replace(
+                        build_loadout(
+                            self.data, self.weapon, o, self.exilus, self.picks, self.bonus
+                        ),
+                        kill_times=self.times,
+                    )
                 )
                 for o in orders(mods)
             ),

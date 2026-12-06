@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.domain.mods.effects import KILL_TRIGGERS, Effect, Parsed, Support
+from app.domain.mods.effects import ANY_KILL, Effect, Parsed, Support
 from app.gamedata.models import Effects
 from app.parse.effects import parse
 from app.pipeline.build.inputs import require_verified
@@ -99,7 +99,7 @@ class Overrides:
 def _off_in_single_target(effects: list[Effect]) -> list[Effect]:
     out = [
         e.model_copy(update={"when": e.when.model_copy(update={"single_target": False})})
-        if e.when.trigger in KILL_TRIGGERS
+        if e.when.trigger in ANY_KILL
         else e
         for e in effects
     ]

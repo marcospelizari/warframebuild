@@ -9,7 +9,7 @@ from app.answers.schemas.tiers import RECOMMENDED, TierBuild, TierList
 from app.api import jobs
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 
 ERRORS: dict[int | str, dict[str, object]] = {429: {"model": ApiError}, 503: {"model": ApiError}}
 
@@ -24,6 +24,8 @@ async def tiers(category: Category, request: Request, build: TierBuild = RECOMME
     body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = await jobs.run(now.runner, jobs.tiers, release, category, build)
+        body = await jobs.run(
+            now.runner, jobs.tiers, release, category, build, gone=request.is_disconnected
+        )
     remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")

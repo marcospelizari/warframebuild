@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.polarity import Polarity
+from app.domain.weapons.kinds import MeleeClass
 from app.gamedata.melee.weapons import GlaiveThrow
 from app.gamedata.models import Attack, Falloff
 from app.pipeline.errors import RefreshError
@@ -21,7 +22,6 @@ from app.pipeline.sources.wiki.weapon_data import FORCED_PROCS
 MODULE = "Module_Weapons_data_melee"
 SUFFIX = ".lua"
 INCARNON_TRAIT = "Incarnon"  # native Incarnon melee (Genesis ones come from `wiki.incarnon`)
-GLAIVE = "Glaive"  # `Class` of glaives: a throw build only (G96)
 THROW = "Throw"  # the thrown glaive's direct hit
 EXPLOSION = "Throw Recall Explosion"  # heavy attack in flight (Glaive_(Weapon_Type):15)
 
@@ -29,7 +29,7 @@ EXPLOSION = "Throw Recall Explosion"  # heavy attack in flight (Glaive_(Weapon_T
 @dataclass(frozen=True)
 class MeleeRow:
     name: str
-    weapon_class: str
+    weapon_class: MeleeClass
     polarities: list[Polarity] | None  # None: the row has no Polarities (unknown, not none)
     stance_polarity: Polarity | None
     native_incarnon: bool
@@ -54,7 +54,7 @@ def load(wiki_dir: Path) -> dict[str, MeleeRow]:
         exilus = row.get("ExilusPolarity")
         out[row["InternalName"]] = MeleeRow(
             name=str(name),
-            weapon_class=str(row.get("Class", "")),
+            weapon_class=_class(row.get("Class"), str(name)),
             polarities=[_polarity(p, name) for p in row["Polarities"]]
             if "Polarities" in row
             else None,
@@ -62,9 +62,16 @@ def load(wiki_dir: Path) -> dict[str, MeleeRow]:
             native_incarnon=INCARNON_TRAIT in row.get("Traits", []),
             family=str(row["Family"]) if row.get("Family") else None,
             exilus_polarity=_polarity(exilus, name) if exilus else None,
-            throw=_throw(row, str(name)) if row.get("Class") == GLAIVE else None,
+            throw=_throw(row, str(name)) if row.get("Class") == MeleeClass.GLAIVE else None,  # G96
         )
     return out
+
+
+def _class(value: Any, weapon: str) -> MeleeClass:
+    try:
+        return MeleeClass(value)
+    except ValueError:
+        raise RefreshError(f"{MODULE} {weapon}: unknown Class {value!r}") from None
 
 
 def _throw(row: dict[str, Any], weapon: str) -> GlaiveThrow:

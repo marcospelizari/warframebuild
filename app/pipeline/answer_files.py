@@ -25,7 +25,7 @@ def write(
     release: Release, data: GameData, weapons: list[Weapon], answer: Answer, workers: int
 ) -> None:
     """`release` is the temp folder being written; its builds and primers are in place."""
-    for kind in ("guns", "melee"):
+    for kind in AnswerKind:
         (release.folder / ANSWERS / kind).mkdir(parents=True)
     if workers <= 1 or len(weapons) <= 1:
         made: Iterable[bytes] = (answer(data, release, k, s) for k, s in weapons)

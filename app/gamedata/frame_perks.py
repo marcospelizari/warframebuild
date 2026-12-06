@@ -5,7 +5,8 @@ from collections.abc import Iterable
 
 from app.domain.mods.conditions import frame_kept
 from app.domain.mods.effects import Support
-from app.gamedata.models import Effects, Incarnon, Perk
+from app.gamedata.incarnon import Incarnon
+from app.gamedata.models import Effects, Perk
 
 
 def without_frame(incarnon: Incarnon) -> Incarnon:

@@ -4,7 +4,9 @@ Single-target, Primer, frame; melee per mode):
 
 1. score change against the previous release over `CHANGE` times the kind's median change,
    up or down; `what_if` builds (another element's build re-scored) are left out, now and
-   before: they move whenever element 1's build changes (G140);
+   before: they move whenever element 1's build changes (G140); so are gun kill-time builds
+   that killed no enemy by the cap before (every cost over CAP_S): their cost was `CAP_S / f`
+   from the share removed, floored (`domain.enemies.combat`), no base for a ratio;
 2. a gun crowd build (Recommended, faction, frame) re-scored: its kill rate over the crowd
    over MAX_PRIMED times the same build's on the target alone, which the crowd model cannot
    reach (`crowd_ratio`, G128);
@@ -20,13 +22,16 @@ import statistics
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from pathlib import Path
 
 from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import CAP_S
 from app.domain.enemies.crowd import MAX_PRIMED
 from app.gamedata.builds import WHAT_IF, Build, WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.store import GameData, load
+from app.optimize.build_tasks import SearchKind
 from app.optimize.fight.combat import Combat, combined
 from app.optimize.fight.crowd import crowd_combat
 from app.optimize.fight.loadout import loadout
@@ -34,6 +39,23 @@ from app.pipeline import stored
 from app.pipeline.search_pool import Stored
 
 CHANGE = 4.0
+
+
+class RowKind(StrEnum):
+    """A build kind for the medians: finer than `SearchKind` (Recommended, factions, frame
+    and Single-target are all combat searches)."""
+
+    MAX = SearchKind.MAX.value
+    PRIMER = SearchKind.PRIMER.value
+    RECOMMENDED = "recommended"
+    FACTION = "faction"
+    FRAME = "frame"
+    SINGLE_TARGET = "single_target"
+    MELEE_RECOMMENDED = "melee_recommended"
+    MELEE_FACTION = "melee_faction"
+    MELEE_SINGLE_TARGET = "melee_single_target"
+
+
 Ratio = Callable[[WeaponBuilds, DamageType | None, str | None, Build], float]
 
 
@@ -55,10 +77,11 @@ class Row:
 
     slug: str
     label: str
-    kind: str
+    kind: RowKind
     score: float
     ratio: float | None = None  # crowd / one-target kill rate (`crowd_ratio`); None: not scored
     what_if: bool = False  # re-scored, not searched: rule 1 skips it (G140)
+    killed: bool = True  # False: no enemy killed by the cap; rule 1 skips it as a baseline
 
 
 @dataclass(frozen=True)
@@ -83,31 +106,34 @@ def rows(stored: Stored, ratio: Ratio | None = None) -> Iterator[Row]:
 def _guns(w: WeaponBuilds, ratio: Ratio | None) -> Iterator[Row]:
     for v in w.variants:
         at = v.element.value if v.element else "-"
-        crowd: list[tuple[str, str, str | None, Build]] = [
-            ("recommended", "Recommended", None, v.recommended)
+        crowd: list[tuple[RowKind, str, str | None, Build]] = [
+            (RowKind.RECOMMENDED, "Recommended", None, v.recommended)
         ]
-        crowd += [("faction", f, f, b) for f, b in sorted(v.factions.items())]
+        crowd += [(RowKind.FACTION, f, f, b) for f, b in sorted(v.factions.items())]
         if v.frame is not None:
-            crowd.append(("frame", "frame", None, v.frame))
-        yield Row(w.slug, f"{at} Max", "max", v.max.score)
+            crowd.append((RowKind.FRAME, "frame", None, v.frame))
+        yield Row(w.slug, f"{at} Max", RowKind.MAX, v.max.score)
         for kind, name, faction, b in crowd:
             r = ratio(w, v.element, faction, b) if ratio else None
-            yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF)
+            yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF, _killed(b))
         if v.single_target is not None:
-            yield Row(w.slug, f"{at} Single-target", "single_target", v.single_target.score)
+            b = v.single_target
+            yield Row(
+                w.slug, f"{at} Single-target", RowKind.SINGLE_TARGET, b.score, killed=_killed(b)
+            )
         if v.primer is not None:
-            yield Row(w.slug, f"{at} Primer", "primer", v.primer.score)
+            yield Row(w.slug, f"{at} Primer", RowKind.PRIMER, v.primer.score)
 
 
 def _melee(w: MeleeWeaponBuilds) -> Iterator[Row]:
     for b in w.builds:
         at = f"{b.mode} {b.element.value if b.element else '-'}"
         if b.single_target:
-            yield Row(w.slug, f"{at} Single-target", "melee_single_target", b.score)
+            yield Row(w.slug, f"{at} Single-target", RowKind.MELEE_SINGLE_TARGET, b.score)
         elif b.faction is None:
-            yield Row(w.slug, f"{at} Recommended", "melee_recommended", b.score)
+            yield Row(w.slug, f"{at} Recommended", RowKind.MELEE_RECOMMENDED, b.score)
         else:
-            yield Row(w.slug, f"{at} {b.faction}", "melee_faction", b.score)
+            yield Row(w.slug, f"{at} {b.faction}", RowKind.MELEE_FACTION, b.score)
 
 
 def crowd_ratio(c: Combat) -> float:
@@ -149,19 +175,27 @@ def flags(
     now = [r for s in new for r in rows(s, ratio)]
     if old is None:
         return check(
-            now, {(r.slug, r.label): 0.0 for r in now if r.kind == "primer" and r.score == 0}
+            now, {(r.slug, r.label): 0.0 for r in now if r.kind == RowKind.PRIMER and r.score == 0}
         )
     before = [r for s in old.values() for r in rows(s)]
-    return check(now, {(r.slug, r.label): r.score for r in before}, _what_ifs(before))
+    return check(
+        now,
+        {(r.slug, r.label): r.score for r in before},
+        _what_ifs(before),
+        frozenset((r.slug, r.label) for r in before if not r.killed),
+    )
 
 
 def check(
     now: list[Row],
     before: Mapping[tuple[str, str], float],
     what_if_before: frozenset[tuple[str, str]] = frozenset(),
+    killed_nothing_before: frozenset[tuple[str, str]] = frozenset(),
 ) -> list[Flag]:
     """`flags` on rows; `before`: the previous score by (slug, label); `what_if_before`: the
-    previous release's `what_if` builds, out of rule 1 like this release's."""
+    previous release's `what_if` builds, out of rule 1 like this release's;
+    `killed_nothing_before`: its builds that killed no enemy by the cap, whose floored cost
+    (`CAP_S / f`) is no baseline."""
     out = [
         Flag(r.slug, r.label, 3, f"score {r.score}")
         for r in now
@@ -173,7 +207,7 @@ def check(
         b = before.get((r.slug, r.label))
         if r.what_if or (r.slug, r.label) in what_if_before:
             continue
-        if b is not None and _sane(b):
+        if b is not None and _sane(b) and (r.slug, r.label) not in killed_nothing_before:
             change[r.kind].append((r, r.score / b))
     for kind, pairs in sorted(change.items()):
         median = statistics.median(x for _, x in pairs)
@@ -190,6 +224,11 @@ def check(
 
 def _what_ifs(rows: Iterable[Row]) -> frozenset[tuple[str, str]]:
     return frozenset((r.slug, r.label) for r in rows if r.what_if)
+
+
+def _killed(b: Build) -> bool:
+    """A kill-time build killed an enemy by the cap (no costs: not a kill-time build)."""
+    return not b.costs or min(b.costs.values()) <= CAP_S
 
 
 def _sane(score: float) -> bool:

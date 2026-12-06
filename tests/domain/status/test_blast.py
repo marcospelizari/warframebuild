@@ -4,6 +4,7 @@ from app.domain.status.blast import (
     BlastStack,
     blast_bursts,
     blast_detonation,
+    blast_detonations,
     blast_hits,
     blast_live,
     blast_proc,
@@ -72,3 +73,12 @@ def test_blast_stacks_of_two_forms_count_together_each_with_its_fuse() -> None:
         blast_live([BlastStack(0.0, 1.0, 10.0), BlastStack(0.5, 1.0, 20.0)], [3.0, 1.0], 10, 2.0)
         == 10.0
     )
+
+
+def test_an_enemy_detonates_at_the_cap_while_alive_and_on_death() -> None:
+    """Blast_Damage:23, :46, :65: radially at 10 stacks, and with the stacks live when it
+    dies; none after its death."""
+    stacks = [BlastStack(0.5 * i, 5.0, 10.0) for i in range(5)]  # 10 stacks at 0.5 s and 1.5 s
+    assert blast_detonations(stacks, 1.5, 10, None) == [(0.5, 100.0), (1.5, 100.0)]
+    assert blast_detonations(stacks, 1.5, 10, 1.0) == [(0.5, 100.0), (1.0, 50.0)]
+    assert blast_detonations(stacks, 1.5, 10, 0.5) == [(0.5, 100.0)]  # none left at the kill

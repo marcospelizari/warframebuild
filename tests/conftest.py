@@ -7,6 +7,7 @@ import pytest
 
 from app.answers.stored_answer import Answers
 from app.api.app import IMG
+from app.domain.enemies import crowd as domain_crowd
 from app.domain.status.rules import StatusRules
 from app.gamedata import versions
 from app.gamedata.builds import WeaponBuilds
@@ -20,6 +21,16 @@ from app.pipeline.sources.wiki import local as wiki_local
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_RAW = ROOT / "tests/fixtures/raw"
+TIMED = ROOT / "tests" / "api"  # job runner limits and the API's 5 s request timeout
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Tests under `TIMED` get the `timing` mark: a loaded machine can break their clocks."""
+    for item in items:
+        if item.path.is_relative_to(TIMED):
+            item.add_marker(pytest.mark.timing)
+
+
 # Saved wiki copies stay private (G23): tests use this hand-written module in the format
 # of Module:Weapons/data/<slot>, with the values of the saved pages for a few guns.
 MODULE_STUBS = {
@@ -192,7 +203,9 @@ def _family_page(gun: str) -> str:
 
 # Incarnon tables in the shape of the saved pages (values from them).
 NATIVE_STUB = "===Evolutions===\n{|\n|}\n"
-LAETUM_STUB = """===Evolutions===
+LAETUM_STUB = """==Incarnon Form==
+*Incarnon Form is activated by filling the gauge. '''12''' weakpoints will completely fill the gauge.
+===Evolutions===
 {| class="wikitable"
 ! rowspan="2" | EVO4
 | '''Elemental Excess'''
@@ -245,9 +258,16 @@ GENESIS_STUB = """{{CustomCollapsible|Lex|Lex|expand=false|notlist=true}}
 {{CustomCollapsible/End}}
 """
 
+# The trimmed world (`paths`) holds Lex Prime only: its page names no gun outside it.
+PRIME_GENESIS_STUB = (
+    GENESIS_STUB.replace("! class=unsortable | {{Weapon|Lex}}\n", "")
+    .replace('| style="text-align:center" | X = 20%\n', "")
+    .replace('| colspan="2" style="text-align:center" | -', '| style="text-align:center" | -')
+)
+
 # Family pages in the shape of the saved Kuva/Tenet/Coda_Weapons pages.
 PAGE_STUBS = {
-    "Incarnon_Evolutions": GENESIS_STUB,
+    "Incarnon_Evolutions": PRIME_GENESIS_STUB,
     "Laetum": LAETUM_STUB,
     "Kuva_Weapons": _family_page("Kuva Hind"),
     "Tenet_Weapons": _family_page("Tenet Example"),
@@ -256,6 +276,16 @@ PAGE_STUBS = {
     "Impact_Damage": _efficacy("Grineer"),
     "Puncture_Damage": _efficacy("Corpus"),
 }
+
+
+DENSE_CROWD = 1 / 8  # enemies per m²: several around a 3 m blast (DENSITY fits one)
+
+
+@pytest.fixture
+def dense_crowd(monkeypatch: pytest.MonkeyPatch) -> float:
+    """A crowd denser than `DENSITY`, for tests of what the enemies around a target get."""
+    monkeypatch.setattr(domain_crowd, "DENSITY", DENSE_CROWD)
+    return DENSE_CROWD
 
 
 @pytest.fixture
@@ -270,6 +300,7 @@ def paths(tmp_path: Path) -> Paths:
     _keep_fixture_guns(raw, reference / "headshot.json")
     _keep_fixture_guns(raw, reference / "weapon_tags.json")
     _keep_fixture_guns(raw, reference / "blasts.json")
+    _keep_fixture_guns(raw, reference / "fire_overrides.json")
     _keep_rows(reference / "main_attack.json", {"Lex Prime", "Laetum"})
     _keep_rows(reference / "melee_incarnon.json", set())  # no Incarnon melee in the fixtures
     _keep_overrides(raw, reference / "overrides.json", {"ZarimanHeavyPistol", "PrimeLex"})

@@ -17,13 +17,13 @@
     "falloff": null,
     "fire_rate": 1.5,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Grenade Impact",
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
-    "status_chance": 0.23
+    "status_chance": 0.23,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -45,13 +45,13 @@
     },
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Poison Cloud",
     "parent": "Grenade Impact",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.25
+    "status_chance": 0.25,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -69,13 +69,13 @@
     "falloff": null,
     "fire_rate": 8.0,
     "forced_procs": [],
-    "incarnon_charges": 170,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.39
+    "status_chance": 0.39,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -149,13 +149,13 @@
     "falloff": null,
     "fire_rate": 8.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.29
+    "status_chance": 0.29,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": 0.2,
@@ -226,13 +226,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot",
     "parent": null,
     "shot_speed": 60.0,
     "shot_type": "Projectile",
-    "status_chance": 0.05
+    "status_chance": 0.05,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -256,13 +256,13 @@
     "forced_procs": [
      "cold"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Initial Blast",
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.05
+    "status_chance": 0.05,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -284,13 +284,13 @@
     },
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Bubble Collapse",
     "parent": "Charged Shot",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.05
+    "status_chance": 0.05,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -379,13 +379,13 @@
     "forced_procs": [
      "big_stagger"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -407,13 +407,13 @@
     },
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot AoE",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -433,13 +433,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Quick Shot",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -461,13 +461,13 @@
     },
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Quick Shot AoE",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -547,13 +547,13 @@
     },
     "fire_rate": 5.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": 250.0,
     "shot_type": "Projectile",
-    "status_chance": 0.35
+    "status_chance": 0.35,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -575,13 +575,13 @@
     },
     "fire_rate": 5.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "3.5x Zoom Radial Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": null,
-    "status_chance": 0.34
+    "status_chance": 0.34,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -775,13 +775,13 @@
     "falloff": null,
     "fire_rate": 2.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Single Rocket Impact",
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -803,13 +803,13 @@
     },
     "fire_rate": 2.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Single Rocket Explosion",
     "parent": "Single Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -827,13 +827,13 @@
     "falloff": null,
     "fire_rate": 6.0,
     "forced_procs": [],
-    "incarnon_charges": 120,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
-    "status_chance": 0.18
+    "status_chance": 0.18,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -906,13 +906,13 @@
     "falloff": null,
     "fire_rate": 2.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Single Rocket Impact",
     "parent": null,
     "shot_speed": 150.0,
     "shot_type": "Projectile",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -934,13 +934,13 @@
     },
     "fire_rate": 2.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Single Rocket Explosion",
     "parent": "Single Rocket Impact",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -958,13 +958,13 @@
     "falloff": null,
     "fire_rate": 6.0,
     "forced_procs": [],
-    "incarnon_charges": 120,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 80.0,
     "shot_type": "Projectile",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1040,13 +1040,13 @@
     "falloff": null,
     "fire_rate": 5.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Burst",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.33
+    "status_chance": 0.33,
+    "ticks": 1
    },
    {
     "ammo_cost": 3.0,
@@ -1066,13 +1066,13 @@
     "falloff": null,
     "fire_rate": 2.5,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Semi-Auto",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.21
+    "status_chance": 0.21,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1092,13 +1092,13 @@
     "falloff": null,
     "fire_rate": 10.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Auto",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.33
+    "status_chance": 0.33,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1187,13 +1187,13 @@
     "forced_procs": [
      "big_stagger"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.25
+    "status_chance": 0.25,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1306,13 +1306,13 @@
     "falloff": null,
     "fire_rate": 8.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.21
+    "status_chance": 0.21,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1330,13 +1330,13 @@
     "falloff": null,
     "fire_rate": 1.5,
     "forced_procs": [],
-    "incarnon_charges": 21,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 50.0,
     "shot_type": "Projectile",
-    "status_chance": 0.41
+    "status_chance": 0.41,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -1358,13 +1358,13 @@
     },
     "fire_rate": 1.5,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Radial Attack",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.41
+    "status_chance": 0.41,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": 0.2,
@@ -1420,6 +1420,234 @@
     "burst_count": null,
     "burst_delay": null,
     "charge_time": null,
+    "critical_chance": 0.1,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "toxin": 55.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 2.08,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Spore Impact",
+    "parent": null,
+    "shot_speed": 30.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.45,
+    "ticks": 1
+   },
+   {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.1,
+    "critical_multiplier": 2.2,
+    "damage": {
+     "toxin": 35.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 2.8,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Poison Cloud",
+    "parent": "Spore Impact",
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.45,
+    "ticks": 4
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [
+   "Poison Cloud"
+  ],
+  "bonus_element": {
+   "elements": [
+    "impact",
+    "heat",
+    "cold",
+    "electricity",
+    "toxin",
+    "magnetic",
+    "radiation"
+   ],
+   "max_share": 0.6,
+   "page": "Coda_Weapons"
+  },
+  "category": "secondary",
+  "compatibility_tags": [
+   "AOE",
+   "PROJECTILE"
+  ],
+  "critical_chance": 0.1,
+  "critical_multiplier": 2.2,
+  "damage": {
+   "toxin": 90.0
+  },
+  "exilus_polarity": "naramon",
+  "fire_rate": 2.0833335,
+  "full_charge_volley": false,
+  "headshot": [],
+  "magazine_size": 8,
+  "mastery_req": 17,
+  "max_rank": 40,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox",
+   "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+   "/Lotus/Weapons/Tenno/Akimbo/LotusThrown",
+   "/Lotus/Weapons/Tenno/Pistol/LotusPistol"
+  ],
+  "multishot": 1.0,
+  "name": "Coda Pox",
+  "no_reload": false,
+  "polarities": [
+   "madurai",
+   "madurai"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 1.0,
+  "riven_disposition": 1.2,
+  "shot_parts": [
+   "Spore Impact",
+   "Poison Cloud"
+  ],
+  "slug": "coda-pox",
+  "sniper_combo_min": null,
+  "status_chance": 0.44999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/CodaPox.png!00_BDsVM7LxIRe-1M6tOepz-Q",
+  "trigger": "AUTO",
+  "unique_name": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaPox",
+  "weapon_type": "Pistol",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.01,
+    "critical_multiplier": 2.0,
+    "damage": {
+     "toxin": 50.0
+    },
+    "direct_bonus": "adding",
+    "extra_headshot": null,
+    "falloff": null,
+    "fire_rate": 2.08,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Spore Impact",
+    "parent": null,
+    "shot_speed": 30.0,
+    "shot_type": "Projectile",
+    "status_chance": 0.35,
+    "ticks": 1
+   },
+   {
+    "ammo_cost": null,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
+    "critical_chance": 0.01,
+    "critical_multiplier": 2.0,
+    "damage": {
+     "toxin": 20.0
+    },
+    "direct_bonus": "none",
+    "extra_headshot": null,
+    "falloff": {
+     "end": 2.5,
+     "reduction": 0.0,
+     "start": 0.0
+    },
+    "fire_rate": 1.0,
+    "forced_procs": [],
+    "multishot": 1.0,
+    "name": "Poison Cloud",
+    "parent": "Spore Impact",
+    "shot_speed": null,
+    "shot_type": "AoE",
+    "status_chance": 0.35,
+    "ticks": 4
+   }
+  ],
+  "beam_ramp_start": null,
+  "blasts": [
+   "Poison Cloud"
+  ],
+  "bonus_element": null,
+  "category": "secondary",
+  "compatibility_tags": [
+   "AOE",
+   "PROJECTILE",
+   "SINGLESHOT"
+  ],
+  "critical_chance": 0.0099999998,
+  "critical_multiplier": 2.0,
+  "damage": {
+   "toxin": 70.0
+  },
+  "exilus_polarity": "naramon",
+  "fire_rate": 2.0833335,
+  "full_charge_volley": false,
+  "headshot": [],
+  "magazine_size": 4,
+  "mastery_req": 9,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+   "/Lotus/Weapons/Tenno/Akimbo/LotusThrown",
+   "/Lotus/Weapons/Tenno/Pistol/LotusPistol"
+  ],
+  "multishot": 1.0,
+  "name": "Pox",
+  "no_reload": false,
+  "polarities": [
+   "madurai",
+   "madurai"
+  ],
+  "primer_shot": [],
+  "reload_replaces_shot": false,
+  "reload_time": 1.0,
+  "riven_disposition": 1.2,
+  "shot_parts": [
+   "Spore Impact",
+   "Poison Cloud"
+  ],
+  "slug": "pox",
+  "sniper_combo_min": null,
+  "status_chance": 0.35000002,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/SecondaryWeapons/Weapons/Pox.png!00_6SSSXuvEn1Z+FAQLolGFVg",
+  "trigger": "AUTO",
+  "unique_name": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+  "weapon_type": "Pistol",
+  "zoom": null
+ },
+ {
+  "attacks": [
+   {
+    "ammo_cost": 1.0,
+    "beam_ramp_start": null,
+    "burst_count": null,
+    "burst_delay": null,
+    "charge_time": null,
     "critical_chance": 0.25,
     "critical_multiplier": 2.5,
     "damage": {},
@@ -1428,13 +1656,13 @@
     "falloff": null,
     "fire_rate": 13.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.19
+    "status_chance": 0.19,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.5,
@@ -1450,13 +1678,13 @@
     "falloff": null,
     "fire_rate": 12.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Alt-Fire",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1526,13 +1754,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.32
+    "status_chance": 0.32,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1552,13 +1780,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Alt-Fire",
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
-    "status_chance": 0.36
+    "status_chance": 0.36,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1640,13 +1868,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Quick Shot",
     "parent": null,
     "shot_speed": 140.0,
     "shot_type": "Projectile",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1665,13 +1893,13 @@
     "falloff": null,
     "fire_rate": 0.667,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.5
+    "status_chance": 0.5,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -1690,13 +1918,13 @@
     "falloff": null,
     "fire_rate": 0.667,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Perfect Shot",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.5
+    "status_chance": 0.5,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1780,13 +2008,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 3.0,
     "name": "Uncharged Horizontal/Vertical Shot",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1806,13 +2034,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 3.0,
     "name": "Charged Horizontal/Vertical Shot",
     "parent": null,
     "shot_speed": 95.0,
     "shot_type": "Projectile",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -1894,13 +2122,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Uncharged Shot",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -1920,13 +2148,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Charged Shot",
     "parent": null,
     "shot_speed": 95.0,
     "shot_type": "Projectile",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -1945,13 +2173,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": 20,
     "multishot": 1.0,
     "name": "Incarnon Form Charged Shot",
     "parent": null,
     "shot_speed": 85.0,
     "shot_type": "Projectile",
-    "status_chance": 0.2
+    "status_chance": 0.2,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2040,13 +2268,13 @@
     "falloff": null,
     "fire_rate": 5.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -2064,13 +2292,13 @@
     "falloff": null,
     "fire_rate": 20.0,
     "forced_procs": [],
-    "incarnon_charges": 600,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -2092,13 +2320,13 @@
     },
     "fire_rate": 20.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Radial Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2173,13 +2401,13 @@
     },
     "fire_rate": 4.5,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 7.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.02
+    "status_chance": 0.02,
+    "ticks": 1
    },
    {
     "ammo_cost": 0.0,
@@ -2197,13 +2425,13 @@
     "falloff": null,
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Alt-Fire Glaive",
     "parent": null,
     "shot_speed": 75.0,
     "shot_type": "Projectile",
-    "status_chance": 0.5
+    "status_chance": 0.5,
+    "ticks": 1
    },
    {
     "ammo_cost": 0.0,
@@ -2225,13 +2453,13 @@
     },
     "fire_rate": 1.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Glaive Radial Attack",
     "parent": "Alt-Fire Glaive",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.5
+    "status_chance": 0.5,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2303,13 +2531,13 @@
     "falloff": null,
     "fire_rate": 15.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Fully Spooled",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.1
+    "status_chance": 0.1,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -2333,13 +2561,13 @@
     },
     "fire_rate": 7.0,
     "forced_procs": [],
-    "incarnon_charges": 200,
     "multishot": 8.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.03
+    "status_chance": 0.03,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2417,13 +2645,13 @@
     },
     "fire_rate": 3.33,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 12.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.0667
+    "status_chance": 0.0667,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -2443,13 +2671,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": 40,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 200.0,
     "shot_type": "Projectile",
-    "status_chance": 0.46
+    "status_chance": 0.46,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -2475,13 +2703,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form AoE",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.46
+    "status_chance": 0.46,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2561,13 +2789,13 @@
     "forced_procs": [
      "stagger"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -2587,13 +2815,13 @@
     "forced_procs": [
      "cold"
     ],
-    "incarnon_charges": 45,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 300.0,
     "shot_type": "Projectile",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -2617,13 +2845,13 @@
     "forced_procs": [
      "cold"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Headshot AoE",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -2647,13 +2875,13 @@
     "forced_procs": [
      "cold"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Embed AoE",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2782,13 +3010,13 @@
     },
     "fire_rate": 3.67,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.16
+    "status_chance": 0.16,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -2905,13 +3133,13 @@
     "falloff": null,
     "fire_rate": 10.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.12
+    "status_chance": 0.12,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -2933,13 +3161,13 @@
     },
     "fire_rate": 12.0,
     "forced_procs": [],
-    "incarnon_charges": 280,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.24
+    "status_chance": 0.24,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3021,13 +3249,13 @@
     "falloff": null,
     "fire_rate": 4.0,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": 110.0,
     "shot_type": "Projectile",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3097,13 +3325,13 @@
     "falloff": null,
     "fire_rate": 2.08,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.25
+    "status_chance": 0.25,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -3128,13 +3356,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": 20,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 110.0,
     "shot_type": "Projectile",
-    "status_chance": 0.44
+    "status_chance": 0.44,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3220,13 +3448,13 @@
     "falloff": null,
     "fire_rate": 9.58,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3246,13 +3474,13 @@
     "falloff": null,
     "fire_rate": 5.67,
     "forced_procs": [],
-    "incarnon_charges": 200,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3274,13 +3502,13 @@
     },
     "fire_rate": 5.67,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form AoE",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3351,13 +3579,13 @@
     "falloff": null,
     "fire_rate": 4.17,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3377,13 +3605,13 @@
     "forced_procs": [
      "impact"
     ],
-    "incarnon_charges": 40,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 120.0,
     "shot_type": "Projectile",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3406,13 +3634,13 @@
     },
     "fire_rate": 3.33,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form AoE",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.3
+    "status_chance": 0.3,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3506,13 +3734,13 @@
     },
     "fire_rate": 2.17,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 7.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.107
+    "status_chance": 0.107,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3582,13 +3810,13 @@
     "falloff": null,
     "fire_rate": 3.33,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.08
+    "status_chance": 0.08,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -3608,13 +3836,13 @@
     "falloff": null,
     "fire_rate": 3.33,
     "forced_procs": [],
-    "incarnon_charges": 20,
     "multishot": 2.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 70.0,
     "shot_type": "Projectile",
-    "status_chance": 0.16
+    "status_chance": 0.16,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3685,13 +3913,13 @@
     "falloff": null,
     "fire_rate": 2.5,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -3709,13 +3937,13 @@
     "falloff": null,
     "fire_rate": 6.67,
     "forced_procs": [],
-    "incarnon_charges": 216,
     "multishot": 1.0,
     "name": "Incarnon Form",
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3737,13 +3965,13 @@
     },
     "fire_rate": 6.67,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Auto Radial Attack",
     "parent": "Incarnon Form",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,
@@ -3826,13 +4054,13 @@
     "falloff": null,
     "fire_rate": 1.4,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Normal Attack",
     "parent": null,
     "shot_speed": 100.0,
     "shot_type": "Projectile",
-    "status_chance": 0.22
+    "status_chance": 0.22,
+    "ticks": 1
    },
    {
     "ammo_cost": 1.0,
@@ -3850,13 +4078,13 @@
     "falloff": null,
     "fire_rate": 2.0,
     "forced_procs": [],
-    "incarnon_charges": 350,
     "multishot": 1.0,
     "name": "Incarnon Form Held Damage",
     "parent": null,
     "shot_speed": 40.0,
     "shot_type": "Projectile",
-    "status_chance": 0.18
+    "status_chance": 0.18,
+    "ticks": 1
    },
    {
     "ammo_cost": 50.0,
@@ -3876,13 +4104,13 @@
     "forced_procs": [
      "heat"
     ],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Charge Attack",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Hit-Scan",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    },
    {
     "ammo_cost": null,
@@ -3904,13 +4132,13 @@
     },
     "fire_rate": 0.25,
     "forced_procs": [],
-    "incarnon_charges": null,
     "multishot": 1.0,
     "name": "Incarnon Form Charge Radial Attack",
     "parent": "Incarnon Form Held Damage",
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.26
+    "status_chance": 0.26,
+    "ticks": 1
    }
   ],
   "beam_ramp_start": null,

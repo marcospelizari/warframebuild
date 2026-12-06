@@ -1,10 +1,11 @@
 """Status numbers per damage type (gamedata `status_rules.json`, built from reference/).
 
-The combat model wires each mechanic to fixed types; the numbers are data. A build's stack
+Each type's mechanic is code (`MECHANIC`); the numbers are data, checked against it. A build's stack
 cap bonuses ("+1 max Puncture stacks") apply through `with_extra_stacks`.
 """
 
 from collections.abc import Mapping
+from enum import StrEnum
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -14,25 +15,53 @@ from app.domain.status.blast import Detonation
 from app.domain.status.debuffs import HeatStrip, Stacking
 from app.domain.status.dot import Dot
 
-# Debuffs the combat model counts by stacks.
-STACKING = frozenset(
-    {
-        DamageType.PUNCTURE,
-        DamageType.COLD,
-        DamageType.CORROSIVE,
-        DamageType.VIRAL,
-        DamageType.MAGNETIC,
-        DamageType.TAU,  # Status Chance vulnerability (`debuffs.status_vulnerability`)
-    }
-)
-# DoT types whose stacks share one tick (Heat_Damage:66).
-POOLED = frozenset({DamageType.HEAT})
-# DoT types whose same-moment contributions are one tick with one +1 (Calculation:625, :633);
-# Gas's live instances all tick on the cloud's one clock (Calculation:631, Gas_Damage:20, :44).
-SHARED_TICK = frozenset({DamageType.GAS, DamageType.ELECTRICITY})
-ONE_CLOCK = frozenset({DamageType.GAS})
-# Types whose stack cap a build can raise: the stacking debuffs and Blast's detonation.
-CAPPED = STACKING | {DamageType.BLAST}
+
+class Mechanic(StrEnum):
+    """What a status does in the combat model: one per damage type (`MECHANIC`)."""
+
+    DAMAGE = "damage"  # damage only, or a debuff the model does not count
+    STACKS = "stacks"  # a debuff counted by stacks
+    DOT = "dot"  # each proc ticks on its own
+    POOLED_DOT = "pooled_dot"  # stacks share one tick (Heat_Damage:66)
+    # Same-moment contributions are one tick with one +1 (Calculation:625, :633)...
+    SHARED_DOT = "shared_dot"
+    # ...and every live instance ticks on the cloud's one clock (Calculation:631,
+    # Gas_Damage:20, :44).
+    CLOUD_DOT = "cloud_dot"
+    DETONATION = "detonation"  # stacks burst at the cap and on death (Blast_Damage:23)
+
+
+MECHANIC: dict[DamageType, Mechanic] = {
+    DamageType.IMPACT: Mechanic.DAMAGE,
+    DamageType.PUNCTURE: Mechanic.STACKS,
+    DamageType.SLASH: Mechanic.DOT,
+    DamageType.COLD: Mechanic.STACKS,
+    DamageType.ELECTRICITY: Mechanic.SHARED_DOT,
+    DamageType.HEAT: Mechanic.POOLED_DOT,
+    DamageType.TOXIN: Mechanic.DOT,
+    DamageType.BLAST: Mechanic.DETONATION,
+    DamageType.CORROSIVE: Mechanic.STACKS,
+    DamageType.GAS: Mechanic.CLOUD_DOT,
+    DamageType.MAGNETIC: Mechanic.STACKS,
+    DamageType.RADIATION: Mechanic.DAMAGE,
+    DamageType.VIRAL: Mechanic.STACKS,
+    DamageType.VOID: Mechanic.DAMAGE,
+    DamageType.TAU: Mechanic.STACKS,  # Status Chance vulnerability (`debuffs.status_vulnerability`)
+}
+assert MECHANIC.keys() == set(DamageType), "every damage type has one mechanic"
+
+
+def _with(*kinds: Mechanic) -> frozenset[DamageType]:
+    return frozenset(t for t, m in MECHANIC.items() if m in kinds)
+
+
+DOTS = _with(Mechanic.DOT, Mechanic.POOLED_DOT, Mechanic.SHARED_DOT, Mechanic.CLOUD_DOT)
+STACKING = _with(Mechanic.STACKS)
+POOLED = _with(Mechanic.POOLED_DOT)
+SHARED_TICK = _with(Mechanic.SHARED_DOT, Mechanic.CLOUD_DOT)
+ONE_CLOCK = _with(Mechanic.CLOUD_DOT)
+# Types whose stack cap a build can raise: the stacking debuffs and the detonation.
+CAPPED = _with(Mechanic.STACKS, Mechanic.DETONATION)
 
 
 class StatusRule(BaseModel):
@@ -57,21 +86,18 @@ class StatusRules(BaseModel):
         missing = sorted(set(DamageType) - self.types.keys())
         if missing:
             raise ValueError(f"no rule for {missing}")
-        for t, rule in self.types.items():
-            if (rule.stacking is not None) != (t in STACKING):
+        for t, rule in self.types.items():  # G143: the data agrees with each type's `MECHANIC`
+            m = MECHANIC[t]
+            if (rule.stacking is not None) != (m == Mechanic.STACKS):
                 raise ValueError(f"{t}: stacking only (and always) on {sorted(STACKING)}")
+            if (rule.dot is not None) != (t in DOTS):
+                raise ValueError(f"{t}: dot only (and always) on {sorted(DOTS)}")
             if (rule.heat_strip is not None) != (t == DamageType.HEAT):
                 raise ValueError(f"{t}: heat_strip only (and always) on heat")
-            if (rule.blast is not None) != (t == DamageType.BLAST):
+            if (rule.blast is not None) != (m == Mechanic.DETONATION):
                 raise ValueError(f"{t}: blast only (and always) on blast")
             if (rule.area_radius_m or rule.instances_max) and (rule.dot is None or t in POOLED):
                 raise ValueError(f"{t}: area_radius_m and instances_max need an unpooled dot")
-        ticking = POOLED | SHARED_TICK
-        no_dot = sorted(t for t in ticking if self.types[t].dot is None)
-        if no_dot:  # G143: the code's tick sets agree with the data
-            raise ValueError(f"{no_dot}: POOLED and SHARED_TICK types need a dot")
-        if POOLED & SHARED_TICK or not ONE_CLOCK <= SHARED_TICK:
-            raise ValueError("POOLED and SHARED_TICK are apart, ONE_CLOCK inside SHARED_TICK")
         return self
 
     def duration(self, t: DamageType) -> float:

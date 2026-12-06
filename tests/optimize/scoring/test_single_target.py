@@ -1,4 +1,4 @@
-from app.domain.mods.effects import KILL_TRIGGERS, Stat, Trigger
+from app.domain.mods.effects import ANY_KILL, Stat, Trigger
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
@@ -35,7 +35,7 @@ def test_galvanized_kill_effects_are_removed_and_nothing_else(gamedata: GameData
         if not before.name.startswith("Galvanized "):
             assert after is before
             continue
-        kept = [e for e in before.effects.effects if e.when.trigger not in KILL_TRIGGERS]
+        kept = [e for e in before.effects.effects if e.when.trigger not in ANY_KILL]
         assert after.effects.effects == kept
         assert after.model_copy(update={"effects": before.effects}) == before
     chamber = _mod(single, "Galvanized Chamber").effects.effects

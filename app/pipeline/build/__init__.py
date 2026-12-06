@@ -8,10 +8,11 @@ from app.domain.mods.archon_shards import ArchonShards
 from app.domain.mods.auras import Auras
 from app.domain.status.rules import StatusRules
 from app.gamedata.enemies import Enemy, FactionModifiers, ReferenceHead
+from app.gamedata.incarnon import Incarnon
 from app.gamedata.melee.rules import MeleeRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Exclusion, Join
-from app.gamedata.models import Arcane, Incarnon, Mod, ModSet, Weapon
+from app.gamedata.models import Arcane, Mod, ModSet, Weapon
 from app.gamedata.rivens import Rivens
 from app.pipeline.build import (
     arcanes,
@@ -43,6 +44,7 @@ from app.pipeline.sources import wfcd as wfcd_files
 from app.pipeline.sources.wiki import damage_types as wiki_damage_types
 from app.pipeline.sources.wiki import enemies as wiki_enemies
 from app.pipeline.sources.wiki import incarnon as wiki_incarnon
+from app.pipeline.sources.wiki import incarnon_gauge as wiki_gauge
 from app.pipeline.sources.wiki import local as wiki_local
 from app.pipeline.sources.wiki import melee as wiki_melee
 from app.pipeline.sources.wiki import progenitor as wiki_progenitor
@@ -112,13 +114,14 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
     weapon_tags_all, weapon_parents = weapon_tags.fill(tag_rows, plus)
     manifest = _export(raw_dir, de_export.MANIFEST)
     textures = {m["uniqueName"]: m.get("textureLocation") for m in manifest}
+    module = wiki_weapon_data.load(raw_dir / "wiki")
     gun_list, excluded, joins = weapons.build(
         _export(raw_dir, de_export.WEAPONS),
         wfcd,
         textures,
         FireOverrides.load(reference(reference_dir / "fire_overrides.json")),
         weapon_tags_all,
-        wiki_weapon_data.load(raw_dir / "wiki"),
+        module,
         DirectBonusTable.load(reference(reference_dir / "galvanized_behaviour.json")),
         wiki_progenitor.load(raw_dir / "wiki"),
         overrides,
@@ -149,14 +152,19 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         arcane_gaps,
     )
     saved_pages = wiki_local.pages(reference_dir)
-    raw_perks = wiki_incarnon.load(raw_dir / "wiki", wiki_incarnon.native_stems(saved_pages))
+    native = wiki_incarnon.native_stems(saved_pages)
+    raw_perks = wiki_incarnon.load(raw_dir / "wiki", native)
+    gauges = wiki_gauge.load(raw_dir / "wiki", incarnon.gun_blocks(raw_perks, gun_list), native)
     perks = incarnon.build(
         raw_perks,
         gun_list,
         overrides,
         reference(reference_dir / "main_attack.json"),
         gun_gaps,
+        gauges,
+        module,
     )
+    gun_names = {w.name for w in gun_list} | {e.name for e in excluded}
     gun_list = [w for w in gun_list if w.unique_name not in gun_gaps.ids]
     titles = {p.stem: p.title for p in saved_pages}
     gun_list, head = headshot.apply(
@@ -203,6 +211,8 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         reference(reference_dir / melee_incarnon.FILE),
         titles,
     )
+    melee_names = {w.name for w in melee_list} | {e.name for e in melee_out}
+    incarnon.check_owners(raw_perks, gun_names | melee_names)
     melee.check_mods_fit(mod_list, melee_list)
     riven_types = rivens.build(
         reference(reference_dir / rivens.FILE), records(upgrades, de_export.UPGRADES), plus, titles

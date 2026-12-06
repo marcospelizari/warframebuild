@@ -16,6 +16,7 @@ WEAPONS = (
     "Braton Prime",  # Incarnon, AoE attack
     "Burston Prime",  # burst trigger
     "Convectrix",  # beam with its own ramp-up start (fire_overrides.json)
+    "Coda Pox",  # lingering cloud ticks (fire_overrides.json), Coda bonus element
     "Cyanex",  # gas damage slot
     "Embolist",  # beam with its own ramp-up start
     "Epitaph",  # no reload between shots; forced procs per attack
@@ -28,6 +29,7 @@ WEAPONS = (
     "Lex Prime",  # secondary
     "Nataruk",  # bow; reload from the wiki module (fire_overrides.json)
     "Phage",  # beam with its own ramp-up start
+    "Pox",  # lingering cloud ticks (fire_overrides.json)
     "Prisma Angstrum",  # full charge fires the whole magazine
     "Sirocco",  # Drifter weapon -> excluded by category
     "Sonicor",  # attacks differ from DE summary

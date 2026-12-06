@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse
 from app.api.build_meta import melee_meta, weapon_meta
 from app.api.page_meta import SITE, Meta
 from app.api.serving import served
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category, ModCategory
 from app.gamedata.store import GameData
 
 # web/index.html marks the block this module replaces.
@@ -124,7 +124,7 @@ def about_page(request: Request) -> HTMLResponse:
 @router.get("/tier-list/{category}", include_in_schema=False)
 def tier_page(request: Request, category: str) -> HTMLResponse:
     """An unknown class (an old or shared link) gets the app's page with a real 404."""
-    if category == "melee":
+    if category == ModCategory.MELEE:
         return _static(request, MELEE_TIERS)
     if category not in set(Category):
         missing = Meta(f"Page not found | {SITE}", "No such tier list.", "/", noindex=True)

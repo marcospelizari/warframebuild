@@ -132,7 +132,7 @@ def test_melee_score_dispatches_by_mode(gamedata: GameData) -> None:
     w = _weapon(gamedata, "Glaive Prime")
     lo = build_loadout(gamedata, w, "throw", [], None, ())
     scored = melee_score(gamedata, lo, gamedata.enemies)
-    assert scored.score == pytest.approx(scored.single.score / (3.14159265 * 4.8**2 / 8))
+    assert scored.score == pytest.approx(scored.single.score / (3.14159265 * 4.8**2 / 32))
 
 
 def test_stored_takes_every_field_from_the_search_and_its_result(gamedata: GameData) -> None:

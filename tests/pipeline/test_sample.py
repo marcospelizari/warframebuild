@@ -59,6 +59,8 @@ def test_sample_stops_on_a_weird_build_against_the_real_release(
     gamedata = tmp_path / "gamedata"
     shutil.copytree(ROOT / "tests/fixtures/gamedata", gamedata)
     monkeypatch.setattr(sample, "GUNS", ("Soma Prime", "Kuva Hind"))
+    # budget-1 builds kill nothing by the cap; rule 1 would skip them all (G161)
+    monkeypatch.setattr(flags, "_killed", lambda build: True)
     paths = build_all.Paths(
         tmp_path / "sample/gamedata",
         ROOT / "reference",

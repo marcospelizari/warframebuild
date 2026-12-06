@@ -44,6 +44,9 @@ class Stat(StrEnum):
     RELOAD_SPEED = "reload_speed"
     AMMO_EFFICIENCY = "ammo_efficiency"
     FORCED_PROC = "forced_proc"  # chance to add a `damage_type` proc (V8)
+    # Chance a combined-element proc on a target holding its stacks adds a proc of one of
+    # its parts (Primary Debilitate; rule in `status.split`)
+    SPLIT_PROC = "split_proc"
     CRIT_TIER_UPGRADE = "crit_tier_upgrade"  # Vigilante set: chance to enhance a crit
     STATUS_STACK_CAP = "status_stack_cap"  # +N max stacks of `damage_type`'s status
     BLAST_RADIUS = "blast_radius"  # AoE radius (Firestorm "Blast Range"); primer only (G49)
@@ -65,6 +68,9 @@ class Operation(StrEnum):
     ADD = "add"  # flat, after % bonuses
     LOCK = "lock"  # "cannot be modified": the stat keeps its base value
     BASE = "base"  # added to the base value before % bonuses (Incarnon "Increase Base X")
+    # Critical chance only: the modded value becomes Secondary Enervate's average final crit
+    # chance (domain.damage.enervate).
+    ENERVATE = "enervate"
 
 
 class Trigger(StrEnum):
@@ -90,9 +96,11 @@ class Trigger(StrEnum):
 
 # Forced procs the combat timeline models; any other trigger would be dropped there.
 _PROC_TRIGGERS = frozenset({Trigger.ALWAYS, Trigger.ON_CRIT, Trigger.ON_STATUS})
-KILL_TRIGGERS = frozenset(
-    {Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL, Trigger.ON_MELEE_KILL}
-)
+# Kill triggers, one owner (G151): any weapon's kills fire `KILL`; a melee weapon's kills are
+# melee kills too (Berserker Fury), so they fire every one, `ANY_KILL`.
+KILL = frozenset({Trigger.ON_KILL, Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+HEAD_KILL = frozenset({Trigger.ON_HEADSHOT_KILL, Trigger.ON_WEAK_POINT_KILL})
+ANY_KILL = KILL | {Trigger.ON_MELEE_KILL}
 
 
 class Support(StrEnum):
@@ -136,7 +144,7 @@ class When(BaseModel):
     def _shape(self) -> "When":
         if (self.trigger_damage_type is not None) and self.trigger != Trigger.ON_STATUS:
             raise ValueError("trigger_damage_type only on on_status")
-        if not self.single_target and self.trigger not in KILL_TRIGGERS:
+        if not self.single_target and self.trigger not in ANY_KILL:
             raise ValueError("single_target false only on kill triggers")
         if self.resets_on_reload and self.trigger in (Trigger.ALWAYS, Trigger.ON_RELOAD):
             raise ValueError("resets_on_reload only on stacks built while firing")
@@ -218,6 +226,12 @@ class Effect(BaseModel):
             raise ValueError("faction only (and always) on faction_damage")
         if self.stat == Stat.FORCED_PROC and self.when.trigger not in _PROC_TRIGGERS:
             raise ValueError("forced_proc: trigger must be always, on_crit or on_status")
+        if self.stat == Stat.SPLIT_PROC and (
+            self.when.trigger != Trigger.ON_STATUS or self.when.trigger_damage_type is not None
+        ):
+            raise ValueError("split_proc: trigger must be on_status, any type")
+        if self.operation == Operation.ENERVATE and self.stat != Stat.CRITICAL_CHANCE:
+            raise ValueError("enervate: stat must be critical_chance")
         if self.stat == Stat.STATUS_STACK_CAP and self.operation != Operation.ADD:
             raise ValueError("status_stack_cap: operation must be add")
         if self.fire_rate_boost is not None and self.stat != Stat.FORCED_PROC:

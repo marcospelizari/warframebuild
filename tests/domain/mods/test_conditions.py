@@ -1,9 +1,15 @@
+import random
+
 import pytest
 
 from app.domain.mods.conditions import (
+    NO_KILLS,
     FightState,
+    KillTimes,
+    StackTimers,
     applies,
     first_shot_share,
+    ramp_stacks,
     reload_uptime,
     single_target_kept,
     steady_stacks,
@@ -75,3 +81,39 @@ def test_applies_by_trigger_aiming_and_target() -> None:
     assert applies(frozen, FightState())  # target unknown before the timeline
     assert not applies(frozen, FightState(cold_stacks=9.5))
     assert applies(frozen, FightState(cold_stacks=10 - 1e-12))
+
+
+def test_ramp_stacks_play_each_timer_out() -> None:
+    """A kill adds a stack and resets the timer; a timeout drops one and resets it."""
+    assert ramp_stacks([(0.0, 1.0)], 4.0, 12, 10.0) == pytest.approx(0.4)
+    assert ramp_stacks([(0.0, 1.0), (2.0, 1.0)], 4.0, 12, 10.0) == pytest.approx(1.4)
+    assert ramp_stacks([(0.0, 20.0)], None, 12, 5.0) == pytest.approx(12.0)  # capped
+    assert ramp_stacks([(0.0, 1.0)], 4.0, 12, 10.0, chance=0.5) == pytest.approx(0.2)
+
+
+def test_ramp_stacks_read_from_the_window_start() -> None:
+    """Kills before the window still count: 4 stacks at 0, one lost at 4 s, so 3 over
+    4-8 s; a kill at the window's end adds nothing to it."""
+    assert ramp_stacks([(0.0, 4.0)], 4.0, 12, 4.0, start_s=4.0) == pytest.approx(3.0)
+    assert ramp_stacks([(3.0, 1.0)], 4.0, 12, 3.0) == 0.0
+    assert KillTimes(((0.0, 4.0),), 4.0, 4.0).stacks(4.0, 12) == pytest.approx(3.0)
+    assert NO_KILLS.stacks(4.0, 12) == 0.0
+
+
+@pytest.mark.parametrize("duration_s", [0.5, 4.0, 20.0, None])
+def test_saved_stack_timers_give_the_full_replay_exactly(duration_s: float | None) -> None:
+    """A growing kill list read with saved timers (`kill_stacks.clumped`) gives the same
+    floats as replaying every kill, from the clump's start and from the window start."""
+    rng = random.Random(7)
+    timers, now = StackTimers(), 0.0
+    kills: list[tuple[float, float]] = []
+    for _ in range(200):
+        start, window = rng.choice([(now, rng.uniform(0.1, 6.0)), (0.0, max(now, 1.0))])
+        for head in (False, True):
+            saved = KillTimes(tuple(kills), window, start, tuple(kills), timers)
+            plain = KillTimes(tuple(kills), window, start, tuple(kills))
+            for top, chance in ((12, 1.0), (2, 0.5)):
+                args = (duration_s, top, chance, head)
+                assert saved.stacks(*args) == plain.stacks(*args)
+        now += rng.uniform(0.05, 5.0)
+        kills.append((now, rng.choice([1.0, 0.4, 3.0])))

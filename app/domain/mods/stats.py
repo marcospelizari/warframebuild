@@ -9,6 +9,7 @@ for the weapon class (`value_for`) and its stack count.
 import math
 from collections.abc import Sequence
 
+from app.domain.damage.enervate import average_final
 from app.domain.mods.effects import Effect, Operation, Stat
 
 
@@ -22,19 +23,23 @@ def value_for(effect: Effect, weapon_type: str, stacks: int = 1) -> float:
 def modded(base: float, stat: Stat, bonuses: Sequence[tuple[Effect, float]]) -> float:
     """`bonuses`: (effect, resolved value) pairs; only those for `stat` count.
 
-    A `lock` effect keeps the base value ("cannot be modified", e.g. Acuity multishot).
+    A `lock` effect keeps the base value ("cannot be modified", e.g. Acuity multishot); an
+    `enervate` effect turns the modded value into its average final value.
     The result never goes below 0.
     """
     base += math.fsum(v for e, v in bonuses if e.stat == stat and e.operation == Operation.BASE)
     additive: list[float] = []
     factor = 1.0
     flat: list[float] = []
+    average = False
     for effect, value in bonuses:
         if effect.stat != stat:
             continue
         if effect.operation == Operation.LOCK:
             return base
-        if effect.operation == Operation.STACKING_MULTIPLY:
+        if effect.operation == Operation.ENERVATE:
+            average = True
+        elif effect.operation == Operation.STACKING_MULTIPLY:
             additive.append(value)
         elif effect.operation == Operation.BASE:
             continue
@@ -42,7 +47,8 @@ def modded(base: float, stat: Stat, bonuses: Sequence[tuple[Effect, float]]) -> 
             factor *= value
         else:
             flat.append(value)
-    return max(0.0, base * (1 + math.fsum(additive)) * factor + math.fsum(flat))
+    out = max(0.0, base * (1 + math.fsum(additive)) * factor + math.fsum(flat))
+    return average_final(out) if average else out
 
 
 def modded_time(base: float, speed_bonus: float) -> float:

@@ -2,26 +2,40 @@
 mods only in their own faction's build."""
 
 from collections.abc import Sequence
+from dataclasses import replace
 from itertools import combinations
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.elements import PRIMER_ORDER
 from app.domain.enemies.faction import Faction
-from app.domain.mods.effects import Stat
+from app.domain.mods.conditions import NO_KILLS, KillTimes
+from app.domain.mods.effects import KILL, Stat
 from app.gamedata.builds import SearchedBuild
-from app.gamedata.models import Mod, Weapon
+from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import Slotted, arcane_fits, counted, pool
+from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout, loadout
-from app.optimize.scoring.driver import search_build, split_picks, tier_options
+from app.optimize.scoring.driver import (
+    Scorer,
+    search_build,
+    split_picks,
+    tier_options,
+)
+from app.optimize.scoring.gate import searched
 from app.optimize.scoring.objectives import (
     RankedObjective,
+    Scheduled,
     combat_ranked,
+    combat_scheduled,
     max_objective,
+    max_scheduled,
     primer_objective,
     untied,
 )
 from app.optimize.search import MAX_EVALUATIONS, Option, Result
+
+PASSES = 3  # searches at most, each at the last winner's kill times (G155)
 
 
 def best_primer(
@@ -82,7 +96,18 @@ def best_max(
         m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if not _bane(m)
     ]  # no faction: no use
     objective = untied(max_objective(data))
-    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
+    return _search(
+        data,
+        weapon,
+        mods,
+        objective,
+        bonus,
+        budget,
+        pair_starts(mods),
+        kept,
+        seeds,
+        max_scheduled(data),
+    )
 
 
 def best_combat(
@@ -99,7 +124,18 @@ def best_combat(
     both halves are on (G49, G119); single moves add the rest."""
     objective = combat_ranked(data, faction)
     mods = combat_mods(data, weapon, faction)
-    return _search(data, weapon, mods, objective, bonus, budget, pair_starts(mods), kept, seeds)
+    return _search(
+        data,
+        weapon,
+        mods,
+        objective,
+        bonus,
+        budget,
+        pair_starts(mods),
+        kept,
+        seeds,
+        combat_scheduled(data, faction),
+    )
 
 
 def combat_mods(data: GameData, weapon: Slotted, faction: str | None) -> list[Mod]:
@@ -159,14 +195,62 @@ def _search(
     starts: Sequence[Sequence[Mod]] = (),
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    schedule: Scheduled | None = None,
 ) -> Result:
-    def score(
-        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
-    ) -> tuple[float, float]:
-        return objective(build_loadout(data, weapon, regular, exilus, picks, bonus))
-
+    """With `schedule` (a build's rank and its kill times from 0 stacks, from one run, as
+    `objective` ranks it) and a kill-stack effect to pick,
+    up to `PASSES` searches of `budget` each: each scores every build at the kill times of
+    the last one's winner (the first at none) and climbs from that winner first; it ends
+    when a winner repeats. The winner is the one
+    `objective` ranks best at its own kill times (G155)."""
     slots = choices(data, weapon)
-    return search_build(weapon, mods, score, budget, slots, starts, kept, seeds)
+
+    def scored(times: KillTimes | None) -> Scorer:
+        def score(
+            regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+        ) -> tuple[float, float]:
+            lo = build_loadout(data, weapon, regular, exilus, picks, bonus)
+            return objective(lo if times is None else replace(lo, kill_times=times))
+
+        return score
+
+    if schedule is None or not _kill_stacks(data, weapon, mods, slots):
+        return search_build(weapon, mods, scored(None), budget, slots, starts, kept, seeds)
+    times, last, spent = NO_KILLS, None, 0
+    best: tuple[tuple[float, float], Result] | None = None
+    for _ in range(PASSES):
+        climbs = [searched(last), *seeds] if last else seeds
+        r = search_build(weapon, mods, scored(times), budget, slots, starts, kept, climbs)
+        spent += r.evaluations
+        if last is not None and _build(r) == _build(last):
+            break
+        lo = build_loadout(data, weapon, r.mods, r.exilus, r.picks, bonus)
+        rank, ran = schedule(lo)
+        if best is None or rank > best[0]:
+            best = (rank, r)
+        times, last = ran, r
+    assert best is not None
+    found = best[1]  # a kept build keeps its stored evaluations (`gate.settle`)
+    return replace(found, score=best[0][0], evaluations=found.evaluations if found.kept else spent)
+
+
+def _kill_stacks(
+    data: GameData, weapon: Weapon, mods: Sequence[Mod], slots: Sequence[Sequence[Option]]
+) -> bool:
+    """A build the search may make has an effect its kills trigger: a mod, an option, a mod
+    set's bonus or, aimed at heads, the gun's zoom (`kill_stacks.kill_stacked`)."""
+    aiming = build_loadout(data, weapon, [], None, ()).mark is not None
+    picked = [*mods, *(o for slot in slots for o in slot if isinstance(o, Arcane | Perk))]
+    entries = [x.effects for x in picked]
+    entries += [
+        b for m in mods if m.mod_set in data.set_by_id for b in data.set_by_id[m.mod_set].bonuses
+    ]
+    entries += [weapon.zoom] if aiming and weapon.zoom else []
+    return kill_triggered(entries, met_kills(KILL, aiming))
+
+
+def _build(r: Result) -> tuple[object, ...]:
+    return (*(m.unique_name for m in r.mods), r.exilus, *r.picks)
 
 
 def _bane(m: Mod) -> bool:

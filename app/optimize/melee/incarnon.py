@@ -12,10 +12,9 @@ from dataclasses import dataclass, replace
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
 from app.domain.damage.hit import AttackStats, Bonus, ModdedHit, modded_hit
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import enemies_within
 from app.domain.weapons.forms import NORMAL
 from app.domain.weapons.kinds import ShotType
-from app.domain.weapons.melee import disc_area, enemies_hit
 from app.gamedata.melee.weapons import FinisherLoop, FormMechanic, MeleeWeapon, SlamField
 from app.gamedata.models import Attack, Effects, Perk
 from app.optimize.fight.candidates import counted
@@ -122,7 +121,7 @@ def finisher_hit(
     stealth = 1 + loop.stealth_per_rank * weapon.max_rank  # Finisher:102
     crit = hit.critical_chance * hit.critical_multiplier
     one = weapon_damage * loop.multiplier * (1 + stealth + crit) * (1 + f.bonus)
-    crowd = enemies_hit(DENSITY, disc_area(loop.radius), MAX_PRIMED)
+    crowd = enemies_within(loop.radius)
     stats = AttackStats(
         damage={DamageType.IMPACT: one * crowd / share},
         critical_chance=0.0,
@@ -159,4 +158,4 @@ def field_hit(field: SlamField, cycle_s: float, crowd: float, b: list[Bonus]) ->
 
 def field_crowd(field: SlamField, slam_enemies: float) -> float:
     """Enemies in the field's disc per enemy the slam hits."""
-    return enemies_hit(DENSITY, disc_area(field.radius), MAX_PRIMED) / slam_enemies
+    return enemies_within(field.radius) / slam_enemies

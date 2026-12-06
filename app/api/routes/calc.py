@@ -1,5 +1,5 @@
 """POST /api/calc: evaluate one build (no search): hit DPS and the combat score. Runs on
-the app's runner (E6/E7), rate-limited per address."""
+the app's runner (E6/E7), rate-limited per address, one running at a time per address."""
 
 from fastapi import APIRouter, Request, Response
 
@@ -17,15 +17,19 @@ ERRORS: dict[int | str, dict[str, object]] = {
 }
 
 router = APIRouter()
+TIMEOUT_S = 15.0  # a kill-stack build fights ~320 target fights (G155); 2x restarts the pool
 
 
 @router.post("/api/calc", response_model=Build, responses=ERRORS)
 async def calc(body: CalcRequest, request: Request) -> Response:
     request.app.state.rate_limit.check(request)
-    built = await jobs.run(
-        served(request).runner,
-        jobs.calc,
-        body.model_dump_json(),
-        current=lambda: served(request).runner,  # /calc reads no release: safe on a newer one
-    )
+    async with request.app.state.calc_running.held(request):
+        built = await jobs.run(
+            served(request).runner,
+            jobs.calc,
+            body.model_dump_json(),
+            current=lambda: served(request).runner,  # reads no release: safe on a newer one
+            timeout=TIMEOUT_S,
+            gone=request.is_disconnected,
+        )
     return Response(built, media_type="application/json")

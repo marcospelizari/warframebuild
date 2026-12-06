@@ -1,5 +1,6 @@
-"""Melee rules (PLAN G96): combo multiplier, a heavy attack's combo, enemies hit,
-follow-through and disc falloff. The numbers come from the caller (gamedata `melee_rules.json`)."""
+"""Melee rules (PLAN G96): combo multiplier, a heavy attack's combo, swing area,
+follow-through and disc falloff; enemies hit are `domain.enemies.crowd`'s. The numbers come
+from the caller (gamedata `melee_rules.json`)."""
 
 import math
 
@@ -21,19 +22,9 @@ def slam_combo(initial: float, efficiency: float, regen_per_s: float, cycle_s: f
     return min(initial, regen_per_s * cycle_s / (1 - efficiency))
 
 
-def enemies_hit(density: float, area: float, cap: float) -> float:
-    """Expected enemies in `area` m² at `density` per m², between 1 and `cap` (not rounded)."""
-    return min(cap, max(1.0, density * area))
-
-
 def swing_area(reach: float) -> float:
     """A normal swing covers a frontal half circle of the reach (G96 Q9): pi r² / 2."""
     return math.pi * reach**2 / 2
-
-
-def disc_area(radius: float) -> float:
-    """A slam or a glaive explosion covers the full circle of its radius (Melee:61)."""
-    return math.pi * radius**2
 
 
 def follow_through_total(follow_through: float, enemies: float) -> float:

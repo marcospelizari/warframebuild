@@ -7,11 +7,12 @@ from fastapi.testclient import TestClient
 from app.api import jobs
 from app.api.app import create_app
 from app.api.rate_limit import RateLimit
+from app.api.routes import calc
 from app.api.runner import Runner
+from app.domain.weapons.headshot import Head
 from app.gamedata.release import open_current
 from app.gamedata.store import GameData
-from app.optimize.builds import weapon_builds
-from app.optimize.scoring.objectives import combat_objective, max_objective
+from app.optimize.scoring.objectives import combat_objective, max_objective, max_score
 from app.optimize.scoring.searches import build_loadout
 from app.optimize.search import rounded
 from tests.api.conftest import GUNS
@@ -110,6 +111,7 @@ def test_incarnon_form_states_its_charges(client: TestClient) -> None:
         return str(next(a["text"] for a in shown if a["id"] == "main_attack"))
 
     assert "its own charges are the magazine (200," in main("soma-prime")
+    assert "fill the gauge (20 weakpoint hits, a pellet each" in main("soma-prime")
     assert "magazine and reload of the normal form" in main("onos")
 
 
@@ -138,7 +140,9 @@ def test_headshot_assumption_and_source(client: TestClient) -> None:
 
 
 def test_head_dps_and_stacks(client: TestClient, gamedata: GameData) -> None:
-    body = {"weapon": "rubico-prime", "mods": [_id(gamedata, "Galvanized Scope")]}
+    names = [*("Galvanized Scope", "Serration", "Split Chamber", "Vital Sense", "Point Strike")]
+    names += ["Hammer Shot", "Hellfire", "Cryo Rounds"]  # full build: Steel Path enemies die
+    body = {"weapon": "rubico-prime", "mods": [_id(gamedata, n) for n in names]}
     build = client.post("/api/calc", json=body).json()
     head = build["dps"]["head"]
     assert head["head"] == "Grineer humanoid head" and head["critical"] is True
@@ -205,17 +209,16 @@ def test_exilus_slot_takes_only_exilus_mods(client: TestClient, gamedata: GameDa
     assert (response.status_code, response.json()["code"]) == (422, "not_exilus")
 
 
-@pytest.mark.parametrize("gun", ["Soma Prime", "Kuva Hind", "Lex Prime"])
+@pytest.mark.parametrize("gun", GUNS)
 def test_calc_returns_every_stored_score(
     client: TestClient, gamedata: GameData, releases: Path, gun: str
 ) -> None:
-    """E8: each precomputed build through /calc gives its stored score (after `rounded`).
-    Guns in the shared test release are read from it, not searched again."""
+    """E8: each stored build of the shared test release through /calc gives its stored score
+    (after `rounded`)."""
     weapon = next(w for w in gamedata.weapons if w.name == gun)
     shared = open_current(releases)
     assert shared is not None
-    in_release = gun in GUNS
-    stored = shared.builds(weapon.slug) if in_release else weapon_builds(gamedata, weapon, 20)
+    stored = shared.builds(weapon.slug)
     for v in stored.variants:
         tabs = {"max": v.max, "recommended": v.recommended, **v.factions}
         for tab, b in tabs.items():
@@ -244,7 +247,9 @@ def test_calc_matches_the_search_scorer_with_exilus_arcane_and_perk(
 ) -> None:
     """E8 for the choice slots the stored samples above may leave empty."""
     lex = next(w for w in gamedata.weapons if w.name == "Lex Prime")
-    mods = [next(m for m in gamedata.mods.mods if m.name == "Hornet Strike")]
+    names = [*("Hornet Strike", "Barrel Diffusion", "Lethal Torrent", "Pistol Gambit")]
+    names += ["Target Cracker", "Heated Charge", "Convulsion", "Pistol Pestilence"]  # full build
+    mods = [next(m for m in gamedata.mods.mods if m.name == n) for n in names]
     exilus = next(m for m in gamedata.mods.mods if m.name == "Targeting Subsystem")
     arcane = next(a for a in gamedata.arcanes if a.name == "Secondary Surge")
     perk = next(p for p in gamedata.incarnon_by_id[lex.unique_name].perks if p.tier == 2)
@@ -282,7 +287,10 @@ def test_no_free_worker_answers_503_busy(client: TestClient, gamedata: GameData)
     assert response.headers["retry-after"] == "1"
 
 
-def test_slow_job_answers_503_timeout(client: TestClient, gamedata: GameData) -> None:
+def test_slow_job_answers_503_timeout(
+    client: TestClient, gamedata: GameData, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(calc, "TIMEOUT_S", 1e-6)  # /calc's own timeout
     state = client.app.state  # type: ignore[attr-defined]
     state.served = replace(
         state.served, runner=Runner(1, 0, 1e-6, False, jobs.load_data, (gamedata,))
@@ -310,20 +318,26 @@ def test_combined_elements_carry_their_parts(client: TestClient, gamedata: GameD
     assert build["forma"] is not None and build["forma"]["used"] <= build["forma"]["capacity"]
 
 
-def test_single_target_scores_galvanized_mods_without_kill_stacks(
-    client: TestClient, gamedata: GameData
-) -> None:
-    """G100: the flag scores as the Single-target build; other kill stacks are kept."""
-    mods = [_id(gamedata, "Galvanized Aptitude"), _id(gamedata, "Serration")]
-
-    def cost(names: list[str], single: bool) -> float:
-        body = {"weapon": "soma-prime", "mods": names, "single_target": single}
-        response = client.post("/api/calc", json=body)
-        assert response.status_code == 200
-        return float(response.json()["combat"]["score"])
-
-    assert cost(mods, True) > cost(mods, False)
-    plain = [_id(gamedata, "Serration")]
-    assert cost(plain, True) == cost(plain, False)
+def test_single_target_must_be_a_boolean(client: TestClient) -> None:
     response = client.post("/api/calc", json={"weapon": "soma-prime", "single_target": [1]})
     assert (response.status_code, response.json()["field"]) == (422, "single_target")
+
+
+def test_calc_max_counts_kill_stacks_as_the_search_ranks_them(
+    client: TestClient, gamedata: GameData
+) -> None:
+    """Kill stacks from 0 (G154, G155), not at max: the shown Max is the ranked one."""
+    lex = next(w for w in gamedata.weapons if w.name == "Lex Prime")
+    mods = [next(m for m in gamedata.mods.mods if m.name == "Hornet Strike")]
+    arcane = next(a for a in gamedata.arcanes if a.name == "Secondary Merciless")
+    lo = build_loadout(gamedata, lex, mods, None, (arcane,))
+    body = {
+        "weapon": lex.slug,
+        "mods": [m.unique_name for m in mods],
+        "arcane": arcane.unique_name,
+    }
+    out = client.post("/api/calc", json=body).json()
+    assert rounded(out["dps"]["max_score"]) == rounded(max_objective(gamedata)(lo))
+    ref = gamedata.reference_head
+    at_max = max_score(lo, Head(ref.multiplier, ref.critical), gamedata.status_rules)
+    assert out["dps"]["max_score"] < at_max

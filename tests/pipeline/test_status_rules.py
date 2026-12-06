@@ -53,14 +53,21 @@ def test_unknown_type_or_missing_mechanic_fails() -> None:
         status_rules.build(table, _titles())
 
 
-@pytest.mark.parametrize("kind", ["heat", "gas", "electricity"])
+@pytest.mark.parametrize("kind", ["slash", "toxin", "heat", "gas", "electricity"])
 def test_a_ticking_type_without_a_dot_fails(kind: str) -> None:
-    """G143: POOLED (Heat) and SHARED_TICK (Gas, Electricity) in code need a DoT in the data."""
+    """G143: a type whose `MECHANIC` ticks needs a DoT in the data."""
     table = _table()
     row = table["types"][kind]
     for key in ("dot", "area_radius_m", "instances_max"):
         row.pop(key, None)
-    with pytest.raises(RefreshError, match="need a dot"):
+    with pytest.raises(RefreshError, match="dot only"):
+        status_rules.build(table, _titles())
+
+
+def test_a_dot_on_a_type_that_does_not_tick_fails() -> None:
+    table = _table()
+    table["types"]["impact"]["dot"] = table["types"]["toxin"]["dot"]
+    with pytest.raises(RefreshError, match="dot only"):
         status_rules.build(table, _titles())
 
 

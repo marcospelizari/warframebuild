@@ -1509,13 +1509,40 @@
  {
   "category": "secondary",
   "effects": {
-   "effects": [],
-   "note": null,
+   "effects": [
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "enervate",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "critical_chance",
+     "value": 0.1,
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "always",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    }
+   ],
+   "note": "Secondary Enervate: DE 'On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit.' (max rank); scored as the page's average final crit chance AFCC(modded crit chance) (rule in damage.enervate)",
    "requires_trigger": null,
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "Increase Critical Chance by 10%.",
-    "Resets after 6 Big Critical Hit."
+    "the average (AFCC) is derived for hitscan weapons with no multishot (Secondary_Enervate, Notes); projectiles and multishot hits count otherwise, and the climb from 0 stacks at a fight's start is not counted"
    ]
   },
   "level_stats": [
@@ -2029,12 +2056,41 @@
  {
   "category": "primary",
   "effects": {
-   "effects": [],
-   "note": null,
+   "effects": [
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "stacking_multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "split_proc",
+     "value": 1.0,
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_status",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    }
+   ],
+   "note": "Primary Debilitate: DE 'inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects' at 10 stacks of a combined status (max rank, Primary_Debilitate:20); once per damage instance (:32); the page does not say which base status is picked: half the chance each (rule in status.split)",
    "requires_trigger": null,
-   "support": "unsupported",
+   "support": "partial",
    "unparsed": [
-    "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects it is composed of."
+    "the extra proc is its own damage instance, so the faction bonus multiplies its Heat/Electricity/Toxin DoT three times (Primary_Debilitate:31): not counted",
+    "Blast's 10-stack detonation is not counted in the stacks that turn it on; split procs get no Tau bonus and do not reach the crowd's area ticks"
    ]
   },
   "level_stats": [

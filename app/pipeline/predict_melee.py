@@ -4,6 +4,7 @@ combo x1 and at max, Start / Stacked time to kill one enemy, and the swing's cro
 import math
 from dataclasses import replace
 
+from app.domain.damage.crit import tier_multiplier
 from app.domain.enemies.combat import armor_reduction
 from app.domain.mods.auras import Aura
 from app.domain.mods.effects import Stat
@@ -110,7 +111,7 @@ def _hit_line(label: str, lo: MeleeLoadout, enemy: Enemy, data: GameData) -> str
     white = math.fsum(v * mods.get(t, 1.0) for t, v in h.damage.items()) * through
     c, m = h.critical_chance, h.critical_multiplier
     tiers = ", ".join(
-        f"tier {k} {white * (k * (m - 1) + 1):,.0f}"
+        f"tier {k} {white * tier_multiplier(k, m):,.0f}"
         for k in range(max(1, math.floor(c)), math.floor(c) + 2)
     )
     return f"{label} hit: crit {c:.0%} x{m:.2f}; body, no status: non-crit {white:,.0f}, {tiers}"

@@ -16,6 +16,7 @@ from app.api.errors import ApiFailure
 from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, fresh, remember, served, stored_answer
+from app.gamedata.release import AnswerKind
 from app.gamedata.store import GameData
 from app.optimize.melee.builds import modes
 
@@ -73,7 +74,9 @@ async def melee_tiers(request: Request, build: TierBuild = RECOMMENDED) -> Respo
     body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = await jobs.run(now.runner, jobs.melee_tiers, release, build)
+        body = await jobs.run(
+            now.runner, jobs.melee_tiers, release, build, gone=request.is_disconnected
+        )
     remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")
 
@@ -83,4 +86,4 @@ async def melee_builds(slug: str, request: Request) -> Response:
     now = served(request)
     if slug not in now.data.melee_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such melee weapon", "slug")
-    return stored_answer(request, now, fresh(now, melee=True), "melee", slug)
+    return stored_answer(request, now, fresh(now, melee=True), AnswerKind.MELEE, slug)

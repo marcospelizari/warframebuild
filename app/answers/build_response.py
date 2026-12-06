@@ -2,6 +2,7 @@
 /calc and /builds, so a shown build and the editor agree, E8)."""
 
 import math
+from dataclasses import replace
 
 from app.answers.assumptions import assumptions, source
 from app.answers.schemas.build import (
@@ -35,7 +36,7 @@ from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
 from app.optimize.fight.loadout import BuildError, loadout
 from app.optimize.scoring.forma import forma_layout, stored_forma
 from app.optimize.scoring.frame_build import frame_met
-from app.optimize.scoring.objectives import combat_of, max_score
+from app.optimize.scoring.objectives import combat_of, max_objective
 from app.optimize.scoring.single_target import single_target
 
 
@@ -100,7 +101,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
         arcane,
         stored_forma(forma_layout(weapon, mods, exilus)),
         result,
-        max_score(lo, head, data.status_rules),
+        max_objective(data)(replace(lo, kill_times=scored.kill_times)),  # as ranked (G154)
         data.reference_head,
         fights,
         scored.conditions,

@@ -7,7 +7,7 @@ from typing import NamedTuple
 from app.domain.damage.crit import non_crit_chance
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import ModdedHit
-from app.domain.mods.effects import Effect, Trigger
+from app.domain.mods.effects import Effect, Stat, Trigger
 from app.domain.status.procs import (
     boosted,
     chance_of_at_least_one,
@@ -15,6 +15,7 @@ from app.domain.status.procs import (
     no_proc_chance,
     proc_shares,
 )
+from app.domain.status.split import COMBINED, split_chances
 from app.domain.weapons.headshot import Head
 from app.gamedata.models import Attack, Headshot
 from app.optimize.fight.head import head_args
@@ -41,6 +42,11 @@ class Procs:
     def total(self) -> dict[DamageType, float]:
         keys = sorted(self.normal.keys() | self.on_crit.keys())
         return {t: self.normal.get(t, 0.0) + self.on_crit.get(t, 0.0) for t in keys}
+
+    def plus(self, normal: dict[DamageType, float]) -> "Procs":
+        """These procs with `normal` ones added."""
+        added = {t: self.normal.get(t, 0.0) + normal.get(t, 0.0) for t in self.normal | normal}
+        return Procs(added, self.on_crit, self.crit_ratio)
 
     def seeded(self) -> list[Seeded]:
         """Every type with procs > 0."""
@@ -70,7 +76,7 @@ def part_procs(
     crit: dict[DamageType, list[float]] = {}
     other: dict[DamageType, list[float]] = {}
     for e in forced:
-        if e.damage_type is None:
+        if e.damage_type is None or e.stat == Stat.SPLIT_PROC:  # `split_procs`
             continue
         value = boosted(e.value, e.fire_rate_boost, rate)
         if e.when.trigger == Trigger.ON_CRIT:
@@ -91,6 +97,41 @@ def part_procs(
         on_crit[dt] = first * hit.multishot
         normal[dt] = normal.get(dt, 0.0) + (both - first) * hit.multishot
     return Procs(normal, on_crit, hit.crit_only_ratio(head, flat=flat))
+
+
+def split_procs(
+    hit: ModdedHit, attack: Attack | None, forced: Sequence[Effect]
+) -> dict[DamageType, Procs]:
+    """Procs one shot part adds per shot for each combined element while the target holds
+    `SPLIT_AT` stacks of it (Primary Debilitate): each projectile that procs the element draws
+    once."""
+    chances = [e.value for e in forced if e.stat == Stat.SPLIT_PROC]
+    if not chances:
+        return {}
+    shares = proc_shares(hit.damage)
+    guaranteed = set((attack.forced_procs or []) if attack else [])
+    out: dict[DamageType, Procs] = {}
+    for element in COMBINED:
+        if element in guaranteed:
+            met = 1.0
+        else:
+            met = chance_of_at_least_one(hit.status_chance, shares.get(element, 0.0))
+        if not met:
+            continue
+        each = [split_chances(c, element) for c in chances]
+        normal = {t: combined_chance([x[t] for x in each]) * met * hit.multishot for t in each[0]}
+        out[element] = Procs(normal, {}, 1.0)
+    return out
+
+
+def split_missed(hits: Sequence[ModdedHit], owns: Sequence[Procs]) -> dict[DamageType, float]:
+    """Chance a shot adds no split proc of each type: one draw per projectile."""
+    out: dict[DamageType, float] = {}
+    for hit, own in zip(hits, owns, strict=True):
+        for dt, p in own.normal.items():
+            miss = no_proc_chance(p, hit.multishot, status_chance=0.0, share=0.0)
+            out[dt] = out.get(dt, 1.0) * miss
+    return out
 
 
 def per_shot(owns: Sequence[Procs]) -> dict[DamageType, float]:

@@ -23,7 +23,7 @@ web/openapi.json
 .DS_Store
 
 # GitLab wiki clone (private project report, never mirrored to GitHub)
-wiki/
+/wiki/
 
 # Refresh staging folders (wfb refresh)
 .gamedata.staging/

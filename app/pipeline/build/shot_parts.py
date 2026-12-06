@@ -5,7 +5,8 @@ with children is listed for review."""
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.weapons.kinds import ShotType
-from app.gamedata.models import Attack, Incarnon, Weapon
+from app.gamedata.incarnon import Incarnon
+from app.gamedata.models import Attack, Weapon
 
 # WFCD attack damage has at most 2 decimals; DE's summary is float32 (Kuva Ogris Blast
 # 348.99997). Half the last WFCD digit; the closest mismatch is 9 (Acceltra).

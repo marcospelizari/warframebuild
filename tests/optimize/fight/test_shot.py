@@ -2,9 +2,10 @@ import math
 
 import pytest
 
-from app.domain.weapons.fire_rate import shots_per_magazine
+from app.domain.weapons.fire_rate import CLICK_RATE, shots_per_magazine
 from app.domain.weapons.forms import Form
-from app.gamedata.models import Weapon
+from app.domain.weapons.kinds import FireTrigger
+from app.gamedata.models import SpoolDown, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.loadout import loadout
 from app.optimize.fight.shot import Shot
@@ -80,3 +81,28 @@ def test_incarnon_form_without_charges_keeps_the_normal_magazine(gamedata: GameD
     s = _shot(gamedata, gun, [], "incarnon")
     assert not s.charges and not s.firing.ends_when_empty
     assert s.magazine == gun.magazine_size
+
+
+def _laetum(data: GameData, **form: object) -> Weapon:
+    """Laetum with its Incarnon Form attack changed by `form`."""
+    gun = _gun(data, "Laetum")
+    attacks = [a.model_copy(update=form) if a.name == "Incarnon Form" else a for a in gun.attacks]
+    return gun.model_copy(update={"attacks": attacks})
+
+
+def test_an_auto_incarnon_form_of_a_semi_gun_is_not_clicked(gamedata: GameData) -> None:
+    """Wiki attack Trigger "Auto" on a Semi gun (saved Laetum:63): no click cap."""
+    gun = _laetum(gamedata, trigger=FireTrigger.AUTO)
+    s = _shot(gamedata, gun, [], "incarnon")
+    assert not s.firing.clicked and s.rate == pytest.approx(6.67)
+    assert _shot(gamedata, gun, [], "normal").firing.clicked
+    assert _shot(gamedata, _laetum(gamedata), [], "incarnon").rate == pytest.approx(CLICK_RATE)
+
+
+def test_a_spooling_form_fires_at_its_mean_rate(gamedata: GameData) -> None:
+    spool = SpoolDown(floor=0.6, shots=51, source="Phenmor:14")
+    s = _shot(
+        gamedata, _laetum(gamedata, trigger=FireTrigger.AUTO, spool_down=spool), [], "incarnon"
+    )
+    assert s.firing.spool == (0.6, 51)
+    assert 0.6 * 6.67 < s.rate < 6.67

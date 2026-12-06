@@ -2,7 +2,8 @@ from dataclasses import replace
 
 from app.domain.mods.effects import Stat, Support
 from app.gamedata.frame_perks import conditions, without_frame
-from app.gamedata.models import Incarnon, Perk
+from app.gamedata.incarnon import Incarnon
+from app.gamedata.models import Perk
 from app.gamedata.store import GameData
 
 LINE = "With Overshields: Increase Base Damage by +74."

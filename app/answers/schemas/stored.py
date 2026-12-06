@@ -7,7 +7,7 @@ from app.answers.schemas.build import Build, WeaponRef
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.effects import Support
 from app.gamedata.builds import Forma, ShardAdvice, Status
-from app.gamedata.models import EntryKind
+from app.gamedata.models import ChoiceKind
 
 
 class AuraChoice(ApiModel):
@@ -98,7 +98,7 @@ class ElementChoice(ApiModel):
 class NotModelled(ApiModel):
     """An entry the gun can use that the search left out: it may make a build stronger (U5)."""
 
-    kind: EntryKind
+    kind: ChoiceKind
     name: str
     support: Support  # partial or unsupported
     text: list[str]  # the text not calculated, then the modelling note

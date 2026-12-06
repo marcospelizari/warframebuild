@@ -12,11 +12,12 @@ from dataclasses import dataclass, replace
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import ModdedHit, modded_hit
 from app.domain.mods.effects import Support
-from app.domain.weapons.fire_rate import charge_time, shooting_share
+from app.domain.weapons.fire_rate import Firing, charge_time, shooting_share
 from app.domain.weapons.forms import NORMAL, Form
 from app.domain.weapons.headshot import Head
 from app.domain.weapons.kinds import ShotType
-from app.gamedata.models import Effects, Headshot, Incarnon, Mod, Weapon
+from app.gamedata.incarnon import Gauge, Incarnon
+from app.gamedata.models import Effects, Headshot, Mod, Weapon
 from app.optimize.fight.head import HEAD_TRIGGERS, head_burst
 from app.optimize.fight.loadout import ZOOM, Loadout, loadout
 from app.optimize.fight.shot import summary_stats
@@ -29,6 +30,7 @@ class Evaluation:
     perks: list[str]
     fire_rate: float  # effective, shots/s
     fire_rate_stat: float | None  # modded Fire Rate stat; None = no delay between shots
+    firing: Firing  # how the scored form fires (click cap, spool-down)
     charge_time: float | None  # modded, of the whole shot (a volley: all its rockets)
     magazine: float | None
     reload_time: float
@@ -46,6 +48,7 @@ class Evaluation:
     head_burst_dps: tuple[float, float] | None = None
     head_triggered: tuple[str, ...] = ()  # entries whose headshot-triggered effects count
     charges: bool = False  # `magazine` is the Incarnon Form's own charges, no reload
+    gauge: Gauge | None = None  # the form's fill count: fights start in the normal form
 
 
 def evaluate(
@@ -91,6 +94,7 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         fire_rate_stat=None
         if body.firing.fire_rate is None
         else body.firing.fire_rate * body.rate_factor,
+        firing=body.firing,
         charge_time=charge_time(body.firing, body.rate_factor),
         magazine=body.magazine,
         reload_time=body.firing.reload_time,
@@ -109,4 +113,5 @@ def evaluate_loadout(lo: Loadout, head: Head | None = None) -> Evaluation:
         head_burst_dps=head_dps,
         head_triggered=triggered,
         charges=body.charges,
+        gauge=lo.fired.gauge,
     )

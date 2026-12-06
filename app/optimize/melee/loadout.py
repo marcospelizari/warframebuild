@@ -12,12 +12,12 @@ from dataclasses import dataclass, replace
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
-from app.domain.mods.conditions import KILL
-from app.domain.mods.effects import Stat, Trigger
+from app.domain.enemies.crowd import enemies_in
+from app.domain.mods.conditions import KillTimes
+from app.domain.mods.effects import ANY_KILL, Stat, Trigger
 from app.domain.mods.stats import modded
 from app.domain.weapons.fire_rate import Firing, effective_fire_rate
-from app.domain.weapons.melee import enemies_hit, follow_through_total, swing_area
+from app.domain.weapons.melee import follow_through_total, swing_area
 from app.gamedata.melee.rules import MeleeArcaneRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.models import Arcane, Effects, Headshot, Mod, ModSet
@@ -27,7 +27,6 @@ from app.optimize.melee.arcanes import armed, spread_effect, spread_hits, spread
 from app.optimize.melee.incarnon import FINISHER_ATTACK, Finisher, converted, finisher, finisher_hit
 
 NORMAL_ATTACK = "Normal Attack"  # `Effect.class_values` key of a normal hit (none set one)
-MELEE_KILLS = KILL | {Trigger.ON_MELEE_KILL}  # its kills are melee kills (Berserker Fury)
 
 
 @dataclass(frozen=True)
@@ -42,6 +41,7 @@ class MeleeLoadout:
     finisher: Finisher | None = None  # the Obex finisher loop: the last part
     spread_only: bool = False  # scored target is in Influence range, not struck
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
+    kill_times: KillTimes | None = None  # set kill stacks; None: at max (G154)
 
     @property
     def mark(self) -> Headshot | None:
@@ -53,7 +53,11 @@ class MeleeLoadout:
 
     @property
     def kill_triggers(self) -> frozenset[Trigger]:
-        return MELEE_KILLS if self.kills_held else frozenset()
+        return ANY_KILL if self.kills_held else frozenset()
+
+    @property
+    def head_fill(self) -> bool:
+        return False
 
     @property
     def fight_start(self) -> bool:
@@ -124,7 +128,7 @@ class MeleeLoadout:
 
 def swing(weapon: MeleeWeapon, reach: float) -> tuple[float, float]:
     """(enemies hit, follow-through damage total) of one normal swing of `reach` m."""
-    n = enemies_hit(DENSITY, swing_area(reach), MAX_PRIMED)
+    n = enemies_in(swing_area(reach))
     return n, follow_through_total(weapon.follow_through, n)
 
 

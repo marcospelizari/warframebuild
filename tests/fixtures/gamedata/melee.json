@@ -813,13 +813,13 @@
      "impact",
      "slash"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw Recall Explosion",
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
-    "status_chance": 0.32
+    "status_chance": 0.32,
+    "ticks": 1
    },
    "throw": {
     "ammo_cost": null,
@@ -842,13 +842,13 @@
      "impact",
      "slash"
     ],
-    "incarnon_charges": null,
     "multishot": null,
     "name": "Throw",
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
-    "status_chance": 0.32
+    "status_chance": 0.32,
+    "ticks": 1
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",

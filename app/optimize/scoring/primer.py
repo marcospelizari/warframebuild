@@ -14,17 +14,17 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.domain.enemies.combat import effective_hp, geometric_mean
-from app.domain.enemies.crowd import DENSITY, MAX_PRIMED
+from app.domain.enemies.crowd import DENSITY, MAX_PRIMED, enemies_within
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.forms import NORMAL
 from app.domain.weapons.kinds import ShotType
 from app.gamedata.builds import PrimerNumbers
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Attack
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.shot import Part, attack_stats
 from app.optimize.fight.timeline import Timeline
+from app.optimize.fight.timeline.cycle import Stretch, normal_form
 from app.optimize.fight.timeline.table import Debuffs
 from app.optimize.search import rounded
 
@@ -119,38 +119,45 @@ def blast(lo: Loadout) -> Loadout | None:
     return lo.with_parts(parts) if parts else None
 
 
+def _around(
+    lo: Loadout, target: Timeline, rules: StatusRules
+) -> tuple[Timeline | None, float | None]:
+    """An enemy near the target: each form's stretch fires its own blast parts (the normal
+    form's on an Incarnon gun's normal stretches); the largest radius among them."""
+    chain = target.chain()
+    areas = {True: blast(lo), False: blast(normal_form(lo)) if len(chain) > 1 else None}
+    stretches: list[Stretch] = []
+    sizes: list[float] = []
+    for p in chain:
+        area = areas[p.lo is lo]
+        size = radius(area) if area and p.times else None
+        if area is None or not size:
+            continue
+        stretches.append(Stretch(area, resolve(area, False), None, tuple(p.times)))
+        sizes.append(size)
+    return Timeline.chained(stretches, None, rules), max(sizes, default=None)
+
+
 def radius(lo: Loadout) -> float | None:
     """The largest radius of `lo`'s AoE parts after radius mods (WFCD falloff end)."""
     hits = lo.shot(lo.body_bonuses()).hits
     sizes = [
-        end * (1 + hit.blast_radius)
+        f.end
         for hit, (_, a) in zip(hits, lo.parts, strict=True)
-        if (end := _end(a))
+        if a is not None and (f := a.footprint(hit.blast_radius))
     ]
     return max(sizes) if sizes else None
 
 
-def _end(a: Attack | None) -> float | None:
-    return a.falloff.end if a is not None and a.falloff is not None else None
-
-
 def enemies_reached(r: float | None) -> float:
-    if r is None:
-        return 1.0
-    return min(MAX_PRIMED, max(1.0, DENSITY * math.pi * r * r))
+    return 1.0 if r is None else enemies_within(r)
 
 
 def primed(lo: Loadout, enemies: Sequence[Enemy], rules: StatusRules) -> Primed:
     lo = primer_shot(lo)
     times = follow_up_times()
     target = Timeline(lo, resolve(lo, False), None, None, rules, until=BURST_S)
-    area = blast(lo)
-    r = radius(area) if area else None
-    around = (
-        Timeline(area, resolve(area, False), None, None, rules, shots=tuple(target.times))
-        if area and r
-        else None
-    )
+    around, r = _around(lo, target, rules)
     return Primed(
         boost=_combined(enemies, [target.debuffs_at(t) for t in times]),
         area_boost=_combined(enemies, [around.debuffs_at(t) for t in times]) if around else 1.0,

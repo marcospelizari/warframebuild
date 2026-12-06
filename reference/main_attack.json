@@ -357,6 +357,8 @@
         "Incarnon Form AoE"
       ],
       "source": "WFCD attack list (attacks named Incarnon Form)",
+      "transmute_s": 2.0,
+      "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)",
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun": {
@@ -466,6 +468,8 @@
         "Incarnon Form AoE"
       ],
       "source": "WFCD attack list (attacks named Incarnon Form)",
+      "transmute_s": 2.0,
+      "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)",
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon": {
@@ -475,6 +479,8 @@
         "Incarnon Form AoE"
       ],
       "source": "WFCD attack list (attacks named Incarnon Form)",
+      "transmute_s": 2.0,
+      "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)",
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Tenno/Shotgun/ShotgunVandal": {
@@ -484,6 +490,8 @@
         "Incarnon Form AoE"
       ],
       "source": "WFCD attack list (attacks named Incarnon Form)",
+      "transmute_s": 2.0,
+      "transmute_source": "in-game clips 054641, 054921 (2026-12-04): Strun Prime, at most 2.0 s from the last normal shot to Incarnon Form; per-shell reload (Reload:45-49), so not its 3.54 s reload (PLAN G159)",
       "verified": "2026-11-09"
     },
     "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun": {

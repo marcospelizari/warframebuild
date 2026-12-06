@@ -10,7 +10,7 @@ from app.answers.schemas.lists import ExcludedWeapon, WeaponItem, WeaponList
 from app.api.routes.img import listed_icon
 from app.api.schemas.base import ApiError
 from app.api.serving import LISTS_KEPT, remember, served
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 from app.gamedata.store import GameData
 
 ERRORS: dict[int | str, dict[str, object]] = {429: {"model": ApiError}}

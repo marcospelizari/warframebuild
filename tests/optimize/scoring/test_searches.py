@@ -1,9 +1,11 @@
 from collections.abc import Sequence
+from dataclasses import replace
 from math import comb
 
 import pytest
 
 from app.domain.damage.damage_type import DamageType
+from app.domain.mods.effects import Effect, Stat, Trigger, When
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize.scoring import searches
@@ -12,6 +14,10 @@ from app.optimize.scoring.searches import best_combat, best_max, choices, combat
 
 def _weapon(data: GameData, name: str) -> Weapon:
     return next(w for w in data.weapons if w.name == name)
+
+
+class _Seen(Exception):
+    """The spied search's first call was seen."""
 
 
 def _banes(data: GameData, faction: str | None) -> set[str]:
@@ -45,9 +51,11 @@ def test_guns_without_incarnon_have_only_the_arcane_slot(gamedata: GameData) -> 
 
 
 def test_combat_search_runs_within_its_budget(gamedata: GameData) -> None:
+    """The budget holds per pass; Rubico Prime can pick a kill-stack arcane, so it runs the
+    kill-times passes (G155)."""
     result = best_combat(gamedata, _weapon(gamedata, "Rubico Prime"), "Grineer", budget=30)
     assert result.status == "best_found"
-    assert result.evaluations == 30
+    assert result.evaluations % 30 == 0 and 30 < result.evaluations <= searches.PASSES * 30
     assert result.score > 0
 
 
@@ -60,9 +68,11 @@ def test_max_search_climbs_from_each_element_pair(
         starts = args[5]  # search_build(weapon, mods, score, budget, slots, starts, ...)
         assert isinstance(starts, list)
         seen.append(starts)
+        raise _Seen
 
     monkeypatch.setattr(searches, "search_build", spy)
-    best_max(gamedata, _weapon(gamedata, "Soma Prime"))
+    with pytest.raises(_Seen):
+        best_max(gamedata, _weapon(gamedata, "Soma Prime"))
     (starts,) = seen
     pairs = [frozenset(e.damage_type for m in s for e in m.effects.effects) for s in starts]
     assert pairs and all(len(p) == 2 for p in pairs)
@@ -73,3 +83,18 @@ def test_max_search_climbs_from_each_element_pair(
         DamageType.ELECTRICITY,
     }
     assert len(set(pairs)) == len(pairs) == comb(4, 2)  # every pair once
+
+
+def test_a_set_bonus_kill_trigger_takes_the_kill_schedule(gamedata: GameData) -> None:
+    """A kill-triggered set bonus: the search ranks at kill-time passes, not a full clump
+    per build."""
+    w = _weapon(gamedata, "Lex Prime")
+    mod = next(m for m in gamedata.mods.mods if m.name == "Carnis Stinger")
+    assert mod.mod_set is not None
+    assert not searches._kill_stacks(gamedata, w, [mod], [[None]])
+    kill = Effect(stat=Stat.DAMAGE, value=0.1, when=When(trigger=Trigger.ON_KILL))
+    s = gamedata.set_by_id[mod.mod_set]
+    bonuses = [b.model_copy(update={"effects": [kill]}) for b in s.bonuses]
+    sets = [x.model_copy(update={"bonuses": bonuses}) if x is s else x for x in gamedata.mods.sets]
+    data = replace(gamedata, mods=gamedata.mods.model_copy(update={"sets": sets}))
+    assert searches._kill_stacks(data, w, [mod], [[None]])

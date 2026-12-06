@@ -20,6 +20,7 @@ dev = [
     "mypy>=1.13",
     "pip-audit>=2.7",
     "pytest>=8.3",
+    "pytest-xdist>=3.8.0",
     "ruff>=0.8",
 ]
 
@@ -44,3 +45,4 @@ files = ["app", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["timing: asserts wall-clock limits; run apart from the parallel run (scripts/gates.sh)"]

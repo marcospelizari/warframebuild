@@ -60,7 +60,7 @@ def test_incarnon_radial_part_counts(gamedata: GameData) -> None:
     # Laetum: direct Impact plus a 2 m Radiation radius (saved Laetum page).
     laetum = _weapon(gamedata, "Laetum")
     e = evaluate(laetum, [], incarnon=gamedata.incarnon_by_id[laetum.unique_name])
-    assert e.direct_burst_dps == pytest.approx(3372.352, rel=1e-6)
+    assert e.direct_burst_dps == pytest.approx(2528.0, rel=1e-6)  # semi-auto at CLICK_RATE
     assert e.aoe_parts
 
 

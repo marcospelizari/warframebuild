@@ -19,6 +19,7 @@ from app.answers.schemas.melee import (
 )
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.elements import PARTS
+from app.domain.enemies.combat import kill_time
 from app.domain.mods.effects import Stat
 from app.domain.mods.polarity import REGULAR_SLOTS
 from app.domain.mods.stats import modded
@@ -107,7 +108,7 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         status=b.status,
         evaluations=b.evaluations,
         score=b.score,
-        kill_time=1 / b.score,
+        kill_time=kill_time(b.score),
         forma=b.forma,
         slots=[slot_ref(i, m) for i, m in enumerate(padded)],
         exilus=slot_ref(REGULAR_SLOTS, exilus) if exilus else None,

@@ -8,11 +8,9 @@ from app.domain.mods.effects import Stat, Support
 from app.domain.weapons import compatibility
 from app.domain.weapons.kinds import ModCategory, WeaponType
 from app.gamedata.models import (
-    ARCANE,
-    MOD,
-    PERK,
     Arcane,
     BonusElement,
+    ChoiceKind,
     Effects,
     EntryKind,
     Mod,
@@ -76,7 +74,7 @@ def fits(weapon: Slotted, m: Mod) -> bool:
 
 @dataclass(frozen=True)
 class Unmodelled:
-    kind: EntryKind
+    kind: ChoiceKind
     name: str
     effects: Effects
 
@@ -85,10 +83,14 @@ def unmodelled(data: GameData, weapon: Weapon) -> list[Unmodelled]:
     """Entries the gun can use but the search leaves out: partial or unsupported (R6, G90 U5).
     Incarnon perks first, then mods, then arcanes, each by name."""
     incarnon = data.incarnon_by_id.get(weapon.unique_name)
-    perks = [Unmodelled(PERK, p.name, p.effects) for p in incarnon.perks] if incarnon else []
-    mods = [Unmodelled(MOD, m.name, m.effects) for m in data.mods.mods if fits(weapon, m)]
+    perks = (
+        [Unmodelled(EntryKind.PERK, p.name, p.effects) for p in incarnon.perks] if incarnon else []
+    )
+    mods = [Unmodelled(EntryKind.MOD, m.name, m.effects) for m in data.mods.mods if fits(weapon, m)]
     arcanes = [
-        Unmodelled(ARCANE, a.name, a.effects) for a in data.arcanes if arcane_fits(weapon, a)
+        Unmodelled(EntryKind.ARCANE, a.name, a.effects)
+        for a in data.arcanes
+        if arcane_fits(weapon, a)
     ]
     return [
         u

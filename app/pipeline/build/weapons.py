@@ -75,9 +75,9 @@ def build(
             kept.append((d, w))
 
     fire.check_known(set(by_id) | de_guns)
-    direct.check(
-        {d["uniqueName"]: [a["name"] for a in w.get("attacks") or []] for d, w in kept}, gaps.ids
-    )
+    attacks = {d["uniqueName"]: [a["name"] for a in w.get("attacks") or []] for d, w in kept}
+    fire.check_attacks(attacks)
+    direct.check(attacks, gaps.ids)
     named = slugs([(d["uniqueName"], d["name"]) for d, _ in kept])
     weapons = []
     for d, w in kept:
@@ -155,6 +155,8 @@ def _weapon(
                         shot_type(a.get("shot_type"), f"{d['name']} / {a['name']}"),
                     ),
                     fire.attack_beam_start(d["uniqueName"], d["name"], trigger, extra[a["name"]]),
+                    fire.cloud_ticks(d["uniqueName"], d["name"], a["name"]),
+                    fire.spool_down(d["uniqueName"], d["name"], a["name"]),
                 )
                 for a in w.get("attacks") or []
             ],

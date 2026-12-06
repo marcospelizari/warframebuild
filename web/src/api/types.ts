@@ -222,8 +222,7 @@ export interface components {
             image: string | null;
             /** Name */
             name: string;
-            /** Rarity */
-            rarity: string | null;
+            rarity: components["schemas"]["Rarity"] | null;
             /** Reason */
             reason: string | null;
             /** Stats */
@@ -401,7 +400,7 @@ export interface components {
         };
         /**
          * Category
-         * @description A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96).
+         * @description A gun's class (weapons, tier list, pages): the gun slots of `ModCategory`.
          * @enum {string}
          */
         Category: "primary" | "secondary";
@@ -500,7 +499,7 @@ export interface components {
             change: components["schemas"]["Change"];
             /** Key */
             key: string;
-            kind: components["schemas"]["Kind"];
+            kind: components["schemas"]["EntryKind"];
             /** Name */
             name: string;
             support_after: components["schemas"]["Support"] | null;
@@ -510,6 +509,12 @@ export interface components {
             /** Unparsed Before */
             unparsed_before?: string[];
         };
+        /**
+         * EntryKind
+         * @description What a dataset entry is (G151: one owner): change lists, not-modelled lists.
+         * @enum {string}
+         */
+        EntryKind: "weapon" | "mod" | "arcane" | "perk";
         /** ExcludedWeapon */
         ExcludedWeapon: {
             /** Name */
@@ -596,11 +601,6 @@ export interface components {
             version: string;
         };
         /**
-         * Kind
-         * @enum {string}
-         */
-        Kind: "weapon" | "mod" | "arcane" | "perk";
-        /**
          * MeleeArsenal
          * @description The arsenal's stat screen for the build's mods: normal attack, combo 1x.
          */
@@ -685,6 +685,12 @@ export interface components {
             release: string;
             weapon: components["schemas"]["MeleeRef"];
         };
+        /**
+         * MeleeClass
+         * @description A melee weapon's class (wiki module `Class`).
+         * @enum {string}
+         */
+        MeleeClass: "Assault Saw" | "Blade and Whip" | "Claws" | "Dagger" | "Dual Daggers" | "Dual Nikanas" | "Dual Swords" | "Fist" | "Glaive" | "Gunblade" | "Hammer" | "Heavy Blade" | "Heavy Scythe" | "Machete" | "Nikana" | "Nunchaku" | "Polearm" | "Rapier" | "Scythe" | "Sparring" | "Staff" | "Sword" | "Sword and Shield" | "Tonfa" | "Two-Handed Nikana" | "Warfan" | "Whip";
         /** MeleeItem */
         MeleeItem: {
             /** Image */
@@ -701,8 +707,7 @@ export interface components {
             progenitor: boolean;
             /** Slug */
             slug: string;
-            /** Weapon Type */
-            weapon_type: string;
+            weapon_type: components["schemas"]["MeleeClass"];
         };
         /** MeleeList */
         MeleeList: {
@@ -745,8 +750,7 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
-            /** Weapon Type */
-            weapon_type: string;
+            weapon_type: components["schemas"]["MeleeClass"];
         };
         /** MeleeTier */
         MeleeTier: {
@@ -812,8 +816,7 @@ export interface components {
             polarity: string;
             /** Rank */
             rank: number;
-            /** Rarity */
-            rarity: string;
+            rarity: components["schemas"]["Rarity"];
             /** Reason */
             reason: string | null;
             /** Stats */
@@ -896,6 +899,11 @@ export interface components {
             /** Status Types */
             status_types: number;
         };
+        /**
+         * Rarity
+         * @enum {string}
+         */
+        Rarity: "COMMON" | "UNCOMMON" | "RARE" | "LEGENDARY" | "RIVEN";
         /**
          * RivenAdvice
          * @description Riven traits to look for beside the Recommended build (G95): each scored as a riven

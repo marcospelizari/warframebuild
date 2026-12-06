@@ -12,6 +12,7 @@ export type FormaSlot = Schemas["FormaSlot"];
 export type ModList = Schemas["ModList"];
 export type ModItem = Schemas["ModItem"];
 export type ArcaneItem = Schemas["ArcaneItem"];
+export type Rarity = Schemas["Rarity"];
 export type Polarity = Schemas["Polarity"];
 export type DamageType = Schemas["DamageType"];
 export type PerkTier = Schemas["PerkTier"];

@@ -154,6 +154,19 @@ def test_a_split_shot_deals_the_summarys_damage_per_shot(gamedata: GameData) -> 
     assert evaluate_loadout(split).hit == evaluate_loadout(summary).hit  # arsenal: summary
 
 
+def test_a_lingering_cloud_ticks_four_times_per_shot(gamedata: GameData) -> None:
+    """Pox's Poison Cloud: 4 ticks over 4 s (saved Damage_over_Time:83), each a whole hit;
+    the impact stays one hit, and the arsenal still shows DE's summary."""
+    w = _weapon(gamedata, "Pox")
+    lo = loadout(w, [], None, None, [])
+    impact, cloud = (a for _, a in lo.parts)
+    assert impact is not None and cloud is not None
+    assert (impact.ticks, cloud.ticks) == (1, 4)
+    one, four = lo.shot(lo.body_bonuses()).hits
+    assert four.multishot == pytest.approx(4 * one.multishot)
+    assert evaluate_loadout(lo).hit.arsenal_damage == pytest.approx(w.damage)
+
+
 def test_a_base_damage_perk_adds_to_every_part(gamedata: GameData) -> None:
     """In-game arsenal, Prisma Angstrum with Paladin Virtue (+75): impact 200 -> 275 and
     explosion 250 -> 325 scale (cache/builds-to-test.md, 2026-11-30): each part gets +N."""

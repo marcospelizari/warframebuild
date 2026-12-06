@@ -131,12 +131,12 @@ def test_changed_on_moves_only_when_data_changes(paths: Paths) -> None:
     _bump_first_weapon(paths)
     moved = publish.write(
         build(paths.raw, paths.reference),
-        source("2026-12-03"),
+        source("2099-01-01"),  # after every reference row's `verified` date
         paths.gamedata,
         same,
-        today="2026-12-03",
+        today="2099-01-01",
     )
-    assert moved.changed_on == "2026-12-03"
+    assert moved.changed_on == "2099-01-01"
     rows = reference_rows.reference_rows(paths.reference)
     assert reference_rows.stale_rows(rows, moved.changed_on) == rows
 
@@ -235,18 +235,16 @@ def test_incarnon_forms_without_charges_are_listed(paths: Paths) -> None:
     """The fixture modules list neither Incarnon gun: both keep the normal magazine."""
     data = build(paths.raw, paths.reference)
     assert check.charge_gap_lines(data)[1] == "  weapons (2): Laetum, Lex Prime"
-    first = {i.unique_name: i.attacks[0] for i in data.incarnon}
     charged = [
-        w.model_copy(
-            update={
-                "attacks": [
-                    a.model_copy(update={"incarnon_charges": 216})
-                    if w.name == "Laetum" and a.name == first[w.unique_name]
-                    else a
-                    for a in w.attacks
-                ]
-            }
-        )
-        for w in data.weapons
+        i.model_copy(update={"charges": 216}) if i.name == "Laetum" else i for i in data.incarnon
     ]
-    assert check.charge_gap_lines(replace(data, weapons=charged))[1] == "  weapons (1): Lex Prime"
+    assert check.charge_gap_lines(replace(data, incarnon=charged))[1] == "  weapons (1): Lex Prime"
+
+
+def test_incarnon_guns_without_a_fill_count_are_listed(paths: Paths) -> None:
+    """Laetum's own page gives its fill count; Lex Prime's Genesis page is not saved."""
+    data = build(paths.raw, paths.reference)
+    gauges = {i.name: i.gauge for i in data.incarnon}
+    assert gauges["Laetum"] is not None and gauges["Laetum"].hits == 12
+    assert gauges["Laetum"].source == "Laetum:2"
+    assert check.gauge_gap_lines(data.incarnon)[1] == "  weapons (1): Lex Prime"

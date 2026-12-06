@@ -4,7 +4,7 @@ from pathlib import Path
 
 from app.answers.schemas.tiers import TierGun
 from app.api.tier_lists import melee_tier_list, ranked_tiers, stand_in, tier_list
-from app.gamedata.models import Category
+from app.domain.weapons.kinds import Category
 from app.gamedata.release import Release, open_current
 from app.gamedata.store import GameData
 from tests.api.conftest import GUNS, MELEE, Pre100

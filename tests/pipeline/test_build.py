@@ -10,8 +10,10 @@ from app.domain.weapons.kinds import ModCategory
 from app.gamedata.models import Weapon
 from app.gamedata.store import load
 from app.pipeline.build import build
+from app.pipeline.build.incarnon import check_owners
 from app.pipeline.errors import RefreshError
 from app.pipeline.refresh import Paths
+from app.pipeline.sources.wiki.incarnon import RawPerk
 from tests.conftest import ROOT
 
 
@@ -547,6 +549,16 @@ def test_fire_override_with_unknown_key_or_gun_fails(paths: Paths) -> None:
         build(paths.raw, paths.reference)
 
 
+def test_a_per_attack_fire_row_must_name_an_attack_of_the_gun(paths: Paths) -> None:
+    """A typo in `cloud_ticks` or `spool_down` would drop the mechanic: it fails instead."""
+    path, fire = _fire_rows(paths)
+    pox = next(r for r in fire["weapons"].values() if r["name"] == "Coda Pox")
+    pox["cloud_ticks"]["attack"] = "Poison Clod"
+    path.write_text(json.dumps(fire))
+    with pytest.raises(RefreshError, match="cloud_ticks names no attack"):
+        build(paths.raw, paths.reference)
+
+
 def test_module_attacks_must_match_wfcd(paths: Paths) -> None:
     module = paths.raw / "wiki/Module_Weapons_data_secondary.lua"
     module.write_text(module.read_text().replace('"Uncharged AoE"', '"Uncharged Cloud"'))
@@ -645,6 +657,14 @@ def test_incarnon_perks_join_guns(paths: Paths) -> None:
         (Stat.CRITICAL_DAMAGE, 0.4),
     ]
     assert perks[("Lex Prime", "Executioner's Dawn")].form == "normal"
+
+
+def test_incarnon_perks_of_an_unknown_weapon_fail() -> None:
+    """A renamed or misspelt weapon on a perk page fails instead of losing its perks."""
+    rows = [RawPerk("Lex Prime", 4, "P", [], []), RawPerk("lex primo", 4, "P", [], [])]
+    check_owners(rows[:1], {"Lex Prime", "Skana"})
+    with pytest.raises(RefreshError, match="Incarnon perks of no gun or melee weapon: lex primo"):
+        check_owners(rows, {"Lex Prime", "Skana"})
 
 
 def test_laetum_non_crit_perks_carry_their_conditions(paths: Paths) -> None:

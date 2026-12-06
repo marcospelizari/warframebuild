@@ -67,14 +67,14 @@ def test_one_slam_per_cycle_whatever_the_attack_speed(gamedata: GameData) -> Non
 
 
 def test_slam_crowd_is_the_full_circle_capped(gamedata: GameData) -> None:
-    """Tenet Exec heavy slam radius 4 m: 1/8 x pi 4² = 6.28 enemies; Skana Prime 7 m: 12 (cap).
+    """Tenet Exec heavy slam radius 4 m: 1/32 x pi 4² = 1.57 enemies; Skana Prime 7 m: 4.81.
     No follow-through on slams (Melee:35)."""
-    assert slam_crowd(_weapon(gamedata, "Tenet Exec")) == pytest.approx(math.pi * 16 / 8)
-    assert slam_crowd(_weapon(gamedata, "Skana Prime")) == 12.0
+    assert slam_crowd(_weapon(gamedata, "Tenet Exec")) == pytest.approx(math.pi * 16 / 32)
+    assert slam_crowd(_weapon(gamedata, "Skana Prime")) == pytest.approx(math.pi * 49 / 32)
     data = gamedata
     lo = slam_loadout(_weapon(data, "Tenet Exec"), [], data.melee_rules)
     scored = slam_combat(lo, data.enemies, data.factions, data.status_rules)
-    assert scored.score == pytest.approx(scored.single.score / (math.pi * 16 / 8))
+    assert scored.score == pytest.approx(scored.single.score / (math.pi * 16 / 32))
 
 
 def test_condition_overload_skips_the_slam(gamedata: GameData) -> None:

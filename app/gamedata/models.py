@@ -1,30 +1,33 @@
 """gamedata/ schema (E12): one set of models for refresh validation and the app loader."""
 
 from enum import StrEnum
-from typing import Annotated, Final, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.direct_bonus import DirectBonus
+from app.domain.enemies.crowd import Footprint
 from app.domain.mods.effects import Effect, Support
 from app.domain.mods.polarity import Polarity
+from app.domain.mods.rarity import Rarity
 from app.domain.status.procs import ForcedProc
+from app.domain.weapons.fire_rate import Spool
 from app.domain.weapons.forms import Form, PerkForm
-from app.domain.weapons.kinds import FireTrigger, ModCategory, ShotType, WeaponType
-
-# What a choice entry is (G151: one owner): the search's not-modelled list, the API's.
-EntryKind = Literal["perk", "mod", "arcane"]
-PERK: Final = "perk"
-MOD: Final = "mod"
-ARCANE: Final = "arcane"
+from app.domain.weapons.kinds import Category, FireTrigger, ModCategory, ShotType, WeaponType
 
 
-class Category(StrEnum):
-    """A gun's class (weapons, tier list, pages); melee weapons are gamedata.melee (G96)."""
+class EntryKind(StrEnum):
+    """What a dataset entry is (G151: one owner): change lists, not-modelled lists."""
 
-    PRIMARY = "primary"
-    SECONDARY = "secondary"
+    WEAPON = "weapon"
+    MOD = "mod"
+    ARCANE = "arcane"
+    PERK = "perk"
+
+
+# A choice in a build: the search's not-modelled list, the API's.
+ChoiceKind = Literal[EntryKind.PERK, EntryKind.MOD, EntryKind.ARCANE]
 
 
 NonNegative = Annotated[float, Field(ge=0)]
@@ -44,6 +47,17 @@ class Falloff(Model):
     start: NonNegative | None = None
     end: NonNegative | None = None
     reduction: NonNegative | None = None
+
+
+class SpoolDown(Model):
+    """`Spool` from reference/fire_overrides.json, with its source."""
+
+    floor: Annotated[float, Field(gt=0, le=1)]
+    shots: Annotated[int, Field(ge=1)]
+    source: str
+
+    def spool(self) -> Spool:
+        return Spool(self.floor, self.shots)
 
 
 class Attack(Model):
@@ -69,14 +83,34 @@ class Attack(Model):
     # headshot factor (Cernos Prime 0.5 -> x1.5; saved Enemy_Body_Parts, Notes).
     extra_headshot: float | None = None
     parent: str | None = None  # wiki AttackParentIndex: the attack this blast belongs to
-    # Wiki IncarnonCharges: the Incarnon Form's own ammunition (saved Incarnon:184).
-    incarnon_charges: Annotated[int, Field(ge=1)] | None = None
+    # Damage instances per shot: a lingering cloud ticks this many times per shot, each a
+    # whole hit (reference/fire_overrides.json `cloud_ticks`, e.g. Pox 4: saved
+    # Damage_over_Time:83-84). The 1 s delay before the first tick is not modelled.
+    ticks: Annotated[int, Field(ge=1)] = 1
     # Beam damage at the start of the ramp-up (saved Continuous_Weapon) when this attack is a
     # beam: its own Held trigger, or the gun's when the attack has none; None = not a beam.
     beam_ramp_start: Fraction | None = None
+    # Own wiki Trigger; None = the gun's (Phenmor Incarnon Form: Auto on a Semi gun).
+    trigger: FireTrigger | None = None
+    # Fire-rate spool-down while the trigger is held (reference/fire_overrides.json).
+    spool_down: SpoolDown | None = None
     # How a Galvanized-style bonus joins this attack's damage (G56): default from the shot
     # type, exceptions from reference/galvanized_behaviour.json.
     direct_bonus: DirectBonus = DirectBonus.ADDING
+
+    @property
+    def cloud(self) -> bool:
+        """A lingering cloud: it ticks more than once per shot."""
+        return self.ticks > 1
+
+    def footprint(self, blast_radius: float = 0.0) -> Footprint | None:
+        """Where this attack reaches after `blast_radius` mods; None: no known radius (WFCD
+        falloff end)."""
+        f = self.falloff
+        if f is None or not f.end:
+            return None
+        grow = 1 + blast_radius
+        return Footprint((f.start or 0.0) * grow, f.end * grow, f.reduction or 0.0, self.cloud)
 
 
 class BonusElement(Model):
@@ -164,7 +198,7 @@ class Weapon(Model):
     @property
     def mod_category(self) -> ModCategory:
         """The mod and arcane slot this gun takes."""
-        return ModCategory(self.category.value)
+        return self.category.mod_category
 
 
 class ModSet(Model):
@@ -180,7 +214,7 @@ class Mod(Model):
     category: ModCategory
     compat_name: str
     polarity: Polarity | None  # None: a riven advised without a polarity (G95)
-    rarity: str
+    rarity: Rarity
     base_drain: int  # negative for some mods that add capacity
     fusion_limit: Annotated[int, Field(ge=0)]
     is_utility: bool  # DE flag
@@ -204,7 +238,7 @@ class Arcane(Model):
     name: str
     category: ModCategory
     weapon_type: WeaponType | None  # slot limited to this weapon type (Shotgun, Bow)
-    rarity: str | None
+    rarity: Rarity | None
     level_stats: list[list[str]]
     effects: Effects  # max rank
     texture_location: str | None  # DE ExportManifest picture, cached by refresh
@@ -217,17 +251,6 @@ class Perk(Model):
     form: PerkForm
     text: list[str]  # wiki description lines (values filled in), then its notes
     effects: Effects
-
-
-class Incarnon(Model):
-    """Evolution perks of one gun (saved Incarnon_Evolutions / native weapon pages)."""
-
-    unique_name: str
-    name: str
-    attacks: list[str]  # Incarnon Form shot parts (reference/main_attack.json)
-    no_multishot: list[str] = []  # parts that ignore Multishot bonuses
-    note: str | None = None  # modelling limit shown in /calc assumptions
-    perks: list[Perk]
 
 
 class ModsFile(Model):

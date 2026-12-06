@@ -8,6 +8,7 @@ from app.answers.schemas.stored import BuildsResponse
 from app.api.errors import ApiFailure
 from app.api.schemas.base import ApiError
 from app.api.serving import fresh, served, stored_answer
+from app.gamedata.release import AnswerKind
 
 ERRORS: dict[int | str, dict[str, object]] = {
     404: {"model": ApiError},
@@ -24,4 +25,4 @@ async def builds(slug: str, request: Request) -> Response:
     release = fresh(now)
     if slug not in now.data.weapon_by_slug:  # also keeps `slug` from naming any other file
         raise ApiFailure(404, "unknown_weapon", "no such weapon", "slug")
-    return stored_answer(request, now, release, "guns", slug)
+    return stored_answer(request, now, release, AnswerKind.GUNS, slug)

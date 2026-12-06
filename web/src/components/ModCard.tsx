@@ -1,19 +1,22 @@
 import { type CSSProperties, useState } from "react";
-import type { FormaSlot, ModItem } from "@/api/client";
-import { AMALGAM_PARTS, COMMON_PARTS, GALVANIZED_PARTS, RARITY_PARTS, SLOT_ART } from "./art";
+import type { FormaSlot, ModItem, Rarity } from "@/api/client";
+import { AMALGAM_PARTS, GALVANIZED_PARTS, RARITY_PARTS, SLOT_ART } from "./art";
 import s from "./ModCard.module.css";
 import { hasGlyph, PolarityGlyph } from "./Polarity";
 
-const INK: Record<string, string> = {
+const INK: Record<Rarity, string> = {
   COMMON: "#c79989",
   UNCOMMON: "#bec0c2",
   RARE: "#fbecc4",
   LEGENDARY: "#dfdfdf",
+  RIVEN: "#c79989",
 };
-const RARITY_CLASS: Record<string, string | undefined> = {
+const RARITY_CLASS: Record<Rarity, string | undefined> = {
   COMMON: s.com,
   UNCOMMON: s.unc,
+  RARE: undefined,
   LEGENDARY: s.leg,
+  RIVEN: undefined,
 };
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -30,7 +33,7 @@ function frame(mod: ModItem) {
   if (mod.name.startsWith("Galvanized ")) return { parts: GALVANIZED_PARTS, cls: [s.gal] };
   if (mod.name.startsWith("Amalgam ")) return { parts: AMALGAM_PARTS, cls: [s.gal, s.ama] };
   return {
-    parts: RARITY_PARTS[mod.rarity] ?? COMMON_PARTS,
+    parts: RARITY_PARTS[mod.rarity],
     cls: [RARITY_CLASS[mod.rarity]],
   };
 }
@@ -86,7 +89,7 @@ export function ModCard({ mod, slot, label, exilus = false, why = null, onPick }
   }
   const { parts, cls } = frame(mod);
   const fit = slotFit(mod, slot);
-  const ink = INK[mod.rarity] ?? "#c79989";
+  const ink = INK[mod.rarity];
   const vars = {
     "--ink": ink,
     "--edge": cls.includes(s.gal) ? "#68ce5f" : ink,

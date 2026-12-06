@@ -66,7 +66,7 @@ def test_slash_procs_bleed_one_second_after_the_hit(gamedata: GameData) -> None:
     assert tick.time == pytest.approx(first_hit + 1.0)
 
 
-def test_crowd_and_follow_through_divide_the_score(gamedata: GameData) -> None:
+def test_crowd_and_follow_through_divide_the_score(gamedata: GameData, dense_crowd: float) -> None:
     """Skana Prime, 2.5 m: N = 1/8 x pi 2.5² / 2 = 1.23 enemies, total (1 - 0.6^N) / 0.4
     (Melee:832); score = single-target score / that total."""
     data = gamedata
@@ -82,17 +82,19 @@ def test_crowd_and_follow_through_divide_the_score(gamedata: GameData) -> None:
 
 
 def test_primed_reach_raises_enemies_hit(gamedata: GameData) -> None:
-    """+3 Range (flat metres): 5.5 m -> 1/8 x pi 5.5² / 2 = 5.94 enemies."""
+    """+3 Range (flat metres): 5.5 m -> 1/32 x pi 5.5² / 2 = 1.48 enemies."""
     w = _weapon(gamedata, "Skana Prime")
     r, n, share = swing_crowd(melee_loadout(w, _mods(gamedata, "Primed Reach"), combo=TOP))
     assert r == pytest.approx(5.5)
-    assert n == pytest.approx(math.pi * 5.5**2 / 16)
+    assert n == pytest.approx(math.pi * 5.5**2 / 64)
     assert share == pytest.approx((1 - 0.6**n) / 0.4)
     _, plain, _ = swing_crowd(melee_loadout(w, [], combo=TOP))
     assert n > plain
 
 
-def test_status_range_counts_in_the_swing_at_its_held_stacks(gamedata: GameData) -> None:
+def test_status_range_counts_in_the_swing_at_its_held_stacks(
+    gamedata: GameData, dense_crowd: float
+) -> None:
     """Spring-Loaded Blade: +1 m per status proc for 24 s, 2 stacks (Melee:1478); a weapon
     that procs often holds both, so the swing reaches 2 m further (G104)."""
     w = _weapon(gamedata, "Skana Prime")

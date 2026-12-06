@@ -1,0 +1,103 @@
+"""Kill stacks from the build's own kills (PLAN G154, G155).
+
+The score's enemies are fought from 0 stacks as a clump of `CLUMP` of each kind, one kind
+after another, stacks carried over (TESTS.md protocol: 20 Heavy Gunners). Each target fight
+runs at the stacks it holds then: each kill-stack effect plays its timer over the kills
+before it, through the fight's own length (`ramp_stacks`). A fight ends with its kills: the
+target and, of each group around it, n x own / max(cost, own) (G128, the rate `crowd_cost`
+counts). An enemy's cost is its clump's time per kill.
+"""
+
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
+
+from app.domain.mods.conditions import KillTimes, StackTimers
+from app.gamedata.enemies import Enemy
+from app.optimize.fight.combat import Combat, EnemyResult, combined
+from app.optimize.fight.conditions import kill_triggered, met_kills
+from app.optimize.fight.loadout import Loadout
+
+CLUMP = 20  # enemies of each kind
+SETTLE = 3  # fights at most per target fight: its length sets its stacks
+TOLERANCE = 0.05  # relative length change that ends them
+
+Fight = Callable[[Loadout, list[Enemy]], Combat]
+
+
+def kill_stacked(lo: Loadout) -> bool:
+    """`lo` has an effect its kills trigger (its entries as `resolve` counts them)."""
+    aiming = lo.mark is not None
+    entries = lo.aimed() if aiming else lo.named
+    return kill_triggered((e for _, e in entries), met_kills(lo.kill_triggers, aiming))
+
+
+@dataclass
+class _Clock:
+    """Kills from 0 stacks so far: all of them and the targets' own (one per fight)."""
+
+    now: float = 0.0
+    kills: list[tuple[float, float]] = field(default_factory=list)
+    heads: list[tuple[float, float]] = field(default_factory=list)
+    timers: StackTimers = field(default_factory=StackTimers)  # the kill lists only grow
+
+    def fights(self, length: float, per: float, left: float) -> float:
+        """Fights of `length` s killing `per` each, to at most `left` kills; the kills."""
+        n = min(left, per)
+        self.now += length * n / per
+        self.kills.append((self.now, n))
+        self.heads.append((self.now, n / per))
+        return n
+
+    def times(self, window_s: float | None = None, start_s: float = 0.0) -> KillTimes:
+        window = self.now if window_s is None else window_s
+        return KillTimes(tuple(self.kills), window, start_s, tuple(self.heads), self.timers)
+
+
+def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
+    """`fight` over `enemies` in clumps from 0 stacks; one fight without kill-stack
+    effects. The result carries its kill times."""
+    if not kill_stacked(lo):
+        c = fight(lo, enemies)
+        return replace(c, kill_times=steady(c))
+    clock = _Clock()
+    results: list[EnemyResult] = []
+    for e in enemies:
+        start, left, length = clock.now, float(CLUMP), None
+        while left > 0:
+            r = _settled(lo, e, clock, length, fight)
+            length = r.outcome.cost
+            left -= clock.fights(length, _per_fight(r), left)
+        results.append(replace(r, crowd=(clock.now - start) / CLUMP))
+    times = clock.times()
+    held = fight(replace(lo, kill_times=times), enemies).conditions  # mean stacks, shown
+    return replace(combined(results, held), kill_times=times)
+
+
+def steady(c: Combat) -> KillTimes:
+    """`c`'s kills in clumps when stacks change no fight."""
+    clock = _Clock()
+    for r in c.enemies:
+        left = float(CLUMP)
+        while left > 0:
+            left -= clock.fights(r.outcome.cost, _per_fight(r), left)
+    return clock.times()
+
+
+def _settled(
+    lo: Loadout, e: Enemy, clock: _Clock, length: float | None, fight: Fight
+) -> EnemyResult:
+    """The target fight from `clock.now`, at the stacks its own length gives."""
+    guess = length or 1.0
+    for _ in range(SETTLE):
+        times = clock.times(guess, clock.now)
+        r = fight(replace(lo, kill_times=times), [e]).enemies[0]
+        cost = r.outcome.cost
+        if not clock.kills or abs(cost - guess) <= TOLERANCE * cost:
+            break
+        guess = cost
+    return r
+
+
+def _per_fight(r: EnemyResult) -> float:
+    own = r.outcome.cost
+    return 1.0 + sum(n * own / max(cost, own) for n, cost in r.around)

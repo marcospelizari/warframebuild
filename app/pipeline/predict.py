@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from app.domain.damage.damage_type import DamageType
+from app.domain.enemies.combat import CAP_S
 from app.domain.mods.auras import Aura
 from app.domain.mods.effects import Support
 from app.domain.weapons.forms import NORMAL, Form
@@ -15,8 +16,10 @@ from app.gamedata.models import Arcane, Effects, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight import combat
 from app.optimize.fight.candidates import Slotted
+from app.optimize.fight.conditions import resolve
 from app.optimize.fight.evaluate import Evaluation, evaluate_loadout
 from app.optimize.fight.loadout import BuildError, Loadout, check, loadout
+from app.optimize.fight.timeline.cycle import cycle
 from app.pipeline.build import build_enemies
 from app.pipeline.sources.wiki import local as wiki_local
 
@@ -92,7 +95,22 @@ def predict(data: GameData, req: Request) -> Prediction:
         Phase(name, lo.form, *_ttk(lo, data, enemy))
         for name, lo in (("Start (0 kill stacks, normal form)", start), ("Stacked", stacked))
     ]
-    return Prediction(weapon.name, enemy.level, enemy.name, _arsenal(build(NORMAL)), phases)
+    details = _cycle(stacked)
+    return Prediction(
+        weapon.name, enemy.level, enemy.name, _arsenal(build(NORMAL)), phases, details
+    )
+
+
+def _cycle(lo: Loadout) -> list[str]:
+    """The Stacked fight's Incarnon switches (`timeline.cycle`), to compare with the clip."""
+    plan = cycle(lo, resolve(lo, False), CAP_S, None)
+    gauge = lo.fired.gauge
+    if plan is None or gauge is None:
+        return []
+    line = f"Incarnon gauge: {gauge.hits} {gauge.kind} hits ({gauge.source})"
+    if plan.fill and plan.period:
+        line += f", {plan.fill} normal shots fill it, cycle {plan.period:.2f} s"
+    return [line]
 
 
 def _ttk(lo: Loadout, data: GameData, enemy: Enemy) -> tuple[float | None, float]:
