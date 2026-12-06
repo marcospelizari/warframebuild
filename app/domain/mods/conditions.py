@@ -93,6 +93,8 @@ class KillTimes(NamedTuple):
     window_s: float
     start_s: float = 0.0
     head: tuple[tuple[float, float], ...] = ()
+    # A mutable cache, compared by identity: KillTimes with the same kills and other
+    # timers are not equal; compare `kills`/`head` instead.
     timers: "StackTimers | None" = None
 
     def stacks(
