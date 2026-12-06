@@ -10,7 +10,7 @@ Laetum:42; Incarnon:184; Strun_Incarnon_Genesis:20), and the gauge fills again.
 
 The cycle is one clock over a mission: "Charges and Incarnon Form persist through all
 activities" (Strun_Incarnon_Genesis:24). A clumped target fight joins it at its run start
-(`KillTimes.start_s`) modulo the period, from that fight's own rates; every other fight at
+(`KillTimes.phase`), from that fight's own rates; every other fight at
 the lead-in, so no fight starts with charges it did not fill. Without a fill count the
 fight starts in the form with full charges and stays in the normal form after the revert.
 """
@@ -92,7 +92,7 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     if fill and lead is not None and form_len is not None:
         period = lead + switch + form_len
         if lo.kill_times is not None:
-            phase = lo.kill_times.start_s % period
+            phase = lo.kill_times.phase(period)
     kept = [
         (in_form, tuple(t - phase for t in times if t - phase > TIME_EPS))
         for in_form, times in _run(shot, n.shot, fill, charges, switch, phase + until)

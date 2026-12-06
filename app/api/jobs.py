@@ -12,7 +12,7 @@ from app.answers.build_response import ChoiceError, build_response
 from app.answers.schemas.build import CalcRequest
 from app.answers.schemas.tiers import RECOMMENDED, TierBuild
 from app.api.errors import ApiFailure
-from app.api.runner import Busy, Closed, Restarted, Runner, TimedOut
+from app.api.runner import Busy, Closed, Gone, Left, Restarted, Runner, TimedOut
 from app.api.tier_lists import melee_tier_list, tier_list
 from app.domain.weapons.kinds import Category
 from app.gamedata.release import Release, StaleRelease
@@ -70,21 +70,24 @@ async def run(
     *args: Any,
     current: Callable[[], Runner] | None = None,
     timeout: float | None = None,
+    gone: Gone | None = None,
 ) -> bytes:
     """Run `job` on the served release's runner; Busy/TimedOut/job errors become API errors.
     `current`: the runner served now; a job whose runner was closed for a newer release runs
     there once instead of failing (jobs that do not depend on the release only)."""
     try:
-        body, error = await runner.run(job, *args, timeout=timeout)
+        body, error = await runner.run(job, *args, timeout=timeout, gone=gone)
     except Closed:
         newer = current() if current else runner
         if newer is runner:
             raise ApiFailure(
                 503, "restarted", "workers restarted, try again", retry_after=1
             ) from None
-        return await run(newer, job, *args, timeout=timeout)
+        return await run(newer, job, *args, timeout=timeout, gone=gone)
     except Busy:
         raise ApiFailure(503, "busy", "too many requests in progress", retry_after=1) from None
+    except Left:  # nobody reads the answer
+        raise ApiFailure(503, "left", "the client closed the request") from None
     except TimedOut:
         raise ApiFailure(503, "timeout", "the request took too long", retry_after=1) from None
     except Restarted:

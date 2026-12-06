@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import traceback
 from collections.abc import Callable
 
 from app.api.app import RELEASES
@@ -81,13 +82,16 @@ def write_fixtures() -> int:
 
 
 def guarded(task: Callable[[], list[str]], failure: str) -> int:
-    """Print the task's lines; on any error print one plain line instead of a traceback."""
+    """Print the task's lines. On an error the app raises on purpose (its own exception
+    types) print one plain line; on any other, its traceback before that line."""
     try:
         lines = task()
     except KeyboardInterrupt:
         print(f"{failure}: interrupted", file=sys.stderr)
         return 130
     except Exception as error:
+        if not type(error).__module__.startswith("app."):  # a bug: keep where it came from
+            traceback.print_exc()
         print(f"{failure}: {error}", file=sys.stderr)
         return 1
     print("\n".join(lines))

@@ -11,7 +11,7 @@ counts). An enemy's cost is its clump's time per kill.
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from app.domain.mods.conditions import KillTimes
+from app.domain.mods.conditions import KillTimes, StackTimers
 from app.gamedata.enemies import Enemy
 from app.optimize.fight.combat import Combat, EnemyResult, combined
 from app.optimize.fight.conditions import kill_triggered, met_kills
@@ -38,6 +38,7 @@ class _Clock:
     now: float = 0.0
     kills: list[tuple[float, float]] = field(default_factory=list)
     heads: list[tuple[float, float]] = field(default_factory=list)
+    timers: StackTimers = field(default_factory=StackTimers)  # the kill lists only grow
 
     def fights(self, length: float, per: float, left: float) -> float:
         """Fights of `length` s killing `per` each, to at most `left` kills; the kills."""
@@ -49,7 +50,7 @@ class _Clock:
 
     def times(self, window_s: float | None = None, start_s: float = 0.0) -> KillTimes:
         window = self.now if window_s is None else window_s
-        return KillTimes(tuple(self.kills), window, start_s, tuple(self.heads))
+        return KillTimes(tuple(self.kills), window, start_s, tuple(self.heads), self.timers)
 
 
 def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:

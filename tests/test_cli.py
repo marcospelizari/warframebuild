@@ -7,6 +7,7 @@ from app import cli
 from app.cli import ROOT, jobs
 from app.cli import serve as cli_serve
 from app.pipeline import release_writer
+from app.pipeline.update import UpdateError
 
 
 @pytest.fixture(autouse=True)
@@ -33,6 +34,23 @@ def test_interrupted_task_prints_one_line(capsys: pytest.CaptureFixture[str]) ->
 
     assert jobs.guarded(interrupted, "build-all failed, current release unchanged") == 130
     assert capsys.readouterr().err == "build-all failed, current release unchanged: interrupted\n"
+
+
+def test_own_errors_print_one_line_others_their_traceback(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def flagged() -> list[str]:
+        raise UpdateError("2 flags")
+
+    def bug() -> list[str]:
+        empty: dict[str, str] = {}
+        return [empty["x"]]
+
+    assert jobs.guarded(flagged, "sample failed") == 1
+    assert capsys.readouterr().err == "sample failed: 2 flags\n"
+    assert jobs.guarded(bug, "sample failed") == 1
+    err = capsys.readouterr().err
+    assert "Traceback" in err and err.endswith("sample failed: 'x'\n")
 
 
 @pytest.mark.parametrize("flag", ["--workers", "--budget"])

@@ -6,6 +6,7 @@ schema version is the one this code reads.
 
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -41,6 +42,9 @@ DATA_FILES = (
     "melee.json",
     "melee_rules.json",
 )
+
+
+DERIVED_KEPT = 4  # `per_data` copies kept
 
 
 @dataclass(frozen=True)
@@ -140,3 +144,21 @@ def load(gamedata_dir: Path) -> GameData:
         melee=TypeAdapter(list[MeleeWeapon]).validate_json(payloads["melee.json"]),
         melee_rules=MeleeRules.model_validate_json(payloads["melee_rules.json"]),
     )
+
+
+def per_data(make: Callable[[GameData], GameData]) -> Callable[[GameData], GameData]:
+    """`make` kept per `GameData` object (the last `DERIVED_KEPT`): a derived copy is made
+    once per data, not per search."""
+    kept: dict[int, tuple[GameData, GameData]] = {}
+
+    def derived(data: GameData) -> GameData:
+        hit = kept.get(id(data))
+        if hit is not None and hit[0] is data:  # held: its id is not reused
+            return hit[1]
+        out = make(data)
+        if len(kept) >= DERIVED_KEPT:
+            kept.clear()
+        kept[id(data)] = (data, out)
+        return out
+
+    return derived

@@ -8,7 +8,7 @@ from multiprocessing import get_context
 import pytest
 
 from app.api import runner as runner_module
-from app.api.runner import Busy, Restarted, Runner, TimedOut
+from app.api.runner import Busy, Left, Restarted, Runner, TimedOut
 
 
 def _double(x: int) -> int:
@@ -56,6 +56,26 @@ def test_waiting_job_runs_when_a_permit_frees() -> None:
         runner.shutdown()
 
     asyncio.run(main())
+
+
+def test_waiting_job_of_a_client_that_left_never_runs() -> None:
+    ran: list[int] = []
+
+    async def main() -> None:
+        runner = Runner(1, 1, 5, processes=False)
+        first = asyncio.ensure_future(runner.run(time.sleep, 0.8))
+        await _until(lambda: runner.running == 1)
+
+        async def gone() -> bool:
+            return True
+
+        with pytest.raises(Left):
+            await runner.run(ran.append, 1, gone=gone)
+        await first
+        runner.shutdown()
+
+    asyncio.run(main())
+    assert ran == []
 
 
 def test_timed_out_job_keeps_its_permit_until_it_ends() -> None:

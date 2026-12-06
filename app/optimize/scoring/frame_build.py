@@ -5,23 +5,17 @@ from dataclasses import replace
 
 from app.gamedata.frame_perks import conditions
 from app.gamedata.models import Weapon
-from app.gamedata.store import GameData
-
-_cache: dict[int, tuple[GameData, GameData]] = {}
+from app.gamedata.store import GameData, per_data
 
 
 def frame_met(data: GameData) -> GameData:
     """`data` with every frame condition met; kept per data."""
-    if data.frame:
-        return data
-    hit = _cache.get(id(data))
-    if hit is not None and hit[0] is data:
-        return hit[1]
-    out = replace(data, frame=True)
-    if len(_cache) >= 4:
-        _cache.clear()
-    _cache[id(data)] = (data, out)
-    return out
+    return data if data.frame else _met(data)
+
+
+@per_data
+def _met(data: GameData) -> GameData:
+    return replace(data, frame=True)
 
 
 def frame_conditions(data: GameData, weapon: Weapon, perks: list[str] | None = None) -> list[str]:

@@ -5,7 +5,7 @@ one faction's (R1); Primer = the damage boost a burst gives follow-up hits (G49)
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 
-from app.domain.enemies.combat import neutral_dps
+from app.domain.enemies.combat import combat_score, neutral_dps
 from app.domain.mods.conditions import KillTimes
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.headshot import Head
@@ -93,6 +93,35 @@ def combat_of(
         return crowd_combat(x, fought, data.factions, data.status_rules, horizon)
 
     return fight(lo, enemies) if lo.kill_times is not None else clumped(lo, enemies, fight)
+
+
+# A build's rank and the kill times from 0 stacks its fights made, from one run (G155)
+Scheduled = Callable[[Loadout], tuple[tuple[float, float], KillTimes]]
+
+
+def max_scheduled(data: GameData) -> Scheduled:
+    """`untied(max_objective(data))` with its schedule, made once."""
+    score = max_objective(data)
+    every = enemies_for(data, None)
+
+    def run(lo: Loadout) -> tuple[tuple[float, float], KillTimes]:
+        times = kill_schedule(data, lo, every)
+        return (score(replace(lo, kill_times=times) if kill_stacked(lo) else lo), 0.0), times
+
+    return run
+
+
+def combat_scheduled(data: GameData, faction: str | None = None) -> Scheduled:
+    """`combat_ranked(data, faction)` with its fights' kill times: one `clumped` run."""
+    fought = enemies_for(data, faction)
+    horizon = Horizon()  # early stop: same outcomes, less timeline made
+
+    def run(lo: Loadout) -> tuple[tuple[float, float], KillTimes]:
+        c = combat_of(data, replace(lo, kill_times=None), fought, horizon)
+        assert c.kill_times is not None  # set by `clumped`
+        return (combat_score(c.score), _overkill(c)), c.kill_times
+
+    return run
 
 
 def kill_schedule(data: GameData, lo: Loadout, enemies: Sequence[Enemy]) -> KillTimes:

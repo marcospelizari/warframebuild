@@ -74,7 +74,9 @@ async def melee_tiers(request: Request, build: TierBuild = RECOMMENDED) -> Respo
     body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = await jobs.run(now.runner, jobs.melee_tiers, release, build)
+        body = await jobs.run(
+            now.runner, jobs.melee_tiers, release, build, gone=request.is_disconnected
+        )
     remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")
 

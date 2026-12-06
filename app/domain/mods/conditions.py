@@ -85,21 +85,63 @@ def steady_stacks(
 class KillTimes(NamedTuple):
     """Kills from the fight's start at 0 stacks: (time, kills) in time order; stacks are
     read over `window_s` from `start_s`. `head`: the shot targets' kills alone, those a
-    head-kill trigger can count (area kills never: saved Laetum:23)."""
+    head-kill trigger can count (area kills never: saved Laetum:23). `timers`: saved stack
+    timers when the kill list only grows (`kill_stacks.clumped`). A fight reads these only
+    through `stacks` and `phase`."""
 
     kills: tuple[tuple[float, float], ...]
     window_s: float
     start_s: float = 0.0
     head: tuple[tuple[float, float], ...] = ()
+    timers: "StackTimers | None" = None
 
     def stacks(
         self, duration_s: float | None, max_stacks: int, chance: float = 1.0, head: bool = False
     ) -> float:
         kills = self.head if head else self.kills
-        return ramp_stacks(kills, duration_s, max_stacks, self.window_s, chance, self.start_s)
+        timer = self.timers.of((duration_s, max_stacks, chance, head)) if self.timers else None
+        return ramp_stacks(
+            kills, duration_s, max_stacks, self.window_s, chance, self.start_s, timer
+        )
+
+    def phase(self, period: float) -> float:
+        """Where the fight starts in a cycle of `period` s (an Incarnon gun's form cycle)."""
+        return self.start_s % period
 
 
 NO_KILLS = KillTimes((), 1.0)
+
+_Timer = tuple[float, float, float]  # stacks, next timeout, time of the last event
+
+
+class StackTimer:
+    """One timed effect's stacks after the first `at` kills of a kill list that only grows:
+    a later read resumes there instead of replaying them."""
+
+    def __init__(self) -> None:
+        self.at = 0
+        self.state: _Timer = (0.0, math.inf, 0.0)
+        self.entry: tuple[float, float] | None = None  # kills[at - 1], to check the list
+
+    def fits(self, kills: Sequence[tuple[float, float]], start_s: float) -> bool:
+        e = self.entry
+        return (
+            e is not None and self.at <= len(kills) and kills[self.at - 1] == e and e[0] <= start_s
+        )
+
+    def save(self, kills: Sequence[tuple[float, float]], at: int, state: _Timer) -> None:
+        self.at, self.state, self.entry = at, state, kills[at - 1]
+
+
+class StackTimers:
+    """The stack timers of one growing kill list, one per (duration, max stacks, chance,
+    head kills only)."""
+
+    def __init__(self) -> None:
+        self._timers: dict[tuple[float | None, int, float, bool], StackTimer] = {}
+
+    def of(self, key: tuple[float | None, int, float, bool]) -> StackTimer:
+        return self._timers.setdefault(key, StackTimer())
 
 
 def ramp_stacks(
@@ -109,19 +151,31 @@ def ramp_stacks(
     window_s: float,
     chance: float = 1.0,
     start_s: float = 0.0,
+    timer: StackTimer | None = None,
 ) -> float:
     """Mean stacks over `window_s` from `start_s`, from 0 stacks at time 0, `kills` = (time,
     kills) in time order: each kill adds a stack and resets the timer; each timeout removes
-    one and resets it (Primary_Merciless:36). No duration: stacks are never lost."""
+    one and resets it (Primary_Merciless:36). No duration: stacks are never lost.
+
+    Before `start_s` no area is counted, so the state after the kills up to `start_s` does
+    not depend on the window: `timer` keeps it, and a later read of the same growing list
+    resumes from it with the same float operations in the same order (same result)."""
     if window_s <= 0:
         return 0.0
     end = start_s + window_s
-    stacks, expires, last, area = 0.0, math.inf, 0.0, 0.0
+    first, (stacks, expires, last) = 0, (0.0, math.inf, 0.0)
+    resumed = timer is not None and timer.fits(kills, start_s)
+    if timer is not None and resumed:
+        first, (stacks, expires, last) = timer.at, timer.state
+    area = 0.0
+    saved: tuple[int, _Timer] | None = None
 
     def held(a: float, b: float) -> float:
         return stacks * max(0.0, min(b, end) - max(a, start_s))
 
-    for t, n in [*kills, (end, 0.0)]:
+    for i in range(first, len(kills) + 1):
+        t, n = kills[i] if i < len(kills) else (end, 0.0)
+        before = t <= start_s and i < len(kills)
         t = min(t, end)
         while duration_s is not None and stacks > 0 and expires <= t:
             area += held(last, expires)
@@ -132,6 +186,10 @@ def ramp_stacks(
         if n > 0 and t < end:
             stacks = min(float(max_stacks), stacks + n * chance)
             expires = t + duration_s if duration_s is not None else math.inf
+        if before:
+            saved = (i + 1, (stacks, expires, last))
+    if timer is not None and saved is not None and (saved[0] > timer.at or not resumed):
+        timer.save(kills, *saved)
     return area / window_s
 
 

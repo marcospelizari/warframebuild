@@ -24,6 +24,8 @@ async def tiers(category: Category, request: Request, build: TierBuild = RECOMME
     body = now.lists_cache.pop(key, None)
     if body is None:
         request.app.state.rate_limit.check(request)
-        body = await jobs.run(now.runner, jobs.tiers, release, category, build)
+        body = await jobs.run(
+            now.runner, jobs.tiers, release, category, build, gone=request.is_disconnected
+        )
     remember(now.lists_cache, key, body, LISTS_KEPT)
     return Response(body, media_type="application/json")

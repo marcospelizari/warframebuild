@@ -2,15 +2,17 @@
 
 A job takes a permit; the permit is released only when the job really ends, never at the
 request timeout or on a client disconnect, so `size` jobs run at most. At most `queue` jobs
-wait for a permit; more is `Busy` (503 + Retry-After). A request stops waiting at `timeout`;
-a job still running at `HARD_FACTOR` x `timeout` restarts the pool, which ends it.
+wait for a permit; more is `Busy` (503 + Retry-After). A waiting job whose client went away
+never starts (`Gone`). A request stops waiting at `timeout`; a job still running at
+`HARD_FACTOR` x `timeout` restarts the pool, which ends it.
 """
 
 import asyncio
+import contextlib
 import os
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from concurrent.futures import (
     BrokenExecutor,
     Executor,
@@ -23,10 +25,17 @@ from typing import Any
 
 HARD_FACTOR = 2
 ORPHAN_CHECK_S = 1.0  # how often a worker process checks that its server still runs
+GONE_CHECK_S = 0.5  # how often a waiting job checks that its client is still there
+
+Gone = Callable[[], Awaitable[bool]]  # the client disconnected (`Request.is_disconnected`)
 
 
 class Busy(Exception):
     """No permit free and the waiting queue is full."""
+
+
+class Left(Exception):
+    """The client went away while its job waited for a permit: the job never ran."""
 
 
 class TimedOut(Exception):
@@ -64,8 +73,15 @@ class Runner:
     def running(self) -> int:
         return self.size - self._free
 
-    async def run(self, fn: Callable[..., Any], *args: Any, timeout: float | None = None) -> Any:
-        """`timeout`: this job's own request timeout instead of the runner's."""
+    async def run(
+        self,
+        fn: Callable[..., Any],
+        *args: Any,
+        timeout: float | None = None,
+        gone: Gone | None = None,
+    ) -> Any:
+        """`timeout`: this job's own request timeout instead of the runner's. `gone`: a
+        job whose client left while it waited is dropped (`Left`)."""
         wait = timeout or self.timeout
         loop = asyncio.get_running_loop()
         if self._wake is None:
@@ -76,7 +92,10 @@ class Runner:
         try:
             while self._free == 0:
                 self._wake.clear()
-                await self._wake.wait()
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(self._wake.wait(), GONE_CHECK_S if gone else None)
+                if gone is not None and await gone():
+                    raise Left
         finally:
             self._waiting -= 1
         if self._closed:

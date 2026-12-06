@@ -5,7 +5,7 @@ Single-target, Primer, frame; melee per mode):
 1. score change against the previous release over `CHANGE` times the kind's median change,
    up or down; `what_if` builds (another element's build re-scored) are left out, now and
    before: they move whenever element 1's build changes (G140); so are gun kill-time builds
-   that killed nothing by the cap before (score under 1 / CAP_S): their cost was `CAP_S / f`
+   that killed no enemy by the cap before (every cost over CAP_S): their cost was `CAP_S / f`
    from the share removed, floored (`domain.enemies.combat`), no base for a ratio;
 2. a gun crowd build (Recommended, faction, frame) re-scored: its kill rate over the crowd
    over MAX_PRIMED times the same build's on the target alone, which the crowd model cannot
@@ -56,10 +56,6 @@ class RowKind(StrEnum):
     MELEE_SINGLE_TARGET = "melee_single_target"
 
 
-# Gun build kinds scored 1 / kill-time cost (`objectives.combat_objective`).
-KILL_TIME_KINDS = frozenset(
-    {RowKind.RECOMMENDED, RowKind.FACTION, RowKind.FRAME, RowKind.SINGLE_TARGET}
-)
 Ratio = Callable[[WeaponBuilds, DamageType | None, str | None, Build], float]
 
 
@@ -85,6 +81,7 @@ class Row:
     score: float
     ratio: float | None = None  # crowd / one-target kill rate (`crowd_ratio`); None: not scored
     what_if: bool = False  # re-scored, not searched: rule 1 skips it (G140)
+    killed: bool = True  # False: no enemy killed by the cap; rule 1 skips it as a baseline
 
 
 @dataclass(frozen=True)
@@ -118,9 +115,12 @@ def _guns(w: WeaponBuilds, ratio: Ratio | None) -> Iterator[Row]:
         yield Row(w.slug, f"{at} Max", RowKind.MAX, v.max.score)
         for kind, name, faction, b in crowd:
             r = ratio(w, v.element, faction, b) if ratio else None
-            yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF)
+            yield Row(w.slug, f"{at} {name}", kind, b.score, r, b.status == WHAT_IF, _killed(b))
         if v.single_target is not None:
-            yield Row(w.slug, f"{at} Single-target", RowKind.SINGLE_TARGET, v.single_target.score)
+            b = v.single_target
+            yield Row(
+                w.slug, f"{at} Single-target", RowKind.SINGLE_TARGET, b.score, killed=_killed(b)
+            )
         if v.primer is not None:
             yield Row(w.slug, f"{at} Primer", RowKind.PRIMER, v.primer.score)
 
@@ -178,16 +178,24 @@ def flags(
             now, {(r.slug, r.label): 0.0 for r in now if r.kind == RowKind.PRIMER and r.score == 0}
         )
     before = [r for s in old.values() for r in rows(s)]
-    return check(now, {(r.slug, r.label): r.score for r in before}, _what_ifs(before))
+    return check(
+        now,
+        {(r.slug, r.label): r.score for r in before},
+        _what_ifs(before),
+        frozenset((r.slug, r.label) for r in before if not r.killed),
+    )
 
 
 def check(
     now: list[Row],
     before: Mapping[tuple[str, str], float],
     what_if_before: frozenset[tuple[str, str]] = frozenset(),
+    killed_nothing_before: frozenset[tuple[str, str]] = frozenset(),
 ) -> list[Flag]:
     """`flags` on rows; `before`: the previous score by (slug, label); `what_if_before`: the
-    previous release's `what_if` builds, out of rule 1 like this release's."""
+    previous release's `what_if` builds, out of rule 1 like this release's;
+    `killed_nothing_before`: its builds that killed no enemy by the cap, whose floored cost
+    (`CAP_S / f`) is no baseline."""
     out = [
         Flag(r.slug, r.label, 3, f"score {r.score}")
         for r in now
@@ -199,7 +207,7 @@ def check(
         b = before.get((r.slug, r.label))
         if r.what_if or (r.slug, r.label) in what_if_before:
             continue
-        if b is not None and _sane(b) and not _no_kill(r.kind, b):
+        if b is not None and _sane(b) and (r.slug, r.label) not in killed_nothing_before:
             change[r.kind].append((r, r.score / b))
     for kind, pairs in sorted(change.items()):
         median = statistics.median(x for _, x in pairs)
@@ -218,9 +226,9 @@ def _what_ifs(rows: Iterable[Row]) -> frozenset[tuple[str, str]]:
     return frozenset((r.slug, r.label) for r in rows if r.what_if)
 
 
-def _no_kill(kind: RowKind, score: float) -> bool:
-    """A kill-time build's score that killed nothing by the cap."""
-    return kind in KILL_TIME_KINDS and score < 1 / CAP_S
+def _killed(b: Build) -> bool:
+    """A kill-time build killed an enemy by the cap (no costs: not a kill-time build)."""
+    return not b.costs or min(b.costs.values()) <= CAP_S
 
 
 def _sane(score: float) -> bool:

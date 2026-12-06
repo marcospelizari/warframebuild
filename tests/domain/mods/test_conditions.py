@@ -1,9 +1,12 @@
+import random
+
 import pytest
 
 from app.domain.mods.conditions import (
     NO_KILLS,
     FightState,
     KillTimes,
+    StackTimers,
     applies,
     first_shot_share,
     ramp_stacks,
@@ -95,3 +98,22 @@ def test_ramp_stacks_read_from_the_window_start() -> None:
     assert ramp_stacks([(3.0, 1.0)], 4.0, 12, 3.0) == 0.0
     assert KillTimes(((0.0, 4.0),), 4.0, 4.0).stacks(4.0, 12) == pytest.approx(3.0)
     assert NO_KILLS.stacks(4.0, 12) == 0.0
+
+
+@pytest.mark.parametrize("duration_s", [0.5, 4.0, 20.0, None])
+def test_saved_stack_timers_give_the_full_replay_exactly(duration_s: float | None) -> None:
+    """A growing kill list read with saved timers (`kill_stacks.clumped`) gives the same
+    floats as replaying every kill, from the clump's start and from the window start."""
+    rng = random.Random(7)
+    timers, now = StackTimers(), 0.0
+    kills: list[tuple[float, float]] = []
+    for _ in range(200):
+        start, window = rng.choice([(now, rng.uniform(0.1, 6.0)), (0.0, max(now, 1.0))])
+        for head in (False, True):
+            saved = KillTimes(tuple(kills), window, start, tuple(kills), timers)
+            plain = KillTimes(tuple(kills), window, start, tuple(kills))
+            for top, chance in ((12, 1.0), (2, 0.5)):
+                args = (duration_s, top, chance, head)
+                assert saved.stacks(*args) == plain.stacks(*args)
+        now += rng.uniform(0.05, 5.0)
+        kills.append((now, rng.choice([1.0, 0.4, 3.0])))

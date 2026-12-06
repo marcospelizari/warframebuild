@@ -19,7 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import Scope
 
 from app.api import errors, headers, pages, serving
-from app.api.rate_limit import RateLimit
+from app.api.rate_limit import OneAtATime, RateLimit
 from app.api.routes import builds, calc, img, melee, mods, sitemap, tiers, updates, weapons
 from app.gamedata.release import Release, open_current
 from app.gamedata.store import GameData, load
@@ -104,6 +104,7 @@ def create_app(
     app.state.web_dist = web_dist
     app.state.public_origin = pages.origin(public_origin) if public_origin else None
     app.state.rate_limit = RateLimit()
+    app.state.calc_running = OneAtATime()
     # Injected data (tests) cannot reach a spawned process: threads share it instead.
     app.state.pool = serving.Pool(WORKERS, QUEUE, TIMEOUT_S, processes=data is None)
     app.state.served = (

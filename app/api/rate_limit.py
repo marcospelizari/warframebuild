@@ -4,18 +4,25 @@ The client address is what uvicorn reports; behind a proxy it is the forwarded o
 with `--proxy-headers --forwarded-allow-ips=<trusted proxy>` (E6/E7).
 """
 
+import asyncio
 import ipaddress
 import math
 import time
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 
 from fastapi import Request
 
 from app.api.errors import ApiFailure
+from app.api.runner import GONE_CHECK_S
 
 RATE = 2.0  # requests per second, sustained
 BURST = 20  # requests at once
 MAX_CLIENTS = 10_000  # remembered addresses; full buckets are forgotten first
+
+
+def address_of(request: Request) -> str:
+    return client_key(request.client.host if request.client else "unknown")
 
 
 def client_key(host: str) -> str:
@@ -40,7 +47,7 @@ class RateLimit:
         self._buckets: dict[str, tuple[float, float]] = {}  # address -> tokens, at
 
     def check(self, request: Request) -> None:
-        address = client_key(request.client.host if request.client else "unknown")
+        address = address_of(request)
         now = self._clock()
         tokens = self._tokens(address, now)
         if tokens < 1:
@@ -58,3 +65,34 @@ class RateLimit:
         full = [a for a in self._buckets if self._tokens(a, now) >= self.burst]
         for a in full:
             del self._buckets[a]
+
+
+class OneAtATime:
+    """One running request per address on an endpoint: a newer one waits for it, and is
+    dropped once its client leaves (an edit's newer /calc after the aborted one, F7)."""
+
+    def __init__(self) -> None:
+        self._locks: dict[str, asyncio.Lock] = {}
+        self._users: dict[str, int] = {}  # requests holding or waiting for each lock
+
+    @asynccontextmanager
+    async def held(self, request: Request) -> AsyncIterator[None]:
+        address = address_of(request)
+        lock = self._locks.setdefault(address, asyncio.Lock())
+        self._users[address] = self._users.get(address, 0) + 1
+        try:
+            while True:
+                try:
+                    await asyncio.wait_for(lock.acquire(), GONE_CHECK_S)
+                    break
+                except TimeoutError:
+                    if await request.is_disconnected():
+                        raise ApiFailure(503, "left", "the client closed the request") from None
+            try:
+                yield
+            finally:
+                lock.release()
+        finally:
+            self._users[address] -= 1
+            if not self._users[address]:
+                del self._users[address], self._locks[address]

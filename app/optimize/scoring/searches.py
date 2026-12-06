@@ -1,7 +1,7 @@
 """Gun build searches (PLAN G4): Max, Recommended and faction builds, Primer. Faction damage
 mods only in their own faction's build."""
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import replace
 from itertools import combinations
 
@@ -18,7 +18,6 @@ from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.scoring.driver import (
     Scorer,
-    enemies_for,
     search_build,
     split_picks,
     tier_options,
@@ -26,9 +25,11 @@ from app.optimize.scoring.driver import (
 from app.optimize.scoring.gate import searched
 from app.optimize.scoring.objectives import (
     RankedObjective,
+    Scheduled,
     combat_ranked,
-    kill_schedule,
+    combat_scheduled,
     max_objective,
+    max_scheduled,
     primer_objective,
     untied,
 )
@@ -95,7 +96,6 @@ def best_max(
         m for m in pool(weapon, data.mods.mods, data.mods.sets).mods if not _bane(m)
     ]  # no faction: no use
     objective = untied(max_objective(data))
-    every = enemies_for(data, None)
     return _search(
         data,
         weapon,
@@ -106,7 +106,7 @@ def best_max(
         pair_starts(mods),
         kept,
         seeds,
-        lambda lo: kill_schedule(data, lo, every),
+        max_scheduled(data),
     )
 
 
@@ -124,7 +124,6 @@ def best_combat(
     both halves are on (G49, G119); single moves add the rest."""
     objective = combat_ranked(data, faction)
     mods = combat_mods(data, weapon, faction)
-    fought = enemies_for(data, faction)
     return _search(
         data,
         weapon,
@@ -135,7 +134,7 @@ def best_combat(
         pair_starts(mods),
         kept,
         seeds,
-        lambda lo: kill_schedule(data, lo, fought),
+        combat_scheduled(data, faction),
     )
 
 
@@ -196,9 +195,10 @@ def _search(
     starts: Sequence[Sequence[Mod]] = (),
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
-    schedule: Callable[[Loadout], KillTimes] | None = None,
+    schedule: Scheduled | None = None,
 ) -> Result:
-    """With `schedule` (a build's kill times from 0 stacks) and a kill-stack effect to pick,
+    """With `schedule` (a build's rank and its kill times from 0 stacks, from one run, as
+    `objective` ranks it) and a kill-stack effect to pick,
     up to `PASSES` searches of `budget` each: each scores every build at the kill times of
     the last one's winner (the first at none) and climbs from that winner first; it ends
     when a winner repeats. The winner is the one
@@ -225,10 +225,10 @@ def _search(
         if last is not None and _build(r) == _build(last):
             break
         lo = build_loadout(data, weapon, r.mods, r.exilus, r.picks, bonus)
-        rank = objective(lo)
+        rank, ran = schedule(lo)
         if best is None or rank > best[0]:
             best = (rank, r)
-        times, last = schedule(lo), r
+        times, last = ran, r
     assert best is not None
     found = best[1]  # a kept build keeps its stored evaluations (`gate.settle`)
     return replace(found, score=best[0][0], evaluations=found.evaluations if found.kept else spent)
