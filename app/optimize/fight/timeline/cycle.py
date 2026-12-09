@@ -11,8 +11,10 @@ Laetum:42; Incarnon:184; Strun_Incarnon_Genesis:20), and the gauge fills again.
 The cycle is one clock over a mission: "Charges and Incarnon Form persist through all
 activities" (Strun_Incarnon_Genesis:24). A clumped target fight joins it at its run start
 (`KillTimes.phase`), from that fight's own rates; every other fight at
-the lead-in, so no fight starts with charges it did not fill. Without a fill count the
-fight starts in the form with full charges and stays in the normal form after the revert.
+the lead-in, so no fight starts with charges it did not fill; a fight off that clock is
+scored at the lead-in and at the form's start (`form_share`, `kill_stacks.off_clock`,
+G165). Without a fill count the fight starts in the form with full charges and stays in
+the normal form after the revert.
 """
 
 from dataclasses import dataclass, replace
@@ -71,8 +73,21 @@ def normal_form(lo: Loadout) -> Loadout:
     )
 
 
-def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle | None:
-    """The form's fight to `until`; None for a form that fires no charges of its own."""
+@dataclass(frozen=True)
+class _Plan:
+    """An Incarnon form's cycle parts: the normal form that fills its gauge and the times."""
+
+    normal: Loadout
+    n: Resolved  # the normal form, resolved
+    aimed: Head | None  # the normal form's aim
+    charges: int
+    fill: int | None  # normal-form shots that fill the gauge; None: no gauge cycle
+    switch: float  # s: the transmute
+    period: float | None  # s: lead-in, transmute and the form's charges
+    form_s: float | None  # s: the form's charges from its start
+
+
+def _plan(lo: Shooter, res: Resolved, head: Head | None) -> _Plan | None:
     shot = res.shot
     charges = charge_shots(shot.firing) if shot.firing.ends_when_empty else None
     if charges is None or not isinstance(lo, Loadout):
@@ -85,28 +100,48 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     switch = n.shot.firing.reload_time  # entering the form only
     if gauge and gauge.transmute_s is not None:
         switch = gauge.transmute_s  # measured (reference/main_attack.json)
-    lead, form_len = (_nth(n.shot, fill), _nth(shot, charges)) if fill else (None, None)
-    if lead is None or form_len is None:
-        fill = None  # a gauge never filled: as without one
-    phase, period = 0.0, None
-    if fill and lead is not None and form_len is not None:
-        period = lead + switch + form_len
-        if lo.kill_times is not None:
-            phase = lo.kill_times.phase(period)
+    lead, form_s = (_nth(n.shot, fill), _nth(shot, charges)) if fill else (None, None)
+    if lead is None or form_s is None:
+        return _Plan(normal, n, aimed, charges, None, switch, None, None)  # never filled
+    return _Plan(normal, n, aimed, charges, fill, switch, lead + switch + form_s, form_s)
+
+
+def form_share(lo: Shooter) -> float | None:
+    """The share of `lo`'s gauge cycle spent in the form; None: no gauge cycle."""
+    p = _plan(lo, resolve(lo, False), None)
+    if p is None or p.period is None or p.form_s is None:
+        return None
+    return p.form_s / p.period
+
+
+def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle | None:
+    """The form's fight to `until`; None for a form that fires no charges of its own. With
+    `Loadout.form_start` it starts at the form's first stretch, charges full (G165)."""
+    p = _plan(lo, res, head)
+    if p is None:
+        return None
+    assert isinstance(lo, Loadout)
+    shot, normal, n = res.shot, p.normal, p.n
+    phase = 0.0
+    if p.period is not None and p.form_s is not None:
+        if lo.form_start:
+            phase = p.period - p.form_s  # the lead-in's last shot and the transmute
+        elif lo.kill_times is not None:
+            phase = lo.kill_times.phase(p.period)
     kept = [
         (in_form, tuple(t - phase for t in times if t - phase > TIME_EPS))
-        for in_form, times in _run(shot, n.shot, fill, charges, switch, phase + until)
+        for in_form, times in _run(shot, n.shot, p.fill, p.charges, p.switch, phase + until)
     ]
     kept = [(in_form, times) for in_form, times in kept if times]
 
     def stretch(in_form: bool, times: Shots) -> Stretch:
-        return Stretch(lo, res, head, times) if in_form else Stretch(normal, n, aimed, times)
+        return Stretch(lo, res, head, times) if in_form else Stretch(normal, n, p.aimed, times)
 
     first = 0 if kept and kept[0][0] else 1
     lead_in = stretch(*kept[0]) if first and kept else None
     form = kept[first][1] if first < len(kept) else ()
     after = tuple(stretch(*k) for k in kept[first + 1 :])
-    return Cycle(lead_in, form, after, fill, period)
+    return Cycle(lead_in, form, after, p.fill, p.period)
 
 
 def _filling(lo: Loadout, normal: Loadout) -> Loadout:
