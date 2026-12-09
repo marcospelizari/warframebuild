@@ -53,7 +53,11 @@ if [[ "$(todo "$@")" != 0 ]]; then
     echo "stop: weapons to search but no build-all run for $head (start one on GitHub)" >&2
     exit 1
   fi
-  gh run watch "$run" -R "$REPO" --exit-status >/dev/null
+  if ! gh run watch "$run" -R "$REPO" --exit-status >/dev/null; then
+    echo "stop: run $run failed (a shard hit its time limit?): on GitHub, Re-run failed jobs;" \
+      "a re-run shard resumes from its uploaded builds; then run this again" >&2
+    exit 1
+  fi
   gh run download "$run" -R "$REPO" -D "$work/runs"
   for shard in "$work"/runs/shard-*/; do
     cp -a "$shard." cache/releases/
