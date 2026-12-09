@@ -145,6 +145,18 @@ class StackTimers:
     def of(self, key: tuple[float | None, int, float, bool]) -> StackTimer:
         return self._timers.setdefault(key, StackTimer())
 
+    def held(self, start_s: float, kills: int, heads: int) -> tuple[object, ...] | None:
+        """Each timer's stacks and time to its timeout at `start_s`, when every timer holds
+        the state after all `kills` kills (`heads` for head-kill timers); else None. Equal
+        values at two starts: a read from either start gives the same stacks."""
+        held: list[object] = []
+        for key, t in self._timers.items():
+            if t.at != (heads if key[3] else kills):
+                return None
+            stacks, expires, _ = t.state
+            held.append((key, stacks, expires - start_s))
+        return tuple(held)
+
 
 def ramp_stacks(
     kills: Sequence[tuple[float, float]],

@@ -5,7 +5,9 @@ after another, stacks carried over (TESTS.md protocol: 20 Heavy Gunners). Each t
 runs at the stacks it holds then: each kill-stack effect plays its timer over the kills
 before it, through the fight's own length (`ramp_stacks`). A fight ends with its kills: the
 target and, of each group around it, n x own / max(cost, own) (G128, the rate `crowd_cost`
-counts). An enemy's cost is its clump's time per kill.
+counts). An enemy's cost is its clump's time per kill. A target fight that starts at the
+same stacks and length as the one before repeats it, so the rest of its clump is counted
+without fighting again (`_repeats`).
 """
 
 from collections.abc import Callable
@@ -48,6 +50,10 @@ class _Clock:
         self.heads.append((self.now, n / per))
         return n
 
+    def held(self) -> tuple[object, ...] | None:
+        """The stacks every timer holds now (`StackTimers.held`)."""
+        return self.timers.held(self.now, len(self.kills), len(self.heads))
+
     def times(self, window_s: float | None = None, start_s: float = 0.0) -> KillTimes:
         window = self.now if window_s is None else window_s
         return KillTimes(tuple(self.kills), window, start_s, tuple(self.heads), self.timers)
@@ -61,16 +67,29 @@ def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
         return replace(c, kill_times=steady(c))
     clock = _Clock()
     results: list[EnemyResult] = []
+    repeats = _repeats(lo)
     for e in enemies:
         start, left, length = clock.now, float(CLUMP), None
+        before: tuple[object, ...] | None = None
         while left > 0:
             r = _settled(lo, e, clock, length, fight)
+            now = (length, clock.held()) if repeats else None
             length = r.outcome.cost
             left -= clock.fights(length, _per_fight(r), left)
+            if now is not None and now[1] is not None and now == before:
+                while left > 0:  # each next fight starts as this one: the same fight
+                    left -= clock.fights(length, _per_fight(r), left)
+            before = now
         results.append(replace(r, crowd=(clock.now - start) / CLUMP))
     times = clock.times()
     held = fight(replace(lo, kill_times=times), enemies).conditions  # mean stacks, shown
     return replace(combined(results, held), kill_times=times)
+
+
+def _repeats(lo: Loadout) -> bool:
+    """A target fight reads the clock only through its stacks: not an Incarnon form with a
+    gauge, whose fight also reads its place in the form cycle (`KillTimes.phase`)."""
+    return lo.fired.gauge is None
 
 
 def steady(c: Combat) -> KillTimes:

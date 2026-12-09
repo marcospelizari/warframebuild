@@ -11,11 +11,11 @@ from app.optimize.fight.kill_stacks import CLUMP, Fight, clumped, kill_stacked
 from app.optimize.fight.loadout import Loadout, loadout
 
 
-def _strun(data: GameData, arcane: str | None) -> Loadout:
+def _strun(data: GameData, arcane: str | None, extra: tuple[str, ...] = ()) -> Loadout:
     w = data.weapon_by_slug["strun-prime"]
     by_name = {m.name: m for m in data.mods.mods}
     arcanes = {a.name: a for a in data.arcanes}
-    mods = [by_name[n] for n in ("Point Blank", "Blaze", "Shotgun Barrage")]
+    mods = [by_name[n] for n in ("Point Blank", "Blaze", "Shotgun Barrage", *extra)]
     return loadout(w, mods, arcane=arcanes[arcane] if arcane else None)
 
 
@@ -67,3 +67,41 @@ def test_head_kills_are_one_per_target_fight(gamedata: GameData) -> None:
     times = clumped(lo, gunners, fight).kill_times
     assert times is not None and len(times.head) == len(times.kills)
     assert all(h <= k for (_, h), (_, k) in zip(times.head, times.kills, strict=True))
+
+
+@pytest.mark.parametrize(
+    ("extra", "arcane"),
+    [
+        ((), "Primary Merciless"),
+        (("Galvanized Hell",), None),
+        (("Galvanized Hell",), "Primary Merciless"),
+    ],
+)
+def test_repeated_fights_counted_without_fighting(
+    gamedata: GameData,
+    monkeypatch: pytest.MonkeyPatch,
+    extra: tuple[str, ...],
+    arcane: str | None,
+) -> None:
+    """A target fight that starts as the one before repeats it: counting the rest of the
+    clump without fighting gives the same score and kill times as fighting each one."""
+    lo, gunners, fight = _strun(gamedata, arcane, extra), _gunners(gamedata), _fight(gamedata)
+    assert kill_stacked(lo)
+    calls = 0
+
+    def counted(lo: Loadout, enemies: list[Enemy]) -> Combat:
+        nonlocal calls
+        calls += 1
+        return fight(lo, enemies)
+
+    fast = clumped(lo, gunners, counted)
+    fast_calls, calls = calls, 0
+    monkeypatch.setattr("app.optimize.fight.kill_stacks._repeats", lambda lo: False)
+    slow = clumped(lo, gunners, counted)
+    assert fast.score == pytest.approx(slow.score, rel=1e-12)
+    assert fast.kill_times is not None and slow.kill_times is not None
+    assert [k for _, k in fast.kill_times.kills] == pytest.approx(
+        [k for _, k in slow.kill_times.kills], rel=1e-12
+    )
+    assert fast.kill_times.window_s == pytest.approx(slow.kill_times.window_s, rel=1e-12)
+    assert fast_calls < calls  # the repeats were skipped
