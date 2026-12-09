@@ -690,7 +690,7 @@ export interface components {
          * @description A melee weapon's class (wiki module `Class`).
          * @enum {string}
          */
-        MeleeClass: "Assault Saw" | "Blade and Whip" | "Claws" | "Dagger" | "Dual Daggers" | "Dual Nikanas" | "Dual Swords" | "Fist" | "Glaive" | "Gunblade" | "Hammer" | "Heavy Blade" | "Heavy Scythe" | "Machete" | "Nikana" | "Nunchaku" | "Polearm" | "Rapier" | "Scythe" | "Sparring" | "Staff" | "Sword" | "Sword and Shield" | "Tonfa" | "Two-Handed Nikana" | "Warfan" | "Whip";
+        MeleeClass: "Assault Saw" | "Bayonet" | "Blade and Whip" | "Claws" | "Dagger" | "Dual Daggers" | "Dual Nikanas" | "Dual Swords" | "Exalted Weapon" | "Fist" | "Glaive" | "Gunblade" | "Hammer" | "Heavy Blade" | "Heavy Scythe" | "Machete" | "Nikana" | "Nunchaku" | "Polearm" | "Rapier" | "Scythe" | "Sparring" | "Staff" | "Sword" | "Sword and Shield" | "Tonfa" | "Two-Handed Nikana" | "Warfan" | "Whip";
         /** MeleeItem */
         MeleeItem: {
             /** Image */
