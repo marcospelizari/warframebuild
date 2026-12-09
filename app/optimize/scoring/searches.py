@@ -10,19 +10,20 @@ from app.domain.damage.elements import PRIMER_ORDER
 from app.domain.enemies.faction import Faction
 from app.domain.mods.conditions import NO_KILLS, KillTimes
 from app.domain.mods.effects import KILL, Stat
-from app.gamedata.builds import SearchedBuild
+from app.gamedata.builds import BEST_FOUND, SearchedBuild
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.candidates import Slotted, arcane_fits, counted, pool
 from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout, loadout
+from app.optimize.scoring import forma
 from app.optimize.scoring.driver import (
     Scorer,
     search_build,
     split_picks,
     tier_options,
 )
-from app.optimize.scoring.gate import searched
+from app.optimize.scoring.gate import restored, searched
 from app.optimize.scoring.objectives import (
     RankedObjective,
     Scheduled,
@@ -33,7 +34,7 @@ from app.optimize.scoring.objectives import (
     primer_objective,
     untied,
 )
-from app.optimize.search import MAX_EVALUATIONS, Option, Result
+from app.optimize.search import MAX_EVALUATIONS, Option, Result, rounded
 
 PASSES = 3  # searches at most, each at the last winner's kill times (G155)
 
@@ -201,8 +202,9 @@ def _search(
     `objective` ranks it) and a kill-stack effect to pick,
     up to `PASSES` searches of `budget` each: each scores every build at the kill times of
     the last one's winner (the first at none) and climbs from that winner first; it ends
-    when a winner repeats. The winner is the one
-    `objective` ranks best at its own kill times (G155)."""
+    when a winner repeats. The winner is the one `objective` ranks best at its own kill
+    times (G155), the stored builds (`kept`, `seeds`) among them: a search never ends below
+    a stored build at its own kill times."""
     slots = choices(data, weapon)
 
     def scored(times: KillTimes | None) -> Scorer:
@@ -231,7 +233,34 @@ def _search(
         times, last = ran, r
     assert best is not None
     found = best[1]  # a kept build keeps its stored evaluations (`gate.settle`)
-    return replace(found, score=best[0][0], evaluations=found.evaluations if found.kept else spent)
+    found = replace(found, evaluations=found.evaluations if found.kept else spent)
+    stored = [*([kept] if kept is not None else []), *seeds]
+    return _own_floor(data, weapon, mods, slots, bonus, schedule, best[0], found, stored)
+
+
+def _own_floor(
+    data: GameData,
+    weapon: Weapon,
+    mods: Sequence[Mod],
+    slots: Sequence[Sequence[Option]],
+    bonus: DamageType | None,
+    schedule: Scheduled,
+    rank: tuple[float, float],
+    found: Result,
+    stored: Sequence[SearchedBuild],
+) -> Result:
+    """`found` at its own kill times (`rank`), or a stored build that ranks higher (after
+    rounding) at its own: legal, fitting with any forma (Q6), every mod and option still
+    offered (`gate._floor` holds within one pass, at that pass's kill times only)."""
+    best = (rank, found)
+    for regular, exilus, picks in restored(mods, slots, stored):
+        if not forma.fits(weapon, regular, exilus):
+            continue
+        own = schedule(build_loadout(data, weapon, regular, exilus, picks, bonus))[0]
+        if rounded(own[0]) > rounded(best[0][0]):
+            moved = replace(found, mods=regular, exilus=exilus, picks=picks, kept=False)
+            best = (own, replace(moved, status=BEST_FOUND))
+    return replace(best[1], score=best[0][0])
 
 
 def _kill_stacks(

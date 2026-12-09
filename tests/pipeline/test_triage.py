@@ -26,6 +26,7 @@ KEEP = {
 COMBAT = "        return combat_score(c.score), tie(c)\n"  # combat ranking of guns and melee
 RANKING = "optimize/scoring/driver.py"
 SCORED = "            return objective(lo if times is None else replace(lo, kill_times=times))\n"
+OWN = "        own = schedule(build_loadout(data, weapon, regular, exilus, picks, bonus))[0]\n"
 
 
 def _world(root: Path) -> None:
@@ -168,7 +169,8 @@ def test_a_score_change_keeps_the_builds_and_equals_a_full_run(world: Path) -> N
 
 
 def test_a_probe_that_beats_a_build_searches_it_again(world: Path) -> None:
-    """Hornet Strike, in every stored gun build, now cuts the score to a tenth: the gun is searched
+    """Hornet Strike, in every stored gun build, now cuts the score (and the stored-build floor)
+    to a tenth: the gun is searched
     again from its old builds; each build is at least as good as a fresh full run's."""
     halved = (
         "            value, tie = objective("
@@ -177,6 +179,12 @@ def test_a_probe_that_beats_a_build_searches_it_again(world: Path) -> None:
         "            return value * (0.1 if hit else 1), tie\n"
     )
     _edit(world, "optimize/scoring/searches.py", SCORED, halved)
+    floored = (
+        "        own = schedule(build_loadout(data, weapon, regular, exilus, picks, bonus))[0]\n"
+        '        if any(m.name == "Hornet Strike" for m in regular):\n'
+        "            own = (own[0] * 0.1, own[1])\n"
+    )
+    _edit(world, "optimize/scoring/searches.py", OWN, floored)
     lines, _ = _run(_paths(world))
     assert dict(_gate_lines(lines)) == {"lex-prime": "searched again", "skana-prime": "unchanged"}
     _run(_paths(world, "fresh"))

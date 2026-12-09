@@ -9,7 +9,9 @@ from app.domain.mods.effects import Effect, Stat, Trigger, When
 from app.gamedata.models import Arcane, Mod, Perk, Weapon
 from app.gamedata.store import GameData
 from app.optimize.scoring import searches
+from app.optimize.scoring.gate import searched
 from app.optimize.scoring.searches import best_combat, best_max, choices, combat_mods
+from app.optimize.search import Result
 
 
 def _weapon(data: GameData, name: str) -> Weapon:
@@ -98,3 +100,24 @@ def test_a_set_bonus_kill_trigger_takes_the_kill_schedule(gamedata: GameData) ->
     sets = [x.model_copy(update={"bonuses": bonuses}) if x is s else x for x in gamedata.mods.sets]
     data = replace(gamedata, mods=gamedata.mods.model_copy(update={"sets": sets}))
     assert searches._kill_stacks(data, w, [mod], [[None]])
+
+
+def test_a_search_never_ends_below_a_stored_build_at_its_own_kill_times(
+    gamedata: GameData, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The passes' winner is picked at its own kill times; a stored build that ranks higher
+    at its own is returned instead (the per-pass floor holds only at a pass's kill times)."""
+    rubico = _weapon(gamedata, "Rubico Prime")
+    good = best_combat(gamedata, rubico, "Grineer", budget=30)
+    poor = replace(good, mods=good.mods[:1], exilus=None, kept=False)
+
+    def stuck(*args: object, **kwargs: object) -> Result:
+        return poor  # every pass ends on a weak build
+
+    monkeypatch.setattr(searches, "search_build", stuck)
+    alone = best_combat(gamedata, rubico, "Grineer", budget=30)
+    assert alone.mods == poor.mods and alone.score < good.score
+    floored = best_combat(gamedata, rubico, "Grineer", budget=30, seeds=[searched(good)])
+    assert (floored.mods, floored.exilus, floored.picks) == (good.mods, good.exilus, good.picks)
+    assert floored.score == pytest.approx(good.score)
+    assert floored.status == "best_found" and not floored.kept
