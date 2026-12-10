@@ -80,7 +80,7 @@ def _row(name: str) -> MeleeRow:
 
 def _de(uid: str, name: str) -> dict[str, Any]:
     raw = json.loads(
-        '{"damagePerShot": [1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],'
+        '{"damagePerShot": [1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],'
         '"criticalChance": 0.2, "criticalMultiplier": 2, "procChance": 0.2, "fireRate": 1,'
         '"range": 2.5, "followThrough": 0.6, "comboDuration": 5, "masteryReq": 0,'
         '"omegaAttenuation": 1.2, "productCategory": "Melee", "description": "",'
