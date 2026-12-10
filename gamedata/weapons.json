@@ -1083,7 +1083,7 @@
      "reduction": 0.5,
      "start": 400.0
     },
-    "fire_rate": null,
+    "fire_rate": 1.0,
     "forced_procs": [],
     "multishot": 1.0,
     "name": "Partially Charged Shot",
@@ -1109,7 +1109,7 @@
     "direct_bonus": "adding",
     "extra_headshot": null,
     "falloff": null,
-    "fire_rate": null,
+    "fire_rate": 1.0,
     "forced_procs": [],
     "multishot": 1.0,
     "name": "Charged Shot",
@@ -3095,7 +3095,7 @@
     "beam_ramp_start": null,
     "burst_count": null,
     "burst_delay": null,
-    "charge_time": null,
+    "charge_time": 0.8,
     "critical_chance": 0.2,
     "critical_multiplier": 2.5,
     "damage": {
@@ -3269,7 +3269,7 @@
     "beam_ramp_start": null,
     "burst_count": null,
     "burst_delay": null,
-    "charge_time": null,
+    "charge_time": 0.2,
     "critical_chance": 0.24,
     "critical_multiplier": 2.6,
     "damage": {
