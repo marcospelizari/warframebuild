@@ -14,7 +14,7 @@ from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.fight.timeline import Timeline
-from app.optimize.fight.timeline.cycle import cycle, normal_form
+from app.optimize.fight.timeline.cycle import cycle, form_share, normal_form
 from app.pipeline import predict
 
 PERKS = ["Paladin Virtue", "Hitman's Hoard"]  # both forms; normal form only
@@ -258,3 +258,18 @@ def test_weak_point_gauge_fills_on_heads_direct_gauge_on_the_body(gamedata: Game
     assert group_key(strun, enemy).head is not None
     assert group_key(torid, enemy).head is None
     assert resolve(strun, True) == resolve(strun, False)  # the form itself stays on the body
+
+
+def test_a_form_start_fight_starts_with_full_charges(gamedata: GameData) -> None:
+    """`form_start` (G165): the fight opens on the form's first stretch, its shots those of the
+    cycle from the transmute's end; `form_share` is that stretch's share of the cycle."""
+    lo = _incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5)
+    whole = cycle(lo, resolve(lo, False), 30.0, None)
+    assert whole and whole.lead_in and whole.period
+    shot = resolve(lo, False).shot
+    start = whole.form[0] - shot_times(shot.firing, shot.rate_factor, 10.0)[0]
+    at = replace(lo, form_start=True)
+    plan = cycle(at, resolve(at, False), 10.0, None)
+    assert plan is not None and plan.lead_in is None
+    assert plan.form == pytest.approx([t - start for t in whole.form])
+    assert form_share(lo) == pytest.approx((whole.form[-1] - start) / whole.period)

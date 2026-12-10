@@ -58,18 +58,16 @@ def test_stripped_galvanized_mods_keep_their_pool_place(gamedata: GameData) -> N
 
 
 def test_gun_with_galvanized_mod_scores_lower_without_kill_stacks(gamedata: GameData) -> None:
-    soma = _gun(gamedata, "Soma Prime")
+    gun = _gun(gamedata, "Rubico Prime")  # no Incarnon: keeps the G165 cycle average out
     single = single_target(gamedata)
 
     def score(data: GameData) -> float:
         mods = [_mod(data, "Galvanized Aptitude"), _mod(data, "Serration")]
-        return combat_objective(data)(build_loadout(data, soma, mods, None, ()))
+        return combat_objective(data)(build_loadout(data, gun, mods, None, ()))
 
     assert score(single) < score(gamedata)
     plain = [_mod(gamedata, "Serration")]
-    same = [
-        combat_objective(d)(build_loadout(d, soma, plain, None, ())) for d in (gamedata, single)
-    ]
+    same = [combat_objective(d)(build_loadout(d, gun, plain, None, ())) for d in (gamedata, single)]
     assert same[0] == same[1]
 
 

@@ -57,12 +57,30 @@ def _floor(
 ) -> Result:
     """`found`, or a legal seed that scores higher (after rounding) with every mod and option
     it has still offered: a search cut short by its budget never ends below its seeds."""
+    best = found
+    for mods, exilus, options in restored(pool, choices, seeds):
+        value = score(mods, exilus, options)[0]
+        if rounded(value) > rounded(best.score):
+            best = replace(
+                found, mods=mods, exilus=exilus, picks=options, score=value, status=BEST_FOUND
+            )
+    return best
+
+
+Restored = tuple[list[Mod], Mod | None, tuple[Option, ...]]
+
+
+def restored(
+    pool: Sequence[Mod], choices: Sequence[Sequence[Option]], builds: Sequence[SearchedBuild]
+) -> Iterator[Restored]:
+    """Each of `builds` as the search makes it (regular mods, exilus, choice options), when
+    every mod and option is still offered and its mods are legal together (slots,
+    families); the others are left out."""
     index = {m.unique_name: m for m in pool}
     slots = [list(c) for c in choices]
-    rules = Climb(list(pool), score, 0, slots)  # its slot and family check only
+    rules = Climb(list(pool), _unscored, 0, slots)  # its slot and family check only
     at = {m.unique_name: i for i, m in enumerate(rules.pool)}
-    best = found
-    for b in seeds:
+    for b in builds:
         picks = _picks(slots, b)
         names = [*b.mods, *([b.exilus] if b.exilus else [])]
         if picks is None or any(n not in index for n in names):
@@ -70,18 +88,13 @@ def _floor(
         if not rules.legal(frozenset(at[n] for n in names)):
             continue
         options = tuple(o[i] for o, i in zip(slots, picks, strict=True))
-        exilus = index[b.exilus] if b.exilus else None
-        value = score([index[n] for n in b.mods], exilus, options)[0]
-        if rounded(value) > rounded(best.score):
-            best = replace(
-                found,
-                mods=[index[n] for n in b.mods],
-                exilus=exilus,
-                picks=options,
-                score=value,
-                status=BEST_FOUND,
-            )
-    return best
+        yield [index[n] for n in b.mods], index[b.exilus] if b.exilus else None, options
+
+
+def _unscored(
+    regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+) -> tuple[float, float]:
+    return 0.0, 0.0
 
 
 def seeded(

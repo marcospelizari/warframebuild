@@ -4,12 +4,14 @@ import pytest
 
 from app.domain.enemies.combat import Outcome
 from app.domain.weapons.forms import Form
+from app.gamedata.enemies import Enemy
 from app.gamedata.models import Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight import crowd as fight_crowd
 from app.optimize.fight.area import aoe_parts
-from app.optimize.fight.combat import combat, fight_target, group_key
+from app.optimize.fight.combat import Combat, combat, fight_target, group_key
 from app.optimize.fight.crowd import crowd_combat
+from app.optimize.fight.kill_stacks import off_clock
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.fight.timeline import Timeline
 from app.optimize.scoring.objectives import combat_objective, combat_of, max_objective
@@ -86,8 +88,13 @@ def test_area_statuses_count_when_the_form_never_starts(
 def test_area_status_crowd_keeps_each_targets_own_fight(
     gamedata: GameData, dense_crowd: float
 ) -> None:
+    """Each target's outcome is its single-target fight's, both off the clock (G165)."""
     lo = _lo(gamedata, "Soma Prime", GAS)
-    one = combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules)
+
+    def single(x: Loadout, fought: list[Enemy]) -> Combat:
+        return combat(x, fought, gamedata.factions, gamedata.status_rules)
+
+    one = off_clock(lo, gamedata.enemies, single)
     many = combat_of(gamedata, lo, gamedata.enemies)
     assert [r.outcome for r in many.enemies] == [r.outcome for r in one.enemies]
     assert all(r.cost <= r.outcome.cost for r in many.enemies)
@@ -102,10 +109,15 @@ def test_radial_aoe_parts_raise_the_crowd_score(gamedata: GameData) -> None:
 
 
 def test_single_target_and_max_stay_one_target(gamedata: GameData) -> None:
+    """Single-target data fights one target, off the clock as a crowd's would be (G165)."""
     lo = _lo(gamedata, "Soma Prime", GAS)
     single = single_target(gamedata)
     assert single.single_target
-    one = combat(lo, single.enemies, single.factions, single.status_rules)
+
+    def target(x: Loadout, fought: list[Enemy]) -> Combat:
+        return combat(x, fought, single.factions, single.status_rules)
+
+    one = off_clock(lo, single.enemies, target)
     assert combat_objective(single)(lo) == 1 / one.score
     assert max_objective(gamedata)(lo) == max_objective(_one(gamedata))(lo)
 
