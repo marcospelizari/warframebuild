@@ -9,16 +9,16 @@
   "arcanes_secondary": 18,
   "arcanes_unsupported": 24,
   "enemies": 16,
-  "excluded_melee": 4,
-  "excluded_weapons": 2,
+  "excluded_melee": 7,
+  "excluded_weapons": 4,
   "factions": 14,
   "incarnon_weapons": 69,
   "melee_weapons": 221,
-  "mod_sets": 18,
-  "mods": 471,
-  "mods_full": 321,
-  "mods_partial": 37,
-  "mods_unsupported": 113,
+  "mod_sets": 19,
+  "mods": 486,
+  "mods_full": 330,
+  "mods_partial": 42,
+  "mods_unsupported": 114,
   "perks_full": 429,
   "perks_partial": 52,
   "perks_unsupported": 87,
@@ -26,7 +26,7 @@
   "secondary": 148,
   "weapons": 344
  },
- "dataset_hash": "ae182ad9aa8d2c2b",
+ "dataset_hash": "777179246130d9c3",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -45,10 +45,28 @@
    "unique_name": "/Lotus/Weapons/Tenno/Melee/Warfan/PrimeQuassus/PrimeQuassusWeapon"
   },
   {
+   "name": "Vitrica Prime",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica"
+  },
+  {
    "name": "Dark Split-Sword",
    "pending": false,
    "reason": "not in the saved wiki melee module (class and polarities unknown)",
    "unique_name": "/Lotus/Weapons/Tenno/Melee/Swords/DarkSword/DarkSwordDaggerHybridWeapon"
+  },
+  {
+   "name": "Dabormu",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon"
+  },
+  {
+   "name": "Rain & Shine",
+   "pending": false,
+   "reason": "not in the saved wiki melee module (class and polarities unknown)",
+   "unique_name": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer"
   },
   {
    "name": "Kuva Ghoulsaw",
@@ -71,10 +89,22 @@
    "unique_name": "/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon"
   },
   {
+   "name": "Vondar",
+   "pending": true,
+   "reason": "in the game files, not in WFCD's data yet",
+   "unique_name": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer"
+  },
+  {
    "name": "Grimoire",
    "pending": false,
    "reason": "second Grimoire entry with no row in the wiki weapon module: magazine size unknown",
    "unique_name": "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire"
+  },
+  {
+   "name": "Rauta Prime",
+   "pending": true,
+   "reason": "in the game files, not in WFCD's data yet",
+   "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta"
   }
  ],
  "fetched": "2026-12-10",
@@ -84,37 +114,37 @@
   {
    "path": "de/ExportManifest.json",
    "retrieved": "2026-12-10",
-   "sha256_16": "55b7a52c2f0709ae",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_y10Y6QId+-io-dCB3GMEmg"
+   "sha256_16": "7f7634707cde1321",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_tEKZOitYpQs9Zf9-CMIuxg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
    "retrieved": "2026-12-10",
-   "sha256_16": "3475b6fbd4bd6364",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A"
+   "sha256_16": "81f45d188b21d82a",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw"
   },
   {
    "path": "de/ExportSentinels_en.json",
    "retrieved": "2026-12-10",
-   "sha256_16": "f4c6fcc19c4b6e1b",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_8iGr2T9MTskXt5zeKEVNmQ"
+   "sha256_16": "355dfa44ab3fb4db",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw"
   },
   {
    "path": "de/ExportUpgrades_en.json",
    "retrieved": "2026-12-10",
-   "sha256_16": "df5c898b3e4b8574",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA"
+   "sha256_16": "5668145f4f3b59c3",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA"
   },
   {
    "path": "de/ExportWeapons_en.json",
    "retrieved": "2026-12-10",
-   "sha256_16": "c40c2bc40f770d0f",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_Lp7tYn3OPr4R3amRyHcSaA"
+   "sha256_16": "fb3a653ab8ce9abd",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_m--JDprMmNiS9CcH+ppE4Q"
   },
   {
    "path": "de/index_en.txt.lzma",
    "retrieved": "2026-12-10",
-   "sha256_16": "4a6e4acee99be6d0",
+   "sha256_16": "3048ee6f0f2fdc75",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
   {

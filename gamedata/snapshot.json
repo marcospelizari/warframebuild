@@ -1101,7 +1101,7 @@
    "kind": "mod",
    "lines": [
     "+15s Combo Duration\n+45% Fire Rate for Secondary Weapons",
-    "Melee kills Blast and stagger enemies in 15m",
+    "Melee kills apply Blast Status Effect and stagger enemies in 15m",
     "base_drain: 6",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/Fist/Fist",
@@ -1121,7 +1121,7 @@
    "support": "unsupported",
    "unparsed": [
     "+45% Fire Rate for Secondary Weapons",
-    "Melee kills Blast and stagger enemies in 15m"
+    "Melee kills apply Blast Status Effect and stagger enemies in 15m"
    ]
   },
   "/Lotus/Upgrades/Mods/DualSource/Melee/RipkasShotgunMod": {
@@ -1474,6 +1474,30 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Corrosive",
+    "+1 Range",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: -",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: a28b5ffc6f632e81.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Caustic Reach",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedDamageSpeedMod": {
    "kind": "mod",
    "lines": [
@@ -1693,8 +1717,8 @@
   "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod": {
    "kind": "mod",
    "lines": [
-    "+60% Slash",
-    "+80% Puncture",
+    "+90% Slash",
+    "+110% Puncture",
     "base_drain: 6",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2058,7 +2082,7 @@
   "/Lotus/Upgrades/Mods/Melee/Expert/WeaponImpactDamageModExpert": {
    "kind": "mod",
    "lines": [
-    "+165% Impact",
+    "+275% Impact",
     "base_drain: 2",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2336,7 +2360,7 @@
   "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+150% Puncture",
     "base_drain: 2",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2500,7 +2524,8 @@
   "/Lotus/Upgrades/Mods/Melee/WeaponEventMeleeImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Impact",
+    "+180% Impact",
+    "+60% Melee Damage",
     "base_drain: 6",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2523,7 +2548,8 @@
   "/Lotus/Upgrades/Mods/Melee/WeaponEventPunctureDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Puncture",
+    "+180% Puncture",
+    "Increase max stacks of Puncture Status by +1",
     "base_drain: 6",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2540,13 +2566,16 @@
     "rarity: RARE"
    ],
    "name": "Auger Strike",
-   "support": "full",
-   "unparsed": []
+   "support": "partial",
+   "unparsed": [
+    "Increase max stacks of Puncture Status by +1"
+   ]
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponEventSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Slash",
+    "+180% Slash",
+    "+45% Status Duration",
     "base_drain: 6",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -2893,7 +2922,7 @@
   "/Lotus/Upgrades/Mods/Melee/WeaponImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+150% Impact",
     "base_drain: 2",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -3298,7 +3327,7 @@
   "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+150% Slash",
     "base_drain: 2",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -3338,6 +3367,29 @@
     "rarity: COMMON"
    ],
    "name": "Melee Prowess",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Tau Damage",
+    "base_drain: 6",
+    "category: melee",
+    "compat_class: -",
+    "compat_name: Melee",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: c61726fe0b5dcfb1.jpg",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Sensate Strike",
    "support": "full",
    "unparsed": []
   },
@@ -3562,6 +3614,30 @@
     "Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine.",
     "Max 15 stacks."
    ]
+  },
+  "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Corrosive",
+    "+40% Critical Chance",
+    "base_drain: 4",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: a2d1849eab8701e6.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Caustic Scope",
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritChanceFireRatePistol": {
    "kind": "mod",
@@ -4709,7 +4785,7 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+150% Puncture",
     "base_drain: 2",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -4893,7 +4969,8 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponEventPistolImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Impact",
+    "+180% Impact",
+    "+60% Damage",
     "base_drain: 6",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -4916,7 +4993,8 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponEventPunctureDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Puncture",
+    "+180% Puncture",
+    "Increase max stacks of Puncture Status by +1",
     "base_drain: 6",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -4933,13 +5011,16 @@
     "rarity: RARE"
    ],
    "name": "Bore",
-   "support": "full",
-   "unparsed": []
+   "support": "partial",
+   "unparsed": [
+    "Increase max stacks of Puncture Status by +1"
+   ]
   },
   "/Lotus/Upgrades/Mods/Pistol/WeaponEventSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Slash",
+    "+180% Slash",
+    "+45% Status Duration",
     "base_drain: 6",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -5078,7 +5159,7 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+150% Impact",
     "base_drain: 2",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -5259,6 +5340,30 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+180% Weak Point Damage",
+    "+60% Cold",
+    "base_drain: 6",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: a629d44d4519eff9.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Crack Shot",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Pistol/WeaponPistolZoomFovMod": {
    "kind": "mod",
    "lines": [
@@ -5400,7 +5505,7 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+150% Slash",
     "base_drain: 2",
     "category: secondary",
     "compat_class: /Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -5467,6 +5572,29 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Tau Damage",
+    "base_drain: 6",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: WeaponTauDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: b609d0dc0e841c8b.jpg",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Sensate Shot",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Pistol/WeaponToxinDamageMod": {
    "kind": "mod",
    "lines": [
@@ -5513,6 +5641,31 @@
    "name": "Pistol Acuity",
    "support": "full",
    "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod": {
+   "kind": "mod",
+   "lines": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills",
+    "base_drain: 6",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: f008474360c40893.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Final Mercy",
+   "support": "unsupported",
+   "unparsed": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills"
+   ]
   },
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreDamageonTripleTapRifleMod": {
    "kind": "mod",
@@ -5585,6 +5738,30 @@
     "rarity: RARE"
    ],
    "name": "Split Flights",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Corrosive",
+    "+40% Fire Rate",
+    "base_drain: 4",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Rifle",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: c6c4ea1c25990943.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Caustic Trigger",
    "support": "full",
    "unparsed": []
   },
@@ -6388,31 +6565,6 @@
    "support": "full",
    "unparsed": []
   },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod": {
-   "kind": "mod",
-   "lines": [
-    "+300% damage if no enemies are within 10m.",
-    "base_drain: 4",
-    "category: secondary",
-    "compat_class: /Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
-    "compat_name: Akjagara",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: -",
-    "fusion_limit: 5",
-    "incompatibility_tags: POWER_WEAPON",
-    "is_utility: False",
-    "mod_set: -",
-    "picture: 2bf735f5498f60d1.jpg",
-    "polarity: madurai",
-    "rarity: RARE"
-   ],
-   "name": "Range Advantage",
-   "support": "unsupported",
-   "unparsed": [
-    "+300% damage if no enemies are within 10m."
-   ]
-  },
   "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveBasmuAugmentMod": {
    "kind": "mod",
    "lines": [
@@ -6489,33 +6641,6 @@
    "unparsed": [
     "Damage is accumulated up to 30,000.",
     "Use Alt-fire to launch an explosive vile sac dealing and resetting the accumulated damage."
-   ]
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod": {
-   "kind": "mod",
-   "lines": [
-    "+90% Magazine Capacity",
-    "+90% Ammo Maximum",
-    "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s.",
-    "base_drain: 2",
-    "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/Rifle/HeavyRifle",
-    "compat_name: Gorgon",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: -",
-    "fusion_limit: 5",
-    "incompatibility_tags: -",
-    "is_utility: False",
-    "mod_set: -",
-    "picture: 97399c2fb5cfb415.jpg",
-    "polarity: naramon",
-    "rarity: RARE"
-   ],
-   "name": "Metamorphic Magazine",
-   "support": "partial",
-   "unparsed": [
-    "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
    ]
   },
   "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveHemaAugmentMod": {
@@ -6620,56 +6745,6 @@
    "unparsed": [
     "Burst Fire Only: Headshots increase Critical Chance by 10% up to 500%.",
     "Burst Fire Only: Missing with all shots in a burst removes up to 100% of this bonus Critical Chance."
-   ]
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod": {
-   "kind": "mod",
-   "lines": [
-    "If 5 pellets are headshots, increase reload speed by +120% for 3s.",
-    "base_drain: 4",
-    "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
-    "compat_name: Tigris",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: -",
-    "fusion_limit: 5",
-    "incompatibility_tags: POWER_WEAPON",
-    "is_utility: False",
-    "mod_set: -",
-    "picture: 39c872374376ae86.jpg",
-    "polarity: naramon",
-    "rarity: RARE"
-   ],
-   "name": "Combat Reload",
-   "support": "unsupported",
-   "unparsed": [
-    "If 5 pellets are headshots, increase reload speed by +120% for 3s."
-   ]
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod": {
-   "kind": "mod",
-   "lines": [
-    "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs.",
-    "base_drain: 2",
-    "category: secondary",
-    "compat_class: /Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
-    "compat_name: Zylok",
-    "compatibility_tags: -",
-    "exilus: False",
-    "family: -",
-    "fusion_limit: 5",
-    "incompatibility_tags: -",
-    "is_utility: False",
-    "mod_set: -",
-    "picture: 361ea1fbd0509df2.jpg",
-    "polarity: madurai",
-    "rarity: RARE"
-   ],
-   "name": "Eximus Advantage",
-   "support": "unsupported",
-   "unparsed": [
-    "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
    ]
   },
   "/Lotus/Upgrades/Mods/Rifle/Event/ParisHealOnStatusMod": {
@@ -7243,7 +7318,7 @@
   "/Lotus/Upgrades/Mods/Rifle/WeaponArmorPiercingDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+150% Puncture",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -7500,7 +7575,8 @@
   "/Lotus/Upgrades/Mods/Rifle/WeaponEventPunctureDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Puncture",
+    "+180% Puncture",
+    "Increase max stacks of Puncture Status by +1",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -7517,13 +7593,16 @@
     "rarity: RARE"
    ],
    "name": "Piercing Caliber",
-   "support": "full",
-   "unparsed": []
+   "support": "partial",
+   "unparsed": [
+    "Increase max stacks of Puncture Status by +1"
+   ]
   },
   "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Impact",
+    "+180% Impact",
+    "+60% Damage",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -7546,7 +7625,8 @@
   "/Lotus/Upgrades/Mods/Rifle/WeaponEventSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Slash",
+    "+180% Slash",
+    "+45% Status Duration",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -7825,7 +7905,7 @@
   "/Lotus/Upgrades/Mods/Rifle/WeaponImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+150% Impact",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -8055,10 +8135,34 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+180% Weak Point Damage",
+    "+60% Electricity",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Rifle",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 7acf43da7a3594f9.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Focus Fire",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Rifle/WeaponSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+150% Slash",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -8173,6 +8277,29 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Tau Damage",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Rifle",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: WeaponTauDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 7d4d4abc4ae4bec4.jpg",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Sensate Rounds",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod": {
    "kind": "mod",
    "lines": [
@@ -8219,6 +8346,31 @@
    "name": "Primary Acuity",
    "support": "full",
    "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod": {
+   "kind": "mod",
+   "lines": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Rifle",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 8a0440d44e81c6c7.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Exploitation",
+   "support": "unsupported",
+   "unparsed": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills"
+   ]
   },
   "/Lotus/Upgrades/Mods/Rifle/WeaponZoomFovMod": {
    "kind": "mod",
@@ -8553,6 +8705,30 @@
     "Converts all elemental damage from these claws to Toxin damage"
    ]
   },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Corrosive",
+    "+10% Attack Speed",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: -",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 8d05fa4189f92a29.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Caustic Furor",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowElectEventMeleeMod": {
    "kind": "mod",
    "lines": [
@@ -8744,11 +8920,86 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Tau Damage",
+    "base_drain: 4",
+    "category: melee",
+    "compat_class: -",
+    "compat_name: Claws",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 362af16a97c9b116.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Sensate Claws",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA": {
+   "kind": "mod",
+   "lines": [
+    "+220% Damage",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+    "picture: 5dab59fdcfac029d.jpg",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Kinbound Hornet Strike",
+   "support": "partial",
+   "unparsed": [
+    "x1.33 Damage to Sentients"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB": {
+   "kind": "mod",
+   "lines": [
+    "+132% Fire Rate",
+    "x1.33 Damage to Sentients",
+    "base_drain: 6",
+    "category: secondary",
+    "compat_class: -",
+    "compat_name: Pistol",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 10",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: /Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+    "picture: 7af37c2afb3be735.jpg",
+    "polarity: umbra",
+    "rarity: LEGENDARY"
+   ],
+   "name": "Kinbound Gunslinger",
+   "support": "partial",
+   "unparsed": [
+    "x1.33 Damage to Sentients"
+   ]
+  },
   "/Lotus/Upgrades/Mods/Sets/Amar/AmarMeleeMod": {
    "kind": "mod",
    "lines": [
     "+90% Melee Damage",
-    "+30% Slash",
+    "+60% Slash",
     "base_drain: 4",
     "category: melee",
     "compat_class: /Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
@@ -8771,7 +9022,7 @@
   "/Lotus/Upgrades/Mods/Sets/Ashen/AshenMandibleMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+120% Slash",
     "+60% Status Chance",
     "base_drain: 4",
     "category: melee",
@@ -8795,7 +9046,7 @@
   "/Lotus/Upgrades/Mods/Sets/Ashen/AshenStingerMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+120% Slash",
     "+60% Status Chance",
     "base_drain: 4",
     "category: secondary",
@@ -8865,7 +9116,7 @@
   "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeBarbsMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+120% Puncture",
     "+60% Status Chance",
     "base_drain: 4",
     "category: melee",
@@ -8889,7 +9140,7 @@
   "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSpinesMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+120% Puncture",
     "+60% Status Chance",
     "base_drain: 4",
     "category: secondary",
@@ -8937,7 +9188,7 @@
   "/Lotus/Upgrades/Mods/Sets/Femur/FemurSpittleMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+120% Impact",
     "+60% Status Chance",
     "base_drain: 4",
     "category: secondary",
@@ -8961,7 +9212,7 @@
   "/Lotus/Upgrades/Mods/Sets/Femur/FemurThoraxMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+120% Impact",
     "+60% Status Chance",
     "base_drain: 4",
     "category: melee",
@@ -9571,7 +9822,7 @@
    "kind": "mod",
    "lines": [
     "+60% Fire Rate",
-    "+60% Puncture",
+    "+90% Puncture",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -9636,6 +9887,30 @@
     "rarity: RARE"
    ],
    "name": "Chilling Reload",
+   "support": "full",
+   "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod": {
+   "kind": "mod",
+   "lines": [
+    "+60% Corrosive",
+    "+40% Critical Damage",
+    "base_drain: 4",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Shotgun",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: c15821341a488158.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "name": "Caustic Ravage",
    "support": "full",
    "unparsed": []
   },
@@ -10515,7 +10790,7 @@
   "/Lotus/Upgrades/Mods/Shotgun/WeaponArmorPiercingDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Puncture",
+    "+150% Puncture",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -10653,7 +10928,8 @@
   "/Lotus/Upgrades/Mods/Shotgun/WeaponEventPunctureDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Puncture",
+    "+180% Puncture",
+    "Increase max stacks of Puncture Status by +1",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -10670,13 +10946,16 @@
     "rarity: RARE"
    ],
    "name": "Breach Loader",
-   "support": "full",
-   "unparsed": []
+   "support": "partial",
+   "unparsed": [
+    "Increase max stacks of Puncture Status by +1"
+   ]
   },
   "/Lotus/Upgrades/Mods/Shotgun/WeaponEventShotgunImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Impact",
+    "+180% Impact",
+    "+60% Damage",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -10699,7 +10978,8 @@
   "/Lotus/Upgrades/Mods/Shotgun/WeaponEventSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+120% Slash",
+    "+180% Slash",
+    "+45% Status Duration",
     "base_drain: 6",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -10838,7 +11118,7 @@
   "/Lotus/Upgrades/Mods/Shotgun/WeaponImpactDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Impact",
+    "+150% Impact",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -11158,10 +11438,34 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+180% Weak Point Damage",
+    "+60% Toxin",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Shotgun",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 99d1075c29ff51e8.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Overkill",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Shotgun/WeaponSlashDamageMod": {
    "kind": "mod",
    "lines": [
-    "+90% Slash",
+    "+150% Slash",
     "base_drain: 4",
     "category: primary",
     "compat_class: /Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -11228,6 +11532,29 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod": {
+   "kind": "mod",
+   "lines": [
+    "+90% Tau Damage",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Shotgun",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: WeaponTauDamageMod",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: ba705573dc811a72.jpg",
+    "polarity: naramon",
+    "rarity: UNCOMMON"
+   ],
+   "name": "Sensate Shell",
+   "support": "full",
+   "unparsed": []
+  },
   "/Lotus/Upgrades/Mods/Shotgun/WeaponToxinDamageMod": {
    "kind": "mod",
    "lines": [
@@ -11250,6 +11577,56 @@
    "name": "Contagious Spread",
    "support": "full",
    "unparsed": []
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod": {
+   "kind": "mod",
+   "lines": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Shotgun",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: b8c179148a1c5d7e.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Death Sender",
+   "support": "unsupported",
+   "unparsed": [
+    "+300% Weakpoint Damage to enemies open to Mercy Kills"
+   ]
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod": {
+   "kind": "mod",
+   "lines": [
+    "Weak Point hits apply Void Status effect with a duration of 2 sec.",
+    "base_drain: 6",
+    "category: primary",
+    "compat_class: -",
+    "compat_name: Shotgun",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: d7fd53b03b1d7552.jpg",
+    "polarity: naramon",
+    "rarity: RARE"
+   ],
+   "name": "Point Attraction",
+   "support": "unsupported",
+   "unparsed": [
+    "Weak Point hits apply Void Status effect with a duration of 2 sec."
+   ]
   },
   "/Lotus/Upgrades/Mods/Syndicate/AcridMod": {
    "kind": "mod",
