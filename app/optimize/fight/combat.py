@@ -47,6 +47,7 @@ class Combat:
     score: float  # geometric mean over the factions
     conditions: Resolved  # how conditional effects counted (on heads for aimed forms)
     kill_times: KillTimes | None = None  # kills from 0 stacks (`kill_stacks.clumped`)
+    aimed: bool = False  # the kept fights aim at heads (`objectives.combat_of`, G166)
 
     @property
     def overkill(self) -> float:

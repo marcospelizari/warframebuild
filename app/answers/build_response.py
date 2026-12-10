@@ -92,7 +92,7 @@ def build_response(data: GameData, body: CalcRequest) -> Build:
     head = Head(data.reference_head.multiplier, data.reference_head.critical)
     result = evaluate_loadout(lo, head)
     scored = combat_of(data, lo, data.enemies)
-    fights = combat_ref(scored, lo.mark is not None)
+    fights = combat_ref(scored)
     return _build(
         data.meta.dataset_hash,
         weapon,
@@ -126,7 +126,7 @@ def slot_ref(index: int, m: Mod | None) -> Slot:
     )
 
 
-def combat_ref(c: combat.Combat, aimed: bool) -> Combat:
+def combat_ref(c: combat.Combat) -> Combat:
     return Combat(
         level=c.enemies[0].enemy.level if c.enemies else 0,
         cap_s=CAP_S,
@@ -135,7 +135,7 @@ def combat_ref(c: combat.Combat, aimed: bool) -> Combat:
                 name=r.enemy.name,
                 unique_name=r.enemy.unique_name,
                 faction=r.enemy.faction,
-                target=r.enemy.head.part if aimed and r.enemy.head else "Body",
+                target=r.enemy.head.part if c.aimed and r.enemy.head else "Body",
                 ttk=r.outcome.ttk,
                 removed=r.outcome.removed,
                 cost=r.cost,

@@ -127,11 +127,12 @@ def combat_of(
             return off_clock(x, enemies, fight)
         return clumped(x, enemies, fight)
 
-    cycled = run(lo, fights(horizon))
+    cycled = replace(run(lo, fights(horizon)), aimed=lo.mark is not None)
     if form_share(lo) is None:
         return cycled
+    alone = never_transmuting(lo)
     track = horizon.normal_only() if horizon is not None else None
-    normal = run(never_transmuting(lo), fights(track))
+    normal = replace(run(alone, fights(track)), aimed=alone.mark is not None)
     return normal if normal.score < cycled.score else cycled
 
 
