@@ -135,7 +135,7 @@ def combat_ref(c: combat.Combat) -> Combat:
                 name=r.enemy.name,
                 unique_name=r.enemy.unique_name,
                 faction=r.enemy.faction,
-                target=r.enemy.head.part if c.aimed and r.enemy.head else "Body",
+                target=r.enemy.head.part if r.enemy.faction in c.aimed and r.enemy.head else "Body",
                 ttk=r.outcome.ttk,
                 removed=r.outcome.removed,
                 cost=r.cost,

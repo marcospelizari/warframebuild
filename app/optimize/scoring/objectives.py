@@ -14,7 +14,7 @@ from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
-from app.optimize.fight.kill_stacks import Fight, clumped, kill_stacked, off_clock
+from app.optimize.fight.kill_stacks import Fight, clumped, kill_stacked, off_clock, per_faction
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.timeline import Timeline
 from app.optimize.fight.timeline.cycle import form_share, never_transmuting
@@ -111,7 +111,8 @@ def combat_of(
     Kill stacks at `lo`'s kill times; without them, over its own kills from 0 stacks
     (`clumped`, G155); off the clock, an Incarnon gauge form's cycle average (G165).
     Transmuting is the player's choice: a gauge gun's fights are also fought in the normal
-    form alone, aimed as its gauge-filling shots, and the lower cost is kept (G166)."""
+    form alone, aimed as its gauge-filling shots, and each faction keeps its lower cost
+    (`per_faction`, G166)."""
 
     def fights(track: Horizon | None) -> Fight:
         def fight(x: Loadout, fought: list[Enemy]) -> Combat:
@@ -127,13 +128,15 @@ def combat_of(
             return off_clock(x, enemies, fight)
         return clumped(x, enemies, fight)
 
-    cycled = replace(run(lo, fights(horizon)), aimed=lo.mark is not None)
+    def aimed(x: Loadout, c: Combat) -> Combat:
+        return replace(c, aimed=frozenset(c.factions) if x.mark is not None else frozenset())
+
+    cycled = aimed(lo, run(lo, fights(horizon)))
     if form_share(lo) is None:
         return cycled
     alone = never_transmuting(lo)
     track = horizon.normal_only() if horizon is not None else None
-    normal = replace(run(alone, fights(track)), aimed=alone.mark is not None)
-    return normal if normal.score < cycled.score else cycled
+    return per_faction(cycled, aimed(alone, run(alone, fights(track))))
 
 
 # A build's rank and the kill times from 0 stacks its fights made, from one run (G155)

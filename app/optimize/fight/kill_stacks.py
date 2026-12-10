@@ -8,10 +8,11 @@ target and, of each group around it, n x own / max(cost, own) (G128, the rate `c
 counts). An enemy's cost is its clump's time per kill. A target fight that starts at the
 same stacks and length as the one before repeats it, so the rest of its clump is counted
 without fighting again (`_repeats`). A fight off this clock (no kill-stack effects, or set
-kill times) is an Incarnon gauge form's cycle average (`off_clock`, G165).
+kill times) is an Incarnon gauge form's cycle average (`off_clock`, G165). A gauge gun's
+cycle or normal form alone is kept per faction (`per_faction`, G166).
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 
 from app.domain.enemies.combat import Outcome
@@ -100,6 +101,55 @@ def off_clock(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
     f = fight(replace(lo, form_start=True), enemies)
     mixed = [_mixed(a, b, share) for a, b in zip(c.enemies, f.enemies, strict=True)]
     return replace(combined(mixed, c.conditions), kill_times=c.kill_times)
+
+
+def per_faction(cycled: Combat, normal: Combat) -> Combat:
+    """Each faction's cheaper side, by its mean cost (G166). One side kept everywhere: that
+    combat. Else the kept results in enemy order, with the conditions of the side keeping
+    more factions (ties: `cycled`) and kill times joined from the kept clumps."""
+    keeps = {f: normal.factions[f] < cost for f, cost in cycled.factions.items()}
+    won = sum(keeps.values())  # factions the normal form keeps
+    if won == 0:
+        return cycled
+    if won == len(keeps):
+        return normal
+    sides = (cycled, normal)
+    picks = [int(keeps[r.enemy.faction]) for r in cycled.enemies]
+    pairs = zip(picks, cycled.enemies, normal.enemies, strict=True)
+    results = [(c, n)[p] for p, c, n in pairs]
+    shown = normal if 2 * won > len(keeps) else cycled
+    times = [s.kill_times for s in sides]
+    joined = _joined(times[0], times[1], picks) if times[0] and times[1] else None
+    aimed = frozenset(f for f, k in keeps.items() if f in sides[k].aimed)
+    return replace(combined(results, shown.conditions), kill_times=joined, aimed=aimed)
+
+
+def _joined(a: KillTimes, b: KillTimes, picks: Sequence[int]) -> KillTimes:
+    """Enemy i's clump of kills from `a` (pick 0) or `b` (1), each after the last kept."""
+    clumps = (_clumps(a), _clumps(b))
+    clock = _Clock()
+    for i, p in enumerate(picks):
+        start, end, kills, heads = clumps[p][i]
+        shift = clock.now - start
+        clock.kills += [(t + shift, n) for t, n in kills]
+        clock.heads += [(t + shift, n) for t, n in heads]
+        clock.now = end + shift
+    return clock.times()
+
+
+_Kills = tuple[tuple[float, float], ...]
+
+
+def _clumps(t: KillTimes) -> list[tuple[float, float, _Kills, _Kills]]:
+    """`t`'s clumps (`_Clock` order, `CLUMP` kills each): start, end, kills and head kills."""
+    out: list[tuple[float, float, _Kills, _Kills]] = []
+    start, first, left = 0.0, 0, float(CLUMP)
+    for i, (time, n) in enumerate(t.kills):
+        left -= n  # as `clumped` counts them down: exactly 0 at a clump's end
+        if left <= 0:
+            out.append((start, time, t.kills[first : i + 1], t.head[first : i + 1]))
+            start, first, left = time, i + 1, float(CLUMP)
+    return out
 
 
 def _mixed(lead: EnemyResult, form: EnemyResult, share: float) -> EnemyResult:
