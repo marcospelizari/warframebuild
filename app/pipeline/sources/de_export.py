@@ -36,8 +36,9 @@ MAX_INDEX_BYTES = 64 * 1024
 MAX_INDEX_DECODED = 1024 * 1024  # about 800 bytes today
 MAX_EXPORT_BYTES = 64 * 1024 * 1024
 
-# `damagePerShot` is positional (20 slots). Slots 0-14 confirmed against WFCD attack
-# data (gas: Cyanex, tau: Haalvu); 15-19 are never set on a gun and are rejected.
+# `damagePerShot` is positional (23 slots since 2026-12-10, 20 before). Slots 0-14 confirmed
+# against WFCD attack data (gas: Cyanex, tau: Haalvu); 15-22 are never set on a gun and are
+# rejected.
 DAMAGE_SLOTS: tuple[DamageType, ...] = (
     DamageType.IMPACT,
     DamageType.PUNCTURE,
@@ -55,7 +56,7 @@ DAMAGE_SLOTS: tuple[DamageType, ...] = (
     DamageType.VOID,
     DamageType.TAU,
 )
-DAMAGE_SLOT_COUNT = 20
+DAMAGE_SLOT_COUNT = 23
 
 # Our category -> DE ExportWeapons `productCategory`, DE ExportUpgrades `type`.
 CATEGORIES: dict[Category, tuple[str, str]] = {

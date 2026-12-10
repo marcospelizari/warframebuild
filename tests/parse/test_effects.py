@@ -326,6 +326,8 @@ def test_max_stacks_line_raises_a_stack_cap() -> None:
         damage_type=DamageType.PUNCTURE,
     )
     assert _one(["+2 Max Corrosive Stacks."]).damage_type == DamageType.CORROSIVE
+    new_text = "Increase max stacks of Puncture Status by +1"  # DE, 2026-12-10
+    assert _one([new_text]) == _one(["+1 max Puncture stacks"])
 
 
 def test_max_stacks_line_without_a_counted_cap_stays_unparsed() -> None:

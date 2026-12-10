@@ -79,13 +79,13 @@ def support_lines(dataset: Dataset) -> list[str]:
 
 
 def untagged_lines(dataset: Dataset) -> list[str]:
-    """Mods the saved export-plus does not list yet: tags and class unknown, they fit no gun
-    (a gun missing there fails the refresh until reference/weapon_tags.json has it)."""
+    """Mods the saved export-plus does not list yet: tags and class unknown, they fit no
+    weapon (a gun missing there fails the refresh until reference/weapon_tags.json has it)."""
     names = sorted(m.name for m in dataset.mods if m.compatibility_tags is None)
     if not names:
         return []
     return [
-        "not in the saved export-plus (fit no gun; re-save when it catches up):",
+        "not in the saved export-plus (fit no weapon; re-save when it catches up):",
         f"  mods ({len(names)}): {_names(names)}",
     ]
 

@@ -38,7 +38,7 @@
    "name": "Rifle",
    "traits": [
     {
-     "coefficient": 0.01333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -334,7 +334,7 @@
      "tag": "WeaponFreezeDamageMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -418,7 +418,7 @@
      "tag": "WeaponProcTimeMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -919,7 +919,7 @@
    "name": "Shotgun",
    "traits": [
     {
-     "coefficient": 0.01333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -1215,7 +1215,7 @@
      "tag": "WeaponFreezeDamageMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -1299,7 +1299,7 @@
      "tag": "WeaponProcTimeMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -1800,7 +1800,7 @@
    "name": "Pistol",
    "traits": [
     {
-     "coefficient": 0.01333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -2094,7 +2094,7 @@
      "tag": "WeaponFreezeDamageMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [
@@ -2178,7 +2178,7 @@
      "tag": "WeaponProcTimeMod"
     },
     {
-     "coefficient": 0.013333,
+     "coefficient": 0.02,
      "curse": true,
      "effects": {
       "effects": [

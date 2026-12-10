@@ -830,7 +830,7 @@
     "support": "unsupported",
     "unparsed": [
      "+45% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ]
    },
    "exilus": false,
@@ -844,27 +844,27 @@
    "level_stats": [
     [
      "+2.5s Combo Duration\n+8% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ],
     [
      "+5s Combo Duration\n+15% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ],
     [
      "+7.5s Combo Duration\n+23% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ],
     [
      "+10s Combo Duration\n+30% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ],
     [
      "+12.5s Combo Duration\n+38% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ],
     [
      "+15s Combo Duration\n+45% Fire Rate for Secondary Weapons",
-     "Melee kills Blast and stagger enemies in 15m"
+     "Melee kills apply Blast Status Effect and stagger enemies in 15m"
     ]
    ],
    "mod_set": null,
@@ -1865,6 +1865,106 @@
   {
    "base_drain": 4,
    "category": "melee",
+   "compat_class": null,
+   "compat_name": "Melee",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "corrosive",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "range",
+      "value": 1.0,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Corrosive",
+     "+0.3 Range"
+    ],
+    [
+     "+30% Corrosive",
+     "+0.5 Range"
+    ],
+    [
+     "+45% Corrosive",
+     "+0.8 Range"
+    ],
+    [
+     "+60% Corrosive",
+     "+1 Range"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Caustic Reach",
+   "picture": "a28b5ffc6f632e81.jpg",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Melee/CorrosiveRangeMeleeMod.jpg!00_anBSNFre50Wd9lCsfyjF6Q",
+   "unique_name": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod"
+  },
+  {
+   "base_drain": 4,
+   "category": "melee",
    "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
    "compat_name": "Melee",
    "compatibility_tags": [],
@@ -2765,7 +2865,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.6,
+      "value": 0.9,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -2792,7 +2892,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.8,
+      "value": 1.1,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -2817,20 +2917,20 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash",
-     "+20% Puncture"
-    ],
-    [
-     "+30% Slash",
-     "+40% Puncture"
+     "+22.5% Slash",
+     "+27.5% Puncture"
     ],
     [
      "+45% Slash",
-     "+60% Puncture"
+     "+55% Puncture"
     ],
     [
-     "+60% Slash",
-     "+80% Puncture"
+     "+67.5% Slash",
+     "+82.5% Puncture"
+    ],
+    [
+     "+90% Slash",
+     "+110% Puncture"
     ]
    ],
    "mod_set": null,
@@ -3843,7 +3943,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.65,
+      "value": 2.75,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -3868,37 +3968,37 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact"
+     "+25% Impact"
     ],
     [
-     "+30% Impact"
-    ],
-    [
-     "+45% Impact"
-    ],
-    [
-     "+60% Impact"
+     "+50% Impact"
     ],
     [
      "+75% Impact"
     ],
     [
-     "+90% Impact"
+     "+100% Impact"
     ],
     [
-     "+105% Impact"
-    ],
-    [
-     "+120% Impact"
-    ],
-    [
-     "+135% Impact"
+     "+125% Impact"
     ],
     [
      "+150% Impact"
     ],
     [
-     "+165% Impact"
+     "+175% Impact"
+    ],
+    [
+     "+200% Impact"
+    ],
+    [
+     "+225% Impact"
+    ],
+    [
+     "+250% Impact"
+    ],
+    [
+     "+275% Impact"
     ]
    ],
    "mod_set": null,
@@ -4914,7 +5014,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -4939,22 +5039,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture"
+     "+25% Puncture"
     ],
     [
-     "+30% Puncture"
-    ],
-    [
-     "+45% Puncture"
-    ],
-    [
-     "+60% Puncture"
+     "+50% Puncture"
     ],
     [
      "+75% Puncture"
     ],
     [
-     "+90% Puncture"
+     "+100% Puncture"
+    ],
+    [
+     "+125% Puncture"
+    ],
+    [
+     "+150% Puncture"
     ]
    ],
    "mod_set": null,
@@ -5427,7 +5527,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "damage",
+      "value": 0.6,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -5452,22 +5579,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Impact"
+     "+30% Impact",
+     "+10% Melee Damage"
     ],
     [
-     "+40% Impact"
+     "+60% Impact",
+     "+20% Melee Damage"
     ],
     [
-     "+60% Impact"
+     "+90% Impact",
+     "+30% Melee Damage"
     ],
     [
-     "+80% Impact"
+     "+120% Impact",
+     "+40% Melee Damage"
     ],
     [
-     "+100% Impact"
+     "+150% Impact",
+     "+50% Melee Damage"
     ],
     [
-     "+120% Impact"
+     "+180% Impact",
+     "+60% Melee Damage"
     ]
    ],
    "mod_set": null,
@@ -5502,7 +5635,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -5527,22 +5687,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Puncture"
+     "+30% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+40% Puncture"
+     "+60% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+60% Puncture"
+     "+90% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+80% Puncture"
+     "+120% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+100% Puncture"
+     "+150% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+120% Puncture"
+     "+180% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ]
    ],
    "mod_set": null,
@@ -5577,7 +5743,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_duration",
+      "value": 0.45,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -5602,22 +5795,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Slash"
+     "+30% Slash",
+     "+7.5% Status Duration"
     ],
     [
-     "+40% Slash"
+     "+60% Slash",
+     "+15% Status Duration"
     ],
     [
-     "+60% Slash"
+     "+90% Slash",
+     "+22.5% Status Duration"
     ],
     [
-     "+80% Slash"
+     "+120% Slash",
+     "+30% Status Duration"
     ],
     [
-     "+100% Slash"
+     "+150% Slash",
+     "+37.5% Status Duration"
     ],
     [
-     "+120% Slash"
+     "+180% Slash",
+     "+45% Status Duration"
     ]
    ],
    "mod_set": null,
@@ -6419,7 +6618,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -6444,22 +6643,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact"
+     "+25% Impact"
     ],
     [
-     "+30% Impact"
-    ],
-    [
-     "+45% Impact"
-    ],
-    [
-     "+60% Impact"
+     "+50% Impact"
     ],
     [
      "+75% Impact"
     ],
     [
-     "+90% Impact"
+     "+100% Impact"
+    ],
+    [
+     "+125% Impact"
+    ],
+    [
+     "+150% Impact"
     ]
    ],
    "mod_set": null,
@@ -7581,7 +7780,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -7606,22 +7805,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash"
+     "+25% Slash"
     ],
     [
-     "+30% Slash"
-    ],
-    [
-     "+45% Slash"
-    ],
-    [
-     "+60% Slash"
+     "+50% Slash"
     ],
     [
      "+75% Slash"
     ],
     [
-     "+90% Slash"
+     "+100% Slash"
+    ],
+    [
+     "+125% Slash"
+    ],
+    [
+     "+150% Slash"
     ]
    ],
    "mod_set": null,
@@ -7706,6 +7905,81 @@
    "rarity": "COMMON",
    "texture_location": "/Lotus/Interface/Cards/Images/Melee/StatusChanceMeleeMod.jpg!00_RRghpIoNBPbscpHlqjZcAg",
    "unique_name": "/Lotus/Upgrades/Mods/Melee/WeaponStunChanceMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "melee",
+   "compat_class": null,
+   "compat_name": "Melee",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "tau",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.9,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Tau Damage"
+    ],
+    [
+     "+30% Tau Damage"
+    ],
+    [
+     "+45% Tau Damage"
+    ],
+    [
+     "+60% Tau Damage"
+    ],
+    [
+     "+75% Tau Damage"
+    ],
+    [
+     "+90% Tau Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Sensate Strike",
+   "picture": "c61726fe0b5dcfb1.jpg",
+   "polarity": "naramon",
+   "rarity": "UNCOMMON",
+   "texture_location": "/Lotus/Interface/Cards/Images/Melee/WeaponTauDamageMod.jpg!00_BG6r1GNeSrklTh34GVFyCg",
+   "unique_name": "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod"
   },
   {
    "base_drain": 6,
@@ -8362,6 +8636,106 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/SobekNightwaveMod.jpg!00_FHd736CJ-qo+04Aqh9SYvQ",
    "unique_name": "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod"
+  },
+  {
+   "base_drain": 4,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "corrosive",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "critical_chance",
+      "value": 0.4,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Corrosive",
+     "+10% Critical Chance"
+    ],
+    [
+     "+30% Corrosive",
+     "+20% Critical Chance"
+    ],
+    [
+     "+45% Corrosive",
+     "+30% Critical Chance"
+    ],
+    [
+     "+60% Corrosive",
+     "+40% Critical Chance"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Caustic Scope",
+   "picture": "a2d1849eab8701e6.jpg",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/CorrosiveCritChancePistolMod.jpg!00_etQRz+384RS9f7I7Bov7cw",
+   "unique_name": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod"
   },
   {
    "base_drain": 4,
@@ -12404,7 +12778,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -12429,22 +12803,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture"
+     "+25% Puncture"
     ],
     [
-     "+30% Puncture"
-    ],
-    [
-     "+45% Puncture"
-    ],
-    [
-     "+60% Puncture"
+     "+50% Puncture"
     ],
     [
      "+75% Puncture"
     ],
     [
-     "+90% Puncture"
+     "+100% Puncture"
+    ],
+    [
+     "+125% Puncture"
+    ],
+    [
+     "+150% Puncture"
     ]
    ],
    "mod_set": null,
@@ -12990,7 +13364,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "damage",
+      "value": 0.6,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -13015,22 +13416,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Impact"
+     "+30% Impact",
+     "+10% Damage"
     ],
     [
-     "+40% Impact"
+     "+60% Impact",
+     "+20% Damage"
     ],
     [
-     "+60% Impact"
+     "+90% Impact",
+     "+30% Damage"
     ],
     [
-     "+80% Impact"
+     "+120% Impact",
+     "+40% Damage"
     ],
     [
-     "+100% Impact"
+     "+150% Impact",
+     "+50% Damage"
     ],
     [
-     "+120% Impact"
+     "+180% Impact",
+     "+60% Damage"
     ]
    ],
    "mod_set": null,
@@ -13065,7 +13472,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -13090,22 +13524,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Puncture"
+     "+30% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+40% Puncture"
+     "+60% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+60% Puncture"
+     "+90% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+80% Puncture"
+     "+120% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+100% Puncture"
+     "+150% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+120% Puncture"
+     "+180% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ]
    ],
    "mod_set": null,
@@ -13140,7 +13580,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_duration",
+      "value": 0.45,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -13165,22 +13632,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Slash"
+     "+30% Slash",
+     "+7.5% Status Duration"
     ],
     [
-     "+40% Slash"
+     "+60% Slash",
+     "+15% Status Duration"
     ],
     [
-     "+60% Slash"
+     "+90% Slash",
+     "+22.5% Status Duration"
     ],
     [
-     "+80% Slash"
+     "+120% Slash",
+     "+30% Status Duration"
     ],
     [
-     "+100% Slash"
+     "+150% Slash",
+     "+37.5% Status Duration"
     ],
     [
-     "+120% Slash"
+     "+180% Slash",
+     "+45% Status Duration"
     ]
    ],
    "mod_set": null,
@@ -13643,7 +14116,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -13668,22 +14141,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact"
+     "+25% Impact"
     ],
     [
-     "+30% Impact"
-    ],
-    [
-     "+45% Impact"
-    ],
-    [
-     "+60% Impact"
+     "+50% Impact"
     ],
     [
      "+75% Impact"
     ],
     [
-     "+90% Impact"
+     "+100% Impact"
+    ],
+    [
+     "+125% Impact"
+    ],
+    [
+     "+150% Impact"
     ]
    ],
    "mod_set": null,
@@ -14158,6 +14631,114 @@
    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageMurmurs"
   },
   {
+   "base_drain": 6,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "weak_point_damage",
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "cold",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+30% Weak Point Damage",
+     "+10% Cold"
+    ],
+    [
+     "+60% Weak Point Damage",
+     "+20% Cold"
+    ],
+    [
+     "+90% Weak Point Damage",
+     "+30% Cold"
+    ],
+    [
+     "+120% Weak Point Damage",
+     "+40% Cold"
+    ],
+    [
+     "+150% Weak Point Damage",
+     "+50% Cold"
+    ],
+    [
+     "+180% Weak Point Damage",
+     "+60% Cold"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Crack Shot",
+   "picture": "a629d44d4519eff9.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/WeaponPistolWeakpointDamageMod.jpg!00_0N+-O+8LBkHvs9eXyRsw5w",
+   "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod"
+  },
+  {
    "base_drain": 4,
    "category": "secondary",
    "compat_class": "/Lotus/Weapons/Tenno/Pistol/LotusPistol",
@@ -14501,7 +15082,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -14526,22 +15107,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash"
+     "+25% Slash"
     ],
     [
-     "+30% Slash"
-    ],
-    [
-     "+45% Slash"
-    ],
-    [
-     "+60% Slash"
+     "+50% Slash"
     ],
     [
      "+75% Slash"
     ],
     [
-     "+90% Slash"
+     "+100% Slash"
+    ],
+    [
+     "+125% Slash"
+    ],
+    [
+     "+150% Slash"
     ]
    ],
    "mod_set": null,
@@ -14754,6 +15335,81 @@
    "rarity": "UNCOMMON",
    "texture_location": "/Lotus/Interface/Cards/Images/Pistol/StatusChancePistolMod.jpg!00_IPKBK8wrV1CrjxGs1ajL4g",
    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponStunChanceMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "tau",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.9,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": "WeaponTauDamageMod",
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Tau Damage"
+    ],
+    [
+     "+30% Tau Damage"
+    ],
+    [
+     "+45% Tau Damage"
+    ],
+    [
+     "+60% Tau Damage"
+    ],
+    [
+     "+75% Tau Damage"
+    ],
+    [
+     "+90% Tau Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Sensate Shot",
+   "picture": "b609d0dc0e841c8b.jpg",
+   "polarity": "naramon",
+   "rarity": "UNCOMMON",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/WeaponTauDamageMod.jpg!00_CMOVcSieAqGkrvmPnftL0g",
+   "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod"
   },
   {
    "base_drain": 6,
@@ -14986,6 +15642,49 @@
    "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointCriticalChanceMod"
   },
   {
+   "base_drain": 6,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [],
+    "note": null,
+    "requires_trigger": null,
+    "support": "unsupported",
+    "unparsed": [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+150% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+200% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+250% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Final Mercy",
+   "picture": "f008474360c40893.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/WeaponWeakpointMercyKillPistolMod.jpg!00_v4Jtxrg1SfF9cPrY5qRH2A",
+   "unique_name": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod"
+  },
+  {
    "base_drain": 10,
    "category": "primary",
    "compat_class": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
@@ -15157,6 +15856,106 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Rifle/BowMultiShotOnHitMod.jpg!00_0xsPvCRIz4XIPNcYLZNT6Q",
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod"
+  },
+  {
+   "base_drain": 4,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Rifle",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "corrosive",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "fire_rate",
+      "value": 0.4,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Corrosive",
+     "+10% Fire Rate"
+    ],
+    [
+     "+30% Corrosive",
+     "+20% Fire Rate"
+    ],
+    [
+     "+45% Corrosive",
+     "+30% Fire Rate"
+    ],
+    [
+     "+60% Corrosive",
+     "+40% Fire Rate"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Caustic Trigger",
+   "picture": "c6c4ea1c25990943.jpg",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Rifle/CorrosiveFireRateRifleMod.jpg!00_OI+Pqmecm4U2aj5KHg+xrA",
+   "unique_name": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod"
   },
   {
    "base_drain": 4,
@@ -17841,57 +18640,6 @@
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/FireRateWhileAimingRifleMod"
   },
   {
-   "base_drain": 4,
-   "category": "secondary",
-   "compat_class": "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
-   "compat_name": "Akjagara",
-   "compatibility_tags": [],
-   "description": "",
-   "effects": {
-    "effects": [],
-    "note": null,
-    "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "+300% damage if no enemies are within 10m."
-    ]
-   },
-   "exilus": false,
-   "family": null,
-   "fusion_limit": 5,
-   "incompatibility_tags": [
-    "POWER_WEAPON"
-   ],
-   "is_utility": false,
-   "level_stats": [
-    [
-     "+50% damage if no enemies are within 10m."
-    ],
-    [
-     "+100% damage if no enemies are within 10m."
-    ],
-    [
-     "+150% damage if no enemies are within 10m."
-    ],
-    [
-     "+200% damage if no enemies are within 10m."
-    ],
-    [
-     "+250% damage if no enemies are within 10m."
-    ],
-    [
-     "+300% damage if no enemies are within 10m."
-    ]
-   ],
-   "mod_set": null,
-   "name": "Range Advantage",
-   "picture": "2bf735f5498f60d1.jpg",
-   "polarity": "madurai",
-   "rarity": "RARE",
-   "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveAkjagaraAugmentMod.jpg!00_AbyONcBny6UrC6ii+aa4wQ",
-   "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod"
-  },
-  {
    "base_drain": 2,
    "category": "primary",
    "compat_class": "/Lotus/Weapons/Sentients/SentRifleNewWar/SentRifleNewWarGun",
@@ -18040,95 +18788,6 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveEmbolistAugmentMod.jpg!00_8F2TegMBFZvUa6WWD1JKWw",
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveEmbolistAugmentMod"
-  },
-  {
-   "base_drain": 2,
-   "category": "primary",
-   "compat_class": "/Lotus/Weapons/Tenno/Rifle/HeavyRifle",
-   "compat_name": "Gorgon",
-   "compatibility_tags": [],
-   "description": "",
-   "effects": {
-    "effects": [
-     {
-      "class_values": {},
-      "damage_type": null,
-      "faction": null,
-      "fire_rate_boost": null,
-      "operation": "stacking_multiply",
-      "per": {
-       "cap": null,
-       "combo": false,
-       "decimals": null,
-       "max_stacks": 1,
-       "status_chance": null,
-       "status_type": false
-      },
-      "stat": "magazine_capacity",
-      "value": 0.9,
-      "when": {
-       "chance": 1.0,
-       "duration_s": null,
-       "frame": null,
-       "single_target": true,
-       "target_cold_stacks": null,
-       "trigger": "always",
-       "trigger_damage_type": null,
-       "while_aiming": false
-      }
-     }
-    ],
-    "note": null,
-    "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ]
-   },
-   "exilus": false,
-   "family": null,
-   "fusion_limit": 5,
-   "incompatibility_tags": [],
-   "is_utility": false,
-   "level_stats": [
-    [
-     "+15% Magazine Capacity",
-     "+15% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ],
-    [
-     "+30% Magazine Capacity",
-     "+30% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ],
-    [
-     "+45% Magazine Capacity",
-     "+45% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ],
-    [
-     "+60% Magazine Capacity",
-     "+60% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ],
-    [
-     "+75% Magazine Capacity",
-     "+75% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ],
-    [
-     "+90% Magazine Capacity",
-     "+90% Ammo Maximum",
-     "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
-    ]
-   ],
-   "mod_set": null,
-   "name": "Metamorphic Magazine",
-   "picture": "97399c2fb5cfb415.jpg",
-   "polarity": "naramon",
-   "rarity": "RARE",
-   "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveGorgonAugmentMod.jpg!00_6XjDi1PfHcGA3fQvgxQO1Q",
-   "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod"
   },
   {
    "base_drain": 2,
@@ -18329,106 +18988,6 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveTiberonAugmentMod.jpg!00_+H3F-7EdkbNPezd2A4lD2w",
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTiberonAugmentMod"
-  },
-  {
-   "base_drain": 4,
-   "category": "primary",
-   "compat_class": "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
-   "compat_name": "Tigris",
-   "compatibility_tags": [],
-   "description": "",
-   "effects": {
-    "effects": [],
-    "note": null,
-    "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "If 5 pellets are headshots, increase reload speed by +120% for 3s."
-    ]
-   },
-   "exilus": false,
-   "family": null,
-   "fusion_limit": 5,
-   "incompatibility_tags": [
-    "POWER_WEAPON"
-   ],
-   "is_utility": false,
-   "level_stats": [
-    [
-     "If 5 pellets are headshots, increase reload speed by +20% for 3s."
-    ],
-    [
-     "If 5 pellets are headshots, increase reload speed by +40% for 3s."
-    ],
-    [
-     "If 5 pellets are headshots, increase reload speed by +60% for 3s."
-    ],
-    [
-     "If 5 pellets are headshots, increase reload speed by +80% for 3s."
-    ],
-    [
-     "If 5 pellets are headshots, increase reload speed by +100% for 3s."
-    ],
-    [
-     "If 5 pellets are headshots, increase reload speed by +120% for 3s."
-    ]
-   ],
-   "mod_set": null,
-   "name": "Combat Reload",
-   "picture": "39c872374376ae86.jpg",
-   "polarity": "naramon",
-   "rarity": "RARE",
-   "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveTigrisAugmentMod.jpg!00_N05nhY+qqWwuRZJSzdUZyg",
-   "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod"
-  },
-  {
-   "base_drain": 2,
-   "category": "secondary",
-   "compat_class": "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
-   "compat_name": "Zylok",
-   "compatibility_tags": [],
-   "description": "",
-   "effects": {
-    "effects": [],
-    "note": null,
-    "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
-    ]
-   },
-   "exilus": false,
-   "family": null,
-   "fusion_limit": 5,
-   "incompatibility_tags": [],
-   "is_utility": false,
-   "level_stats": [
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +100% for 10 secs."
-    ],
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +200% for 10 secs."
-    ],
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +300% for 10 secs."
-    ],
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +400% for 10 secs."
-    ],
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +500% for 10 secs."
-    ],
-    [
-     "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
-    ]
-   ],
-   "mod_set": null,
-   "name": "Eximus Advantage",
-   "picture": "361ea1fbd0509df2.jpg",
-   "polarity": "madurai",
-   "rarity": "RARE",
-   "texture_location": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveZylokAugmentMod.jpg!00_fmqfdiPNdu9r+mdHisNTwg",
-   "unique_name": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod"
   },
   {
    "base_drain": 2,
@@ -20266,7 +20825,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -20291,22 +20850,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture"
+     "+25% Puncture"
     ],
     [
-     "+30% Puncture"
-    ],
-    [
-     "+45% Puncture"
-    ],
-    [
-     "+60% Puncture"
+     "+50% Puncture"
     ],
     [
      "+75% Puncture"
     ],
     [
-     "+90% Puncture"
+     "+100% Puncture"
+    ],
+    [
+     "+125% Puncture"
+    ],
+    [
+     "+150% Puncture"
     ]
    ],
    "mod_set": null,
@@ -21014,7 +21573,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -21039,22 +21625,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Puncture"
+     "+30% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+40% Puncture"
+     "+60% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+60% Puncture"
+     "+90% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+80% Puncture"
+     "+120% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+100% Puncture"
+     "+150% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+120% Puncture"
+     "+180% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ]
    ],
    "mod_set": null,
@@ -21089,7 +21681,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "damage",
+      "value": 0.6,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -21114,22 +21733,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Impact"
+     "+30% Impact",
+     "+10% Damage"
     ],
     [
-     "+40% Impact"
+     "+60% Impact",
+     "+20% Damage"
     ],
     [
-     "+60% Impact"
+     "+90% Impact",
+     "+30% Damage"
     ],
     [
-     "+80% Impact"
+     "+120% Impact",
+     "+40% Damage"
     ],
     [
-     "+100% Impact"
+     "+150% Impact",
+     "+50% Damage"
     ],
     [
-     "+120% Impact"
+     "+180% Impact",
+     "+60% Damage"
     ]
    ],
    "mod_set": null,
@@ -21164,7 +21789,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_duration",
+      "value": 0.45,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -21189,22 +21841,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Slash"
+     "+30% Slash",
+     "+7.5% Status Duration"
     ],
     [
-     "+40% Slash"
+     "+60% Slash",
+     "+15% Status Duration"
     ],
     [
-     "+60% Slash"
+     "+90% Slash",
+     "+22.5% Status Duration"
     ],
     [
-     "+80% Slash"
+     "+120% Slash",
+     "+30% Status Duration"
     ],
     [
-     "+100% Slash"
+     "+150% Slash",
+     "+37.5% Status Duration"
     ],
     [
-     "+120% Slash"
+     "+180% Slash",
+     "+45% Status Duration"
     ]
    ],
    "mod_set": null,
@@ -22097,7 +22755,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -22122,22 +22780,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact"
+     "+25% Impact"
     ],
     [
-     "+30% Impact"
-    ],
-    [
-     "+45% Impact"
-    ],
-    [
-     "+60% Impact"
+     "+50% Impact"
     ],
     [
      "+75% Impact"
     ],
     [
-     "+90% Impact"
+     "+100% Impact"
+    ],
+    [
+     "+125% Impact"
+    ],
+    [
+     "+150% Impact"
     ]
    ],
    "mod_set": null,
@@ -22647,6 +23305,114 @@
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleConvertAmmoMod"
   },
   {
+   "base_drain": 6,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Rifle",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "weak_point_damage",
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "electricity",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+30% Weak Point Damage",
+     "+10% Electricity"
+    ],
+    [
+     "+60% Weak Point Damage",
+     "+20% Electricity"
+    ],
+    [
+     "+90% Weak Point Damage",
+     "+30% Electricity"
+    ],
+    [
+     "+120% Weak Point Damage",
+     "+40% Electricity"
+    ],
+    [
+     "+150% Weak Point Damage",
+     "+50% Electricity"
+    ],
+    [
+     "+180% Weak Point Damage",
+     "+60% Electricity"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Focus Fire",
+   "picture": "7acf43da7a3594f9.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Rifle/WeaponRifleWeakpointDamageMod.jpg!00_0HokuXC6LXP6sejB6mf4Tg",
+   "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod"
+  },
+  {
    "base_drain": 4,
    "category": "primary",
    "compat_class": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
@@ -22670,7 +23436,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -22695,22 +23461,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash"
+     "+25% Slash"
     ],
     [
-     "+30% Slash"
-    ],
-    [
-     "+45% Slash"
-    ],
-    [
-     "+60% Slash"
+     "+50% Slash"
     ],
     [
      "+75% Slash"
     ],
     [
-     "+90% Slash"
+     "+100% Slash"
+    ],
+    [
+     "+125% Slash"
+    ],
+    [
+     "+150% Slash"
     ]
    ],
    "mod_set": null,
@@ -23026,6 +23792,81 @@
   {
    "base_drain": 6,
    "category": "primary",
+   "compat_class": null,
+   "compat_name": "Rifle",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "tau",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.9,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": "WeaponTauDamageMod",
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Tau Damage"
+    ],
+    [
+     "+30% Tau Damage"
+    ],
+    [
+     "+45% Tau Damage"
+    ],
+    [
+     "+60% Tau Damage"
+    ],
+    [
+     "+75% Tau Damage"
+    ],
+    [
+     "+90% Tau Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Sensate Rounds",
+   "picture": "7d4d4abc4ae4bec4.jpg",
+   "polarity": "naramon",
+   "rarity": "UNCOMMON",
+   "texture_location": "/Lotus/Interface/Cards/Images/Rifle/WeaponTauDamageMod.jpg!00_len0Lp0ywRZOXASOZsBP-g",
+   "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "primary",
    "compat_class": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
    "compat_name": "Rifle",
    "compatibility_tags": [],
@@ -23252,6 +24093,49 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Rifle/WeaponWeakpointCriticalChanceMod.jpg!00_sKkNx8QS5fztCSYjcq0hCg",
    "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointCriticalChanceMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Rifle",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [],
+    "note": null,
+    "requires_trigger": null,
+    "support": "unsupported",
+    "unparsed": [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+150% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+200% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+250% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Exploitation",
+   "picture": "8a0440d44e81c6c7.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Rifle/WeaponWeakpointMercyKillRifleMod.jpg!00_3SQtjKTPfq+W+ZqaV2KeVw",
+   "unique_name": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod"
   },
   {
    "base_drain": 4,
@@ -24451,6 +25335,106 @@
   {
    "base_drain": 4,
    "category": "melee",
+   "compat_class": null,
+   "compat_name": "Claws",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "corrosive",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "fire_rate",
+      "value": 0.1,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Corrosive",
+     "+2.5% Attack Speed"
+    ],
+    [
+     "+30% Corrosive",
+     "+5% Attack Speed"
+    ],
+    [
+     "+45% Corrosive",
+     "+7.5% Attack Speed"
+    ],
+    [
+     "+60% Corrosive",
+     "+10% Attack Speed"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Caustic Furor",
+   "picture": "8d05fa4189f92a29.jpg",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Kubrow/KubrowCorrosiveEventMeleeMod.jpg!00_b9NtqbYReqZjo-SsOJkpcg",
+   "unique_name": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod"
+  },
+  {
+   "base_drain": 4,
+   "category": "melee",
    "compat_class": "/Lotus/Types/Friendly/Pets/BeastPetMeleeWeaponBase",
    "compat_name": "Claws",
    "compatibility_tags": [],
@@ -25272,6 +26256,287 @@
   {
    "base_drain": 4,
    "category": "melee",
+   "compat_class": null,
+   "compat_name": "Claws",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "tau",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.9,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Tau Damage"
+    ],
+    [
+     "+30% Tau Damage"
+    ],
+    [
+     "+45% Tau Damage"
+    ],
+    [
+     "+60% Tau Damage"
+    ],
+    [
+     "+75% Tau Damage"
+    ],
+    [
+     "+90% Tau Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Sensate Claws",
+   "picture": "362af16a97c9b116.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Kubrow/WeaponTauDamageMod.jpg!00_Pqi4yr0Xe-M02BAy1-4YWQ",
+   "unique_name": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "damage",
+      "value": 2.2,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "partial",
+    "unparsed": [
+     "x1.33 Damage to Sentients"
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 10,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+20% Damage",
+     "x1.03 Damage to Sentients"
+    ],
+    [
+     "+40% Damage",
+     "x1.06 Damage to Sentients"
+    ],
+    [
+     "+60% Damage",
+     "x1.09 Damage to Sentients"
+    ],
+    [
+     "+80% Damage",
+     "x1.12 Damage to Sentients"
+    ],
+    [
+     "+100% Damage",
+     "x1.15 Damage to Sentients"
+    ],
+    [
+     "+120% Damage",
+     "x1.18 Damage to Sentients"
+    ],
+    [
+     "+140% Damage",
+     "x1.21 Damage to Sentients"
+    ],
+    [
+     "+160% Damage",
+     "x1.24 Damage to Sentients"
+    ],
+    [
+     "+180% Damage",
+     "x1.27 Damage to Sentients"
+    ],
+    [
+     "+200% Damage",
+     "x1.3 Damage to Sentients"
+    ],
+    [
+     "+220% Damage",
+     "x1.33 Damage to Sentients"
+    ]
+   ],
+   "mod_set": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+   "name": "Kinbound Hornet Strike",
+   "picture": "5dab59fdcfac029d.jpg",
+   "polarity": "umbra",
+   "rarity": "LEGENDARY",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/PistolAllianceModA.jpg!00_016sGmVgrpdNhcGMUO1StA",
+   "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA"
+  },
+  {
+   "base_drain": 6,
+   "category": "secondary",
+   "compat_class": null,
+   "compat_name": "Pistol",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "fire_rate",
+      "value": 1.32,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "partial",
+    "unparsed": [
+     "x1.33 Damage to Sentients"
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 10,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+12% Fire Rate",
+     "x1.03 Damage to Sentients"
+    ],
+    [
+     "+24% Fire Rate",
+     "x1.06 Damage to Sentients"
+    ],
+    [
+     "+36% Fire Rate",
+     "x1.09 Damage to Sentients"
+    ],
+    [
+     "+48% Fire Rate",
+     "x1.12 Damage to Sentients"
+    ],
+    [
+     "+60% Fire Rate",
+     "x1.15 Damage to Sentients"
+    ],
+    [
+     "+72% Fire Rate",
+     "x1.18 Damage to Sentients"
+    ],
+    [
+     "+84% Fire Rate",
+     "x1.21 Damage to Sentients"
+    ],
+    [
+     "+96% Fire Rate",
+     "x1.24 Damage to Sentients"
+    ],
+    [
+     "+108% Fire Rate",
+     "x1.27 Damage to Sentients"
+    ],
+    [
+     "+120% Fire Rate",
+     "x1.3 Damage to Sentients"
+    ],
+    [
+     "+132% Fire Rate",
+     "x1.33 Damage to Sentients"
+    ]
+   ],
+   "mod_set": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+   "name": "Kinbound Gunslinger",
+   "picture": "7af37c2afb3be735.jpg",
+   "polarity": "umbra",
+   "rarity": "LEGENDARY",
+   "texture_location": "/Lotus/Interface/Cards/Images/Pistol/PistolAllianceModB.jpg!00_fjIoJRxNXGG4Dzte8wMxQA",
+   "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB"
+  },
+  {
+   "base_drain": 4,
+   "category": "melee",
    "compat_class": "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon",
    "compat_name": "Dual Daggers",
    "compatibility_tags": [
@@ -25322,7 +26587,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.3,
+      "value": 0.6,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -25350,27 +26615,27 @@
    "level_stats": [
     [
      "+15% Melee Damage",
-     "+5% Slash"
-    ],
-    [
-     "+30% Melee Damage",
      "+10% Slash"
     ],
     [
-     "+45% Melee Damage",
-     "+15% Slash"
-    ],
-    [
-     "+60% Melee Damage",
+     "+30% Melee Damage",
      "+20% Slash"
     ],
     [
+     "+45% Melee Damage",
+     "+30% Slash"
+    ],
+    [
+     "+60% Melee Damage",
+     "+40% Slash"
+    ],
+    [
      "+75% Melee Damage",
-     "+25% Slash"
+     "+50% Slash"
     ],
     [
      "+90% Melee Damage",
-     "+30% Slash"
+     "+60% Slash"
     ]
    ],
    "mod_set": "/Lotus/Upgrades/Mods/Sets/Amar/AmarSetMod",
@@ -25405,7 +26670,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -25460,27 +26725,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash",
+     "+20% Slash",
      "+10% Status Chance"
     ],
     [
-     "+30% Slash",
+     "+40% Slash",
      "+20% Status Chance"
     ],
     [
-     "+45% Slash",
+     "+60% Slash",
      "+30% Status Chance"
     ],
     [
-     "+60% Slash",
+     "+80% Slash",
      "+40% Status Chance"
     ],
     [
-     "+75% Slash",
+     "+100% Slash",
      "+50% Status Chance"
     ],
     [
-     "+90% Slash",
+     "+120% Slash",
      "+60% Status Chance"
     ]
    ],
@@ -25516,7 +26781,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -25568,27 +26833,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash",
+     "+20% Slash",
      "+10% Status Chance"
     ],
     [
-     "+30% Slash",
+     "+40% Slash",
      "+20% Status Chance"
     ],
     [
-     "+45% Slash",
+     "+60% Slash",
      "+30% Status Chance"
     ],
     [
-     "+60% Slash",
+     "+80% Slash",
      "+40% Status Chance"
     ],
     [
-     "+75% Slash",
+     "+100% Slash",
      "+50% Status Chance"
     ],
     [
-     "+90% Slash",
+     "+120% Slash",
      "+60% Status Chance"
     ]
    ],
@@ -25774,7 +27039,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -25829,27 +27094,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture",
+     "+20% Puncture",
      "+10% Status Chance"
     ],
     [
-     "+30% Puncture",
+     "+40% Puncture",
      "+20% Status Chance"
     ],
     [
-     "+45% Puncture",
+     "+60% Puncture",
      "+30% Status Chance"
     ],
     [
-     "+60% Puncture",
+     "+80% Puncture",
      "+40% Status Chance"
     ],
     [
-     "+75% Puncture",
+     "+100% Puncture",
      "+50% Status Chance"
     ],
     [
-     "+90% Puncture",
+     "+120% Puncture",
      "+60% Status Chance"
     ]
    ],
@@ -25885,7 +27150,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -25937,27 +27202,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture",
+     "+20% Puncture",
      "+10% Status Chance"
     ],
     [
-     "+30% Puncture",
+     "+40% Puncture",
      "+20% Status Chance"
     ],
     [
-     "+45% Puncture",
+     "+60% Puncture",
      "+30% Status Chance"
     ],
     [
-     "+60% Puncture",
+     "+80% Puncture",
      "+40% Status Chance"
     ],
     [
-     "+75% Puncture",
+     "+100% Puncture",
      "+50% Status Chance"
     ],
     [
-     "+90% Puncture",
+     "+120% Puncture",
      "+60% Status Chance"
     ]
    ],
@@ -26105,7 +27370,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -26157,27 +27422,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact",
+     "+20% Impact",
      "+10% Status Chance"
     ],
     [
-     "+30% Impact",
+     "+40% Impact",
      "+20% Status Chance"
     ],
     [
-     "+45% Impact",
+     "+60% Impact",
      "+30% Status Chance"
     ],
     [
-     "+60% Impact",
+     "+80% Impact",
      "+40% Status Chance"
     ],
     [
-     "+75% Impact",
+     "+100% Impact",
      "+50% Status Chance"
     ],
     [
-     "+90% Impact",
+     "+120% Impact",
      "+60% Status Chance"
     ]
    ],
@@ -26213,7 +27478,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.2,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -26268,27 +27533,27 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact",
+     "+20% Impact",
      "+10% Status Chance"
     ],
     [
-     "+30% Impact",
+     "+40% Impact",
      "+20% Status Chance"
     ],
     [
-     "+45% Impact",
+     "+60% Impact",
      "+30% Status Chance"
     ],
     [
-     "+60% Impact",
+     "+80% Impact",
      "+40% Status Chance"
     ],
     [
-     "+75% Impact",
+     "+100% Impact",
      "+50% Status Chance"
     ],
     [
-     "+90% Impact",
+     "+120% Impact",
      "+60% Status Chance"
     ]
    ],
@@ -27862,7 +29127,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.6,
+      "value": 0.9,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -27888,19 +29153,19 @@
    "level_stats": [
     [
      "+15% Fire Rate",
-     "+15% Puncture"
+     "+22.5% Puncture"
     ],
     [
      "+30% Fire Rate",
-     "+30% Puncture"
-    ],
-    [
-     "+45% Fire Rate",
      "+45% Puncture"
     ],
     [
+     "+45% Fire Rate",
+     "+67.5% Puncture"
+    ],
+    [
      "+60% Fire Rate",
-     "+60% Puncture"
+     "+90% Puncture"
     ]
    ],
    "mod_set": null,
@@ -28110,6 +29375,106 @@
    "rarity": "RARE",
    "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/ColdDmgReloadSpeedMod.jpg!00_2P1Vir5aD+dJv+IefMszCA",
    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/DualStat/ColdDmgReloadSpeedMod"
+  },
+  {
+   "base_drain": 4,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Shotgun",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "corrosive",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "critical_damage",
+      "value": 0.4,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Corrosive",
+     "+10% Critical Damage"
+    ],
+    [
+     "+30% Corrosive",
+     "+20% Critical Damage"
+    ],
+    [
+     "+45% Corrosive",
+     "+30% Critical Damage"
+    ],
+    [
+     "+60% Corrosive",
+     "+40% Critical Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Caustic Ravage",
+   "picture": "c15821341a488158.jpg",
+   "polarity": "madurai",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/CorrosiveCritDamageShotgunMod.jpg!00_ecMcThhHdJjYW1tvB-9TkQ",
+   "unique_name": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod"
   },
   {
    "base_drain": 4,
@@ -31276,7 +32641,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -31301,22 +32666,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Puncture"
+     "+25% Puncture"
     ],
     [
-     "+30% Puncture"
-    ],
-    [
-     "+45% Puncture"
-    ],
-    [
-     "+60% Puncture"
+     "+50% Puncture"
     ],
     [
      "+75% Puncture"
     ],
     [
-     "+90% Puncture"
+     "+100% Puncture"
+    ],
+    [
+     "+125% Puncture"
+    ],
+    [
+     "+150% Puncture"
     ]
    ],
    "mod_set": null,
@@ -31726,7 +33091,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -31751,22 +33143,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Puncture"
+     "+30% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+40% Puncture"
+     "+60% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+60% Puncture"
+     "+90% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+80% Puncture"
+     "+120% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+100% Puncture"
+     "+150% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ],
     [
-     "+120% Puncture"
+     "+180% Puncture",
+     "Increase max stacks of Puncture Status by +1"
     ]
    ],
    "mod_set": null,
@@ -31801,7 +33199,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "damage",
+      "value": 0.6,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -31826,22 +33251,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Impact"
+     "+30% Impact",
+     "+10% Damage"
     ],
     [
-     "+40% Impact"
+     "+60% Impact",
+     "+20% Damage"
     ],
     [
-     "+60% Impact"
+     "+90% Impact",
+     "+30% Damage"
     ],
     [
-     "+80% Impact"
+     "+120% Impact",
+     "+40% Damage"
     ],
     [
-     "+100% Impact"
+     "+150% Impact",
+     "+50% Damage"
     ],
     [
-     "+120% Impact"
+     "+180% Impact",
+     "+60% Damage"
     ]
    ],
    "mod_set": null,
@@ -31876,7 +33307,34 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 1.2,
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_duration",
+      "value": 0.45,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -31901,22 +33359,28 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+20% Slash"
+     "+30% Slash",
+     "+7.5% Status Duration"
     ],
     [
-     "+40% Slash"
+     "+60% Slash",
+     "+15% Status Duration"
     ],
     [
-     "+60% Slash"
+     "+90% Slash",
+     "+22.5% Status Duration"
     ],
     [
-     "+80% Slash"
+     "+120% Slash",
+     "+30% Status Duration"
     ],
     [
-     "+100% Slash"
+     "+150% Slash",
+     "+37.5% Status Duration"
     ],
     [
-     "+120% Slash"
+     "+180% Slash",
+     "+45% Status Duration"
     ]
    ],
    "mod_set": null,
@@ -32379,7 +33843,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -32404,22 +33868,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Impact"
+     "+25% Impact"
     ],
     [
-     "+30% Impact"
-    ],
-    [
-     "+45% Impact"
-    ],
-    [
-     "+60% Impact"
+     "+50% Impact"
     ],
     [
      "+75% Impact"
     ],
     [
-     "+90% Impact"
+     "+100% Impact"
+    ],
+    [
+     "+125% Impact"
+    ],
+    [
+     "+150% Impact"
     ]
    ],
    "mod_set": null,
@@ -33283,6 +34747,114 @@
    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunFactionDamageMurmurs"
   },
   {
+   "base_drain": 6,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Shotgun",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "weak_point_damage",
+      "value": 1.8,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     },
+     {
+      "class_values": {},
+      "damage_type": "toxin",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.6,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+30% Weak Point Damage",
+     "+10% Toxin"
+    ],
+    [
+     "+60% Weak Point Damage",
+     "+20% Toxin"
+    ],
+    [
+     "+90% Weak Point Damage",
+     "+30% Toxin"
+    ],
+    [
+     "+120% Weak Point Damage",
+     "+40% Toxin"
+    ],
+    [
+     "+150% Weak Point Damage",
+     "+50% Toxin"
+    ],
+    [
+     "+180% Weak Point Damage",
+     "+60% Toxin"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Overkill",
+   "picture": "99d1075c29ff51e8.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/WeaponShotgunWeakpointDamageMod.jpg!00_1xRrC+rKg1fiDOScOO3pWg",
+   "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod"
+  },
+  {
    "base_drain": 4,
    "category": "primary",
    "compat_class": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
@@ -33306,7 +34878,7 @@
        "status_type": false
       },
       "stat": "physical",
-      "value": 0.9,
+      "value": 1.5,
       "when": {
        "chance": 1.0,
        "duration_s": null,
@@ -33331,22 +34903,22 @@
    "is_utility": false,
    "level_stats": [
     [
-     "+15% Slash"
+     "+25% Slash"
     ],
     [
-     "+30% Slash"
-    ],
-    [
-     "+45% Slash"
-    ],
-    [
-     "+60% Slash"
+     "+50% Slash"
     ],
     [
      "+75% Slash"
     ],
     [
-     "+90% Slash"
+     "+100% Slash"
+    ],
+    [
+     "+125% Slash"
+    ],
+    [
+     "+150% Slash"
     ]
    ],
    "mod_set": null,
@@ -33563,6 +35135,81 @@
   {
    "base_drain": 6,
    "category": "primary",
+   "compat_class": null,
+   "compat_name": "Shotgun",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": "tau",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "element",
+      "value": 0.9,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": null,
+    "requires_trigger": null,
+    "support": "full",
+    "unparsed": []
+   },
+   "exilus": false,
+   "family": "WeaponTauDamageMod",
+   "fusion_limit": 5,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+15% Tau Damage"
+    ],
+    [
+     "+30% Tau Damage"
+    ],
+    [
+     "+45% Tau Damage"
+    ],
+    [
+     "+60% Tau Damage"
+    ],
+    [
+     "+75% Tau Damage"
+    ],
+    [
+     "+90% Tau Damage"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Sensate Shell",
+   "picture": "ba705573dc811a72.jpg",
+   "polarity": "naramon",
+   "rarity": "UNCOMMON",
+   "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/WeaponTauDamageMod.jpg!00_15BPpcq5BBPQuHJtAKCP2g",
+   "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "primary",
    "compat_class": "/Lotus/Weapons/Tenno/Shotgun/LotusShotgun",
    "compat_name": "Shotgun",
    "compatibility_tags": [],
@@ -33634,6 +35281,92 @@
    "rarity": "UNCOMMON",
    "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/PoisonDamageShotgunMod.jpg!00_+5AyfFX4H1IQajY7ndBj9w",
    "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponToxinDamageMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Shotgun",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [],
+    "note": null,
+    "requires_trigger": null,
+    "support": "unsupported",
+    "unparsed": [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "+150% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+200% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+250% Weakpoint Damage to enemies open to Mercy Kills"
+    ],
+    [
+     "+300% Weakpoint Damage to enemies open to Mercy Kills"
+    ]
+   ],
+   "mod_set": null,
+   "name": "Death Sender",
+   "picture": "b8c179148a1c5d7e.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/WeaponWeakpointMercyKillShotgunMod.jpg!00_fmKpW+Q-BOTeE0IL1vGFoA",
+   "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod"
+  },
+  {
+   "base_drain": 6,
+   "category": "primary",
+   "compat_class": null,
+   "compat_name": "Shotgun",
+   "compatibility_tags": null,
+   "description": "",
+   "effects": {
+    "effects": [],
+    "note": null,
+    "requires_trigger": null,
+    "support": "unsupported",
+    "unparsed": [
+     "Weak Point hits apply Void Status effect with a duration of 2 sec."
+    ]
+   },
+   "exilus": false,
+   "family": null,
+   "fusion_limit": 3,
+   "incompatibility_tags": null,
+   "is_utility": false,
+   "level_stats": [
+    [
+     "Weak Point hits apply Void Status effect with a duration of 0.5 sec."
+    ],
+    [
+     "Weak Point hits apply Void Status effect with a duration of 1 sec."
+    ],
+    [
+     "Weak Point hits apply Void Status effect with a duration of 1.5 sec."
+    ],
+    [
+     "Weak Point hits apply Void Status effect with a duration of 2 sec."
+    ]
+   ],
+   "mod_set": null,
+   "name": "Point Attraction",
+   "picture": "d7fd53b03b1d7552.jpg",
+   "polarity": "naramon",
+   "rarity": "RARE",
+   "texture_location": "/Lotus/Interface/Cards/Images/Shotgun/WeaponWeakpointVoidStatusShotgunMod.jpg!00_m6vUBYPD4470muGMcoyO7g",
+   "unique_name": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod"
   },
   {
    "base_drain": 4,
@@ -35508,6 +37241,34 @@
   }
  ],
  "sets": [
+  {
+   "bonuses": [
+    {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "unsupported",
+     "unparsed": [
+      "Enhance mods in this set."
+     ]
+    },
+    {
+     "effects": [],
+     "note": null,
+     "requires_trigger": null,
+     "support": "unsupported",
+     "unparsed": [
+      "Enhance mods in this set."
+     ]
+    }
+   ],
+   "num_upgrades": 2,
+   "stats": [
+    "Enhance mods in this set.",
+    "Enhance mods in this set."
+   ],
+   "unique_name": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod"
+  },
   {
    "bonuses": [
     {

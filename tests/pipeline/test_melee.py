@@ -80,7 +80,7 @@ def _row(name: str) -> MeleeRow:
 
 def _de(uid: str, name: str) -> dict[str, Any]:
     raw = json.loads(
-        '{"damagePerShot": [1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],'
+        '{"damagePerShot": [1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],'
         '"criticalChance": 0.2, "criticalMultiplier": 2, "procChance": 0.2, "fireRate": 1,'
         '"range": 2.5, "followThrough": 0.6, "comboDuration": 5, "masteryReq": 0,'
         '"omegaAttenuation": 1.2, "productCategory": "Melee", "description": "",'
@@ -120,6 +120,8 @@ def test_a_player_melee_mod_that_fits_nothing_stops_the_refresh(refreshed: Paths
     lost = blood_rush.model_copy(update={"compat_class": "/Lotus/Weapons/Tenno/Melee/NewClass"})
     with pytest.raises(RefreshError, match="fit no melee weapon"):
         melee.check_mods_fit([lost], data.melee)
+    unsaved = lost.model_copy(update={"compat_class": None, "compatibility_tags": None})
+    melee.check_mods_fit([unsaved], data.melee)  # not in export-plus yet: listed, not fatal (G56)
 
 
 def test_slam_oriented_from_description_family_or_evolutions() -> None:

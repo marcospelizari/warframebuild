@@ -185,11 +185,13 @@ def _mod_classes(chain: list[str], classes: dict[str, Any]) -> list[str]:
 def check_mods_fit(mods: list[Mod], weapons: list[MeleeWeapon]) -> None:
     """Every melee mod for player weapons fits some melee weapon: a new class whose own mods
     fit nothing needs a root row in reference/weapon_classes.json (G96). Companion mods
-    (compat under /Pets/) are step 13."""
+    (compat under /Pets/) are step 13; mods not in the saved export-plus yet (tags None)
+    are listed by `check.untagged_lines` (G56)."""
     lost = sorted(
         m.name
         for m in mods
         if m.category == ModCategory.MELEE
+        and m.compatibility_tags is not None
         and not is_companion(m.compat_class)
         and not any(
             compatibility.fits(
