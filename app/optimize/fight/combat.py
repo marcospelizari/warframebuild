@@ -47,6 +47,7 @@ class Combat:
     score: float  # geometric mean over the factions
     conditions: Resolved  # how conditional effects counted (on heads for aimed forms)
     kill_times: KillTimes | None = None  # kills from 0 stacks (`kill_stacks.clumped`)
+    aimed: frozenset[str] = frozenset()  # factions whose kept fights aim at heads (G166)
 
     @property
     def overkill(self) -> float:
@@ -83,6 +84,7 @@ class Horizon:
 
     slowest: dict[Key, float] = field(default_factory=dict)  # s
     form: "Horizon | None" = None  # the form-start fights' own (G165)
+    normal: "Horizon | None" = None  # the never-transmuting fights' own (G166)
 
     def first(self, key: Key) -> float:
         return 1.25 * self.slowest.get(key, CAP_S) + 0.3
@@ -94,6 +96,12 @@ class Horizon:
         if self.form is None:
             self.form = Horizon()
         return self.form
+
+    def normal_only(self) -> "Horizon":
+        """The fights of a gauge gun that never transmutes keep their own slowest kills."""
+        if self.normal is None:
+            self.normal = Horizon()
+        return self.normal
 
 
 def combat(

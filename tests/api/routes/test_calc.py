@@ -163,7 +163,8 @@ def test_combat_against_every_representative_enemy(client: TestClient, gamedata:
     assert {f["faction"] for f in combat["factions"]} == {e.faction for e in gamedata.enemies}
     assert {"combat", "armor"} <= {a["id"] for a in build["assumptions"]}
     body = client.post("/api/calc", json={"weapon": "soma-prime"}).json()["combat"]
-    assert {e["target"] for e in body["enemies"]} == {"Body"}
+    heads = {e["faction"] for e in body["enemies"] if e["target"] == "Head"}
+    assert heads == {"Grineer", "Scaldra", "Sentient"}  # normal form kept, aimed as its fill (G166)
 
 
 def test_set_bonus_and_compatibility(client: TestClient, gamedata: GameData) -> None:
