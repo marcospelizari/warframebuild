@@ -82,8 +82,12 @@ _SET_CRIT_UPGRADE = re.compile(
     re.IGNORECASE,
 )
 # "+1 max Puncture stacks"
-_STACK_CAP = re.compile(
-    r"(?P<value>[+-]\d{1,2}) max (?P<type>[A-Za-z]{3,12}) stacks?\.?", re.IGNORECASE
+_STACK_CAP = (
+    re.compile(r"(?P<value>[+-]\d{1,2}) max (?P<type>[A-Za-z]{3,12}) stacks?\.?", re.IGNORECASE),
+    re.compile(  # DE text since 2026-12-10 (Auger Strike, Bore, Breach Loader, Piercing Caliber)
+        r"Increase max stacks of (?P<type>[A-Za-z]{3,12}) Status by (?P<value>[+-]\d{1,2})\.?",
+        re.IGNORECASE,
+    ),
 )
 _LOCKED = re.compile(r"(?P<stat>Multishot|Fire Rate) cannot be modified\.?", re.IGNORECASE)
 REQUIRES = re.compile(r"Only compatible with (?P<trigger>Semi-Auto) Trigger\.?", re.IGNORECASE)
@@ -187,7 +191,7 @@ def line_effects(line: str, ctx: Context, melee: bool = False) -> list[Effect] |
         return [
             Effect(stat=Stat.CRIT_TIER_UPGRADE, value=_pct(m["value"]), operation=Operation.ADD)
         ]
-    if m := _STACK_CAP.fullmatch(line):
+    if m := next((m for p in _STACK_CAP if (m := p.fullmatch(line))), None):
         name = m["type"].lower()
         if name not in DamageType.__members__.values() or DamageType(name) not in CAPPED:
             return None  # no stack cap the combat model counts: unparsed, never full

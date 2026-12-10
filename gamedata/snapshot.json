@@ -2566,10 +2566,8 @@
     "rarity: RARE"
    ],
    "name": "Auger Strike",
-   "support": "partial",
-   "unparsed": [
-    "Increase max stacks of Puncture Status by +1"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponEventSlashDamageMod": {
    "kind": "mod",
@@ -5011,10 +5009,8 @@
     "rarity: RARE"
    ],
    "name": "Bore",
-   "support": "partial",
-   "unparsed": [
-    "Increase max stacks of Puncture Status by +1"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/WeaponEventSlashDamageMod": {
    "kind": "mod",
@@ -7593,10 +7589,8 @@
     "rarity: RARE"
    ],
    "name": "Piercing Caliber",
-   "support": "partial",
-   "unparsed": [
-    "Increase max stacks of Puncture Status by +1"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod": {
    "kind": "mod",
@@ -10946,10 +10940,8 @@
     "rarity: RARE"
    ],
    "name": "Breach Loader",
-   "support": "partial",
-   "unparsed": [
-    "Increase max stacks of Puncture Status by +1"
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Shotgun/WeaponEventShotgunImpactDamageMod": {
    "kind": "mod",

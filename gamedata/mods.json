@@ -5646,14 +5646,39 @@
        "trigger_damage_type": null,
        "while_aiming": false
       }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "Increase max stacks of Puncture Status by +1"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -13458,14 +13483,39 @@
        "trigger_damage_type": null,
        "while_aiming": false
       }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "Increase max stacks of Puncture Status by +1"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": "WeaponEventPunctureDamageMod",
@@ -21534,14 +21584,39 @@
        "trigger_damage_type": null,
        "while_aiming": false
       }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "Increase max stacks of Puncture Status by +1"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": "WeaponEventPunctureDamageMod",
@@ -33027,14 +33102,39 @@
        "trigger_damage_type": null,
        "while_aiming": false
       }
+     },
+     {
+      "class_values": {},
+      "damage_type": "puncture",
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "add",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "status_stack_cap",
+      "value": 1.0,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
      }
     ],
     "note": null,
     "requires_trigger": null,
-    "support": "partial",
-    "unparsed": [
-     "Increase max stacks of Puncture Status by +1"
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": "WeaponEventPunctureDamageMod",
