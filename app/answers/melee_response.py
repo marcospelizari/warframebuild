@@ -118,7 +118,7 @@ def _build(data: GameData, weapon: MeleeWeapon, b: Stored) -> MeleeBuild:
         combo=lo.combo,
         crowd=crowd,
         arsenal=arsenal(data, weapon, b.element, mods, exilus, perks),
-        combat=combat_ref(scored.single),
+        combat=combat_ref(scored.single, aimed=False),
         assumptions=[*incarnon_melee(weapon, perks), *not_counted(lo.named)],
     )
 

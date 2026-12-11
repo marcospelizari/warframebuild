@@ -7,16 +7,18 @@ deterministic, so a finished weapon is reused instead of searched again. A file 
 not parse (cut off mid-write) is searched again. A run with other inputs (another flag)
 leaves other ids' folders alone; every one is removed once a release is published. Each
 shard (`keep`) records the release it started from; shards put together that started from
-different releases are refused (wiki reviews/deep_review_01 R4).
+different releases are refused (wiki reviews/deep_review_01 R4). A shard also keeps each
+weapon's search seconds (`costs.FOLDER`, G167).
 """
 
 import shutil
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 
 from app.gamedata.builds import WeaponBuilds
 from app.gamedata.melee.builds import MeleeWeaponBuilds
 from app.gamedata.release import MELEE
+from app.pipeline import costs
 from app.pipeline.publish import dump
 from app.pipeline.release_writer import ReleaseError
 from app.pipeline.search_pool import Stored
@@ -64,6 +66,11 @@ def take(releases: Path, rid: str, previous: Path | None) -> dict[str, Stored]:
     return out
 
 
+def seconds(releases: Path, rid: str) -> dict[str, float]:
+    """The search seconds an interrupted run of release `rid` kept (after `take`)."""
+    return costs.read_folder(releases / f".{rid}.resume")
+
+
 def clear(releases: Path) -> None:
     """After a publish: every run's folder starts from an older release now."""
     for folder in releases.glob(".*.resume"):
@@ -77,8 +84,8 @@ def _shard_starts(folder: Path) -> dict[str, str]:
 def _stash(temp: Path, folder: Path) -> None:
     """Move the weapon files and shard marks of an interrupted run's `temp` folder into
     `folder`."""
-    for name in (*(n for n, _ in FOLDERS), SHARDS):
-        pattern = "*" if name == SHARDS else "*.json"
+    for name in (*(n for n, _ in FOLDERS), SHARDS, costs.FOLDER):
+        pattern = "*.json" if name in dict(FOLDERS) else "*"
         files = sorted((temp / name).glob(pattern)) if (temp / name).is_dir() else []
         if files:
             (folder / name).mkdir(parents=True, exist_ok=True)
@@ -87,11 +94,15 @@ def _stash(temp: Path, folder: Path) -> None:
 
 
 def keep(
-    releases: Path, rid: str, previous: Path | None, shard: tuple[int, int]
+    releases: Path,
+    rid: str,
+    previous: Path | None,
+    shard: tuple[int, int],
+    spent: Mapping[str, float],
 ) -> Callable[[Iterator[Stored]], Path]:
     """A shard's consumer (`build-all --shard`): each finished weapon's builds into the run's
     `.<rid>.tmp`, as a stopped run leaves them, for a later run of the release to resume,
-    with the release the shard started from (`SHARDS`)."""
+    with the release the shard started from (`SHARDS`) and its seconds from `spent`."""
     temp = releases / f".{rid}.tmp"
     (temp / SHARDS).mkdir(parents=True, exist_ok=True)
     mark = temp / SHARDS / f"{shard[0]}-of-{shard[1]}"
@@ -102,6 +113,8 @@ def keep(
             folder = temp / (MELEE if isinstance(b, MeleeWeaponBuilds) else "builds")
             folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{b.slug}.json").write_bytes(dump(b))
+            if b.slug in spent:
+                costs.keep(temp, b.slug, spent[b.slug])
         return temp
 
     return write

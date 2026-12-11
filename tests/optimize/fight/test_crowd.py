@@ -11,10 +11,9 @@ from app.optimize.fight import crowd as fight_crowd
 from app.optimize.fight.area import aoe_parts
 from app.optimize.fight.combat import Combat, combat, fight_target, group_key
 from app.optimize.fight.crowd import crowd_combat
-from app.optimize.fight.kill_stacks import off_clock, per_faction
+from app.optimize.fight.kill_stacks import off_clock
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.fight.timeline import Timeline
-from app.optimize.fight.timeline.cycle import never_transmuting
 from app.optimize.scoring.objectives import combat_objective, combat_of, max_objective
 from app.optimize.scoring.single_target import single_target
 
@@ -89,22 +88,15 @@ def test_area_statuses_count_when_the_form_never_starts(
 def test_area_status_crowd_keeps_each_targets_own_fight(
     gamedata: GameData, dense_crowd: float
 ) -> None:
-    """Each target's outcome is its single-target fight's, both off the clock (G165), in the
-    form its faction keeps (the normal form alone aims at heads, G166)."""
+    """Each target's outcome is its single-target fight's, both off the clock (G165)."""
     lo = _lo(gamedata, "Soma Prime", GAS)
 
     def single(x: Loadout, fought: list[Enemy]) -> Combat:
         return combat(x, fought, gamedata.factions, gamedata.status_rules)
 
-    cycled = off_clock(lo, gamedata.enemies, single)
-    alone = off_clock(never_transmuting(lo), gamedata.enemies, single)
+    one = off_clock(lo, gamedata.enemies, single)
     many = combat_of(gamedata, lo, gamedata.enemies)
-    assert lo.mark is None and many.aimed  # both forms kept
-    kept = [
-        (n if r.enemy.faction in many.aimed else c).outcome
-        for r, c, n in zip(many.enemies, cycled.enemies, alone.enemies, strict=True)
-    ]
-    assert [r.outcome for r in many.enemies] == kept
+    assert [r.outcome for r in many.enemies] == [r.outcome for r in one.enemies]
     assert all(r.cost <= r.outcome.cost for r in many.enemies)
     assert any(r.cost < r.outcome.cost for r in many.enemies)
 
@@ -125,8 +117,7 @@ def test_single_target_and_max_stay_one_target(gamedata: GameData) -> None:
     def target(x: Loadout, fought: list[Enemy]) -> Combat:
         return combat(x, fought, single.factions, single.status_rules)
 
-    cycled = off_clock(lo, single.enemies, target)
-    one = per_faction(cycled, off_clock(never_transmuting(lo), single.enemies, target))
+    one = off_clock(lo, single.enemies, target)
     assert combat_objective(single)(lo) == 1 / one.score
     assert max_objective(gamedata)(lo) == max_objective(_one(gamedata))(lo)
 

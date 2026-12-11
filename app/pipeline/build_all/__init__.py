@@ -14,7 +14,8 @@ weapon with builds that ended at the budget is searched on instead, each such bu
 itself with that budget (never ending below it), its other builds gated (G120). `reseed`:
 every gun with stored builds is searched again with no gate, each search seeded with the
 gun's stored builds (wiki buildAll_09). A stopped run's finished weapons are reused by
-the next run of the same release (G121, `resume`).
+the next run of the same release (G121, `resume`). Each weapon's search seconds are kept
+beside the releases; a shard's weapons are chosen by them (G167, `costs`).
 """
 
 import dataclasses
@@ -32,7 +33,7 @@ from app.gamedata.release import current
 from app.gamedata.store import load
 from app.gamedata.versions import GUN_ANSWERS, MELEE_ANSWERS, MELEE_SEARCH
 from app.optimize.search import MAX_EVALUATIONS
-from app.pipeline import flags, release_writer, resume, search_pool, stored, triage
+from app.pipeline import costs, flags, release_writer, resume, search_pool, stored, triage
 from app.pipeline.build_all.plan import slowest_first, triage_all
 from app.pipeline.build_all.progress import Report
 from app.pipeline.build_all.searches import publish
@@ -80,8 +81,9 @@ def run(
     current its builds are checked for weird builds (`flags`) against the current release
     of `against` (a releases folder; default: this run's previous release); a flag stops the
     run (`flags.Flagged`, the next run resumes), unless `accept`. `shard` (i, n): search only
-    every n-th weapon from the i-th, keep them for a later run to resume (no release; wiki
-    buildAll_10 §6). `plan`: stop before any search and report the count to search."""
+    the i-th of n parts of equal weight (`costs.split`, the same on a re-run), keep them for a
+    later run to resume (no release; wiki buildAll_10 §6). `plan`: stop before any search and
+    report the count to search."""
     started = time.monotonic()
     with release_writer.lock(paths.releases):  # fail now, not after the night's work
         release_writer.recover(paths.releases)  # before `current` is read
@@ -112,11 +114,12 @@ def run(
         seeds = stored.seeds(previous, guns, melee)
         todo = slowest_first(data, sorted({*guns.searched, *melee.searched, *gated}))
         done = {s: b for s, b in resume.take(paths.releases, key.id, previous).items() if s in todo}
-        todo = [s for s in todo if s not in done]
         if plan:
-            return [f"release {key.id}: {len(todo)} to gate or search", f"todo={len(todo)}"]
-        if shard is not None:
-            todo = todo[shard[0] :: shard[1]]
+            left = len(todo) - len(done)
+            return [f"release {key.id}: {left} to gate or search", f"todo={left}"]
+        if shard is not None:  # before `done` goes: a re-run shard keeps its own weapons
+            todo = costs.split(todo, costs.weights(paths.releases, gated | seeds), shard)
+        todo = [s for s in todo if s not in done]
         workers = workers or os.cpu_count() or 1
         copied = sorted(guns.copied | melee.copied)
         capped = sum(stored.capped(b) for b in gated.values())
@@ -132,6 +135,8 @@ def run(
         tally: dict[str, search_pool.Tally] = {}
         outcomes: Counter[str] = Counter()
         report = Report(len(todo), started, progress, gated, tally, outcomes, guns.reseeded)
+        spent = costs.read(paths.releases) | resume.seconds(paths.releases, key.id)
+        recorder = costs.Recorder(spent, {}, tally, gated)
         kept = itertools.chain(stored.kept(previous, guns.copied, copied), done.values())
         baseline = current(against) if against is not None else previous
         accepted: list[flags.Flag] = []
@@ -145,12 +150,13 @@ def run(
             workers,
             budget,
             report,
+            recorder,
             Answers(paths.img),
             seeds,
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
             lambda temp: accepted.extend(flags.of_release(temp, baseline, accept)),
-            resume.keep(paths.releases, key.id, previous, shard) if shard else None,
+            resume.keep(paths.releases, key.id, previous, shard, spent) if shard else None,
         )
         if shard:
             return [f"shard {shard[0]}/{shard[1]} of release {key.id}: kept in {folder}"]
