@@ -14,10 +14,9 @@ from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
-from app.optimize.fight.kill_stacks import Fight, clumped, kill_stacked, off_clock, per_faction
+from app.optimize.fight.kill_stacks import clumped, kill_stacked, off_clock
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.timeline import Timeline
-from app.optimize.fight.timeline.cycle import form_share, never_transmuting
 from app.optimize.scoring.driver import cost_ranked, enemies_for
 from app.optimize.scoring.primer import primed
 
@@ -109,34 +108,17 @@ def combat_of(
 ) -> Combat:
     """The combat score's fights: over a crowd, one target on Single-target data (G100).
     Kill stacks at `lo`'s kill times; without them, over its own kills from 0 stacks
-    (`clumped`, G155); off the clock, an Incarnon gauge form's cycle average (G165).
-    Transmuting is the player's choice: a gauge gun's fights are also fought in the normal
-    form alone, aimed as its gauge-filling shots, and each faction keeps its lower cost
-    (`per_faction`, G166)."""
+    (`clumped`, G155); off the clock, an Incarnon gauge form's cycle average (G165)."""
 
-    def fights(track: Horizon | None) -> Fight:
-        def fight(x: Loadout, fought: list[Enemy]) -> Combat:
-            h = track.of(x.form_start) if track is not None else None
-            if data.single_target:
-                return combat(x, fought, data.factions, data.status_rules, h)
-            return crowd_combat(x, fought, data.factions, data.status_rules, h)
+    def fight(x: Loadout, fought: list[Enemy]) -> Combat:
+        h = horizon.of(x.form_start) if horizon is not None else None
+        if data.single_target:
+            return combat(x, fought, data.factions, data.status_rules, h)
+        return crowd_combat(x, fought, data.factions, data.status_rules, h)
 
-        return fight
-
-    def run(x: Loadout, fight: Fight) -> Combat:
-        if x.kill_times is not None:
-            return off_clock(x, enemies, fight)
-        return clumped(x, enemies, fight)
-
-    def aimed(x: Loadout, c: Combat) -> Combat:
-        return replace(c, aimed=frozenset(c.factions) if x.mark is not None else frozenset())
-
-    cycled = aimed(lo, run(lo, fights(horizon)))
-    if form_share(lo) is None:
-        return cycled
-    alone = never_transmuting(lo)
-    track = horizon.normal_only() if horizon is not None else None
-    return per_faction(cycled, aimed(alone, run(alone, fights(track))))
+    if lo.kill_times is not None:
+        return off_clock(lo, enemies, fight)
+    return clumped(lo, enemies, fight)
 
 
 # A build's rank and the kill times from 0 stacks its fights made, from one run (G155)

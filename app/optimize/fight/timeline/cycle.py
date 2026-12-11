@@ -144,11 +144,6 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     return Cycle(lead_in, form, after, p.fill, p.period)
 
 
-def never_transmuting(lo: Loadout) -> Loadout:
-    """`lo` kept in its normal form, aimed as the shots that fill its gauge (G166)."""
-    return _filling(lo, normal_form(lo))
-
-
 def _filling(lo: Loadout, normal: Loadout) -> Loadout:
     """The normal form that fills a weak-point gauge aims at heads (`Loadout.head_fill`)."""
     if not lo.head_fill or normal.mark is not None:
