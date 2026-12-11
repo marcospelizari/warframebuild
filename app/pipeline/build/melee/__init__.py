@@ -10,6 +10,7 @@ from app.gamedata.melee.rules import HeavySlamRules
 from app.gamedata.melee.weapons import MeleeWeapon
 from app.gamedata.meta import Exclusion
 from app.gamedata.models import BonusElement, Mod
+from app.pipeline.build.starter import STARTER, starter
 from app.pipeline.build.weapons import slugs
 from app.pipeline.errors import RefreshError
 from app.pipeline.sources.de_export import (
@@ -65,6 +66,12 @@ def build(
         if d["uniqueName"] not in tags
     ]
     joined = [d for d in joined if d["uniqueName"] in tags]
+    excluded += [
+        Exclusion(unique_name=d["uniqueName"], name=d["name"], reason=STARTER)
+        for d in joined
+        if starter(d["name"])
+    ]
+    joined = [d for d in joined if not starter(d["name"])]
     named = slugs([(d["uniqueName"], d["name"]) for d in joined])
     clash = sorted(set(named.values()) & taken)
     if clash:

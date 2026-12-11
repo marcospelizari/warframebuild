@@ -5,7 +5,7 @@ import pytest
 from app.domain.damage.damage_type import DamageType
 from app.domain.mods.effects import Effect, Stat, Support
 from app.gamedata.builds import SearchedBuild
-from app.gamedata.models import Effects, Mod
+from app.gamedata.models import Arcane, Effects, Mod
 from app.optimize.scoring import gate
 from app.optimize.scoring.gate import searched, settle
 from app.optimize.search import Option, Result, rounded, search
@@ -255,3 +255,42 @@ def test_a_seed_that_breaks_the_rules_is_never_kept() -> None:
     found = settle(pool, score, 2, (), (), None, [_stored("t0", "t1", "t2", "f00")])
     assert not {"t0", "t1"} <= {m.name for m in found.mods}
     assert found.score < 100
+
+
+def _new() -> tuple[list[Mod], Scorer]:
+    """The fillers and a new mod worth 50 beside them."""
+    fillers, fill = _fillers()
+    new = _mod("new")
+
+    def score(
+        regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]
+    ) -> tuple[float, float]:
+        rest = [m for m in regular if m is not new]
+        return fill(rest, exilus, picks)[0] + (50.0 if new in regular else 0.0), 0.0
+
+    return [*fillers, new], score
+
+
+def test_a_changed_mod_goes_into_the_stored_build_in_place_of_its_least_useful() -> None:
+    """G170: a full stored build takes the changed mod in place of its weakest filler."""
+    pool, score = _new()
+    stored = _stored(*(f"f{i:02}" for i in range(8)))
+    (start,) = gate.placed(pool, score, 3_000, (), stored, frozenset({"new", "gone"}))
+    assert sorted(m.name for m in start[0]) == [*(f"f{i:02}" for i in range(7)), "new"]
+    assert gate.placed(pool, score, 3_000, (), _stored("gone"), frozenset({"new"})) == []
+
+
+def test_a_changed_arcane_takes_the_stored_build_s_arcane() -> None:
+    pool, score = _new()
+    old, changed = (Arcane.model_construct(unique_name=n, name=n) for n in ("a0", "a1"))
+    stored = _stored("f00").model_copy(update={"arcane": "a0"})
+    (start,) = gate.placed(pool, score, 3_000, [[old, changed]], stored, frozenset({"a1"}))
+    assert start == ([pool[0]], (changed,))
+
+
+def test_a_search_with_changed_mods_never_ends_below_its_seed() -> None:
+    pool, score = _new()
+    stored = _stored(*(f"f{i:02}" for i in range(8)))
+    found = settle(pool, score, 3_000, (), (), None, [stored], frozenset({"new"}))
+    assert "new" in {m.name for m in found.mods}
+    assert found.score >= score([m for m in pool if m.name in stored.mods], None, ())[0]

@@ -151,6 +151,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         textures,
         arcane_gaps,
     )
+    left_out = frozenset(e.unique_name for e in excluded)  # by hand (G171) or by category
     saved_pages = wiki_local.pages(reference_dir)
     native = wiki_incarnon.native_stems(saved_pages)
     raw_perks = wiki_incarnon.load(raw_dir / "wiki", native)
@@ -163,6 +164,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         gun_gaps,
         gauges,
         module,
+        left_out,
     )
     gun_names = {w.name for w in gun_list} | {e.name for e in excluded}
     gun_list = [w for w in gun_list if w.unique_name not in gun_gaps.ids]
@@ -172,10 +174,10 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         gun_list,
         {i.unique_name for i in perks},
         titles,
-        gun_gaps.ids,
+        gun_gaps.ids | left_out,
     )
     gun_list, blast_missing = blasts.apply(
-        reference(reference_dir / blasts.FILE), gun_list, perks, gun_gaps.ids
+        reference(reference_dir / blasts.FILE), gun_list, perks, gun_gaps.ids | left_out
     )
     gun_list, split_left = shot_parts.apply(gun_list, perks)
     enemy_list, factions = build_enemies(raw_dir, reference_dir, titles)
@@ -210,6 +212,7 @@ def build(raw_dir: Path, reference_dir: Path, established: Established | None = 
         overrides,
         reference(reference_dir / melee_incarnon.FILE),
         titles,
+        frozenset(e.unique_name for e in melee_out),
     )
     melee_names = {w.name for w in melee_list} | {e.name for e in melee_out}
     incarnon.check_owners(raw_perks, gun_names | melee_names)

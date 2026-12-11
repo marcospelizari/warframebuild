@@ -64,17 +64,18 @@ def search_build(
     starts: Sequence[Sequence[Mod]] = (),
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """One build searched over `mods` and the choice `slots`; over capacity with any forma
     (Q6) scores 0, never chosen. `kept`: a stored build for the result gate (G108);
-    `seeds`: builds to climb from first (G119)."""
+    `seeds`: builds to climb from first (G119); `changed`: put into the first seed (G170)."""
 
     def fitted(regular: list[Mod], exilus: Mod | None, picks: tuple[Option, ...]) -> Rank:
         if not forma.fits(weapon, regular, exilus):
             return 0.0, 0.0
         return score(regular, exilus, picks)
 
-    return settle(mods, fitted, budget, slots, starts, kept, seeds)
+    return settle(mods, fitted, budget, slots, starts, kept, seeds, changed)
 
 
 def split_picks(picks: Sequence[Option]) -> tuple[Arcane | None, list[Perk]]:

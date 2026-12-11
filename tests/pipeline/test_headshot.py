@@ -98,7 +98,8 @@ def test_committed_rows_match_gamedata() -> None:
         assert [h.form for h in w.headshot if h.flat] == flat, w.name
         separate = w.unique_name in table["separate_extra"]
         assert all(h.separate_extra == separate for h in w.headshot), w.name
-    assert set(table["weapons"]) <= {w.unique_name for w in data.weapons}
+    excluded = {e.unique_name for e in data.meta.excluded_weapons}  # rows kept (G171)
+    assert set(table["weapons"]) <= {w.unique_name for w in data.weapons} | excluded
 
 
 def test_zoom_and_extra_headshot_from_the_module(paths: Paths) -> None:

@@ -25,7 +25,7 @@ from app.gamedata.release import MELEE, POINTER, PRIMERS, AnswerKind, Release, c
 from app.gamedata.store import load
 from app.optimize.scoring.primer import good_primers
 from app.pipeline import answer_files, melee_inputs, staged, update_entries
-from app.pipeline.gun_inputs import INPUTS
+from app.pipeline.gun_inputs import INPUTS, PARTS, Parts
 from app.pipeline.publish import dump
 
 KEEP = 2
@@ -84,6 +84,7 @@ def publish(
     workers: int = 1,
     today: str | None = None,
     inputs: dict[str, str] | None = None,
+    parts: Parts | None = None,
     melee: set[str] | None = None,
     melee_keys: dict[str, str] | None = None,
     check: Callable[[Path], None] = lambda _: None,
@@ -95,8 +96,9 @@ def publish(
     stored /builds answer, on up to `workers` processes. The caller holds `lock`.
     `updates.json` compares it with the current release (U10); `inputs` and `melee_keys`
     (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
-    incremental run; `costs` (seconds by slug, filled as `builds` are consumed) to `COSTS`
-    beside the releases, for the next run's shard split (G167). `check` gets the written
+    incremental run, `parts` (the gun keys' parts, G170) to `PARTS`; `costs` (seconds by
+    slug, filled as `builds` are consumed) to `COSTS` beside the releases, for the next run's
+    shard split (G167). `check` gets the written
     folder before `current` moves; if it raises, the folder stays for the next run to resume
     from (G121)."""
     recover(releases)
@@ -166,6 +168,8 @@ def publish(
         (temp / "manifest.json").write_bytes(dump(manifest))
         if inputs is not None:
             (temp / INPUTS).write_bytes(dump(dict(sorted(inputs.items()))))
+        if parts is not None:
+            (temp / PARTS).write_bytes(dump(parts))
         if melee_keys is not None:
             (temp / melee_inputs.INPUTS).write_bytes(dump(dict(sorted(melee_keys.items()))))
         update_entries.write(

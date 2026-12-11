@@ -186,7 +186,6 @@ class Loadout:
     sets: list[str]  # mod set entries in `named`
     kills_held: bool = True  # False: kill stacks at 0 (Start of a fight, G109)
     kill_times: KillTimes | None = None  # set kill stacks; None: at max (G154)
-    form_start: bool = False  # an Incarnon gauge cycle starts at the form, charges full (G165)
 
     @property
     def form(self) -> Form:

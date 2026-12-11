@@ -15,6 +15,8 @@ from app.gamedata.release import AnswerKind
 
 NEW = "new"
 SEARCH_CHANGED = "search code changed"
+GAME_DATA = "game data changed"  # `changed_reason` when only the game data changed
+TARGETED = "game data changed in mods or arcanes only"  # searched from the stored builds (G170)
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,7 @@ class Triage:
     searched: dict[str, str] = field(default_factory=dict)  # slug -> reason
     improved: set[str] = field(default_factory=set)  # unchanged, capped builds searched on (G120)
     reseeded: set[str] = field(default_factory=set)  # guns searched again from their builds
+    targeted: dict[str, frozenset[str]] = field(default_factory=dict)  # slug -> changed items
 
 
 def manifest(previous: Path | None) -> dict[str, object]:

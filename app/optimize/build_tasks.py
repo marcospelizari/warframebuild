@@ -88,10 +88,11 @@ def run(
     budget: int,
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Found:
     """One task: a search plus its stored build, a swapped faction build, or a what-if.
     `kept`: a Search's stored build for the result gate (G108); `seeds`: builds the search
-    climbs from first (G119)."""
+    climbs from first (G119); `changed`: mods and arcanes put into the first seed (G170)."""
     scope = _scope(weapon)
     if isinstance(task, Search | RivenTask) and task.single_target:
         data = single_target(data)
@@ -110,7 +111,7 @@ def run(
         swapped = Result(r.mods, r.exilus, r.picks, score, r.status, 0)
         enemies = enemies_for(data, task.faction)
         return Found(None, stored_build(data, weapon, swapped, task.second, enemies, swap, WHAT_IF))
-    return _SEARCHES[task.kind](data, weapon, task, budget, kept, seeds, scope)
+    return _SEARCHES[task.kind](data, weapon, task, budget, kept, seeds, changed, scope)
 
 
 def _max(
@@ -120,9 +121,10 @@ def _max(
     budget: int,
     kept: SearchedBuild | None,
     seeds: Sequence[SearchedBuild],
+    changed: frozenset[str],
     scope: list[str],
 ) -> Found:
-    found = best_max(data, weapon, task.bonus, budget, kept, seeds)
+    found = best_max(data, weapon, task.bonus, budget, kept, seeds, changed)
     return Found(found, stored_build(data, weapon, found, task.bonus, None, scope))
 
 
@@ -133,9 +135,10 @@ def _primer(
     budget: int,
     kept: SearchedBuild | None,
     seeds: Sequence[SearchedBuild],
+    changed: frozenset[str],
     scope: list[str],
 ) -> Found:
-    found = best_primer(data, weapon, task.bonus, budget, kept, seeds)
+    found = best_primer(data, weapon, task.bonus, budget, kept, seeds, changed)
     primer = partial(primer_objective, data)
     build = stored_build(data, weapon, found, task.bonus, None, scope, None, primer, aura=False)
     lo = build_loadout(data, weapon, found.mods, found.exilus, found.picks, task.bonus)
@@ -149,9 +152,10 @@ def _combat(
     budget: int,
     kept: SearchedBuild | None,
     seeds: Sequence[SearchedBuild],
+    changed: frozenset[str],
     scope: list[str],
 ) -> Found:
-    found = best_combat(data, weapon, task.faction, task.bonus, budget, kept, seeds)
+    found = best_combat(data, weapon, task.faction, task.bonus, budget, kept, seeds, changed)
     enemies = enemies_for(data, task.faction)
     return Found(found, stored_build(data, weapon, found, task.bonus, enemies, scope))
 

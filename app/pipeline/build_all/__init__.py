@@ -37,7 +37,7 @@ from app.pipeline import costs, flags, release_writer, resume, search_pool, stor
 from app.pipeline.build_all.plan import slowest_first, triage_all
 from app.pipeline.build_all.progress import Report
 from app.pipeline.build_all.searches import publish
-from app.pipeline.gun_inputs import gun_keys
+from app.pipeline.gun_inputs import gun_keys, gun_parts
 from app.pipeline.melee_inputs import melee_keys
 
 
@@ -100,9 +100,10 @@ def run(
             versions.search_version(paths.app),
         )
         keys = gun_keys(data, key.calculator, budget, rivens)
+        parts = gun_parts(data, key.calculator, budget, rivens)
         mkeys = melee_keys(data, key.melee, budget)
         previous = current(paths.releases)
-        guns, melee = triage_all(previous, data, key, keys, mkeys)
+        guns, melee = triage_all(previous, data, key, keys, mkeys, parts)
         if improve and previous is not None:
             stored.to_improve(previous, guns, melee)
             key = dataclasses.replace(key, improved=f"{improve}:{previous.name}")
@@ -145,6 +146,7 @@ def run(
             data,
             key,
             (keys, mkeys),
+            parts,
             todo,
             kept,
             workers,
@@ -155,6 +157,7 @@ def run(
             seeds,
             (guns.improved | melee.improved, improve or 0),
             guns.reseeded,
+            guns.targeted,
             lambda temp: accepted.extend(flags.of_release(temp, baseline, accept)),
             resume.keep(paths.releases, key.id, previous, shard, spent) if shard else None,
         )

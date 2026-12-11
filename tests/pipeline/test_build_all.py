@@ -35,7 +35,8 @@ from app.pipeline import (
     workers,
 )
 from app.pipeline.build_all.plan import slowest_first
-from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, gun_keys
+from app.pipeline.gun_inputs import HASHED, INPUTS, NOT_READ, PARTS, gun_keys
+from app.pipeline.kept import gun_builds
 from app.pipeline.kept import gun_kept as kept_build
 from app.pipeline.melee_inputs import melee_keys
 from app.pipeline.publish import StoreError
@@ -212,12 +213,10 @@ def test_stop_kills_running_guns_at_once() -> None:
     assert time.monotonic() - started < 10
 
 
-def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
-    paths: RefreshPaths, tmp_path: Path
-) -> None:
-    """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied. A data
-    change uses no release history, so the result equals a full run exactly (after a code
-    change it equals one or is better per build: `test_triage`, G108)."""
+def test_incremental_run_searches_only_changed_guns(paths: RefreshPaths, tmp_path: Path) -> None:
+    """G90 U3: a pistol mod change re-searches the guns it fits; the rest are copied. No
+    stored build uses the mod, so each is searched from its builds with it put in (G170);
+    the keys equal a full run's."""
     refresh.run(paths, offline=True, fetch_images=False)
     inc = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "inc", ROOT / "app", IMG)
     build_all.run(inc, workers=2, budget=1)
@@ -239,15 +238,15 @@ def test_incremental_run_searches_only_changed_guns_and_equals_a_full_run(
     copied = len(gamedata.weapons) - len(searched)
     assert f"({len(searched)} searched, 0 gated, {copied} copied)" in summary[0]
     assert (
-        f"game data changed: {len(searched)}; copied: {copied + len(gamedata.melee)};" in lines[0]
+        f"{triage.TARGETED}: {len(searched)}; copied: {copied + len(gamedata.melee)};" in lines[0]
     )
 
     full = build_all.Paths(paths.gamedata, paths.reference, tmp_path / "full", ROOT / "app", IMG)
     build_all.run(full, workers=2, budget=1)
     a, b = current(inc.releases), current(full.releases)
     assert a is not None and b is not None and a.name == b.name
-    assert _same_tree(a / "builds", b / "builds")
     assert (a / INPUTS).read_bytes() == (b / INPUTS).read_bytes()
+    assert (a / PARTS).read_bytes() == (b / PARTS).read_bytes()
 
 
 def test_release_without_input_keys_searches_every_gun(tmp_path: Path) -> None:
@@ -431,6 +430,62 @@ def test_a_data_change_searches_from_the_stored_builds(
     assert seeds["lex-prime"] == stored.read(first, "lex-prime")
 
 
+def _drain(gamedata: Path, name: str) -> None:
+    """One more drain on mod `name`, the dataset hash made again."""
+    mods = json.loads((gamedata / "mods.json").read_text())
+    next(m for m in mods["mods"] if m["unique_name"] == name)["base_drain"] += 1
+    (gamedata / "mods.json").write_text(json.dumps(mods))
+    meta = json.loads((gamedata / "meta.json").read_text())
+    meta["dataset_hash"] = store.dataset_hash(
+        {n: (gamedata / n).read_bytes() for n in store.DATA_FILES}
+    )
+    (gamedata / "meta.json").write_text(json.dumps(meta))
+
+
+def test_a_change_in_mods_the_builds_do_not_use_searches_from_them_with_those_put_in(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """G170: a mod that fits Lex Prime changed and no stored build of it uses that mod: the
+    gun is searched from its builds with the mod put in. A mod a stored build uses changed:
+    searched in full."""
+    gamedata = tmp_path / "gamedata"
+    frozen_data.write(FIXTURE_GAMEDATA, gamedata, ("Lex Prime",), ("Skana Prime",))
+    paths = build_all.Paths(gamedata, ROOT / "reference", tmp_path / "releases", ROOT / "app", IMG)
+    build_all.run(paths, workers=2, budget=30)
+    seen: list[dict[str, frozenset[str]]] = []
+    real = search_pool.search
+
+    def spy(*args: Any, **kwargs: Any) -> Any:
+        seen.append(kwargs["targeted"])
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(search_pool, "search", spy)
+
+    def used() -> set[str]:
+        release = current(paths.releases)
+        assert release is not None
+        builds = gun_builds(stored.read(release, "lex-prime"))
+        return {n for b in builds for n in (*b.mods, b.exilus) if n is not None}
+
+    lex = load(gamedata).weapon_by_slug["lex-prime"]
+    free = next(
+        m.unique_name
+        for m in load(gamedata).mods.mods
+        if fits(lex, m) and m.unique_name not in used()
+    )
+    _drain(gamedata, free)
+    lines: list[str] = []
+    build_all.run(paths, workers=2, budget=30, progress=lines.append)
+    assert f"{triage.TARGETED}: 1;" in lines[0]
+    assert seen[-1] == {"lex-prime": frozenset({free})}
+
+    _drain(gamedata, sorted(used())[0])
+    lines.clear()
+    build_all.run(paths, workers=2, budget=30, progress=lines.append)
+    assert f"{triage.GAME_DATA}: 1;" in lines[0]
+    assert seen[-1] == {}
+
+
 def _scores(folder: Path) -> dict[tuple[str, str], float]:
     out: dict[tuple[str, str], float] = {}
     for f in sorted((folder / "builds").glob("*.json")):
@@ -592,11 +647,11 @@ def test_a_reseeded_search_starts_from_its_own_build_then_the_gun_s_others(
     first = current(paths.releases)
     assert first is not None
     builds = stored.read(first, "lex-prime")
-    seen = search_pool._Seen({}, {"lex-prime": builds}, {}, {}, set(), 0, {"lex-prime"})
+    seen = search_pool._Seen({}, {"lex-prime": builds}, {}, {}, set(), 0, {"lex-prime"}, {})
     task = Search(SearchKind.COMBAT, None, "Grineer")
-    budget, kept, seeds = seen.job("lex-prime", task, 20)
+    budget, kept, seeds, changed = seen.job("lex-prime", task, 20)
     own = kept_build(builds, task)
-    assert (budget, kept) == (20, None)
+    assert (budget, kept, changed) == (20, None, frozenset())
     assert own is not None and seeds[0] == own
     assert len(seeds) > 1 and own not in seeds[1:] and len(set(map(repr, seeds))) == len(seeds)
 

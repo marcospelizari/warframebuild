@@ -101,7 +101,7 @@ def test_finisher_loop_ranks_ahead(gamedata: GameData) -> None:
 
 
 def test_furax_and_sibear_are_slam_weapons(gamedata: GameData) -> None:
-    for name in ("Furax", "Sibear"):  # MK1-Furax, Furax Wraith: test_melee_incarnon
+    for name in ("Furax", "Sibear"):  # Furax Wraith: test_melee_incarnon
         assert modes(_weapon(gamedata, name)) == ["normal", "slam"]
 
 

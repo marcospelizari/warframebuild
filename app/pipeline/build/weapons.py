@@ -14,6 +14,7 @@ from app.pipeline.build.direct_bonus import DirectBonusTable
 from app.pipeline.build.effects import Overrides
 from app.pipeline.build.fire import FireOverrides, attack_data, fire_rate
 from app.pipeline.build.gaps import Gaps
+from app.pipeline.build.starter import STARTER, starter
 from app.pipeline.errors import DataGap, RefreshError
 from app.pipeline.sources.de_export import (
     DAMAGE_SLOT_COUNT,
@@ -67,6 +68,8 @@ def build(
         reason = None
         if d["productCategory"] not in WEAPON_CATEGORY:
             reason = f"not a primary or secondary gun (DE category {d['productCategory']})"
+        elif starter(d["name"]):
+            reason = STARTER
         else:
             reason = fire.excluded(uid)
         if reason:
@@ -77,7 +80,7 @@ def build(
     fire.check_known(set(by_id) | de_guns)
     attacks = {d["uniqueName"]: [a["name"] for a in w.get("attacks") or []] for d, w in kept}
     fire.check_attacks(attacks)
-    direct.check(attacks, gaps.ids)
+    direct.check(attacks, gaps.ids | {e.unique_name for e in excluded})
     named = slugs([(d["uniqueName"], d["name"]) for d, _ in kept])
     weapons = []
     for d, w in kept:

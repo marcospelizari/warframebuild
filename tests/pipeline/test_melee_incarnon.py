@@ -140,13 +140,15 @@ def test_a_scored_slam_row_makes_a_slam_weapon(gamedata: GameData) -> None:
 
 
 def test_reference_has_one_row_per_incarnon_melee() -> None:
-    """Against the committed gamedata/ (the test slice keeps a few melee weapons)."""
+    """Against the committed gamedata/ (the test slice keeps a few melee weapons); rows of
+    excluded weapons stay (MK1, G171)."""
     table = json.loads((ROOT / "reference" / melee_incarnon.FILE).read_text())
     rows = table["weapons"]
-    melee = load(ROOT / "gamedata").melee
-    assert {u: r["name"] for u, r in rows.items()} == {
-        w.unique_name: w.name for w in melee if w.incarnon
+    data = load(ROOT / "gamedata")
+    excluded = {e.unique_name for e in data.meta.excluded_melee}
+    assert {u: r["name"] for u, r in rows.items() if u not in excluded} == {
+        w.unique_name: w.name for w in data.melee if w.incarnon
     }
     assert len(rows) == 28
-    slams = {w.name for w in melee if w.slam}
-    assert {"Furax", "MK1-Furax", "Furax Wraith", "Sibear"} <= slams
+    slams = {w.name for w in data.melee if w.slam}
+    assert {"Furax", "Furax Wraith", "Sibear"} <= slams

@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-12-10",
+ "changed_on": "2026-12-11",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -9,24 +9,24 @@
   "arcanes_secondary": 18,
   "arcanes_unsupported": 24,
   "enemies": 16,
-  "excluded_melee": 7,
-  "excluded_weapons": 4,
+  "excluded_melee": 9,
+  "excluded_weapons": 9,
   "factions": 14,
-  "incarnon_weapons": 69,
-  "melee_weapons": 221,
+  "incarnon_weapons": 64,
+  "melee_weapons": 219,
   "mod_sets": 19,
   "mods": 486,
   "mods_full": 334,
   "mods_partial": 38,
   "mods_unsupported": 114,
-  "perks_full": 429,
-  "perks_partial": 52,
-  "perks_unsupported": 87,
-  "primary": 196,
-  "secondary": 148,
-  "weapons": 344
+  "perks_full": 400,
+  "perks_partial": 49,
+  "perks_unsupported": 79,
+  "primary": 193,
+  "secondary": 146,
+  "weapons": 339
  },
- "dataset_hash": "ba9f7d42e1bab151",
+ "dataset_hash": "7c7f8882331e0f7a",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -79,9 +79,45 @@
    "pending": false,
    "reason": "not in the saved export-plus (mod classes and tags unknown): re-save it",
    "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon"
+  },
+  {
+   "name": "MK1-Furax",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Furax"
+  },
+  {
+   "name": "MK1-Bo",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Bo"
   }
  ],
  "excluded_weapons": [
+  {
+   "name": "MK1-Furis",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Furis"
+  },
+  {
+   "name": "MK1-Kunai",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Kunai"
+  },
+  {
+   "name": "MK1-Paris",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Paris"
+  },
+  {
+   "name": "MK1-Strun",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/MK1Series/MK1Strun"
+  },
   {
    "name": "Sirocco",
    "pending": false,
@@ -105,45 +141,51 @@
    "pending": true,
    "reason": "in the game files, not in WFCD's data yet",
    "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta"
+  },
+  {
+   "name": "MK1-Braton",
+   "pending": false,
+   "reason": "starter weapon (MK1): not built",
+   "unique_name": "/Lotus/Weapons/Tenno/Rifle/StartingRifle"
   }
  ],
- "fetched": "2026-12-10",
+ "fetched": "2026-12-11",
  "game_update": "Update 44.0",
  "schema_version": 44,
  "sources": [
   {
    "path": "de/ExportManifest.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "7f7634707cde1321",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_tEKZOitYpQs9Zf9-CMIuxg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "81f45d188b21d82a",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw"
   },
   {
    "path": "de/ExportSentinels_en.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "355dfa44ab3fb4db",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw"
   },
   {
    "path": "de/ExportUpgrades_en.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "5668145f4f3b59c3",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA"
   },
   {
    "path": "de/ExportWeapons_en.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "fb3a653ab8ce9abd",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_m--JDprMmNiS9CcH+ppE4Q"
   },
   {
    "path": "de/index_en.txt.lzma",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "3048ee6f0f2fdc75",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
@@ -161,19 +203,19 @@
   },
   {
    "path": "wfcd/Arcanes.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "850a68a1ed0da950",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Arcanes.json"
   },
   {
    "path": "wfcd/Primary.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "a43c28618ccb6535",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Primary.json"
   },
   {
    "path": "wfcd/Secondary.json",
-   "retrieved": "2026-12-10",
+   "retrieved": "2026-12-11",
    "sha256_16": "c5adaa44161e4990",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
@@ -188,6 +230,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "ae362eb6d1bdfa66",
    "url": "https://wiki.warframe.com/w/Aksondol"
+  },
+  {
+   "path": "wiki/Anarchs.wikitext",
+   "retrieved": "2026-12-10",
+   "sha256_16": "14eba599a09414b1",
+   "url": "https://wiki.warframe.com/w/Anarchs"
   },
   {
    "path": "wiki/Ancient_Healer.wikitext",
@@ -1430,6 +1478,12 @@
    "retrieved": "2026-12-04",
    "sha256_16": "046260e605137090",
    "url": "https://wiki.warframe.com/w/Stug_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Sump_Dazannah.wikitext",
+   "retrieved": "2026-12-10",
+   "sha256_16": "52d45c21e5bd7d9f",
+   "url": "https://wiki.warframe.com/w/Sump_Dazannah"
   },
   {
    "path": "wiki/Sybaris_Incarnon_Genesis.wikitext",

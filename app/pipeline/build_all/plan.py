@@ -5,8 +5,9 @@ from pathlib import Path
 from app.gamedata.release import MELEE
 from app.gamedata.store import GameData
 from app.optimize.melee.builds import modes
-from app.pipeline import melee_inputs, release_writer, triage
-from app.pipeline.gun_inputs import INPUTS, gun_keys
+from app.pipeline import melee_inputs, release_writer, stored, triage
+from app.pipeline.gun_inputs import INPUTS, PARTS, Parts, fitting, gun_keys
+from app.pipeline.kept import gun_builds
 from app.pipeline.melee_inputs import melee_keys
 
 
@@ -16,7 +17,10 @@ def triage_all(
     key: release_writer.Key,
     keys: dict[str, str],
     mkeys: dict[str, str],
+    parts: Parts | None = None,
 ) -> tuple[triage.Triage, triage.Triage]:
+    """`parts`: this run's gun key parts; with the previous release's, a gun whose game data
+    changed only in mods and arcanes its stored builds do not use is targeted (G170)."""
     old = triage.manifest(previous)
     # a release made before G108 records no search version: its search counts as unchanged
     same = old.get("search_version", key.search) == key.search
@@ -26,7 +30,36 @@ def triage_all(
     mbefore = melee_keys(data, melee_code, key.budget) if isinstance(melee_code, str) else None
     guns = triage.triage(previous, keys, before, INPUTS, "builds", same, changed)
     melee = triage.triage(previous, mkeys, mbefore, melee_inputs.INPUTS, MELEE, same, changed)
+    calculator = old.get("calculator_version") == key.calculator
+    if previous is not None and parts is not None and same and calculator:
+        _target(guns, previous, data, parts)
     return guns, melee
+
+
+def _target(guns: triage.Triage, previous: Path, data: GameData, parts: Parts) -> None:
+    """Guns searched for changed game data whose shared and own inputs are the same and whose
+    stored builds use no changed or removed mod or arcane: searched from those builds with
+    each changed mod and arcane that fits put in (G170). A gun's own stats, an enemy, a
+    faction or a stored build's own mod changed: searched in full."""
+    try:
+        old = Parts.model_validate_json((previous / PARTS).read_bytes())
+    except (OSError, ValueError):
+        return  # a release made before G170
+    if old.shared != parts.shared:
+        return
+    changed = {n for n, h in parts.items.items() if old.items.get(n) != h}
+    gone = set(old.items) - set(parts.items)
+    for slug, reason in sorted(guns.searched.items()):
+        if reason != triage.GAME_DATA or old.guns.get(slug) != parts.guns.get(slug):
+            continue
+        if not (previous / "builds" / f"{slug}.json").is_file():
+            continue
+        builds = gun_builds(stored.read(previous, slug))
+        used = {n for b in builds for n in (*b.mods, b.exilus, b.arcane) if n is not None}
+        if used & (changed | gone):
+            continue
+        guns.searched[slug] = triage.TARGETED
+        guns.targeted[slug] = frozenset(fitting(data, data.weapon_by_slug[slug]) & changed)
 
 
 def slowest_first(data: GameData, slugs: list[str]) -> list[str]:

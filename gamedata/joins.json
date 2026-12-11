@@ -730,26 +730,6 @@
   "wfcd_name": "Vesper 77"
  },
  {
-  "de_name": "MK1-Furis",
-  "unique_name": "/Lotus/Weapons/MK1Series/MK1Furis",
-  "wfcd_name": "Mk1-Furis"
- },
- {
-  "de_name": "MK1-Kunai",
-  "unique_name": "/Lotus/Weapons/MK1Series/MK1Kunai",
-  "wfcd_name": "Mk1-Kunai"
- },
- {
-  "de_name": "MK1-Paris",
-  "unique_name": "/Lotus/Weapons/MK1Series/MK1Paris",
-  "wfcd_name": "Mk1-Paris"
- },
- {
-  "de_name": "MK1-Strun",
-  "unique_name": "/Lotus/Weapons/MK1Series/MK1Strun",
-  "wfcd_name": "Mk1-Strun"
- },
- {
   "de_name": "Haalvu",
   "unique_name": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
   "wfcd_name": "Haalvu"
@@ -1568,11 +1548,6 @@
   "de_name": "Snipetron",
   "unique_name": "/Lotus/Weapons/Tenno/Rifle/SniperRifle",
   "wfcd_name": "Snipetron"
- },
- {
-  "de_name": "MK1-Braton",
-  "unique_name": "/Lotus/Weapons/Tenno/Rifle/StartingRifle",
-  "wfcd_name": "Mk1-Braton"
  },
  {
   "de_name": "Soma",

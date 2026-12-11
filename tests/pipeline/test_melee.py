@@ -147,7 +147,7 @@ def test_slam_flag_on_the_committed_data(gamedata: GameData) -> None:
             "Sarofang Prime", "Vitrica", "Keratinos", "Ruvox", "Mire", "Coda Mire", "Magistar",
             "Sancti Magistar", "Praedos",
             # Through their Incarnon Form (reference/melee_incarnon.json, PLAN G99).
-            "Furax", "MK1-Furax", "Furax Wraith", "Sibear",
+            "Furax", "Furax Wraith", "Sibear",
         ]
     )  # fmt: skip
 

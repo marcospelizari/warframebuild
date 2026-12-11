@@ -1,6 +1,6 @@
 """Result gate (PLAN G108): a stored build is kept when the new code finds no better build
 around it, else searched again with it as a start. Seeds (G119): stored builds a full
-search climbs from first, so it never ends below them.
+search climbs from first, so it never ends below them. Changed items: `placed` (G170).
 
 Probes, all from the stored build with the current pool and choices: the moves the search's
 climb stops on (`Climb.stages`: single, joint and pair moves), every pair of primary-element
@@ -31,12 +31,16 @@ def settle(
     starts: Sequence[Sequence[Mod]] = (),
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """`search`; with `kept`: the kept build re-scored (`Result.kept`) when no probe beats
     it, else a search that climbs first from the probe that beat it, then from it.
-    `seeds`: builds every search here climbs from first, after the gate's.
+    `seeds`: builds every search here climbs from first, after the gate's; `changed`: mods
+    and arcanes put into the first seed, climbed from before it (`placed`).
     `Result.probes`: the gate's evaluations."""
     held = seeded(pool, choices, seeds)
+    if changed and seeds:
+        held = [*placed(pool, score, budget, choices, seeds[0], changed), *held]
     if kept is None:
         return _floor(
             search(pool, score, budget, choices, starts, held), pool, score, choices, seeds
@@ -115,6 +119,41 @@ def seeded(
         if mods and start not in out:
             out.append(start)
     return out
+
+
+def placed(
+    pool: Sequence[Mod],
+    score: Score,
+    budget: int,
+    choices: Sequence[Sequence[Option]],
+    build: SearchedBuild,
+    changed: frozenset[str],
+) -> list[Start]:
+    """`build` with each of `changed` put in, best first: a mod as probes add one (`_placed`, the
+    best), an arcane for its arcane. None when `build` is not legal with the pool and choices."""
+    c = Climb(list(pool), score, budget, [list(x) for x in choices])
+    index = {m.unique_name: i for i, m in enumerate(c.pool)}
+    names = [*build.mods, *([build.exilus] if build.exilus else [])]
+    chosen = frozenset(index[n] for n in names if n in index)
+    picks = _picks(c.choices, build)
+    if len(chosen) != len(names) or picks is None or not c.legal(chosen):
+        return []
+    arcanes = {_arcane(o): k for k, o in enumerate(c.choices[0])} if c.choices else {}
+    found: list[State] = []
+    try:
+        room = _room(c, (chosen, picks), [i for i, m in enumerate(c.pool) if _element(m)])
+        for name in sorted(changed):
+            j, k = index.get(name), arcanes.get(name)
+            if j is not None and j not in chosen:
+                fits = _placed(c, chosen, frozenset({j}), room, picks)
+                found += sorted(fits, key=lambda s: rank(c.value(s)))[-1:]
+            if k is not None and k != picks[0]:
+                found.append((chosen, (k, *picks[1:])))
+                c.value(found[-1])
+    except Budget:
+        found = [s for s in found if s in c.cache]
+    found.sort(key=lambda s: rank(c.value(s)), reverse=True)  # scored above: cached
+    return [_start(c, s) for s in found]
 
 
 def gate(
