@@ -19,6 +19,7 @@ from app.optimize import builds
 from app.optimize.build_tasks import Found, Search, Task, run
 from app.optimize.melee import builds as melee_builds
 from app.optimize.melee.builds import MeleeBuild, MeleeSearch
+from app.optimize.scoring.searches import PASSES
 from app.pipeline import release_writer
 from app.pipeline.kept import gun_builds, gun_kept, gun_top, melee_kept, melee_tops
 from app.pipeline.workers import spawned, stop
@@ -70,6 +71,7 @@ def search[T](
     seeds: dict[str, Stored] | None = None,
     improve: tuple[set[str], int] = (set(), 0),
     reseed: set[str] | None = None,
+    targeted: dict[str, frozenset[str]] | None = None,
 ) -> T:
     """Search `slugs`, guns and melee (started in this order); `consume` gets each weapon's
     builds when its last task ends. `busy`, if given, gets each weapon's summed task time in
@@ -79,7 +81,10 @@ def search[T](
     its searches climb from first (G119). `improve`: weapons (their stored builds in `gated`) whose
     capped builds are searched on from themselves with the given budget, the rest gated
     (G120). `reseed`: guns (stored builds in `gated`) searched again with no gate, each
-    search seeded with the task's stored build, then the gun's other builds."""
+    search seeded with the task's stored build, then the gun's other builds. `targeted`:
+    guns (stored builds in `seeds`) whose data changed only in these mods and arcanes, each
+    search at `PASSES` times less budget, climbing first from the stored build with each
+    changed one put in (G170)."""
     if not slugs:
         return consume(iter(()))
     with spawned(workers, _load, (gamedata, data.meta.dataset_hash)) as pool:
@@ -91,6 +96,7 @@ def search[T](
                 seeds or {},
                 *improve,
                 reseed or set(),
+                targeted or {},
             )
             return consume(_scheduled(pool, data, slugs, workers, budget, seen, rivens))
         except BaseException:
@@ -107,21 +113,25 @@ class _Seen:
     improved: set[str]
     improve_budget: int
     reseeded: set[str]
+    targeted: dict[str, frozenset[str]]
 
     def job(
         self, slug: str, task: Job, budget: int
-    ) -> tuple[int, SearchedBuild | None, list[SearchedBuild]]:
-        """The task's budget, stored build for the gate and seeds."""
+    ) -> tuple[int, SearchedBuild | None, list[SearchedBuild], frozenset[str]]:
+        """The task's budget, stored build for the gate, seeds and changed items."""
         stored = self.gated.get(slug)
         kept = None if stored is None else _searched(stored, task)
         if slug in self.improved and kept is not None and kept.budget_capped:
-            return self.improve_budget, None, [kept]
+            return self.improve_budget, None, [kept], frozenset()
         if slug in self.reseeded and isinstance(stored, WeaponBuilds):
             siblings = [b for b in gun_builds(stored) if b != kept]
-            return budget, None, [kept, *siblings] if kept else siblings
+            return budget, None, [kept, *siblings] if kept else siblings, frozenset()
         seed = self.seeds.get(slug)
         seeds = [b] if seed is not None and (b := _searched(seed, task)) is not None else []
-        return budget, kept, seeds
+        changed = self.targeted.get(slug)
+        if changed is not None and seeds:
+            return max(1, budget // PASSES), None, seeds, changed
+        return budget, kept, seeds, frozenset()
 
     def previous(self, slug: str) -> Stored | None:
         """The weapon's builds in the previous release (gated or seeding): its element 1 is
@@ -216,6 +226,7 @@ def _task(
     budget: int,
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> tuple[Answer, float]:
     if _error or _data is None:
         raise release_writer.ReleaseError(_error or "worker started without its dataset")
@@ -224,5 +235,5 @@ def _task(
     if isinstance(task, MeleeSearch):
         found = melee_builds.run(_data, _melee[slug], task, budget, kept, seeds)
     else:
-        found = run(_data, _data.weapon_by_slug[slug], task, budget, kept, seeds)
+        found = run(_data, _data.weapon_by_slug[slug], task, budget, kept, seeds, changed)
     return found, time.monotonic() - started

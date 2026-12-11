@@ -46,6 +46,7 @@ def best_primer(
     budget: int = MAX_EVALUATIONS,
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """The primer pool (radius mods too), no faction mods: the follow-up does the damage.
     `kept`: a stored build for the result gate (G108), `seeds`: builds to climb from first
@@ -53,7 +54,8 @@ def best_primer(
     found = pool(weapon, data.mods.mods, data.mods.sets, primer=True).mods
     mods = [m for m in found if not _bane(m)]
     objective = untied(primer_objective(data))
-    return _search(data, weapon, mods, objective, bonus, budget, element_starts(mods), kept, seeds)
+    starts = element_starts(mods)
+    return _search(data, weapon, mods, objective, bonus, budget, starts, kept, seeds, None, changed)
 
 
 def element_starts(mods: Sequence[Mod]) -> list[list[Mod]]:
@@ -90,6 +92,7 @@ def best_max(
     budget: int = MAX_EVALUATIONS,
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """`bonus`: the progenitor bonus element (Kuva/Tenet/Coda, G15). Climbs from each pair of
     element mods too, as `best_combat`."""
@@ -108,6 +111,7 @@ def best_max(
         kept,
         seeds,
         max_scheduled(data),
+        changed,
     )
 
 
@@ -119,6 +123,7 @@ def best_combat(
     budget: int = MAX_EVALUATIONS,
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """`faction`: that faction's build; None: Recommended (every faction, no faction mods).
     Climbs from each pair of element mods too: a combined element (Viral) pays only once
@@ -136,6 +141,7 @@ def best_combat(
         kept,
         seeds,
         combat_scheduled(data, faction),
+        changed,
     )
 
 
@@ -197,6 +203,7 @@ def _search(
     kept: SearchedBuild | None = None,
     seeds: Sequence[SearchedBuild] = (),
     schedule: Scheduled | None = None,
+    changed: frozenset[str] = frozenset(),
 ) -> Result:
     """With `schedule` (a build's rank and its kill times from 0 stacks, from one run, as
     `objective` ranks it) and a kill-stack effect to pick,
@@ -204,7 +211,7 @@ def _search(
     the last one's winner (the first at none) and climbs from that winner first; it ends
     when a winner repeats. The winner is the one `objective` ranks best at its own kill
     times (G155), the stored builds (`kept`, `seeds`) among them: a search never ends below
-    a stored build at its own kill times."""
+    a stored build at its own kill times. `changed`: put into the first seed, first pass (G170)."""
     slots = choices(data, weapon)
 
     def scored(times: KillTimes | None) -> Scorer:
@@ -217,12 +224,13 @@ def _search(
         return score
 
     if schedule is None or not _kill_stacks(data, weapon, mods, slots):
-        return search_build(weapon, mods, scored(None), budget, slots, starts, kept, seeds)
+        return search_build(weapon, mods, scored(None), budget, slots, starts, kept, seeds, changed)
     times, last, spent = NO_KILLS, None, 0
     best: tuple[tuple[float, float], Result] | None = None
     for _ in range(PASSES):
         climbs = [searched(last), *seeds] if last else seeds
-        r = search_build(weapon, mods, scored(times), budget, slots, starts, kept, climbs)
+        first = changed if last is None else frozenset()
+        r = search_build(weapon, mods, scored(times), budget, slots, starts, kept, climbs, first)
         spent += r.evaluations
         if last is not None and _build(r) == _build(last):
             break

@@ -53,7 +53,9 @@ def test_the_previous_release_is_the_gated_builds_else_the_seeding_ones() -> Non
     data = load(FROZEN)
     old = weapon_builds(data, data.weapon_by_slug["lenz"], 8)
     other = weapon_builds(data, data.weapon_by_slug["soma-prime"], 8)
-    seen = search_pool._Seen({}, {"lenz": old}, {}, {"lenz": other, "soma": other}, set(), 0, set())
+    seen = search_pool._Seen(
+        {}, {"lenz": old}, {}, {"lenz": other, "soma": other}, set(), 0, set(), {}
+    )
     assert seen.previous("lenz") is old
     assert seen.previous("soma") is other
     assert seen.previous("braton") is None

@@ -9,6 +9,7 @@ from app.gamedata.store import GameData
 from app.pipeline import costs, release_writer, search_pool
 from app.pipeline.answer_files import Answer
 from app.pipeline.build_all.progress import Report
+from app.pipeline.gun_inputs import Parts
 from app.pipeline.search_pool import Stored
 
 if TYPE_CHECKING:
@@ -20,6 +21,7 @@ def publish(
     data: GameData,
     key: release_writer.Key,
     keys: tuple[dict[str, str], dict[str, str]],  # guns, melee
+    parts: Parts,
     todo: list[str],
     kept: Iterator[Stored],
     workers: int,
@@ -30,6 +32,7 @@ def publish(
     seeds: dict[str, Stored],
     improve: tuple[set[str], int],
     reseed: set[str],
+    targeted: dict[str, frozenset[str]],
     check: Callable[[Path], None],
     keep: Callable[[Iterator[Stored]], Path] | None,
 ) -> Path:
@@ -50,6 +53,7 @@ def publish(
             builds,
             set(guns),
             inputs=guns,
+            parts=parts,
             melee=set(melee),
             melee_keys=melee,
             answer=answer,
@@ -72,4 +76,5 @@ def publish(
         seeds=seeds,
         improve=improve,
         reseed=reseed,
+        targeted=targeted,
     )
