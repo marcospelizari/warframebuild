@@ -28,15 +28,17 @@ def apply(
     overrides: Overrides,
     table: dict[str, Any],
     titles: dict[str, str],
+    excluded: frozenset[str] = frozenset(),
 ) -> list[MeleeWeapon]:
     """Each Incarnon melee weapon with its form, perks and mechanic row; one without all of
-    them fails, as does a row of no Incarnon melee weapon. `titles`: saved wiki stems."""
+    them fails, as does a row of no Incarnon melee weapon (rows of `excluded` ones are kept).
+    `titles`: saved wiki stems."""
     by_name = {w.name.casefold(): w for w in melee if w.incarnon}
     rows: dict[str, list[RawPerk]] = defaultdict(list)
     for r in raw:
         if (w := by_name.get(r.weapon.casefold())) is not None:
             rows[w.unique_name].append(r)
-    mechanics = _mechanics(table, {w.unique_name: w for w in by_name.values()}, titles)
+    mechanics = _mechanics(table, {w.unique_name: w for w in by_name.values()}, titles, excluded)
     out: list[MeleeWeapon] = []
     for w in melee:
         if not w.incarnon:
@@ -55,9 +57,12 @@ def apply(
 
 
 def _mechanics(
-    table: dict[str, Any], weapons: dict[str, MeleeWeapon], titles: dict[str, str]
+    table: dict[str, Any],
+    weapons: dict[str, MeleeWeapon],
+    titles: dict[str, str],
+    excluded: frozenset[str],
 ) -> dict[str, FormMechanic]:
-    found: dict[str, Any] = table.get("weapons", {})
+    found: dict[str, Any] = {u: r for u, r in table.get("weapons", {}).items() if u not in excluded}
     missing = sorted(weapons[u].name for u in weapons.keys() - found.keys())
     stray = sorted(found.keys() - weapons.keys())
     if missing or stray:

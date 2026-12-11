@@ -60,6 +60,7 @@ def build(
     gaps: Gaps,
     gauges: Mapping[str, RawGauge],
     module: Mapping[str, WeaponData],
+    excluded: frozenset[str] = frozenset(),
 ) -> list[Incarnon]:
     """A gun with perks but no main_attack row is a gap (new gun: excluded, U7); `module`:
     the saved wiki weapon modules by unique name (the form's `IncarnonCharges`)."""
@@ -86,7 +87,7 @@ def build(
         gun = next(w for w in guns if w.unique_name == uid)
         gaps.exclude(uid, gun.name, DataGap(f"Incarnon perks but no row in reference/{FILE}"))
         del perks[uid]
-    _check(rows, {w.unique_name: w for w in guns}, set(perks) | gaps.ids)
+    _check(rows, {w.unique_name: w for w in guns}, set(perks) | gaps.ids | excluded)
     by_id = {w.unique_name: w for w in guns}
     return [
         Incarnon(
