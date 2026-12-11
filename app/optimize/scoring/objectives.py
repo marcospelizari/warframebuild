@@ -14,7 +14,7 @@ from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat, Horizon, combat
 from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
-from app.optimize.fight.kill_stacks import clumped, kill_stacked, off_clock
+from app.optimize.fight.kill_stacks import clumped, kill_stacked
 from app.optimize.fight.loadout import Loadout
 from app.optimize.fight.timeline import Timeline
 from app.optimize.scoring.driver import cost_ranked, enemies_for
@@ -108,16 +108,15 @@ def combat_of(
 ) -> Combat:
     """The combat score's fights: over a crowd, one target on Single-target data (G100).
     Kill stacks at `lo`'s kill times; without them, over its own kills from 0 stacks
-    (`clumped`, G155); off the clock, an Incarnon gauge form's cycle average (G165)."""
+    (`clumped`, G155); off the clock, one fight (G169)."""
 
     def fight(x: Loadout, fought: list[Enemy]) -> Combat:
-        h = horizon.of(x.form_start) if horizon is not None else None
         if data.single_target:
-            return combat(x, fought, data.factions, data.status_rules, h)
-        return crowd_combat(x, fought, data.factions, data.status_rules, h)
+            return combat(x, fought, data.factions, data.status_rules, horizon)
+        return crowd_combat(x, fought, data.factions, data.status_rules, horizon)
 
     if lo.kill_times is not None:
-        return off_clock(lo, enemies, fight)
+        return fight(lo, enemies)
     return clumped(lo, enemies, fight)
 
 

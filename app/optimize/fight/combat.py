@@ -82,18 +82,9 @@ class Horizon:
     evaluation. It only decides how much work is wasted, never an outcome."""
 
     slowest: dict[Key, float] = field(default_factory=dict)  # s
-    form: "Horizon | None" = None  # the form-start fights' own (G165)
 
     def first(self, key: Key) -> float:
         return 1.25 * self.slowest.get(key, CAP_S) + 0.3
-
-    def of(self, form_start: bool) -> "Horizon":
-        """A fight's: one from the Incarnon form's start keeps its own slowest kills."""
-        if not form_start:
-            return self
-        if self.form is None:
-            self.form = Horizon()
-        return self.form
 
 
 def combat(

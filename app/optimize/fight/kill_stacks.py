@@ -8,19 +8,17 @@ target and, of each group around it, n x own / max(cost, own) (G128, the rate `c
 counts). An enemy's cost is its clump's time per kill. A target fight that starts at the
 same stacks and length as the one before repeats it, so the rest of its clump is counted
 without fighting again (`_repeats`). A fight off this clock (no kill-stack effects, or set
-kill times) is an Incarnon gauge form's cycle average (`off_clock`, G165).
+kill times) is fought once (G169).
 """
 
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from app.domain.enemies.combat import Outcome
 from app.domain.mods.conditions import KillTimes, StackTimers
 from app.gamedata.enemies import Enemy
 from app.optimize.fight.combat import Combat, EnemyResult, combined
 from app.optimize.fight.conditions import kill_triggered, met_kills
 from app.optimize.fight.loadout import Loadout
-from app.optimize.fight.timeline.cycle import form_share
 
 CLUMP = 20  # enemies of each kind
 SETTLE = 3  # fights at most per target fight: its length sets its stacks
@@ -66,7 +64,7 @@ def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
     """`fight` over `enemies` in clumps from 0 stacks; one fight without kill-stack
     effects. The result carries its kill times."""
     if not kill_stacked(lo):
-        c = off_clock(lo, enemies, fight)
+        c = fight(lo, enemies)
         return replace(c, kill_times=steady(c))
     clock = _Clock()
     results: list[EnemyResult] = []
@@ -87,40 +85,6 @@ def clumped(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
     times = clock.times()
     held = fight(replace(lo, kill_times=times), enemies).conditions  # mean stacks, shown
     return replace(combined(results, held), kill_times=times)
-
-
-def off_clock(lo: Loadout, enemies: list[Enemy], fight: Fight) -> Combat:
-    """`fight` where it joins no cycle clock: for an Incarnon form with a gauge, the fight
-    from the lead-in and from the form's start, weighted by their shares of its cycle
-    (G165); otherwise the one fight."""
-    share = form_share(lo)
-    c = fight(lo, enemies)
-    if share is None:
-        return c
-    f = fight(replace(lo, form_start=True), enemies)
-    mixed = [_mixed(a, b, share) for a, b in zip(c.enemies, f.enemies, strict=True)]
-    return replace(combined(mixed, c.conditions), kill_times=c.kill_times)
-
-
-def _mixed(lead: EnemyResult, form: EnemyResult, share: float) -> EnemyResult:
-    """`lead` and `form` weighted by `share` (the form's); a group around in both alike."""
-
-    def mix(a: float, b: float) -> float:
-        return (1 - share) * a + share * b
-
-    a, b = lead.outcome, form.outcome
-    ttk = mix(a.ttk, b.ttk) if a.ttk is not None and b.ttk is not None else None
-    outcome = Outcome(
-        ttk, mix(a.removed, b.removed), mix(a.cost, b.cost), mix(a.overkill, b.overkill)
-    )
-    crowd = lead.crowd
-    if lead.crowd is not None and form.crowd is not None:
-        crowd = mix(lead.crowd, form.crowd)
-    around = lead.around
-    pairs = list(zip(lead.around, form.around, strict=False))
-    if len(lead.around) == len(form.around) and all(x[0] == y[0] for x, y in pairs):
-        around = tuple((x[0], mix(x[1], y[1])) for x, y in pairs)
-    return replace(lead, outcome=outcome, crowd=crowd, around=around)
 
 
 def _repeats(lo: Loadout) -> bool:
