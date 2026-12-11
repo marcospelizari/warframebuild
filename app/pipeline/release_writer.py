@@ -14,7 +14,7 @@ import datetime
 import hashlib
 import shutil
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +29,9 @@ from app.pipeline.gun_inputs import INPUTS
 from app.pipeline.publish import dump
 
 KEEP = 2
+
+# beside the releases, not in one (seconds vary, releases are byte-identical, E3): {slug: s}
+COSTS = "costs.json"  # the next build-all's shard weights (G167)
 
 
 class ReleaseError(RuntimeError):
@@ -84,6 +87,7 @@ def publish(
     melee: set[str] | None = None,
     melee_keys: dict[str, str] | None = None,
     check: Callable[[Path], None] = lambda _: None,
+    costs: Mapping[str, float] | None = None,
 ) -> Path:
     """Write the release from `builds` (guns and melee, consumed as they come), validate,
     switch `current`. `expected`: the slug of every gun that must have builds; `melee`: of
@@ -91,8 +95,10 @@ def publish(
     stored /builds answer, on up to `workers` processes. The caller holds `lock`.
     `updates.json` compares it with the current release (U10); `inputs` and `melee_keys`
     (per-weapon input keys, U3) go to `inputs.json` and `melee_inputs.json` for the next
-    incremental run. `check` gets the written folder before `current` moves; if it raises,
-    the folder stays for the next run to resume from (G121)."""
+    incremental run; `costs` (seconds by slug, filled as `builds` are consumed) to `COSTS`
+    beside the releases, for the next run's shard split (G167). `check` gets the written
+    folder before `current` moves; if it raises, the folder stays for the next run to resume
+    from (G121)."""
     recover(releases)
     for leftover in releases.glob(".*.tmp*"):  # interrupted runs; none is running (`lock`)
         if leftover.is_dir():
@@ -170,6 +176,9 @@ def publish(
     staged.swap_in(slot, fill, sync=True)
     served = current(releases)  # what a running server serves until it sees the new pointer
     staged.write_file(releases / POINTER, (key.id + "\n").encode(), sync=True)
+    if costs is not None:
+        slugs = sorted(expected | (melee or set()))
+        staged.write_file(releases / COSTS, dump({s: costs[s] for s in slugs if s in costs}))
     _prune(releases, {key.id, *([served.name] if served is not None else [])})
     return slot.target
 

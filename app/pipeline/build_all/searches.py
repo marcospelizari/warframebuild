@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from app.gamedata.store import GameData
-from app.pipeline import release_writer, search_pool
+from app.pipeline import costs, release_writer, search_pool
 from app.pipeline.answer_files import Answer
 from app.pipeline.build_all.progress import Report
 from app.pipeline.search_pool import Stored
@@ -25,6 +25,7 @@ def publish(
     workers: int,
     budget: int,
     report: Report,
+    recorder: costs.Recorder,
     answer: Answer,
     seeds: dict[str, Stored],
     improve: tuple[set[str], int],
@@ -32,11 +33,15 @@ def publish(
     check: Callable[[Path], None],
     keep: Callable[[Iterator[Stored]], Path] | None,
 ) -> Path:
-    """`keep`: consumes the searched weapons instead of publishing (a shard)."""
+    """`keep`: consumes the searched weapons instead of publishing (a shard). `recorder`
+    gets each finished weapon after `report`; its seconds go into the release."""
     guns, melee = keys
 
+    def finished(searched: Iterator[Stored]) -> Iterator[Stored]:
+        return map(recorder, map(report, searched))
+
     def publish(searched: Iterator[Stored]) -> Path:
-        builds = itertools.chain(kept, map(report, searched))
+        builds = itertools.chain(kept, finished(searched))
         return release_writer.publish(
             paths.releases,
             key,
@@ -50,6 +55,7 @@ def publish(
             answer=answer,
             workers=workers,
             check=check,
+            costs=recorder.seconds,
         )
 
     return search_pool.search(
@@ -58,7 +64,8 @@ def publish(
         todo,
         workers,
         budget,
-        publish if keep is None else (lambda searched: keep(map(report, searched))),
+        publish if keep is None else (lambda searched: keep(finished(searched))),
+        busy=recorder.busy,
         rivens=key.rivens,
         gated=report.gated,
         tally=report.tally,

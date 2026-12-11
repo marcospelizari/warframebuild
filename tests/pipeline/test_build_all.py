@@ -23,6 +23,7 @@ from app.optimize.build_tasks import Search, SearchKind
 from app.optimize.fight.candidates import fits
 from app.pipeline import (
     build_all,
+    costs,
     frozen_data,
     melee_inputs,
     refresh,
@@ -79,6 +80,23 @@ def test_shards_resumed_together_give_the_unsharded_release(tmp_path: Path) -> N
     assert a is not None and b is not None
     assert a.name == b.name
     assert _same_tree(a, b)
+    # every weapon's search seconds, carried from the shards (G167)
+    data = load(FIXTURE_GAMEDATA)
+    slugs = {w.slug for w in data.weapons} | {w.slug for w in data.melee}
+    assert set(costs.read(merged.releases)) == set(costs.read(whole.releases)) == slugs
+
+
+def test_a_re_run_shard_searches_only_its_own_weapons(tmp_path: Path) -> None:
+    """G167: GitHub's "Re-run failed jobs" gives a shard only its own earlier builds; its
+    share is chosen before they are taken off, so it is not another shard's."""
+    part = _paths(tmp_path, "shard", FIXTURE_GAMEDATA)
+    lines: list[str] = []
+    build_all.run(part, workers=2, budget=1, shard=(1, 3), progress=lines.append)
+    searched = [x.split()[1] for x in lines[1:]]
+    assert searched
+    again: list[str] = []
+    build_all.run(part, workers=2, budget=1, shard=(1, 3), progress=again.append)
+    assert len(again) == 1 and "0 to gate or search; " in again[0]
 
 
 def test_two_runs_give_byte_identical_releases(tmp_path: Path) -> None:
@@ -149,7 +167,7 @@ def test_shards_from_different_previous_releases_are_refused(tmp_path: Path) -> 
     for i, start in enumerate((releases / "new", releases / "old")):
         part = tmp_path / f"shard{i}"
         part.mkdir()
-        write = resume.keep(part, "rid", start, (i, 2))
+        write = resume.keep(part, "rid", start, (i, 2), {})
         write(iter(()))
         shutil.copytree(part, releases, dirs_exist_ok=True)
     with pytest.raises(resume.MixedShards, match="0-of-2: new, 1-of-2: old"):
@@ -161,11 +179,13 @@ def test_shards_from_one_previous_release_resume(tmp_path: Path) -> None:
     (releases / "new").mkdir(parents=True)
     built = WeaponBuilds(weapon="/a", slug="a", variants=[], elements=[])
     for i in range(2):
-        resume.keep(releases, "rid", releases / "new", (i, 2))(iter([built] if i else []))
+        keep = resume.keep(releases, "rid", releases / "new", (i, 2), {"a": 2.5})
+        keep(iter([built] if i else []))
     assert resume.take(releases, "rid", releases / "new") == {"a": built}
+    assert resume.seconds(releases, "rid") == {"a": 2.5}
     resume.clear(releases)
     for i in range(2):  # shards of another start: not reusable here
-        resume.keep(releases, "rid", None, (i, 2))(iter([built]))
+        resume.keep(releases, "rid", None, (i, 2), {})(iter([built]))
     assert resume.take(releases, "rid", releases / "new") == {}
 
 

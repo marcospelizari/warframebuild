@@ -22,7 +22,9 @@ todo() { "${WFB[@]}" --plan "$@" | sed -n 's/^todo=//p'; }
 upload() {
   local id
   id=$(cat cache/releases/current)
-  tar -czf "$work/release.tar.gz" -C cache releases/current "releases/$id"
+  local costs=()
+  [[ -f cache/releases/costs.json ]] && costs=(releases/costs.json) # shard weights (G167)
+  tar -czf "$work/release.tar.gz" -C cache releases/current "releases/$id" "${costs[@]}"
   gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 ||
     gh release create "$TAG" -R "$REPO" --verify-tag --title "Build data" \
       --notes "The current build-all release, input of the next GitHub build-all run."

@@ -7,8 +7,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
 
-from app.gamedata.builds import WeaponBuilds
-from app.gamedata.melee.builds import MeleeWeaponBuilds
+from app.gamedata.builds import Build, WeaponBuilds
+from app.gamedata.melee.builds import MeleeBuild, MeleeWeaponBuilds
 from app.gamedata.release import MELEE
 from app.pipeline import triage
 from app.pipeline.errors import RefreshError
@@ -63,14 +63,21 @@ def kept(previous: Path | None, guns: set[str], slugs: list[str]) -> Iterator[St
 
 
 def capped(stored: Stored) -> int:
+    return sum(b.budget_capped for b in _each(stored))
+
+
+def evaluations(stored: Stored) -> int:
+    """The evaluations of every build of `stored`'s searches."""
+    return sum(b.evaluations for b in _each(stored))
+
+
+def _each(stored: Stored) -> Iterator[Build | MeleeBuild]:
     if isinstance(stored, MeleeWeaponBuilds):
-        return sum(b.budget_capped for b in stored.builds)
-    return sum(
-        b.budget_capped
-        for v in stored.variants
-        for b in (v.max, v.recommended, *v.factions.values(), v.primer, v.single_target, v.frame)
-        if b is not None
-    )
+        yield from stored.builds
+        return
+    for v in stored.variants:
+        extra = (v.primer, v.single_target, v.frame)
+        yield from (b for b in (v.max, v.recommended, *v.factions.values(), *extra) if b)
 
 
 def every(folder: Path, slugs: set[str] | None = None) -> dict[str, Stored]:
