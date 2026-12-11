@@ -7,9 +7,8 @@ from app.gamedata.enemies import Enemy
 from app.gamedata.store import GameData
 from app.optimize.fight.combat import Combat
 from app.optimize.fight.crowd import crowd_combat
-from app.optimize.fight.kill_stacks import CLUMP, Fight, clumped, kill_stacked, off_clock
+from app.optimize.fight.kill_stacks import CLUMP, Fight, clumped, kill_stacked
 from app.optimize.fight.loadout import Loadout, loadout
-from app.optimize.fight.timeline.cycle import form_share
 
 
 def _strun(data: GameData, arcane: str | None, extra: tuple[str, ...] = ()) -> Loadout:
@@ -108,21 +107,11 @@ def test_repeated_fights_counted_without_fighting(
     assert fast_calls < calls  # the repeats were skipped
 
 
-def test_a_fight_off_the_clock_is_the_incarnon_cycle_average(gamedata: GameData) -> None:
-    """Strun Prime in Incarnon Form, no kill stacks (G165): each enemy's cost is the lead-in
-    fight's and the form-start fight's, weighted by the form's share of its cycle; a gun
-    without a gauge cycle fights once."""
+def test_a_fight_off_the_clock_is_fought_once(gamedata: GameData) -> None:
+    """Strun Prime in Incarnon Form, no kill stacks: one fight from the lead-in, its ~20
+    enemies running through the gauge cycle (G169)."""
     w = gamedata.weapon_by_slug["strun-prime"]
     lo = loadout(w, [], incarnon=gamedata.incarnon_by_id[w.unique_name])
     gunners, fight = _gunners(gamedata), _fight(gamedata)
-    share = form_share(lo)
-    assert share is not None and 0 < share < 1 and not kill_stacked(lo)
-    lead = fight(lo, gunners).enemies[0].cost
-    form = fight(replace(lo, form_start=True), gunners).enemies[0].cost
-    assert lead != pytest.approx(form)
-    mixed = off_clock(lo, gunners, fight)
-    assert mixed.enemies[0].cost == pytest.approx((1 - share) * lead + share * form)
-    assert clumped(lo, gunners, fight).score == pytest.approx(mixed.score)
-    plain = _strun(gamedata, None)
-    assert form_share(plain) is None
-    assert off_clock(plain, gunners, fight).score == fight(plain, gunners).score
+    assert not kill_stacked(lo)
+    assert clumped(lo, gunners, fight).score == pytest.approx(fight(lo, gunners).score)
