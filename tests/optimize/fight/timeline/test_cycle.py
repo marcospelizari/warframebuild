@@ -14,7 +14,7 @@ from app.optimize.fight.conditions import resolve
 from app.optimize.fight.crowd import crowd_combat
 from app.optimize.fight.loadout import Loadout, loadout
 from app.optimize.fight.timeline import Timeline
-from app.optimize.fight.timeline.cycle import cycle, form_share, normal_form
+from app.optimize.fight.timeline.cycle import _NORMALS, cycle, form_share, normal_form
 from app.pipeline import predict
 
 PERKS = ["Paladin Virtue", "Hitman's Hoard"]  # both forms; normal form only
@@ -273,3 +273,18 @@ def test_a_form_start_fight_starts_with_full_charges(gamedata: GameData) -> None
     assert plan is not None and plan.lead_in is None
     assert plan.form == pytest.approx([t - start for t in whole.form])
     assert form_share(lo) == pytest.approx((whole.form[-1] - start) / whole.period)
+
+
+def test_the_normal_form_is_worked_out_once_per_build_and_aim(gamedata: GameData) -> None:
+    """Kept for the same build (G168): each head keeps its own aim, and a cold start gives
+    the same cycle."""
+    strun = _incarnon(gamedata, _gun(gamedata, "Strun Prime"))
+    res = resolve(strun, False)
+    heads = (Head(3.0, True), Head(2.0, False), None)
+    warm = [cycle(strun, res, 10.0, h) for h in heads]
+    cold = []
+    for h in heads:
+        _NORMALS.clear()
+        cold.append(cycle(strun, res, 10.0, h))
+    assert warm == cold
+    assert [c.lead_in.head for c in warm if c and c.lead_in] == list(heads)
