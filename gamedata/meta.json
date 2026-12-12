@@ -1,5 +1,5 @@
 {
- "changed_on": "2026-12-11",
+ "changed_on": "2026-12-12",
  "counts": {
   "arcanes": 46,
   "arcanes_full": 20,
@@ -26,7 +26,7 @@
   "secondary": 146,
   "weapons": 339
  },
- "dataset_hash": "7c7f8882331e0f7a",
+ "dataset_hash": "1fbfceda99b5bb48",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -149,44 +149,44 @@
    "unique_name": "/Lotus/Weapons/Tenno/Rifle/StartingRifle"
   }
  ],
- "fetched": "2026-12-11",
+ "fetched": "2026-12-12",
  "game_update": "Update 44.0",
  "schema_version": 44,
  "sources": [
   {
    "path": "de/ExportManifest.json",
-   "retrieved": "2026-12-11",
-   "sha256_16": "7f7634707cde1321",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_tEKZOitYpQs9Zf9-CMIuxg"
+   "retrieved": "2026-12-12",
+   "sha256_16": "5138bd748e5d8f68",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_8zfqXpN2Ltp5QNDEXM2Lhg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
-   "retrieved": "2026-12-11",
-   "sha256_16": "81f45d188b21d82a",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw"
+   "retrieved": "2026-12-12",
+   "sha256_16": "fd721daeab6917f9",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_GmQHBMArBK+7v1PAaF8kIw"
   },
   {
    "path": "de/ExportSentinels_en.json",
-   "retrieved": "2026-12-11",
+   "retrieved": "2026-12-12",
    "sha256_16": "355dfa44ab3fb4db",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw"
   },
   {
    "path": "de/ExportUpgrades_en.json",
-   "retrieved": "2026-12-11",
-   "sha256_16": "5668145f4f3b59c3",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA"
+   "retrieved": "2026-12-12",
+   "sha256_16": "013f2bf1a4c0db5a",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_pPJa23Hb0rU0A6uQ9U2jGQ"
   },
   {
    "path": "de/ExportWeapons_en.json",
-   "retrieved": "2026-12-11",
-   "sha256_16": "fb3a653ab8ce9abd",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_m--JDprMmNiS9CcH+ppE4Q"
+   "retrieved": "2026-12-12",
+   "sha256_16": "caae73def0e08aab",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_MhcOjVh2Bu2Qgm6K2b9uAw"
   },
   {
    "path": "de/index_en.txt.lzma",
-   "retrieved": "2026-12-11",
-   "sha256_16": "3048ee6f0f2fdc75",
+   "retrieved": "2026-12-12",
+   "sha256_16": "f241a022a4e7474d",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
   {
@@ -203,19 +203,19 @@
   },
   {
    "path": "wfcd/Arcanes.json",
-   "retrieved": "2026-12-11",
+   "retrieved": "2026-12-12",
    "sha256_16": "850a68a1ed0da950",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Arcanes.json"
   },
   {
    "path": "wfcd/Primary.json",
-   "retrieved": "2026-12-11",
+   "retrieved": "2026-12-12",
    "sha256_16": "a43c28618ccb6535",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Primary.json"
   },
   {
    "path": "wfcd/Secondary.json",
-   "retrieved": "2026-12-11",
+   "retrieved": "2026-12-12",
    "sha256_16": "c5adaa44161e4990",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
@@ -332,6 +332,12 @@
    "retrieved": "2026-11-17",
    "sha256_16": "5d08e78aa2546052",
    "url": "https://wiki.warframe.com/w/Berserker_Fury"
+  },
+  {
+   "path": "wiki/Bind_Damage.wikitext",
+   "retrieved": "2026-12-12",
+   "sha256_16": "fca4910493881e43",
+   "url": "https://wiki.warframe.com/w/Bind_Damage"
   },
   {
    "path": "wiki/Blast_Damage.wikitext",
@@ -970,6 +976,12 @@
    "url": "https://wiki.warframe.com/w/Magnetic_Damage"
   },
   {
+   "path": "wiki/Marrow_Damage.wikitext",
+   "retrieved": "2026-12-12",
+   "sha256_16": "da9544cf88780568",
+   "url": "https://wiki.warframe.com/w/Marrow_Damage"
+  },
+  {
    "path": "wiki/Melee.wikitext",
    "retrieved": "2026-11-16",
    "sha256_16": "b6feaca9b764d178",
@@ -1286,6 +1298,12 @@
    "retrieved": "2026-12-04",
    "sha256_16": "e76573f2de9ed50b",
    "url": "https://wiki.warframe.com/w/Reload"
+  },
+  {
+   "path": "wiki/Rend_Damage.wikitext",
+   "retrieved": "2026-12-12",
+   "sha256_16": "d5dfe5e470be575e",
+   "url": "https://wiki.warframe.com/w/Rend_Damage"
   },
   {
    "path": "wiki/Rifle.wikitext",

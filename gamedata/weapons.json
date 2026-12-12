@@ -28808,16 +28808,9 @@
    {
     "flat": false,
     "form": "normal",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "separate_extra": false,
-    "source": "Incarnon_Evolutions"
-   },
-   {
-    "flat": false,
-    "form": "incarnon",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "separate_extra": false,
-    "source": "Incarnon_Evolutions"
+    "source": null
    }
   ],
   "magazine_size": 15,
@@ -35174,16 +35167,9 @@
    {
     "flat": false,
     "form": "normal",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "separate_extra": false,
-    "source": "Incarnon_Evolutions"
-   },
-   {
-    "flat": false,
-    "form": "incarnon",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "separate_extra": false,
-    "source": "Incarnon_Evolutions"
+    "source": null
    }
   ],
   "magazine_size": 15,
@@ -35465,16 +35451,9 @@
    {
     "flat": false,
     "form": "normal",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "separate_extra": false,
-    "source": "Incarnon_Evolutions"
-   },
-   {
-    "flat": false,
-    "form": "incarnon",
-    "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "separate_extra": false,
-    "source": "Incarnon_Evolutions"
+    "source": null
    }
   ],
   "magazine_size": 15,
