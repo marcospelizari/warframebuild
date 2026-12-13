@@ -188,15 +188,18 @@ def modded_hit(
     ]
     elements: list[Part] = []
     physical: dict[DamageType, float] = {}
+    separate: dict[DamageType, float] = {}
     for e, v in bonuses:
         if e.damage_type is None:
             continue
         if e.stat == Stat.ELEMENT:
             elements.append(Part(e.damage_type, v))
+        elif e.stat == Stat.WEAKNESS_ELEMENT:
+            separate[e.damage_type] = separate.get(e.damage_type, 0.0) + v
         elif e.stat == Stat.PHYSICAL:
             physical[e.damage_type] = physical.get(e.damage_type, 0.0) + v
     damage = _with_base_damage(base.damage, bonuses)
-    quantized = composition(damage, elements, physical, bonus_element)
+    quantized = composition(damage, elements, physical, bonus_element, separate=separate)
     damage_multiplier = modded(
         1.0, Stat.DAMAGE, [(e, v) for e, v in bonuses if e.operation != Operation.BASE]
     )
@@ -234,7 +237,9 @@ def modded_hit(
         headshot_bonus=modded(1.0, Stat.HEADSHOT_MULTIPLIER, bonuses) - 1,
         unscaled=quantized,
         arsenal_damage=scaled(
-            composition(damage, elements, physical, bonus_element, quantized=False),
+            composition(
+                damage, elements, physical, bonus_element, quantized=False, separate=separate
+            ),
             damage_multiplier,
         ),
         base_total=base_total,

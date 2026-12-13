@@ -5,15 +5,16 @@ import pytest
 
 from app.domain.damage.damage_type import DamageType
 from app.domain.enemies.combat import INDEX
+from app.domain.mods.effects import Effect, Stat, Support
 from app.domain.status.blast import blast_proc
 from app.domain.status.procs import expected_procs, proc_shares
 from app.domain.weapons.class_mechanics import beam_ramp
 from app.domain.weapons.fire_rate import shot_times
 from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy
-from app.gamedata.models import Mod, Weapon
+from app.gamedata.models import Effects, Mod, Weapon
 from app.gamedata.store import GameData
-from app.optimize.fight.combat import Horizon, Key, combat, combined, group_key, timeline
+from app.optimize.fight.combat import Group, Horizon, Key, combat, combined, group_key, timeline
 from app.optimize.fight.loadout import BuildError, Loadout, loadout
 
 
@@ -279,10 +280,11 @@ def test_early_stop_gives_the_full_timeline_outcomes(
             assert (early.score, early.factions) == (full.score, full.factions)
 
 
-def _keys(enemies: list[Enemy], lo: Loadout) -> set[Key]:
-    """Every timeline group key `combat` can use for `lo`, Bane dropped or not."""
+def _keys(enemies: list[Enemy], lo: Loadout) -> set[Group]:
+    """Every timeline group `combat` can use for `lo` (no weakness element), Bane dropped or
+    not."""
     keys = {group_key(lo, e) for e in enemies}
-    return keys | {Key(k.head, None) for k in keys}
+    return {(k, None) for k in keys | {Key(k.head, None) for k in keys}}
 
 
 def test_faction_score_is_the_mean_cost(gamedata: GameData) -> None:
@@ -301,3 +303,19 @@ def test_faction_score_is_the_mean_cost(gamedata: GameData) -> None:
     scored = combined(rows, c.conditions)
     assert scored.factions[lancer.faction] == pytest.approx(5.0)
     assert scored.score == pytest.approx(math.sqrt(5.0 * 4.0))
+
+
+def test_weakness_element_follows_each_faction(gamedata: GameData) -> None:
+    """Sentient Incision: each faction's fight gets its own weakness element."""
+    soma = _weapon(gamedata, "Soma Prime")
+    adapting = Effects(
+        support=Support.FULL, effects=[Effect(stat=Stat.WEAKNESS_ELEMENT, value=1.2)], unparsed=[]
+    )
+    lo = loadout(soma, [])
+    rules = gamedata.status_rules
+    plain = combat(lo, gamedata.enemies, gamedata.factions, rules)
+    with_mod = replace(lo, named=[*lo.named, ("Test", adapting)])
+    weak = combat(with_mod, gamedata.enemies, gamedata.factions, rules)
+    assert all(weak.factions[f] <= plain.factions[f] for f in plain.factions)  # capped: equal
+    assert weak.factions["Corpus"] < plain.factions["Corpus"]
+    assert weak.score < plain.score

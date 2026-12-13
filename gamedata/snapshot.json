@@ -25,6 +25,21 @@
     "Strikes 4 additional enemies and increases Attack Range by 2m."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills": {
+   "kind": "arcane",
+   "lines": [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +48% of max Shields.",
+    "category: secondary",
+    "picture: 5df25f8dc5dcd2cf.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Secondary Targe",
+   "support": "unsupported",
+   "unparsed": [
+    "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields."
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding": {
    "kind": "arcane",
    "lines": [
@@ -70,6 +85,21 @@
     "Next shot gains a Damage Multiplier for every 200 current Energy, up to x8."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage": {
+   "kind": "arcane",
+   "lines": [
+    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard.",
+    "category: secondary",
+    "picture: 5dca29493df6dbd6.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Secondary Dauntless",
+   "support": "unsupported",
+   "unparsed": [
+    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast": {
    "kind": "arcane",
    "lines": [
@@ -109,6 +139,21 @@
    "support": "unsupported",
    "unparsed": [
     "Gain +1% damage for each unit of armor past 1,000, up to a max of +500%."
+   ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit": {
+   "kind": "arcane",
+   "lines": [
+    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds.",
+    "category: primary",
+    "picture: 1f5bfdd7a7a2d742.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Primary Darkshot",
+   "support": "unsupported",
+   "unparsed": [
+    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
    ]
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock": {
@@ -164,10 +209,8 @@
     "weapon_type: Bow"
    ],
    "name": "Longbow Sharpshot",
-   "support": "unsupported",
-   "unparsed": [
-    "Gain +300% damage on your next shot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields": {
    "kind": "arcane",
@@ -401,6 +444,21 @@
     "On hitting enemies afflicted by 10 stacks of Radiation: Deal 180% of the hit damage to enemies within 7m."
    ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo": {
+   "kind": "arcane",
+   "lines": [
+    "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x",
+    "category: melee",
+    "picture: 4e088139d6aef3e8.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Melee Scourge",
+   "support": "unsupported",
+   "unparsed": [
+    "15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x"
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits": {
    "kind": "arcane",
    "lines": [
@@ -543,6 +601,23 @@
    "support": "full",
    "unparsed": []
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff": {
+   "kind": "arcane",
+   "lines": [
+    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s",
+    "category: primary",
+    "picture: c5d170aa82b773b8.png",
+    "rarity: RARE",
+    "weapon_type: -"
+   ],
+   "name": "Shotgun Chipflip",
+   "support": "unsupported",
+   "unparsed": [
+    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s"
+   ]
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill": {
    "kind": "arcane",
    "lines": [
@@ -553,10 +628,8 @@
     "weapon_type: Shotgun"
    ],
    "name": "Shotgun Vendetta",
-   "support": "unsupported",
-   "unparsed": [
-    "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit": {
    "kind": "arcane",
@@ -1494,7 +1567,7 @@
     "polarity: madurai",
     "rarity: RARE"
    ],
-   "name": "Caustic Reach",
+   "name": "Caustic Span",
    "support": "full",
    "unparsed": []
   },
@@ -1877,11 +1950,8 @@
     "rarity: RARE"
    ],
    "name": "Sentient Incision",
-   "support": "unsupported",
-   "unparsed": [
-    "+120% additional damage matching the target's weakness.",
-    "Does not combine with other damage types."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/AckBruntNightwatchMod": {
    "kind": "mod",
@@ -3582,10 +3652,8 @@
     "rarity: RARE"
    ],
    "name": "Pain Points",
-   "support": "unsupported",
-   "unparsed": [
-    "On Weak Point hits with Primary Fire: +60% Weak Point Damage for 5s. Stacks up to 10x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod": {
    "kind": "mod",
@@ -3607,11 +3675,8 @@
     "rarity: RARE"
    ],
    "name": "Clip Delegation",
-   "support": "unsupported",
-   "unparsed": [
-    "Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine.",
-    "Max 15 stacks."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod": {
    "kind": "mod",
@@ -3633,7 +3698,7 @@
     "polarity: madurai",
     "rarity: RARE"
    ],
-   "name": "Caustic Scope",
+   "name": "Caustic Fortuity",
    "support": "full",
    "unparsed": []
   },
@@ -4228,11 +4293,8 @@
     "rarity: RARE"
    ],
    "name": "Critical Mutation",
-   "support": "unsupported",
-   "unparsed": [
-    "Each kill increases Critical Chance and Critical Damage by 30% up to 300%.",
-    "Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveLasGooPistolAugmentMod": {
    "kind": "mod",
@@ -5683,11 +5745,8 @@
     "rarity: RARE"
    ],
    "name": "Double Tap",
-   "support": "unsupported",
-   "unparsed": [
-    "20% Bonus Damage on next Shot for 2s.",
-    "Stacks up to 20x outside of Conclave."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/BowExplosionChanceMod": {
    "kind": "mod",
@@ -5726,7 +5785,7 @@
     "exilus: False",
     "family: WeaponFireIterationsMod",
     "fusion_limit: 5",
-    "incompatibility_tags: CROSSBOW, CRPBOW, GRNBOW, INFBOW, OMICRUS, POWER_WEAPON",
+    "incompatibility_tags: CROSSBOW, CRPBOW, DUELISTBOW, GRNBOW, INFBOW, OMICRUS, POWER_WEAPON",
     "is_utility: False",
     "mod_set: -",
     "picture: e8c8221fa8dcb3cc.jpg",
@@ -5757,7 +5816,7 @@
     "polarity: madurai",
     "rarity: RARE"
    ],
-   "name": "Caustic Trigger",
+   "name": "Caustic Induction",
    "support": "full",
    "unparsed": []
   },
@@ -6837,11 +6896,8 @@
     "rarity: RARE"
    ],
    "name": "Hata-Satya",
-   "support": "unsupported",
-   "unparsed": [
-    "Each hit increases Critical Chance by 1.2%.",
-    "Resets upon reloading or holstering."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/Event/StatusProcWhileAimingRifleMod": {
    "kind": "mod",
@@ -8719,7 +8775,7 @@
     "polarity: madurai",
     "rarity: RARE"
    ],
-   "name": "Caustic Furor",
+   "name": "Caustic Bloodlust",
    "support": "full",
    "unparsed": []
   },
@@ -9904,7 +9960,7 @@
     "polarity: madurai",
     "rarity: RARE"
    ],
-   "name": "Caustic Ravage",
+   "name": "Caustic Ruinate",
    "support": "full",
    "unparsed": []
   },
@@ -28854,7 +28910,7 @@
     "blasts: -",
     "bonus_element: -",
     "category: primary",
-    "compatibility_tags: OMICRUS, PROJECTILE",
+    "compatibility_tags: DUELISTBOW, PROJECTILE",
     "critical_chance: 0.31999999",
     "critical_multiplier: 2.4000001",
     "damage.cold: 200.0",
@@ -28870,7 +28926,7 @@
     "magazine_size: 1",
     "mastery_req: 14",
     "max_rank: 30",
-    "mod_classes: /Lotus/Types/Game/LotusWeapon, /Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow, /Lotus/Weapons/Tenno/Bows/LotusBow, /Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusWep, /Lotus/Weapons/Tenno/LotusLongGun, /Lotus/Weapons/Tenno/Rifle/LotusRifle",
+    "mod_classes: /Lotus/Types/Game/LotusWeapon, /Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow, /Lotus/Weapons/Tenno/Bows/LotusBow, /Lotus/Weapons/Tenno/Bows/LotusLongBow, /Lotus/Weapons/Tenno/LotusLongGun, /Lotus/Weapons/Tenno/Rifle/LotusRifle",
     "multishot: 1.0",
     "no_reload: False",
     "polarities: madurai, madurai",
@@ -36603,14 +36659,9 @@
     "full_charge_volley: False",
     "headshot[normal].flat: False",
     "headshot[normal].form: normal",
-    "headshot[normal].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "headshot[normal].reason: normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "headshot[normal].separate_extra: False",
-    "headshot[normal].source: Incarnon_Evolutions",
-    "headshot[incarnon].flat: False",
-    "headshot[incarnon].form: incarnon",
-    "headshot[incarnon].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "headshot[incarnon].separate_extra: False",
-    "headshot[incarnon].source: Incarnon_Evolutions",
+    "headshot[normal].source: -",
     "magazine_size: 15",
     "mastery_req: 7",
     "max_rank: 30",
@@ -43668,14 +43719,9 @@
     "full_charge_volley: False",
     "headshot[normal].flat: False",
     "headshot[normal].form: normal",
-    "headshot[normal].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "headshot[normal].reason: normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "headshot[normal].separate_extra: False",
-    "headshot[normal].source: Incarnon_Evolutions",
-    "headshot[incarnon].flat: False",
-    "headshot[incarnon].form: incarnon",
-    "headshot[incarnon].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "headshot[incarnon].separate_extra: False",
-    "headshot[incarnon].source: Incarnon_Evolutions",
+    "headshot[normal].source: -",
     "magazine_size: 15",
     "mastery_req: 10",
     "max_rank: 30",
@@ -44101,14 +44147,9 @@
     "full_charge_volley: False",
     "headshot[normal].flat: False",
     "headshot[normal].form: normal",
-    "headshot[normal].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
+    "headshot[normal].reason: normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
     "headshot[normal].separate_extra: False",
-    "headshot[normal].source: Incarnon_Evolutions",
-    "headshot[incarnon].flat: False",
-    "headshot[incarnon].form: incarnon",
-    "headshot[incarnon].reason: Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-    "headshot[incarnon].separate_extra: False",
-    "headshot[incarnon].source: Incarnon_Evolutions",
+    "headshot[normal].source: -",
     "magazine_size: 15",
     "mastery_req: 0",
     "max_rank: 30",

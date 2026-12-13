@@ -89,13 +89,14 @@ class Resolved:
     inactive: tuple[str, ...]  # entries with an effect whose condition a fight never meets
 
 
-def resolve(lo: Shooter, on_head: bool) -> Resolved:
-    """`on_head`: the shots land on a headshot spot (forms aimed at heads only)."""
+def resolve(lo: Shooter, on_head: bool, weakness: DamageType | None = None) -> Resolved:
+    """`on_head`: the shots land on a headshot spot (forms aimed at heads only); `weakness`:
+    the target faction's weakness element (`Stat.WEAKNESS_ELEMENT`; None: left out)."""
     on_head = on_head and lo.mark is not None
     entries = lo.aimed() if lo.mark else lo.named
-    first = _Pass(lo, on_head, None, entries)
+    first = _Pass(lo, on_head, None, entries, weakness)
     rates = _rates(lo, lo.shot(first.bonuses), on_head)
-    full = _Pass(lo, on_head, rates, entries)
+    full = _Pass(lo, on_head, rates, entries, weakness)
     return Resolved(
         shot=lo.shot(full.bonuses),
         bonuses=tuple(full.bonuses),
@@ -115,8 +116,10 @@ class _Pass:
         on_head: bool,
         rates: Rates | None,
         entries: Sequence[tuple[str, Effects]],
+        weakness: DamageType | None = None,
     ) -> None:
         self.lo, self.on_head, self.rates = lo, on_head, rates
+        self.weakness = weakness
         self.kills = lo.kill_triggers
         self.kill_times = lo.kill_times
         self.state = fight_state(
@@ -140,6 +143,10 @@ class _Pass:
     def _add(self, name: str, e: Effect) -> None:
         if e.when.while_aiming and not self.state.aiming:
             return
+        if e.stat == Stat.WEAKNESS_ELEMENT:
+            if self.weakness is None:
+                return
+            e = e.model_copy(update={"damage_type": self.weakness})
         if e.stat in _PROCS and e.when.trigger != Trigger.ALWAYS:
             if applies(e, self.state):
                 self.forced.append(e)
@@ -205,6 +212,11 @@ class _Pass:
 def met_kills(kills: frozenset[Trigger], aiming: bool) -> frozenset[Trigger]:
     """The kill triggers a shooter's kills meet: head kills only when aimed at heads."""
     return frozenset(t for t in kills if t not in HEAD_KILL or aiming)
+
+
+def adapts(lo: Shooter) -> bool:
+    """The build has an element that follows the target's weakness (`Stat.WEAKNESS_ELEMENT`)."""
+    return any(e.stat == Stat.WEAKNESS_ELEMENT for _, x in lo.named for e in x.effects)
 
 
 def kill_triggered(entries: Iterable[Effects], kills: frozenset[Trigger]) -> bool:

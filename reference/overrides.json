@@ -506,6 +506,180 @@
         "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit."
       ],
       "verified": "2026-12-05"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/Event/SomaCritChanceOnHitMod": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.012,
+          "when": {
+            "trigger": "on_hit",
+            "resets_on_reload": true
+          },
+          "per": {
+            "max_stacks": 417
+          }
+        }
+      ],
+      "note": "Hata-Satya: DE '+1.2% Critical Chance per hit, resets on reloading'; additive with Point Strike (Hata-Satya:29), multishot hits count (Hata-Satya:30), capped at +500% = 417 hits at max rank (Hata-Satya:2, :22; 417 x 1.2% = 500.4%, 0.4% over); swapping to the Incarnon Form counts as a reload (Hata-Satya:32), Incarnon Form fire counts (Hata-Satya:44); holstering not in a fight",
+      "text": [
+        "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot": {
+      "effects": [
+        {
+          "stat": "damage",
+          "value": 4.0,
+          "operation": "multiply",
+          "when": {
+            "trigger": "on_weak_point_hit"
+          }
+        }
+      ],
+      "note": "Longbow Sharpshot: DE 'On Weak Point Hit: +300% damage on your next shot' = x4, multiplicative to Serration (Longbow_Sharpshot:29); always active while every shot is a weak-point hit (Longbow_Sharpshot:31), so on a head it counts as on (the first shot of a fight without it is not counted); bows only, not crossbows (Longbow_Sharpshot:30)",
+      "text": [
+        "On Weak Point Hit: Gain +300% damage on your next shot."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod": {
+      "effects": [
+        {
+          "stat": "weakness_element",
+          "value": 1.2
+        }
+      ],
+      "note": "Sentient Incision: DE '+120% additional damage matching the target's weakness. Does not combine with other damage types.' = +120% of base as the target faction's weakness element, added after the elements combine (Sentient_Incision:28); element per faction in reference/enemies.json `weakness` (Sentient_Incision:30-37); slams unaffected (Sentient_Incision:40); Overguard not modelled; the bug that it does not scale that element's status damage (Sentient_Incision:46) is not modelled",
+      "text": [
+        "+120% additional damage matching the target's weakness. Does not combine with other damage types."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/Nightwave/NightwaveTnJetTurbinePistolAugmentMod": {
+      "effects": [
+        {
+          "stat": "weak_point_damage",
+          "value": 0.6,
+          "when": {
+            "trigger": "on_weak_point_hit",
+            "duration_s": 5
+          },
+          "per": {
+            "max_stacks": 10
+          }
+        }
+      ],
+      "note": "Pain Points: DE 'On Weak Point hits with Primary Fire: +60% Weak Point Damage for 5s. Stacks up to 10x.' (Pain_Points:33-35); +600% at 10 stacks, all stacks end with the newest (Pain_Points:42-43); additive with Pistol Acuity (Pain_Points:44); the main attack is the primary fire",
+      "text": [
+        "On Weak Point hits with Primary Fire:\n+60% Weak Point Damage for 5s. Stacks up to 10x."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreDamageonTripleTapRifleMod": {
+      "effects": [
+        {
+          "stat": "damage",
+          "value": 1.2,
+          "operation": "multiply",
+          "when": {
+            "trigger": "on_hit",
+            "duration_s": 2
+          },
+          "per": {
+            "max_stacks": 20
+          }
+        }
+      ],
+      "note": "Double Tap: DE 'On hit: 20% Bonus Damage on next Shot for 2s, stacks up to 20x' = x(1 + 0.2 x stacks), +400% at 20 (Double_Tap:18, :36), multiplicative with Serration (Double_Tap:38); multishot hits each add a stack (Double_Tap:39); every shot assumed to hit, so no reset on a miss (Double_Tap:36); the ramp of the first 20 hits is not counted; Incarnon Form: the game buffs only the AoE (Double_Tap:31), here the whole hit",
+      "text": [
+        "ON HIT:\n20% Bonus Damage on next Shot for 2s.\nStacks up to 20x outside of Conclave."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveCatabolystAugmentMod": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.3,
+          "when": {
+            "trigger": "on_kill"
+          },
+          "per": {
+            "max_stacks": 10
+          }
+        },
+        {
+          "stat": "critical_damage",
+          "value": 0.3,
+          "when": {
+            "trigger": "on_kill"
+          },
+          "per": {
+            "max_stacks": 10
+          }
+        }
+      ],
+      "note": "Critical Mutation: DE '+30% Critical Chance and Critical Damage per kill up to 300%' (Critical_Mutation:22) = 10 kill stacks, no duration; additive with Pistol Gambit and Target Cracker (Critical_Mutation:31-32); the -30% when the reload grenade strikes fewer than 3 enemies is not counted (a crowd fight)",
+      "text": [
+        "Each kill increases Critical Chance and Critical Damage by 30% up to 300%. Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod": {
+      "effects": [
+        {
+          "stat": "status_chance",
+          "value": 0.15,
+          "when": {
+            "trigger": "on_reload"
+          },
+          "per": {
+            "max_stacks": 15
+          }
+        },
+        {
+          "stat": "multishot",
+          "value": 0.15,
+          "when": {
+            "trigger": "on_reload"
+          },
+          "per": {
+            "max_stacks": 15
+          }
+        }
+      ],
+      "note": "Clip Delegation: DE 'On Reload: next Magazine +15% Status Chance and Multishot per shot landed with the current Magazine, max 15 stacks' (Clip_Delegation:22): +225% after any magazine of 15 or more landed shots; one stack per trigger pull (Clip_Delegation:31); none in the first magazine of a fight (reload buff without duration); a modded magazine under 15 shots would hold fewer stacks (not counted)",
+      "text": [
+        "On Reload: Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine. Max 15 stacks."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill": {
+      "effects": [
+        {
+          "stat": "multishot",
+          "value": 1.8,
+          "when": {
+            "trigger": "on_kill",
+            "duration_s": 15
+          }
+        },
+        {
+          "stat": "reload_speed",
+          "value": 0.75,
+          "when": {
+            "trigger": "on_kill",
+            "duration_s": 15
+          }
+        }
+      ],
+      "note": "Shotgun Vendetta: DE 'On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s' (Shotgun_Vendetta:22); kills counted as within 5 m (a shotgun's fight range, assumption); kill stack like Primary Merciless",
+      "text": [
+        "On shotgun kill within 5m of target:\n+180% Multishot and +75% Reload Speed for 15s."
+      ],
+      "verified": "2026-12-13"
     }
   }
 }

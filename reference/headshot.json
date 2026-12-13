@@ -86,32 +86,29 @@
     "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle": {
       "name": "Latron",
       "forms": [
-        "normal",
-        "incarnon"
+        "normal"
       ],
-      "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-      "source": "Incarnon_Evolutions",
-      "verified": "2026-11-09"
+      "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
+      "source": "project decision",
+      "verified": "2026-12-12"
     },
     "/Lotus/Weapons/Tenno/Rifle/LatronPrime": {
       "name": "Latron Prime",
       "forms": [
-        "normal",
-        "incarnon"
+        "normal"
       ],
-      "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-      "source": "Incarnon_Evolutions",
-      "verified": "2026-11-09"
+      "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
+      "source": "project decision",
+      "verified": "2026-12-12"
     },
     "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron": {
       "name": "Latron Wraith",
       "forms": [
-        "normal",
-        "incarnon"
+        "normal"
       ],
-      "reason": "Incarnon perk Deadhead (EVO 4): +100% Headshot Damage",
-      "source": "Incarnon_Evolutions",
-      "verified": "2026-11-09"
+      "reason": "normal form aimed at heads to fill the weak-point gauge; Incarnon Form shot anywhere, its explosion does the damage",
+      "source": "project decision",
+      "verified": "2026-12-12"
     },
     "/Lotus/Weapons/Tenno/Pistol/HeavyPistol": {
       "name": "Lex",

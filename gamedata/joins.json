@@ -730,6 +730,11 @@
   "wfcd_name": "Vesper 77"
  },
  {
+  "de_name": "Vondar",
+  "unique_name": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+  "wfcd_name": "Vondar"
+ },
+ {
   "de_name": "Haalvu",
   "unique_name": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
   "wfcd_name": "Haalvu"
@@ -1058,6 +1063,11 @@
   "de_name": "Phantasma Prime",
   "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimePhantasma/PhantasmaPrimeShotgun",
   "wfcd_name": "Phantasma Prime"
+ },
+ {
+  "de_name": "Rauta Prime",
+  "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+  "wfcd_name": "Rauta Prime"
  },
  {
   "de_name": "Scourge Prime",

@@ -818,8 +818,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "AoE",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    },
    "throw": {
     "ammo_cost": null,
@@ -847,8 +849,10 @@
     "parent": null,
     "shot_speed": null,
     "shot_type": "Thrown",
+    "spool_down": null,
     "status_chance": 0.32,
-    "ticks": 1
+    "ticks": 1,
+    "trigger": null
    }
   },
   "unique_name": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",

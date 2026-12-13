@@ -47,3 +47,5 @@ class FactionModifiers(Model):
 
     faction: str
     modifiers: dict[DamageType, Positive]
+    # Element a weakness-matching bonus deals to it (Sentient Incision; reference/enemies.json).
+    weakness: DamageType | None = None

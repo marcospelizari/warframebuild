@@ -7,6 +7,44 @@
    "requires_trigger": null,
    "support": "unsupported",
    "unparsed": [
+    "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields."
+   ]
+  },
+  "level_stats": [
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +8% of max Shields."
+   ],
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +16% of max Shields."
+   ],
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +24% of max Shields."
+   ],
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +32% of max Shields."
+   ],
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +40% of max Shields."
+   ],
+   [
+    "On Shield Break:\nFor 3s, Weak Point kills restore +48% of max Shields."
+   ]
+  ],
+  "name": "Secondary Targe",
+  "picture": "5df25f8dc5dcd2cf.png",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneTauB.png!00_WPAbjbTBHPQMFAXHm8V6iQ",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+  "weapon_type": null
+ },
+ {
+  "category": "secondary",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
     "While sliding or aim gliding: Gain 65% ammo efficiency with Dual Pistols."
    ]
   },
@@ -111,6 +149,44 @@
   "rarity": "RARE",
   "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneProjectionDE.png!00_O+fSEem9EzsRZpdMe9f-Ig",
   "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+  "weapon_type": null
+ },
+ {
+  "category": "secondary",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ]
+  },
+  "level_stats": [
+   [
+    "Consume 3 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ],
+   [
+    "Consume 6 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ],
+   [
+    "Consume 9 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ],
+   [
+    "Consume 12 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ],
+   [
+    "Consume 15 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ],
+   [
+    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
+   ]
+  ],
+  "name": "Secondary Dauntless",
+  "picture": "5dca29493df6dbd6.png",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneTauD.png!00_N-7zptPlkeXZDNBE2HGzww",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
   "weapon_type": null
  },
  {
@@ -280,6 +356,44 @@
   "weapon_type": null
  },
  {
+  "category": "primary",
+  "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
+   ]
+  },
+  "level_stats": [
+   [
+    "On Player Invisible upon damaging Overguard: +50% Critical Chance for 4 seconds."
+   ],
+   [
+    "On Player Invisible upon damaging Overguard: +100% Critical Chance for 8 seconds."
+   ],
+   [
+    "On Player Invisible upon damaging Overguard: +150% Critical Chance for 12 seconds."
+   ],
+   [
+    "On Player Invisible upon damaging Overguard: +200% Critical Chance for 16 seconds."
+   ],
+   [
+    "On Player Invisible upon damaging Overguard: +250% Critical Chance for 20 seconds."
+   ],
+   [
+    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
+   ]
+  ],
+  "name": "Primary Darkshot",
+  "picture": "1f5bfdd7a7a2d742.png",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneTauH.png!00_xRmA4IXmW0QAJVkM4Z42Zg",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+  "weapon_type": null
+ },
+ {
   "category": "melee",
   "effects": {
    "effects": [],
@@ -422,13 +536,39 @@
  {
   "category": "primary",
   "effects": {
-   "effects": [],
-   "note": null,
+   "effects": [
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "damage",
+     "value": 4.0,
+     "when": {
+      "chance": 1.0,
+      "duration_s": null,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_weak_point_hit",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    }
+   ],
+   "note": "Longbow Sharpshot: DE 'On Weak Point Hit: +300% damage on your next shot' = x4, multiplicative to Serration (Longbow_Sharpshot:29); always active while every shot is a weak-point hit (Longbow_Sharpshot:31), so on a head it counts as on (the first shot of a fight without it is not counted); bows only, not crossbows (Longbow_Sharpshot:30)",
    "requires_trigger": null,
-   "support": "unsupported",
-   "unparsed": [
-    "Gain +300% damage on your next shot."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "level_stats": [
    [
@@ -1369,6 +1509,44 @@
  {
   "category": "melee",
   "effects": {
+   "effects": [],
+   "note": null,
+   "requires_trigger": null,
+   "support": "unsupported",
+   "unparsed": [
+    "15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x"
+   ]
+  },
+  "level_stats": [
+   [
+    "On Melee Hit: 15% chance to apply 2 random Status Effects as long as Combo Count is less than 5x"
+   ],
+   [
+    "On Melee Hit: 15% chance to apply 3 random Status Effects as long as Combo Count is less than 5x"
+   ],
+   [
+    "On Melee Hit: 15% chance to apply 4 random Status Effects as long as Combo Count is less than 5x"
+   ],
+   [
+    "On Melee Hit: 15% chance to apply 5 random Status Effects as long as Combo Count is less than 5x"
+   ],
+   [
+    "On Melee Hit: 15% chance to apply 6 random Status Effects as long as Combo Count is less than 5x"
+   ],
+   [
+    "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x"
+   ]
+  ],
+  "name": "Melee Scourge",
+  "picture": "4e088139d6aef3e8.png",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneTauF.png!00_V3LR31u44Qp3ZAB+gf5uPQ",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+  "weapon_type": null
+ },
+ {
+  "category": "melee",
+  "effects": {
    "effects": [
     {
      "class_values": {},
@@ -2023,8 +2201,106 @@
    "requires_trigger": null,
    "support": "unsupported",
    "unparsed": [
-    "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s."
+    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s"
    ]
+  },
+  "level_stats": [
+   [
+    "Weak Point hits with 8 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 8 pellets: +200% Weak Point Damage for 4s"
+   ],
+   [
+    "Weak Point hits with 7 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 7 pellets: +200% Weak Point Damage for 4s"
+   ],
+   [
+    "Weak Point hits with 6 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 6 pellets: +200% Weak Point Damage for 4s"
+   ],
+   [
+    "Weak Point hits with 5 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 5 pellets: +200% Weak Point Damage for 4s"
+   ],
+   [
+    "Weak Point hits with 4 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 4 pellets: +200% Weak Point Damage for 4s"
+   ],
+   [
+    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
+    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s"
+   ]
+  ],
+  "name": "Shotgun Chipflip",
+  "picture": "c5d170aa82b773b8.png",
+  "rarity": "RARE",
+  "texture_location": "/Lotus/Interface/Icons/CosmeticEnhancers/Arcanes/Projections/ArcaneTauJ.png!00_nI5ekR-6Crvi0Yy17M1GAw",
+  "unique_name": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+  "weapon_type": null
+ },
+ {
+  "category": "primary",
+  "effects": {
+   "effects": [
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "stacking_multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "multishot",
+     "value": 1.8,
+     "when": {
+      "chance": 1.0,
+      "duration_s": 15.0,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_kill",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    },
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "stacking_multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "reload_speed",
+     "value": 0.75,
+     "when": {
+      "chance": 1.0,
+      "duration_s": 15.0,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_kill",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    }
+   ],
+   "note": "Shotgun Vendetta: DE 'On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s' (Shotgun_Vendetta:22); kills counted as within 5 m (a shotgun's fight range, assumption); kill stack like Primary Merciless",
+   "requires_trigger": null,
+   "support": "full",
+   "unparsed": []
   },
   "level_stats": [
    [

@@ -1,7 +1,9 @@
 """New guns and arcanes with incomplete data are left out with a reason; ones the previous
 dataset had still fail the refresh, so a broken source never empties the site (G90 U7/U8)."""
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 from app.gamedata.meta import Exclusion
 from app.gamedata.store import GameData
@@ -23,6 +25,19 @@ class Established:
         return cls(
             {w.unique_name for w in previous.weapons}, {a.unique_name for a in previous.arcanes}
         )
+
+    @classmethod
+    def of_files(cls, gamedata: Path) -> "Established | None":
+        """The uniqueNames in a dataset this code cannot load (older schema); None when even
+        those cannot be read."""
+        try:
+            weapons, arcanes = (
+                json.loads((gamedata / name).read_bytes())
+                for name in ("weapons.json", "arcanes.json")
+            )
+            return cls({w["unique_name"] for w in weapons}, {a["unique_name"] for a in arcanes})
+        except (OSError, ValueError, TypeError, KeyError):
+            return None
 
 
 class Gaps:

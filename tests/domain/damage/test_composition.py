@@ -71,3 +71,9 @@ def test_element_mods_take_the_progenitor_share_as_base() -> None:
     assert out[D.ELECTRICITY] == pytest.approx(1673.0, abs=0.5)
     out = composition(base, [Part(D.MAGNETIC, 0.6)], {}, (D.MAGNETIC, share), False)
     assert out[D.MAGNETIC] == pytest.approx(976.3, abs=0.5)
+
+
+def test_separate_element_is_added_after_combining() -> None:
+    """Sentient Incision: its weakness element never combines with the mod elements."""
+    out = composition({D.SLASH: 100}, [Part(D.HEAT, 0.9)], {}, separate={D.TOXIN: 1.2})
+    assert out == {D.SLASH: 100, D.HEAT: 90.625, D.TOXIN: 118.75}  # quantized to 100/32

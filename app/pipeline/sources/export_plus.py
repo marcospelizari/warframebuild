@@ -35,6 +35,7 @@ TAGS = frozenset(
         "CRPBOW",
         "DAIKYU",
         "DEPLOYABLE",
+        "DUELISTBOW",
         "GRNBOW",
         "IMPACTEXPLODE",
         "INFBOW",

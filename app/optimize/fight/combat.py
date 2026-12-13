@@ -23,7 +23,7 @@ from app.domain.mods.conditions import KillTimes
 from app.domain.status.rules import StatusRules
 from app.domain.weapons.headshot import Head
 from app.gamedata.enemies import Enemy, FactionModifiers
-from app.optimize.fight.conditions import Resolved, resolve
+from app.optimize.fight.conditions import Resolved, adapts, resolve
 from app.optimize.fight.shooter import Shooter
 from app.optimize.fight.timeline import Timeline
 
@@ -67,6 +67,10 @@ class Key(NamedTuple):
     bane: Faction | None
 
 
+# A timeline group in `combat`: its key and the weakness element its hits carry.
+Group = tuple[Key, DamageType | None]
+
+
 def group_key(lo: Shooter, enemy: Enemy) -> Key:
     head = enemy.head if lo.mark is not None or lo.head_fill else None
     return Key(Head(head.multiplier, head.critical) if head else None, enemy.bane)
@@ -81,9 +85,9 @@ class Horizon:
     """Early-stop state of one objective: the slowest kill of each timeline group at its last
     evaluation. It only decides how much work is wasted, never an outcome."""
 
-    slowest: dict[Key, float] = field(default_factory=dict)  # s
+    slowest: dict[Group, float] = field(default_factory=dict)  # s
 
-    def first(self, key: Key) -> float:
+    def first(self, key: Group) -> float:
         return 1.25 * self.slowest.get(key, CAP_S) + 0.3
 
 
@@ -95,37 +99,42 @@ def combat(
     horizon: Horizon | None = None,
 ) -> Combat:
     modifiers = {f.faction: f.modifiers for f in factions}
-    resolved: dict[bool, Resolved] = {}
-    groups: dict[Key, list[int]] = {}
+    weakness = {f.faction: f.weakness for f in factions} if adapts(lo) else {}
+    resolved: dict[tuple[bool, DamageType | None], Resolved] = {}
+    groups: dict[Group, list[int]] = {}
     for i, e in enumerate(enemies):
         key = group_key(lo, e)
         on_head = key[0] is not None
-        if on_head not in resolved:
-            resolved[on_head] = resolve(lo, on_head)
+        weak = weakness.get(e.faction)
+        if (on_head, weak) not in resolved:
+            resolved[on_head, weak] = resolve(lo, on_head, weak)
         bane = key[1]
         if (
             horizon
             and bane
-            and all(bane not in h.faction_multiplier for h in resolved[on_head].shot.hits)
+            and all(bane not in h.faction_multiplier for h in resolved[on_head, weak].shot.hits)
         ):
             key = Key(key.head, None)  # Bane enters only through these multipliers: same timeline
-        groups.setdefault(key, []).append(i)
+        groups.setdefault((key, weak), []).append(i)
     outcomes: dict[int, Outcome] = {}
-    for key, members in groups.items():
+    for group, members in groups.items():
         targets = {i: fight_target(enemies[i], modifiers[enemies[i].faction]) for i in members}
 
-        def make(until: float, key: Key = key) -> Timeline:
-            return Timeline(lo, resolved[key.head is not None], *key, rules, until=until)
+        def make(until: float, group: Group = group) -> Timeline:
+            (head, bane), weak = group
+            res = resolved[head is not None, weak]
+            return Timeline(lo, res, head, bane, rules, until=until)
 
-        found = _fight(make, targets, horizon.first(key) if horizon else CAP_S)
+        found = _fight(make, targets, horizon.first(group) if horizon else CAP_S)
         if horizon:
-            horizon.slowest[key] = max(
+            horizon.slowest[group] = max(
                 o.ttk if o.ttk is not None else CAP_S for o in found.values()
             )
         outcomes |= found
     results = [EnemyResult(e, outcomes[i]) for i, e in enumerate(enemies)]
     aimed = lo.mark is not None
-    return combined(results, resolved.get(aimed) or resolve(lo, aimed))
+    shown = next((r for (head, _), r in resolved.items() if head == aimed), None)
+    return combined(results, shown or resolve(lo, aimed))
 
 
 def combined(results: list[EnemyResult], conditions: Resolved) -> Combat:

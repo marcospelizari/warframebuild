@@ -28,6 +28,7 @@ def composition(
     physical_bonus: Mapping[DamageType, float],
     bonus_element: tuple[DamageType, float] | None = None,
     quantized: bool = True,
+    separate: Mapping[DamageType, float] | None = None,
 ) -> dict[DamageType, float]:
     """Quantized damage per type of one hit before damage multipliers.
 
@@ -38,7 +39,8 @@ def composition(
     (60% assumed, Q29); it counts as an innate element (saved Damage: two innate primaries
     combine last, in Heat > Cold > Electricity > Toxin order) and as base for element mods,
     which add their % of base x (1 + share) (PLAN G112, ten in-game arsenals). Quantization
-    keeps the innate base (no evidence on the share there).
+    keeps the innate base (no evidence on the share there). `separate`: element bonuses
+    (fractions, as `element_mods`) added after combining, never combined (Sentient Incision).
     """
     innate_total = math.fsum(base.values())
     if innate_total <= 0:
@@ -61,6 +63,8 @@ def composition(
         innate.append(Part(element, innate=share * innate_total))
     for element, parts in combine(element_mods, innate).items():
         raw[element] = math.fsum(p.mod_fraction * total + p.innate for p in parts)
+    for element, fraction in (separate or {}).items():
+        raw[element] = raw.get(element, 0.0) + fraction * total
     out = {t: quantize(v, innate_total) for t, v in raw.items()} if quantized else dict(raw)
     return {t: v for t, v in sorted(out.items()) if v}
 
