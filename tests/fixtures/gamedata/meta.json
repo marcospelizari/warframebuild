@@ -9,11 +9,11 @@
   "arcanes_secondary": 20,
   "arcanes_unsupported": 27,
   "enemies": 16,
-  "excluded_melee": 9,
+  "excluded_melee": 8,
   "excluded_weapons": 9,
   "factions": 14,
   "incarnon_weapons": 64,
-  "melee_weapons": 219,
+  "melee_weapons": 220,
   "mod_sets": 19,
   "mods": 486,
   "mods_full": 340,
@@ -26,7 +26,7 @@
   "secondary": 146,
   "weapons": 339
  },
- "dataset_hash": "67c06c5a82c95a54",
+ "dataset_hash": "f813be77c53a3b62",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -73,12 +73,6 @@
    "pending": false,
    "reason": "not in the saved wiki melee module (class and polarities unknown)",
    "unique_name": "/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw"
-  },
-  {
-   "name": "Corufell Prime",
-   "pending": false,
-   "reason": "not in the saved export-plus (mod classes and tags unknown): re-save it",
-   "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon"
   },
   {
    "name": "MK1-Furax",
@@ -191,14 +185,14 @@
   },
   {
    "path": "export-plus/ExportUpgrades.json",
-   "retrieved": "2026-11-08",
-   "sha256_16": "eb1b4af7825eff07",
+   "retrieved": "2026-12-13",
+   "sha256_16": "315c2b894e81c774",
    "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/senpai/ExportUpgrades.json"
   },
   {
    "path": "export-plus/ExportWeapons.json",
-   "retrieved": "2026-11-08",
-   "sha256_16": "a0fe031227c3cf90",
+   "retrieved": "2026-12-13",
+   "sha256_16": "70843891ca02fdcf",
    "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/senpai/ExportWeapons.json"
   },
   {

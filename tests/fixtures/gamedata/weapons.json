@@ -1862,7 +1862,7 @@
   "bonus_element": null,
   "category": "primary",
   "compatibility_tags": [
-   "OMICRUS",
+   "DUELISTBOW",
    "PROJECTILE"
   ],
   "critical_chance": 0.31999999,
@@ -1890,7 +1890,7 @@
    "/Lotus/Types/Game/LotusWeapon",
    "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
    "/Lotus/Weapons/Tenno/Bows/LotusBow",
-   "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusWep",
+   "/Lotus/Weapons/Tenno/Bows/LotusLongBow",
    "/Lotus/Weapons/Tenno/LotusLongGun",
    "/Lotus/Weapons/Tenno/Rifle/LotusRifle"
   ],

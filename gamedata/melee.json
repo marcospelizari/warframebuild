@@ -5399,6 +5399,52 @@
   "weapon_class": "Heavy Scythe"
  },
  {
+  "attack_speed": 1.0833334,
+  "bonus_element": null,
+  "combo_duration": 5.0,
+  "compatibility_tags": [
+   "HEAVY SCYTHE_STANCE"
+  ],
+  "critical_chance": 0.30000001,
+  "critical_multiplier": 2.5,
+  "damage": {
+   "impact": 108.0,
+   "puncture": 76.5,
+   "slash": 40.5
+  },
+  "evolutions": null,
+  "exilus_polarity": null,
+  "follow_through": 0.40000001,
+  "heavy_slam_attack": 1125.0,
+  "heavy_slam_radial_damage": 675.0,
+  "heavy_slam_radius": 9.0,
+  "incarnon": false,
+  "mastery_req": 16,
+  "max_rank": 30,
+  "mod_classes": [
+   "/Lotus/Types/Game/LotusWeapon",
+   "/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
+   "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon",
+   "/Lotus/Weapons/Tenno/Melee/HeavyScytheWeapon",
+   "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+  ],
+  "name": "Corufell Prime",
+  "polarities": [
+   "madurai",
+   "naramon"
+  ],
+  "range": 2.5999999,
+  "riven_disposition": 1.2,
+  "slam": false,
+  "slug": "corufell-prime",
+  "stance_polarity": "madurai",
+  "status_chance": 0.19999999,
+  "texture_location": "/Lotus/Interface/Icons/StoreIcons/Weapons/MeleeWeapons/Weapons/CorufellPrime.png!00_XgToBNZhikmdM5rEq8-09A",
+  "throw": null,
+  "unique_name": "/Lotus/Weapons/Tenno/Archwing/Melee/PrimeCorufell/PrimeCorufellScytheWeapon",
+  "weapon_class": "Heavy Scythe"
+ },
+ {
   "attack_speed": 0.91666669,
   "bonus_element": null,
   "combo_duration": 5.0,
