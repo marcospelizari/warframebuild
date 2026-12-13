@@ -1,6 +1,6 @@
 """An Incarnon gun's fight, form by form (the one owner of when it switches).
 
-With a gauge fill count the fight starts in the normal form: its first shots fill the gauge
+With a gauge fill count the cycle starts in the normal form: its first shots fill the gauge
 (every pellet a weakpoint or direct hit, `Gauge.shots`), then it transmutes, an animation of
 the normal form's reload ("Mode switching ... has an animation equal to the weapon's reload
 speed", saved Strun_Incarnon_Genesis:19; "Entering Incarnon Form counts as reloading but
@@ -9,11 +9,11 @@ magazine ("Once all ammunition is expended, the Laetum reverts to its normal for
 Laetum:42; Incarnon:184; Strun_Incarnon_Genesis:20), and the gauge fills again.
 
 The cycle is one clock over a mission: "Charges and Incarnon Form persist through all
-activities" (Strun_Incarnon_Genesis:24). A clumped target fight joins it at its run start
-(`KillTimes.phase`), from that fight's own rates; every other fight at
-the lead-in, so no fight starts with charges it did not fill (one fight from the lead-in,
-G169: a fight's ~20 enemies run through the cycle). Without a fill count the fight starts
-in the form with full charges and stays in the normal form after the revert.
+activities" (Strun_Incarnon_Genesis:24). The clock starts at the form's start, the gauge
+filled before the mission (owner, G174: fill the gauge, then play the form); a clumped
+target fight joins it at its run start (`KillTimes.phase`), from that fight's own rates.
+A gauge that never fills keeps the fight in the normal form. Without a fill count the
+fight starts in the form with full charges and stays in the normal form after the revert.
 """
 
 from dataclasses import dataclass, replace
@@ -83,6 +83,7 @@ class _Plan:
     fill: int | None  # normal-form shots that fill the gauge; None: no gauge cycle
     switch: float  # s: the transmute
     period: float | None  # s: lead-in, transmute and the form's charges
+    start: float = 0.0  # s into the cycle where the mission clock starts: the form's (G174)
 
 
 @dataclass(frozen=True)
@@ -130,7 +131,8 @@ def _plan(lo: Shooter, res: Resolved, head: Head | None) -> _Plan | None:
     form_s = _nth(shot, charges) if m.fill else None
     if m.lead is None or form_s is None:
         return _Plan(m.normal, m.n, aimed, charges, None, m.switch, None)  # never filled
-    return _Plan(m.normal, m.n, aimed, charges, m.fill, m.switch, m.lead + m.switch + form_s)
+    start = m.lead + m.switch
+    return _Plan(m.normal, m.n, aimed, charges, m.fill, m.switch, start + form_s, start)
 
 
 def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle | None:
@@ -141,8 +143,11 @@ def cycle(lo: Shooter, res: Resolved, until: float, head: Head | None) -> Cycle 
     assert isinstance(lo, Loadout)
     shot, normal, n = res.shot, p.normal, p.n
     phase = 0.0
-    if p.period is not None and lo.kill_times is not None:
-        phase = lo.kill_times.phase(p.period)
+    if p.period is not None:
+        joined = lo.kill_times.phase(p.period) if lo.kill_times is not None else 0.0
+        phase = (p.start + joined) % p.period
+        if p.period - phase < TIME_EPS:  # a whole cycle on
+            phase = 0.0
     kept = [
         (in_form, tuple(t - phase for t in times if t - phase > TIME_EPS))
         for in_form, times in _run(shot, n.shot, p.fill, p.charges, p.switch, phase + until)
@@ -170,7 +175,7 @@ def _filling(lo: Loadout, normal: Loadout) -> Loadout:
 def _run(
     shot: Shot, normal: Shot, fill: int | None, charges: int, switch: float, until: float
 ) -> list[tuple[bool, Shots]]:
-    """(in form, shots) of each stretch from the mission's start to `until`."""
+    """(in form, shots) of each stretch from the cycle's start (gauge empty) to `until`."""
     out: list[tuple[bool, Shots]] = []
     start = 0.0
     if fill:
