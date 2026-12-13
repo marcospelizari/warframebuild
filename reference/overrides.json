@@ -506,6 +506,56 @@
         "On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit."
       ],
       "verified": "2026-12-05"
+    },
+    "/Lotus/Upgrades/Mods/Rifle/Event/SomaCritChanceOnHitMod": {
+      "effects": [
+        {
+          "stat": "critical_chance",
+          "value": 0.012,
+          "when": {
+            "trigger": "on_hit",
+            "resets_on_reload": true
+          },
+          "per": {
+            "max_stacks": 417
+          }
+        }
+      ],
+      "note": "Hata-Satya: DE '+1.2% Critical Chance per hit, resets on reloading'; additive with Point Strike (Hata-Satya:29), multishot hits count (Hata-Satya:30), capped at +500% = 417 hits at max rank (Hata-Satya:2, :22; 417 x 1.2% = 500.4%, 0.4% over); swapping to the Incarnon Form counts as a reload (Hata-Satya:32), Incarnon Form fire counts (Hata-Satya:44); holstering not in a fight",
+      "text": [
+        "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot": {
+      "effects": [
+        {
+          "stat": "damage",
+          "value": 4.0,
+          "operation": "multiply",
+          "when": {
+            "trigger": "on_weak_point_hit"
+          }
+        }
+      ],
+      "note": "Longbow Sharpshot: DE 'On Weak Point Hit: +300% damage on your next shot' = x4, multiplicative to Serration (Longbow_Sharpshot:29); always active while every shot is a weak-point hit (Longbow_Sharpshot:31), so on a head it counts as on (the first shot of a fight without it is not counted); bows only, not crossbows (Longbow_Sharpshot:30)",
+      "text": [
+        "On Weak Point Hit: Gain +300% damage on your next shot."
+      ],
+      "verified": "2026-12-13"
+    },
+    "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod": {
+      "effects": [
+        {
+          "stat": "weakness_element",
+          "value": 1.2
+        }
+      ],
+      "note": "Sentient Incision: DE '+120% additional damage matching the target's weakness. Does not combine with other damage types.' = +120% of base as the target faction's weakness element, added after the elements combine (Sentient_Incision:28); element per faction in reference/enemies.json `weakness` (Sentient_Incision:30-37); slams unaffected (Sentient_Incision:40); Overguard not modelled; the bug that it does not scale that element's status damage (Sentient_Incision:46) is not modelled",
+      "text": [
+        "+120% additional damage matching the target's weakness. Does not combine with other damage types."
+      ],
+      "verified": "2026-12-13"
     }
   }
 }

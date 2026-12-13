@@ -1,5 +1,5 @@
 {
-  "about": "Representative enemies (G1/R1, step 8a): two per main faction, Steel Path, non-Eximus, no Overguard, keyed by InternalName in the saved Module_Enemies_<faction> modules (base health, shield, armor, base level, faction). `head` = the headshot spot headshot forms aim at, from the saved Enemy_Body_Parts line `body_parts_line` (`body_parts_name` when the page lists the base unit: Corrupted variants, Enemy_Body_Parts:268); `critical` = headcrit (no * mark); null = no headshot spot (the body is hit). `toxin_bypasses_shield` defaults to true (Calculation; Treasurer and Hounds are false). Scaldra Dedicant replaced by Scaldra Eradicator (innate Overguard; 2026-11-09). `bane` = which faction damage mods (Bane/Cleanse/Expel of X) hit each module faction (saved Faction_Damage_Mods:13: Corpus, Grineer, Infested, Orokin, The Murmur; Sentient only Railjack); null = none, Scaldra and Techrot unlisted (assumption).",
+  "about": "Representative enemies (G1/R1, step 8a): two per main faction, Steel Path, non-Eximus, no Overguard, keyed by InternalName in the saved Module_Enemies_<faction> modules (base health, shield, armor, base level, faction). `head` = the headshot spot headshot forms aim at, from the saved Enemy_Body_Parts line `body_parts_line` (`body_parts_name` when the page lists the base unit: Corrupted variants, Enemy_Body_Parts:268); `critical` = headcrit (no * mark); null = no headshot spot (the body is hit). `toxin_bypasses_shield` defaults to true (Calculation; Treasurer and Hounds are false). Scaldra Dedicant replaced by Scaldra Eradicator (innate Overguard; 2026-11-09). `bane` = which faction damage mods (Bane/Cleanse/Expel of X) hit each module faction (saved Faction_Damage_Mods:13: Corpus, Grineer, Infested, Orokin, The Murmur; Sentient only Railjack); null = none, Scaldra and Techrot unlisted (assumption). `weakness` = the element a weakness-matching bonus deals to each faction (Sentient Incision), from saved Sentient_Incision:30-37.",
   "level": 120,
   "source": "Enemy_Body_Parts",
   "bane": {
@@ -11,6 +11,22 @@
     "Sentient": null,
     "Scaldra": null,
     "Techrot": null
+  },
+  "weakness": {
+    "Anarch": "electricity",
+    "Corpus": "magnetic",
+    "Corpus Amalgam": "magnetic",
+    "Grineer": "corrosive",
+    "Infested": "heat",
+    "Infested Deimos": "gas",
+    "Kuva Grineer": "corrosive",
+    "Narmer": "toxin",
+    "Orokin": "viral",
+    "Scaldra": "corrosive",
+    "Sentient": "radiation",
+    "Techrot": "magnetic",
+    "The Murmur": "radiation",
+    "Zariman": "corrosive"
   },
   "enemies": {
     "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer": {

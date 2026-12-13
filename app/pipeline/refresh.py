@@ -163,7 +163,12 @@ def _run(paths: Paths, *, offline: bool, fetch_images: bool, client: PoliteClien
         saving = saved_until_failure(paths.raw, fetched)
     with saving as downloaded:
         files = sorted(downloaded + saved_files, key=lambda f: f.path)
-        dataset = build(paths.raw, paths.reference, Established.of(previous))
+        established = (
+            Established.of_files(_readable(paths.gamedata))
+            if previous is None and previous_error
+            else Established.of(previous)
+        )
+        dataset = build(paths.raw, paths.reference, established)
         meta = publish.write(
             dataset,
             [_record(f) for f in files],

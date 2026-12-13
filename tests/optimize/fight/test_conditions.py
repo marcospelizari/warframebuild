@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from app.domain.damage.damage_type import DamageType
 from app.domain.mods.conditions import KillTimes
 from app.domain.mods.effects import Effect, Operation, Per, Stat, Support, Trigger, When
 from app.domain.weapons.fire_rate import shots_per_magazine
@@ -207,3 +208,14 @@ def test_on_fire_stacks_follow_the_shot_rate(gamedata: GameData) -> None:
     res = _body(_with_entry(lo, fire))
     assert res.held == (("Test perk", 10.0, 10),)
     assert res.shot.hits[0].multishot == pytest.approx(_body(lo).shot.hits[0].multishot + 0.5)
+
+
+def test_weakness_element_takes_the_target_faction_element(gamedata: GameData) -> None:
+    """Sentient Incision: +120% of base as the target's weakness element, only against a
+    known faction."""
+    lo = _with_entry(_lo(gamedata, "Soma Prime"), Effect(stat=Stat.WEAKNESS_ELEMENT, value=1.2))
+    plain = _body(lo).shot.hits[0].damage
+    weak = resolve(lo, on_head=False, weakness=DamageType.CORROSIVE).shot.hits[0].damage
+    assert DamageType.CORROSIVE not in plain
+    total = sum(_lo(gamedata, "Soma Prime").parts[0].stats.damage.values())
+    assert weak[DamageType.CORROSIVE] == pytest.approx(1.2 * total, rel=1 / 32)

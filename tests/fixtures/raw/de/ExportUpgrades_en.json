@@ -2815,7 +2815,7 @@
    "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponDamageAmountModIntermediate"
   },
   {
-   "baseDrain": 9,
+   "baseDrain": 0,
    "codexSecret": true,
    "fusionLimit": 0,
    "name": "Pistol Riven Mod",
@@ -2830,7 +2830,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture",
-       "value": 0.01333
+       "value": 0.02
       }
      ]
     },
@@ -2907,7 +2907,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_IMPACT_COLOR>Impact",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },
@@ -2929,7 +2929,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_SLASH_COLOR>Slash",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },
@@ -3244,7 +3244,7 @@
    ]
   },
   {
-   "baseDrain": 9,
+   "baseDrain": 0,
    "codexSecret": true,
    "fusionLimit": 0,
    "name": "Rifle Riven Mod",
@@ -3259,7 +3259,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture",
-       "value": 0.01333
+       "value": 0.02
       }
      ]
     },
@@ -3339,7 +3339,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_IMPACT_COLOR>Impact",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },
@@ -3361,7 +3361,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_SLASH_COLOR>Slash",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },
@@ -3676,7 +3676,7 @@
    ]
   },
   {
-   "baseDrain": 9,
+   "baseDrain": 0,
    "codexSecret": true,
    "fusionLimit": 0,
    "name": "Shotgun Riven Mod",
@@ -3691,7 +3691,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_PUNCTURE_COLOR>Puncture",
-       "value": 0.01333
+       "value": 0.02
       }
      ]
     },
@@ -3771,7 +3771,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_IMPACT_COLOR>Impact",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },
@@ -3793,7 +3793,7 @@
      "upgradeValues": [
       {
        "locTag": "|val|% <DT_SLASH_COLOR>Slash",
-       "value": 0.013333
+       "value": 0.02
       }
      ]
     },

@@ -2,6 +2,7 @@
 previous dataset had still fails the refresh."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -91,3 +92,13 @@ def test_left_out_arcane_is_listed_for_you(paths: Paths) -> None:
     gap = Exclusion(unique_name="/A", name="Primary New", reason="in the game files, not in WFCD")
     report = Report(meta=meta, previous=meta, excluded_arcanes=[gap])
     assert "Primary New (arcane) left out: in the game files, not in WFCD" in report.needs_you()
+
+
+def test_established_names_survive_an_older_schema(tmp_path: Path) -> None:
+    """A schema bump leaves the previous dataset unloadable; the guns and arcanes it built
+    still must build, and a new gun with a gap is still only left out."""
+    (tmp_path / "weapons.json").write_text(json.dumps([{"unique_name": BRATON, "old": 1}]))
+    (tmp_path / "arcanes.json").write_text(json.dumps([{"unique_name": "/A"}]))
+    assert Established.of_files(tmp_path) == Established({BRATON}, {"/A"})
+    (tmp_path / "arcanes.json").write_text("not json")
+    assert Established.of_files(tmp_path) is None

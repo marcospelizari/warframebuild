@@ -1,13 +1,13 @@
 {
- "changed_on": "2026-12-12",
+ "changed_on": "2026-12-13",
  "counts": {
-  "arcanes": 46,
-  "arcanes_full": 20,
-  "arcanes_melee": 12,
+  "arcanes": 51,
+  "arcanes_full": 21,
+  "arcanes_melee": 13,
   "arcanes_partial": 2,
-  "arcanes_primary": 16,
-  "arcanes_secondary": 18,
-  "arcanes_unsupported": 24,
+  "arcanes_primary": 18,
+  "arcanes_secondary": 20,
+  "arcanes_unsupported": 28,
   "enemies": 16,
   "excluded_melee": 9,
   "excluded_weapons": 9,
@@ -16,9 +16,9 @@
   "melee_weapons": 219,
   "mod_sets": 19,
   "mods": 486,
-  "mods_full": 334,
+  "mods_full": 336,
   "mods_partial": 38,
-  "mods_unsupported": 114,
+  "mods_unsupported": 112,
   "perks_full": 400,
   "perks_partial": 49,
   "perks_unsupported": 79,
@@ -26,7 +26,7 @@
   "secondary": 146,
   "weapons": 339
  },
- "dataset_hash": "1fbfceda99b5bb48",
+ "dataset_hash": "2f011e768068ec1c",
  "denied_mods": {
   "beginner": 80,
   "conclave": 83,
@@ -127,7 +127,7 @@
   {
    "name": "Vondar",
    "pending": true,
-   "reason": "in the game files, not in WFCD's data yet",
+   "reason": "class root /Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer has no row in reference/weapon_classes.json (mod classes unknown)",
    "unique_name": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer"
   },
   {
@@ -139,7 +139,7 @@
   {
    "name": "Rauta Prime",
    "pending": true,
-   "reason": "in the game files, not in WFCD's data yet",
+   "reason": "class root /Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta has no row in reference/weapon_classes.json (mod classes unknown)",
    "unique_name": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta"
   },
   {
@@ -149,44 +149,44 @@
    "unique_name": "/Lotus/Weapons/Tenno/Rifle/StartingRifle"
   }
  ],
- "fetched": "2026-12-12",
- "game_update": "Update 44.0",
- "schema_version": 44,
+ "fetched": "2026-12-13",
+ "game_update": "Update 45",
+ "schema_version": 45,
  "sources": [
   {
    "path": "de/ExportManifest.json",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "sha256_16": "5138bd748e5d8f68",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportManifest.json!00_8zfqXpN2Ltp5QNDEXM2Lhg"
   },
   {
    "path": "de/ExportRelicArcane_en.json",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "sha256_16": "fd721daeab6917f9",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_GmQHBMArBK+7v1PAaF8kIw"
   },
   {
    "path": "de/ExportSentinels_en.json",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "sha256_16": "355dfa44ab3fb4db",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw"
   },
   {
    "path": "de/ExportUpgrades_en.json",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "sha256_16": "013f2bf1a4c0db5a",
    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_pPJa23Hb0rU0A6uQ9U2jGQ"
   },
   {
    "path": "de/ExportWeapons_en.json",
-   "retrieved": "2026-12-12",
-   "sha256_16": "caae73def0e08aab",
-   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_MhcOjVh2Bu2Qgm6K2b9uAw"
+   "retrieved": "2026-12-13",
+   "sha256_16": "dee035ad993a3feb",
+   "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_1ErZaSoEgAj2Rc+b7Odw5w"
   },
   {
    "path": "de/index_en.txt.lzma",
-   "retrieved": "2026-12-12",
-   "sha256_16": "f241a022a4e7474d",
+   "retrieved": "2026-12-13",
+   "sha256_16": "4209098bd9e1d64d",
    "url": "https://content.warframe.com/PublicExport/index_en.txt.lzma"
   },
   {
@@ -203,20 +203,20 @@
   },
   {
    "path": "wfcd/Arcanes.json",
-   "retrieved": "2026-12-12",
-   "sha256_16": "850a68a1ed0da950",
+   "retrieved": "2026-12-13",
+   "sha256_16": "6c5ef1f072ac3caa",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Arcanes.json"
   },
   {
    "path": "wfcd/Primary.json",
-   "retrieved": "2026-12-12",
-   "sha256_16": "a43c28618ccb6535",
+   "retrieved": "2026-12-13",
+   "sha256_16": "0228307226fee23e",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Primary.json"
   },
   {
    "path": "wfcd/Secondary.json",
-   "retrieved": "2026-12-12",
-   "sha256_16": "c5adaa44161e4990",
+   "retrieved": "2026-12-13",
+   "sha256_16": "3f7bf6b2ee1b4329",
    "url": "https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Secondary.json"
   },
   {
@@ -424,6 +424,12 @@
    "url": "https://wiki.warframe.com/w/Cascadia_Flare"
   },
   {
+   "path": "wiki/Cascadia_Overcharge.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "b75557eb847fda89",
+   "url": "https://wiki.warframe.com/w/Cascadia_Overcharge"
+  },
+  {
    "path": "wiki/Ceramic_Dagger_Incarnon_Genesis.wikitext",
    "retrieved": "2026-12-04",
    "sha256_16": "dc8e69f9abb034a7",
@@ -446,6 +452,12 @@
    "retrieved": "2026-11-09",
    "sha256_16": "cdb8b3616d41a9da",
    "url": "https://wiki.warframe.com/w/Damage/Cinematic_Damage"
+  },
+  {
+   "path": "wiki/Clip_Delegation.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "54fb4c6b4b0372ee",
+   "url": "https://wiki.warframe.com/w/Clip_Delegation"
   },
   {
    "path": "wiki/Coda_Pox.wikitext",
@@ -550,6 +562,12 @@
    "url": "https://wiki.warframe.com/w/Critical_Hit"
   },
   {
+   "path": "wiki/Critical_Mutation.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "0e51dff8f050df3a",
+   "url": "https://wiki.warframe.com/w/Critical_Mutation"
+  },
+  {
    "path": "wiki/Damage.wikitext",
    "retrieved": "2026-11-07",
    "sha256_16": "9e769dcc5686b9e8",
@@ -602,6 +620,12 @@
    "retrieved": "2026-12-04",
    "sha256_16": "5bfb35aacd4a042f",
    "url": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis"
+  },
+  {
+   "path": "wiki/Double_Tap.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "9321aef00e8dd62b",
+   "url": "https://wiki.warframe.com/w/Double_Tap"
   },
   {
    "path": "wiki/Dread_Incarnon_Genesis.wikitext",
@@ -820,6 +844,12 @@
    "url": "https://wiki.warframe.com/w/Haalvu"
   },
   {
+   "path": "wiki/Hata-Satya.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "3f9234cccadcb36d",
+   "url": "https://wiki.warframe.com/w/Hata-Satya"
+  },
+  {
    "path": "wiki/Hate_Incarnon_Genesis.wikitext",
    "retrieved": "2026-12-04",
    "sha256_16": "29d8ca88cdf2be56",
@@ -956,6 +986,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "dbaebe065d4587c8",
    "url": "https://wiki.warframe.com/w/List_of_Mods"
+  },
+  {
+   "path": "wiki/Longbow_Sharpshot.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "1e8d1035e54ef04f",
+   "url": "https://wiki.warframe.com/w/Longbow_Sharpshot"
   },
   {
    "path": "wiki/Lumbering_Fragment.wikitext",
@@ -1204,6 +1240,12 @@
    "url": "https://wiki.warframe.com/w/Damage/Overview_Table"
   },
   {
+   "path": "wiki/Pain_Points.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "9ddc8637b1e78183",
+   "url": "https://wiki.warframe.com/w/Pain_Points"
+  },
+  {
    "path": "wiki/Paris_Incarnon_Genesis.wikitext",
    "retrieved": "2026-12-04",
    "sha256_16": "abf9d4b3021de5a4",
@@ -1402,6 +1444,12 @@
    "url": "https://wiki.warframe.com/w/Sentient"
   },
   {
+   "path": "wiki/Sentient_Incision.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "4eebeab21d995286",
+   "url": "https://wiki.warframe.com/w/Sentient_Incision"
+  },
+  {
    "path": "wiki/Shield_Disruption.wikitext",
    "retrieved": "2026-11-13",
    "sha256_16": "e7e8fdd35efc85fb",
@@ -1418,6 +1466,12 @@
    "retrieved": "2026-11-10",
    "sha256_16": "daa21a02fa00b505",
    "url": "https://wiki.warframe.com/w/Shotgun_Mods"
+  },
+  {
+   "path": "wiki/Shotgun_Vendetta.wikitext",
+   "retrieved": "2026-12-13",
+   "sha256_16": "28684817e3571153",
+   "url": "https://wiki.warframe.com/w/Shotgun_Vendetta"
   },
   {
    "path": "wiki/Sibear_Incarnon_Genesis.wikitext",

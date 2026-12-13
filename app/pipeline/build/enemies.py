@@ -38,6 +38,7 @@ def build(
         raise RefreshError(f"reference/{FILE}: needs `level` (int >= 1) and `enemies`")
     curves = _Curves(scaling)
     bane = _bane(table.get("bane"))
+    weakness = _weakness(table.get("weakness"), modifiers)
     out = []
     for uid, row in rows.items():
         data = _check_row(uid, row, modules, body_parts)
@@ -63,7 +64,10 @@ def build(
             )
         except (ValidationError, KeyError) as error:
             raise RefreshError(f"reference/{FILE} {data.name}: {error}") from error
-    factions = [FactionModifiers(faction=f, modifiers=modifiers[f]) for f in sorted(modifiers)]
+    factions = [
+        FactionModifiers(faction=f, modifiers=modifiers[f], weakness=weakness[f])
+        for f in sorted(modifiers)
+    ]
     return sorted(out, key=lambda e: (e.faction, e.name)), factions
 
 
@@ -74,6 +78,19 @@ def _bane(table: Any) -> dict[str, Faction | None]:
         return {k: Faction(v) if v is not None else None for k, v in table.items()}
     except ValueError as error:
         raise RefreshError(f"reference/{FILE} bane: {error}") from error
+
+
+def _weakness(table: Any, modifiers: dict[str, dict[DamageType, float]]) -> dict[str, DamageType]:
+    """Weakness element of every faction with damage modifiers."""
+    if not isinstance(table, dict):
+        raise RefreshError(f"reference/{FILE}: needs `weakness` (faction -> element)")
+    missing = sorted(set(modifiers) - set(table))
+    if missing:
+        raise RefreshError(f"reference/{FILE} weakness: no element for {missing}")
+    try:
+        return {k: DamageType(v) for k, v in table.items()}
+    except ValueError as error:
+        raise RefreshError(f"reference/{FILE} weakness: {error}") from error
 
 
 def _check_row(

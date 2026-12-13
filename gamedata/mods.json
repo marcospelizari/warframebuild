@@ -3270,14 +3270,39 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
-    "note": null,
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 1,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "weakness_element",
+      "value": 1.2,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "always",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": "Sentient Incision: DE '+120% additional damage matching the target's weakness. Does not combine with other damage types.' = +120% of base as the target faction's weakness element, added after the elements combine (Sentient_Incision:28); element per faction in reference/enemies.json `weakness` (Sentient_Incision:30-37); slams unaffected (Sentient_Incision:40); Overguard not modelled; the bug that it does not scale that element's status damage (Sentient_Incision:46) is not modelled",
     "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "+120% additional damage matching the target's weakness.",
-     "Does not combine with other damage types."
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,
@@ -19178,14 +19203,40 @@
    "compatibility_tags": [],
    "description": "",
    "effects": {
-    "effects": [],
-    "note": null,
+    "effects": [
+     {
+      "class_values": {},
+      "damage_type": null,
+      "faction": null,
+      "fire_rate_boost": null,
+      "operation": "stacking_multiply",
+      "per": {
+       "cap": null,
+       "combo": false,
+       "decimals": null,
+       "max_stacks": 417,
+       "status_chance": null,
+       "status_type": false
+      },
+      "stat": "critical_chance",
+      "value": 0.012,
+      "when": {
+       "chance": 1.0,
+       "duration_s": null,
+       "frame": null,
+       "resets_on_reload": true,
+       "single_target": true,
+       "target_cold_stacks": null,
+       "trigger": "on_hit",
+       "trigger_damage_type": null,
+       "while_aiming": false
+      }
+     }
+    ],
+    "note": "Hata-Satya: DE '+1.2% Critical Chance per hit, resets on reloading'; additive with Point Strike (Hata-Satya:29), multishot hits count (Hata-Satya:30), capped at +500% = 417 hits at max rank (Hata-Satya:2, :22; 417 x 1.2% = 500.4%, 0.4% over); swapping to the Incarnon Form counts as a reload (Hata-Satya:32), Incarnon Form fire counts (Hata-Satya:44); holstering not in a fight",
     "requires_trigger": null,
-    "support": "unsupported",
-    "unparsed": [
-     "Each hit increases Critical Chance by 1.2%.",
-     "Resets upon reloading or holstering."
-    ]
+    "support": "full",
+    "unparsed": []
    },
    "exilus": false,
    "family": null,

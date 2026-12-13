@@ -26,6 +26,9 @@ from app.domain.weapons.kinds import FireTrigger
 class Stat(StrEnum):
     DAMAGE = "damage"  # base damage (Serration)
     ELEMENT = "element"  # +X% of base as elemental `damage_type` (Hellfire)
+    # +X% of base as the target faction's weakness element, never combined (Sentient
+    # Incision); `damage_type` is set only in a fight, from the enemy's faction.
+    WEAKNESS_ELEMENT = "weakness_element"
     PHYSICAL = "physical"  # +X% to the base's own Impact/Puncture/Slash only (Bore);
     # no effect when the gun has none of that type (saved Calculating_Bonuses)
     FACTION_DAMAGE = "faction_damage"  # vs `faction` (Bane, Expel)
@@ -216,7 +219,8 @@ class Effect(BaseModel):
             Stat.STATUS_STACK_CAP,
         )
         typed = self.damage_type is not None
-        if needs_type != typed and not (self.stat == Stat.STATUS_DAMAGE and typed):
+        optional_type = self.stat in (Stat.STATUS_DAMAGE, Stat.WEAKNESS_ELEMENT)
+        if needs_type != typed and not (optional_type and typed):
             raise ValueError(f"{self.stat}: damage_type {'required' if needs_type else 'unused'}")
         if self.stat == Stat.PHYSICAL and self.damage_type not in PHYSICAL_TYPES:
             raise ValueError("physical: damage_type must be impact, puncture or slash")
