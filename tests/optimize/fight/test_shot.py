@@ -96,7 +96,9 @@ def test_an_auto_incarnon_form_of_a_semi_gun_is_not_clicked(gamedata: GameData) 
     s = _shot(gamedata, gun, [], "incarnon")
     assert not s.firing.clicked and s.rate == pytest.approx(6.67)
     assert _shot(gamedata, gun, [], "normal").firing.clicked
-    assert _shot(gamedata, _laetum(gamedata), [], "incarnon").rate == pytest.approx(CLICK_RATE)
+    # No attack trigger: the gun's Semi trigger clicks.
+    untold = _laetum(gamedata, trigger=None)
+    assert _shot(gamedata, untold, [], "incarnon").rate == pytest.approx(CLICK_RATE)
 
 
 def test_a_spooling_form_fires_at_its_mean_rate(gamedata: GameData) -> None:

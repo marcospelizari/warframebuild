@@ -4,7 +4,7 @@ from app.domain.damage import crit
 from app.domain.damage.damage_type import DamageType
 from app.domain.damage.hit import AttackStats, Bonus, modded_hit
 from app.domain.weapons.headshot import Head
-from app.gamedata.models import Mod, Weapon
+from app.gamedata.models import Headshot, Mod, Weapon
 from app.gamedata.store import GameData
 from app.optimize.fight.evaluate import evaluate
 
@@ -60,7 +60,8 @@ def test_incarnon_radial_part_counts(gamedata: GameData) -> None:
     # Laetum: direct Impact plus a 2 m Radiation radius (saved Laetum page).
     laetum = _weapon(gamedata, "Laetum")
     e = evaluate(laetum, [], incarnon=gamedata.incarnon_by_id[laetum.unique_name])
-    assert e.direct_burst_dps == pytest.approx(2528.0, rel=1e-6)  # semi-auto at CLICK_RATE
+    # Incarnon Form trigger Auto (saved Laetum:63): 6.67 shots/s, no click cap.
+    assert e.direct_burst_dps == pytest.approx(3372.352, rel=1e-6)
     assert e.aoe_parts
 
 
@@ -80,10 +81,12 @@ def test_no_sustained_dps_when_magazine_cannot_fire(gamedata: GameData) -> None:
 
 
 def test_headshot_form_from_the_table(gamedata: GameData) -> None:
+    """G172: Latron Prime is aimed at heads in its normal form only."""
     latron = _weapon(gamedata, "Latron Prime")
     incarnon = gamedata.incarnon_by_id[latron.unique_name]
-    e = evaluate(latron, [], incarnon=incarnon)
-    assert e.headshot is not None and "Deadhead" in e.headshot.reason
+    normal = evaluate(latron, [], incarnon=incarnon, form="normal")
+    assert normal.headshot is not None and "weak-point gauge" in normal.headshot.reason
+    assert evaluate(latron, [], incarnon=incarnon, form="incarnon").headshot is None
     assert evaluate(_weapon(gamedata, "Braton Prime"), []).headshot is None
 
 
@@ -153,8 +156,10 @@ def test_headshot_fire_rate_perk_at_max_stacks(gamedata: GameData) -> None:
 
 def test_aoe_part_never_headshots(gamedata: GameData) -> None:
     """Saved Enemy_Body_Parts, Notes: radial parts hit at 1x, so Deadhead doubles only the
-    direct part."""
+    direct part. Latron Prime's Incarnon Form is shot at the body (G172): aimed here."""
     latron = _weapon(gamedata, "Latron Prime")
+    aimed = Headshot(form="incarnon", reason="test", source=None)
+    latron = latron.model_copy(update={"headshot": [*latron.headshot, aimed]})
     incarnon = gamedata.incarnon_by_id[latron.unique_name]
     without = evaluate(latron, [], incarnon=incarnon, head=GRINEER)
     deadhead = evaluate(latron, [], incarnon=incarnon, perks=["Deadhead"], head=GRINEER)
