@@ -2241,13 +2241,66 @@
  {
   "category": "primary",
   "effects": {
-   "effects": [],
-   "note": null,
+   "effects": [
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "stacking_multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "multishot",
+     "value": 1.8,
+     "when": {
+      "chance": 1.0,
+      "duration_s": 15.0,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_kill",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    },
+    {
+     "class_values": {},
+     "damage_type": null,
+     "faction": null,
+     "fire_rate_boost": null,
+     "operation": "stacking_multiply",
+     "per": {
+      "cap": null,
+      "combo": false,
+      "decimals": null,
+      "max_stacks": 1,
+      "status_chance": null,
+      "status_type": false
+     },
+     "stat": "reload_speed",
+     "value": 0.75,
+     "when": {
+      "chance": 1.0,
+      "duration_s": 15.0,
+      "frame": null,
+      "single_target": true,
+      "target_cold_stacks": null,
+      "trigger": "on_kill",
+      "trigger_damage_type": null,
+      "while_aiming": false
+     }
+    }
+   ],
+   "note": "Shotgun Vendetta: DE 'On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s' (Shotgun_Vendetta:22); kills counted as within 5 m (a shotgun's fight range, assumption); kill stack like Primary Merciless",
    "requires_trigger": null,
-   "support": "unsupported",
-   "unparsed": [
-    "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "level_stats": [
    [

@@ -628,10 +628,8 @@
     "weapon_type: Shotgun"
    ],
    "name": "Shotgun Vendetta",
-   "support": "unsupported",
-   "unparsed": [
-    "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit": {
    "kind": "arcane",
@@ -3654,10 +3652,8 @@
     "rarity: RARE"
    ],
    "name": "Pain Points",
-   "support": "unsupported",
-   "unparsed": [
-    "On Weak Point hits with Primary Fire: +60% Weak Point Damage for 5s. Stacks up to 10x."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod": {
    "kind": "mod",
@@ -3679,11 +3675,8 @@
     "rarity: RARE"
    ],
    "name": "Clip Delegation",
-   "support": "unsupported",
-   "unparsed": [
-    "Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine.",
-    "Max 15 stacks."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod": {
    "kind": "mod",
@@ -4300,11 +4293,8 @@
     "rarity: RARE"
    ],
    "name": "Critical Mutation",
-   "support": "unsupported",
-   "unparsed": [
-    "Each kill increases Critical Chance and Critical Damage by 30% up to 300%.",
-    "Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveLasGooPistolAugmentMod": {
    "kind": "mod",
@@ -5755,11 +5745,8 @@
     "rarity: RARE"
    ],
    "name": "Double Tap",
-   "support": "unsupported",
-   "unparsed": [
-    "20% Bonus Damage on next Shot for 2s.",
-    "Stacks up to 20x outside of Conclave."
-   ]
+   "support": "full",
+   "unparsed": []
   },
   "/Lotus/Upgrades/Mods/Rifle/BowExplosionChanceMod": {
    "kind": "mod",

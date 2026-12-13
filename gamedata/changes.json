@@ -2,11 +2,11 @@
  "entries": [
   {
    "after": [
-    "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering.",
+    "On Reload: Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine. Max 15 stacks.",
     "base_drain: 2",
     "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
-    "compat_name: Soma Prime",
+    "compat_class: /Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+    "compat_name: Sobek",
     "compatibility_tags: -",
     "exilus: False",
     "family: -",
@@ -14,16 +14,63 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
-    "picture: bb1735d7327db22c.jpg",
+    "picture: 73cf3f03563d2a58.jpg",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "before": [
+    "On Reload: Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine. Max 15 stacks.",
+    "base_drain: 2",
+    "category: primary",
+    "compat_class: /Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+    "compat_name: Sobek",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 73cf3f03563d2a58.jpg",
+    "polarity: vazarin",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod",
+   "kind": "mod",
+   "name": "Clip Delegation",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine.",
+    "Max 15 stacks."
+   ]
+  },
+  {
+   "after": [
+    "Each kill increases Critical Chance and Critical Damage by 30% up to 300%. Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion.",
+    "base_drain: 2",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
+    "compat_name: Catabolyst",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 5",
+    "incompatibility_tags: -",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: 7f51ccf53dbbf702.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
    "before": [
-    "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering.",
+    "Each kill increases Critical Chance and Critical Damage by 30% up to 300%. Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion.",
     "base_drain: 2",
-    "category: primary",
-    "compat_class: /Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
-    "compat_name: Soma Prime",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
+    "compat_name: Catabolyst",
     "compatibility_tags: -",
     "exilus: False",
     "family: -",
@@ -31,29 +78,76 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
-    "picture: bb1735d7327db22c.jpg",
+    "picture: 7f51ccf53dbbf702.jpg",
     "polarity: madurai",
     "rarity: RARE"
    ],
    "change": "changed",
-   "key": "/Lotus/Upgrades/Mods/Rifle/Event/SomaCritChanceOnHitMod",
+   "key": "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveCatabolystAugmentMod",
    "kind": "mod",
-   "name": "Hata-Satya",
+   "name": "Critical Mutation",
    "support_after": "full",
    "support_before": "unsupported",
    "unparsed": [],
    "unparsed_before": [
-    "Each hit increases Critical Chance by 1.2%.",
-    "Resets upon reloading or holstering."
+    "Each kill increases Critical Chance and Critical Damage by 30% up to 300%.",
+    "Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion."
    ]
   },
   {
    "after": [
-    "+120% additional damage matching the target's weakness. Does not combine with other damage types.",
+    "ON HIT:\n20% Bonus Damage on next Shot for 2s.\nStacks up to 20x outside of Conclave.",
+    "base_drain: 10",
+    "category: primary",
+    "compat_class: /Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+    "compat_name: Latron",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: SINGLESHOT",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: ba35a70f0ff54da1.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "before": [
+    "ON HIT:\n20% Bonus Damage on next Shot for 2s.\nStacks up to 20x outside of Conclave.",
+    "base_drain: 10",
+    "category: primary",
+    "compat_class: /Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+    "compat_name: Latron",
+    "compatibility_tags: -",
+    "exilus: False",
+    "family: -",
+    "fusion_limit: 3",
+    "incompatibility_tags: SINGLESHOT",
+    "is_utility: False",
+    "mod_set: -",
+    "picture: ba35a70f0ff54da1.jpg",
+    "polarity: madurai",
+    "rarity: RARE"
+   ],
+   "change": "changed",
+   "key": "/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreDamageonTripleTapRifleMod",
+   "kind": "mod",
+   "name": "Double Tap",
+   "support_after": "full",
+   "support_before": "unsupported",
+   "unparsed": [],
+   "unparsed_before": [
+    "20% Bonus Damage on next Shot for 2s.",
+    "Stacks up to 20x outside of Conclave."
+   ]
+  },
+  {
+   "after": [
+    "On Weak Point hits with Primary Fire:\n+60% Weak Point Damage for 5s. Stacks up to 10x.",
     "base_drain: 2",
-    "category: melee",
-    "compat_class: /Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
-    "compat_name: Venato",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistols/TnJetTurbine/TnJetTurbinePistolWeapon",
+    "compat_name: Athodai",
     "compatibility_tags: -",
     "exilus: False",
     "family: -",
@@ -61,16 +155,16 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
-    "picture: 6d1b8f7b6b289fa4.jpg",
-    "polarity: naramon",
+    "picture: 0c4dc24906ac26ec.jpg",
+    "polarity: madurai",
     "rarity: RARE"
    ],
    "before": [
-    "+120% additional damage matching the target's weakness. Does not combine with other damage types.",
+    "On Weak Point hits with Primary Fire:\n+60% Weak Point Damage for 5s. Stacks up to 10x.",
     "base_drain: 2",
-    "category: melee",
-    "compat_class: /Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
-    "compat_name: Venato",
+    "category: secondary",
+    "compat_class: /Lotus/Weapons/Tenno/Pistols/TnJetTurbine/TnJetTurbinePistolWeapon",
+    "compat_name: Athodai",
     "compatibility_tags: -",
     "exilus: False",
     "family: -",
@@ -78,153 +172,50 @@
     "incompatibility_tags: -",
     "is_utility: False",
     "mod_set: -",
-    "picture: 6d1b8f7b6b289fa4.jpg",
-    "polarity: naramon",
+    "picture: 0c4dc24906ac26ec.jpg",
+    "polarity: madurai",
     "rarity: RARE"
    ],
    "change": "changed",
-   "key": "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod",
+   "key": "/Lotus/Upgrades/Mods/Nightwave/NightwaveTnJetTurbinePistolAugmentMod",
    "kind": "mod",
-   "name": "Sentient Incision",
+   "name": "Pain Points",
    "support_after": "full",
    "support_before": "unsupported",
    "unparsed": [],
    "unparsed_before": [
-    "+120% additional damage matching the target's weakness.",
-    "Does not combine with other damage types."
+    "On Weak Point hits with Primary Fire: +60% Weak Point Damage for 5s. Stacks up to 10x."
    ]
   },
   {
    "after": [
-    "On Weak Point Hit: Gain +300% damage on your next shot.",
+    "On shotgun kill within 5m of target:\n+180% Multishot and +75% Reload Speed for 15s.",
     "category: primary",
-    "picture: 447e0ae2911e800a.png",
-    "rarity: LEGENDARY",
-    "weapon_type: Bow"
+    "picture: df24109d7ec25e0d.png",
+    "rarity: RARE",
+    "weapon_type: Shotgun"
    ],
    "before": [
-    "On Weak Point Hit: Gain +300% damage on your next shot.",
+    "On shotgun kill within 5m of target:\n+180% Multishot and +75% Reload Speed for 15s.",
     "category: primary",
-    "picture: 447e0ae2911e800a.png",
-    "rarity: LEGENDARY",
-    "weapon_type: Bow"
+    "picture: df24109d7ec25e0d.png",
+    "rarity: RARE",
+    "weapon_type: Shotgun"
    ],
    "change": "changed",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
    "kind": "arcane",
-   "name": "Longbow Sharpshot",
+   "name": "Shotgun Vendetta",
    "support_after": "full",
    "support_before": "unsupported",
    "unparsed": [],
    "unparsed_before": [
-    "Gain +300% damage on your next shot."
+    "On shotgun kill within 5m of target: +180% Multishot and +75% Reload Speed for 15s."
    ]
-  },
-  {
-   "after": [
-    "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x",
-    "category: melee",
-    "picture: 4e088139d6aef3e8.png",
-    "rarity: RARE",
-    "weapon_type: -"
-   ],
-   "before": [],
-   "change": "new",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
-   "kind": "arcane",
-   "name": "Melee Scourge",
-   "support_after": "unsupported",
-   "support_before": null,
-   "unparsed": [
-    "15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x"
-   ],
-   "unparsed_before": []
-  },
-  {
-   "after": [
-    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds.",
-    "category: primary",
-    "picture: 1f5bfdd7a7a2d742.png",
-    "rarity: RARE",
-    "weapon_type: -"
-   ],
-   "before": [],
-   "change": "new",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
-   "kind": "arcane",
-   "name": "Primary Darkshot",
-   "support_after": "unsupported",
-   "support_before": null,
-   "unparsed": [
-    "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
-   ],
-   "unparsed_before": []
-  },
-  {
-   "after": [
-    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard.",
-    "category: secondary",
-    "picture: 5dca29493df6dbd6.png",
-    "rarity: RARE",
-    "weapon_type: -"
-   ],
-   "before": [],
-   "change": "new",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
-   "kind": "arcane",
-   "name": "Secondary Dauntless",
-   "support_after": "unsupported",
-   "support_before": null,
-   "unparsed": [
-    "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
-   ],
-   "unparsed_before": []
-  },
-  {
-   "after": [
-    "On Shield Break:\nFor 3s, Weak Point kills restore +48% of max Shields.",
-    "category: secondary",
-    "picture: 5df25f8dc5dcd2cf.png",
-    "rarity: RARE",
-    "weapon_type: -"
-   ],
-   "before": [],
-   "change": "new",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
-   "kind": "arcane",
-   "name": "Secondary Targe",
-   "support_after": "unsupported",
-   "support_before": null,
-   "unparsed": [
-    "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields."
-   ],
-   "unparsed_before": []
-  },
-  {
-   "after": [
-    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
-    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s",
-    "category: primary",
-    "picture: c5d170aa82b773b8.png",
-    "rarity: RARE",
-    "weapon_type: -"
-   ],
-   "before": [],
-   "change": "new",
-   "key": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
-   "kind": "arcane",
-   "name": "Shotgun Chipflip",
-   "support_after": "unsupported",
-   "support_before": null,
-   "unparsed": [
-    "Weak Point hits with 3 pellets: +200% Non-Weak Point Status Chance for 4s.",
-    "Non-Weak Point hits with 3 pellets: +200% Weak Point Damage for 4s"
-   ],
-   "unparsed_before": []
   }
  ],
- "from_hash": "1fbfceda99b5bb48",
- "sources_changed": true,
- "to_hash": "2f011e768068ec1c",
+ "from_hash": "2f011e768068ec1c",
+ "sources_changed": false,
+ "to_hash": "97633a5585532fc6",
  "unavailable": null
 }
