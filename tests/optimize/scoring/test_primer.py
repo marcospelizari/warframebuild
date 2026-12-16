@@ -88,17 +88,20 @@ def test_a_blast_primes_the_enemies_around_by_its_radius(
     assert no_row.boost == pytest.approx(p.boost)  # the target is primed the same
 
 
-def test_the_normal_forms_blast_primes_before_the_form_starts(
+def test_the_normal_forms_blast_primes_only_after_the_revert(
     gamedata: GameData, dense_crowd: float
 ) -> None:
-    """Torid's gauge (5 direct hits at 1.5 shots/s) fills after the burst: its Incarnon Form
-    never fires, the normal form's Poison Cloud does."""
+    """Torid primes from its Incarnon Form's start (G174): the form's hit-scan beam reaches
+    no one around; once one charge is spent the normal form's Poison Cloud does."""
     w = next(w for w in gamedata.weapons if w.name == "Torid")
     w = w.model_copy(update={"blasts": ["Poison Cloud"]})
     by_name: dict[str, Mod] = {m.name: m for m in gamedata.mods.mods}
     mods = [by_name[n] for n in ("Infected Clip", "Stormbringer")]
-    lo = loadout(w, mods, None, gamedata.incarnon_by_id[w.unique_name])
-    p = primed(lo, gamedata.enemies, gamedata.status_rules)
+    form = gamedata.incarnon_by_id[w.unique_name]
+    in_form = primed(loadout(w, mods, None, form), gamedata.enemies, gamedata.status_rules)
+    assert (in_form.radius, in_form.area_boost) == (None, 1.0)
+    one = form.model_copy(update={"charges": 1, "gauge": None})
+    p = primed(loadout(w, mods, None, one), gamedata.enemies, gamedata.status_rules)
     assert p.radius == pytest.approx(3.0)
     assert p.area_boost > 1.0
 

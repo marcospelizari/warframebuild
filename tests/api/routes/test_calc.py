@@ -131,9 +131,11 @@ def test_aoe_parts_and_row_notes_are_stated(client: TestClient) -> None:
 
 
 def test_headshot_assumption_and_source(client: TestClient) -> None:
-    build = client.post("/api/calc", json={"weapon": "latron-prime"}).json()
+    build = client.post("/api/calc", json={"weapon": "ballistica-prime"}).json()
     assert build["headshot"]["source"]["url"].endswith("/Incarnon_Evolutions")
     assert "headshot" in {a["id"] for a in build["assumptions"]}
+    latron = client.post("/api/calc", json={"weapon": "latron-prime"}).json()
+    assert latron["headshot"] is None  # its Incarnon Form is shot at the body (G172)
     rubico = client.post("/api/calc", json={"weapon": "rubico-prime"}).json()
     assert rubico["headshot"] == {"reason": "Sniper rifles are aimed at heads", "source": None}
     assert client.post("/api/calc", json={"weapon": "braton-prime"}).json()["headshot"] is None

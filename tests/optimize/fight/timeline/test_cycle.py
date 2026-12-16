@@ -45,6 +45,13 @@ def _start(lo: Loadout) -> Loadout:
     return replace(lo, kills_held=False)
 
 
+def _reverted(lo: Loadout) -> Loadout:
+    """`lo` in a fight that joins the cycle as the form reverts: its gauge empty, a lead-in."""
+    whole = cycle(lo, resolve(lo, False), 60.0, None)
+    assert whole is not None and whole.form
+    return replace(lo, kill_times=KillTimes((), 1.0, whole.form[-1]))
+
+
 def _timeline(data: GameData, lo: Loadout) -> Timeline:
     return Timeline(lo, resolve(lo, False), None, None, data.status_rules)
 
@@ -95,14 +102,14 @@ def test_strun_prime_fills_its_gauge_in_two_shots(gamedata: GameData) -> None:
     assert normal.hits[0].multishot == pytest.approx(25.2, abs=0.05)
     assert gauge.shots(normal.hits[0].multishot) == 2
     plan = cycle(lo, resolve(lo, False), 10.0, None)
-    assert plan is not None and plan.lead_in is not None and len(plan.lead_in.times) == 2
+    assert plan is not None and plan.fill == 2
 
 
 def test_the_fight_cycles_lead_in_form_and_normal_form(gamedata: GameData) -> None:
     """Kunai, 4 weakpoint hits (Kunai_Incarnon_Genesis:14): normal shots fill the gauge, the
     transmute takes the normal reload (Strun_Incarnon_Genesis:19, :75), the form fires its
     charges (5 here), reverts at once with a full magazine and fills the gauge again."""
-    lo = _incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5)
+    lo = _reverted(_incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5))
     res = resolve(lo, False)
     normal = resolve(normal_form(lo), False).shot
     gauge = lo.fired.gauge
@@ -134,8 +141,23 @@ def test_the_fight_cycles_lead_in_form_and_normal_form(gamedata: GameData) -> No
     assert tl.last_shot == chain[-1].times[-1]
 
 
+def test_a_fight_starts_in_the_form_with_full_charges(gamedata: GameData) -> None:
+    """The gauge is filled, then the form played (owner, G174): the mission clock starts at
+    the form's first charge, the normal form fills the gauge after the revert."""
+    lo = _incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5)
+    res = resolve(lo, False)
+    plan = cycle(lo, res, 10.0, None)
+    assert plan is not None and plan.lead_in is None
+    form = shot_times(res.shot.firing, res.shot.rate_factor, 10.0)
+    assert plan.form == pytest.approx(tuple(form[:5]))
+    gauge = lo.fired.gauge
+    normal = resolve(normal_form(lo), False).shot
+    assert gauge is not None and plan.after[0].lo is not lo
+    assert len(plan.after[0].times) == gauge.shots(normal.hits[0].multishot)
+
+
 def test_a_fight_cut_short_in_the_lead_in_never_transmutes(gamedata: GameData) -> None:
-    lo = _incarnon(gamedata, _gun(gamedata, "Strun Prime"))
+    lo = _reverted(_incarnon(gamedata, _gun(gamedata, "Strun Prime")))
     plan = cycle(lo, resolve(lo, False), 0.1, None)
     assert plan is not None and plan.form == () and plan.after == ()
 
@@ -146,7 +168,7 @@ def test_charges_that_last_the_fight_never_revert(gamedata: GameData) -> None:
 
 
 def test_the_target_keeps_the_procs_across_every_switch(gamedata: GameData) -> None:
-    lo = _incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5)
+    lo = _reverted(_incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5))
     tl = _timeline(gamedata, lo)
     lead, after = tl.before, tl.after
     assert lead is not None and after is not None
@@ -159,14 +181,17 @@ def test_the_target_keeps_the_procs_across_every_switch(gamedata: GameData) -> N
 
 def test_the_normal_form_s_explosions_reach_the_crowd(gamedata: GameData) -> None:
     """Prisma Angstrum's Incarnon Form has no AoE part; its normal-form rockets explode on
-    the enemies around, in the lead-in and after the revert."""
+    the enemies around, in the lead-in and after the revert; a fight from the form's start
+    with charges that outlast it has none."""
     gun = _gun(gamedata, "Prisma Angstrum")
-    for update, area in (
-        ({"gauge": None}, False),
-        ({"gauge": None, "charges": 5}, True),
-        ({}, True),
+    for update, lead_in, area in (
+        ({"gauge": None}, False, False),
+        ({"gauge": None, "charges": 5}, False, True),
+        ({}, False, False),
+        ({}, True, True),
     ):
         lo = _incarnon(gamedata, gun, **update)
+        lo = _reverted(lo) if lead_in else lo
         fights = crowd_combat(lo, gamedata.enemies, gamedata.factions, gamedata.status_rules)
         assert any(r.crowd is not None for r in fights.enemies) is area
 
@@ -203,8 +228,8 @@ def test_kill_stacks_change_the_lead_in_shots(gamedata: GameData) -> None:
     lo = _incarnon(gamedata, gun, ("Blazing Barrel",), mods=("Galvanized Hell",))
     held = cycle(lo, resolve(lo, False), 10.0, None)
     start = cycle(_start(lo), resolve(_start(lo), False), 10.0, None)
-    assert held and start and held.lead_in and start.lead_in
-    assert (len(held.lead_in.times), len(start.lead_in.times)) == (1, 2)
+    assert held and start
+    assert (held.fill, start.fill) == (1, 2)
 
 
 def test_a_clumped_fight_joins_the_mission_s_cycle_at_its_start(gamedata: GameData) -> None:
@@ -212,8 +237,8 @@ def test_a_clumped_fight_joins_the_mission_s_cycle_at_its_start(gamedata: GameDa
     the shots of the cycle from s, at s modulo its period."""
     lo = _incarnon(gamedata, _gun(gamedata, "Kunai"), charges=5)
     whole = cycle(lo, resolve(lo, False), 30.0, None)
-    assert whole and whole.lead_in and whole.period
-    shots = [*whole.lead_in.times, *whole.form, *(t for s in whole.after for t in s.times)]
+    assert whole and whole.lead_in is None and whole.period
+    shots = [*whole.form, *(t for s in whole.after for t in s.times)]
     for s in (2.0, 2.0 + whole.period, 7.5):
         at = replace(lo, kill_times=KillTimes((), 1.0, s))
         plan = cycle(at, resolve(at, False), 10.0, None)
@@ -232,7 +257,7 @@ def test_a_measured_transmute_replaces_the_reload(gamedata: GameData) -> None:
     gauge = gamedata.incarnon_by_id[gun.unique_name].gauge
     assert gauge is not None
     measured = gauge.model_copy(update={"transmute_s": 0.3, "transmute_source": "test"})
-    lo = _incarnon(gamedata, gun, charges=5, gauge=measured)
+    lo = _reverted(_incarnon(gamedata, gun, charges=5, gauge=measured))
     res = resolve(lo, False)
     plan = cycle(lo, res, 10.0, None)
     assert plan is not None and plan.lead_in is not None
@@ -244,13 +269,13 @@ def test_weak_point_gauge_fills_on_heads_direct_gauge_on_the_body(gamedata: Game
     """The normal shots that fill a weak-point gauge hit heads (owner, 2026-12-06); Torid's
     gauge needs only hits (Torid_Incarnon_Genesis:14): its lead-in stays on the body."""
     head = Head(3.0, True)
-    strun = _incarnon(gamedata, _gun(gamedata, "Strun Prime"))
+    strun = _reverted(_incarnon(gamedata, _gun(gamedata, "Strun Prime")))
     assert strun.mark is None and strun.head_fill
     plan = cycle(strun, resolve(strun, False), 10.0, head)
     assert plan is not None and plan.lead_in is not None
     assert plan.lead_in.head == head and isinstance(plan.lead_in.lo, Loadout)
     assert plan.lead_in.lo.mark is not None
-    torid = _incarnon(gamedata, _gun(gamedata, "Torid"))
+    torid = _reverted(_incarnon(gamedata, _gun(gamedata, "Torid")))
     assert not torid.head_fill
     plan = cycle(torid, resolve(torid, False), 10.0, head)
     assert plan is not None and plan.lead_in is not None and plan.lead_in.head is None
@@ -263,7 +288,7 @@ def test_weak_point_gauge_fills_on_heads_direct_gauge_on_the_body(gamedata: Game
 def test_the_normal_form_is_worked_out_once_per_build_and_aim(gamedata: GameData) -> None:
     """Kept for the same build (G168): each head keeps its own aim, and a cold start gives
     the same cycle."""
-    strun = _incarnon(gamedata, _gun(gamedata, "Strun Prime"))
+    strun = _reverted(_incarnon(gamedata, _gun(gamedata, "Strun Prime")))
     res = resolve(strun, False)
     heads = (Head(3.0, True), Head(2.0, False), None)
     warm = [cycle(strun, res, 10.0, h) for h in heads]
